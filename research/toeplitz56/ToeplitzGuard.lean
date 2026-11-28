@@ -20,13 +20,17 @@ theorem decode_encode (f : List Bool → Bool) (past xs : List Bool) :
     decode f past (encode f past xs) = xs := by
   induction xs generalizing past with
   | nil => rfl
-  | cons x xs ih => simp only [encode, decode, xor_cancel, ih]
+  | cons x xs ih =>
+    change ((x ^^ f past) ^^ f past) :: decode f (((x ^^ f past) ^^ f past) :: past) (encode f (x :: past) xs) = x :: xs
+    rw [xor_cancel, ih]
 
 theorem encode_decode (f : List Bool → Bool) (past ys : List Bool) :
     encode f past (decode f past ys) = ys := by
   induction ys generalizing past with
   | nil => rfl
-  | cons y ys ih => simp only [encode, decode, xor_cancel, ih]
+  | cons y ys ih =>
+    change ((y ^^ f past) ^^ f past) :: encode f ((y ^^ f past) :: past) (decode f ((y ^^ f past) :: past) ys) = y :: ys
+    rw [xor_cancel, ih]
 
 theorem encode_length (f : List Bool → Bool) (past xs : List Bool) :
     (encode f past xs).length = xs.length := by
