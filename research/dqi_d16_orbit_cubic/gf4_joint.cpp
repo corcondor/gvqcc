@@ -1,0 +1,8 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint32_t;using L=uint64_t;
+U sm(U x,int a){U y=(x&0x55555555u),z=(x>>1)&0x55555555u;U t=z|((y^z)<<1);return a==0?0:a==1?x:a==2?t:x^t;}
+int inv(int a){return a==1?1:5-a;}
+int piv(U a){return a?(31-__builtin_clz(a))/2:-1;}
+U norm(U a){if(!a)return 0;return sm(a,inv((a>>(2*piv(a)))&3));}
+struct Space{array<U,16>b{};int rank=0;U red(U x)const{for(int i=15;i>=0;i--)if(b[i])x^=sm(b[i],(x>>(2*i))&3);return x;}bool add(U x){x=red(x);if(!x)return false;int p=piv(x);b[p]=norm(x);rank++;return true;}};
+int main(){vector<U> W(6);for(int i=0;i<4;i++)for(int j=0;j<4;j++){int k=i/2+j/2,di=i%2+j%2;int v=di==0?1:di==1?4:6;for(int l=0;l<2;l++)W[2*k+l]|=U((v>>(2*l))&3)<<(2*(4*i+j));}Space ws;for(U x:W)ws.add(x);assert(ws.rank==6);vector<U> V;for(U x=1;x<256;x++)if(norm(x)==x)V.push_back(x);assert(V.size()==85);unordered_map<U,vector<U>> groups;for(U a:V)for(U b:V){U x=0;for(int i=0;i<4;i++)x|=sm(b,(a>>(2*i))&3)<<(8*i);groups[norm(ws.red(x))].push_back(x);}assert(groups.size()==6885&&!groups.count(0));vector<U> keys;for(auto &[q,v]:groups)keys.push_back(q);L tested=0,large=0;int best=0;for(U i=0;i<keys.size();i++)for(U j=i+1;j<keys.size();j++){U a=keys[i],b=keys[j];tested++;array<U,5> q={a,b,norm(a^b),norm(a^sm(b,2)),norm(a^sm(b,3))};size_t count=0;array<const vector<U>*,5> vs{};for(int k=0;k<5;k++){auto it=groups.find(q[k]);if(it!=groups.end()){vs[k]=&it->second;count+=it->second.size();}}if(count<8)continue;large++;Space s;for(auto v:vs)if(v)for(U x:*v)s.add(x);best=max(best,s.rank);if(s.rank>=8){bool ok=true;for(U w:W)if(s.red(w))ok=false;assert(!ok);}}assert(tested==23698170&&large==173570&&best==6);cout<<"NO8 "<<tested<<" "<<large<<" "<<best<<endl;}

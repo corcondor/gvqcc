@@ -1,0 +1,30 @@
+name: D16 local observer identities and GF4 quotient audit
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_d16_orbit_cubic/**'
+      - '.github/workflows/dqi-d16-orbit-cubic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive small GF4 model
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 research/dqi_d16_orbit_cubic/gf4_joint.cpp -o /tmp/gf4
+          /tmp/gf4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Local theorem and axiom audit
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_d16_orbit_cubic/PhaseObserver.lean | tee /tmp/proof.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/proof.log)" -eq 4
+          ! grep -E 'sorryAx|ofReduceBool|Lean.ofReduce' /tmp/proof.log
