@@ -1,0 +1,28 @@
+name: DQI late flag and sparse24 laws
+on:
+  push:
+    branches: ['research/dqi-v110-phase-witness-repair-20261128']
+    paths:
+      - 'research/dqi_v110_phase_witness_repair/late_flag_sparse24/GuardTransport.lean'
+      - '.github/workflows/dqi-late-flag-sparse24.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -eo pipefail
+          lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/late_flag_sparse24/GuardTransport.lean | tee proof.log
+          python3 - <<'PY'
+          import re
+          t=open('proof.log').read()
+          a=re.findall(r'depends on axioms: \[([^\]]*)\]',t)
+          assert len(a)+t.count('does not depend on any axioms')==3,t
+          for r in a:assert {x.strip() for x in r.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'},r
+          PY
