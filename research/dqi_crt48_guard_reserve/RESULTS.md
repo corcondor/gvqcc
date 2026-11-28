@@ -1,0 +1,19 @@
+# CRT48 high-order ghost / guard-reserve fusion (research only)
+
+Rebuilt from adopted Gray128-Reciprocal SHA256 429a1329a141c1bb65805d35aed4b3a5f1cf77e95e2655d1690d87c0aac675d0, with exact #369 CRT48 tail (remapped classical bank; same 46-paid suffix). Reconstruct #366's six real 149-op intervals at 398054901,398217117,398373644,398531229,398692252,398854638: 9->3 CCZ each; #358 and #366 overlap. Exhaustively extract three guard controls and seven quantum coordinates, eight reachable histories, cubic ANF and lower-degree corrections, invertible frame restoration. Native KickMix 1.0.0 six x 1024 comparisons: all state/phase/classical outputs equal, executed paid unchanged. Enumerate 11811 decomposable 3-forms over GF(2)^7; no rank <=2 representation for the three-term cases. Static phase pooling 317994->317958. No full tensor lower bound.
+
+#358 exact 8 anchors retained via delayed intercept reconstruction and compile-time zero-padding permutation. #360's 8 other fixed anchors propose top four nonzero slopes from 512 deterministic partners each. Exact full support via 12-bit Gray differential recurrence on 4024 physical rows; accept gain >=2. #357's 4026 predicates include 4024 rows, one mu-only test, one special Boolean predicate. Treat the latter two as a reserve of at most 2 equal-cost predicates: gain >=2 guarantees nonincrease for this modeled family, >=3 guarantees saving >=11; if one is independently invariant, gain >=2 guarantees >=11. No theorem of universal phase equivalence or full paid monotonicity. First 256/top1 variant measured no executed saving and is not adopted. No verifier-dependent synthesis, postselection, or seed fixing.
+
+Final actual raw KMB SHA256 8e56664e0824a9cbe5c2a2248ace3445b027edcea32c676d7a93a17e0c409ea2; zstd SHA256 0a3f1dd8a67cd403ee1f23132a58ee0ee80b51052e39cd7feb7d21a193159b9e. 900Q, 318004 static paid, 598644893 operations. Versus #369 318022 static, 581837246 ops: -18 static, +16807647 ops. Matched independent complete serialized C++ replay:
+| panel | n | #369 paid | new paid | new restoration/phase/dirty/mask/union |
+|---|---:|---:|---:|---|
+| ordinary |512|161849146|161849124|0/0/0/0/0|
+| batch165 |512|161867291|161867269|0/0/0/0/0|
+| dense |144|45521422|45521400|68/37/0/0/68|
+| zero |144|40461128|40461128|0/0/0/0/0|
+
+Total -66 executed; fresh independent HMR histories give same -66 compared to #369 receipts and dense 68/42/0/0/68. Native full KickMix 1.0.0 32 ordinary/captured/zero all clean; new 48-shot replay including 16 dense: first32 clean, dense12 restoration,11 phase,12 union. Mean ordinary 316111.61328125->316111.5703125; still +22.408203125 over adopted mean316089.162109375. No official 102400-shot/private-salt run or official score. Tail's mixed collision bound remains #369 conditional <=2^-48+2^-71 (independent ideal fresh HMR). Does not fix restoration.
+
+New dense recurrence factor audit: of 68 finite-length residual annihilator witnesses, 28 derivative-zero, 36 nontrivial gcd(P,P'), none divisible by G=X^2+1301X+2602 or X+1. 16 witnesses contain root0; this is not a proof of an actual live-state polynomial. Independent two predetermined root rotation series (144 shots each) both retain 68 restoration faults. Neither is a physical repair. Adaptive preloss transport and phase observer contraction require exact seam certification. #373 668-paid local residual not spliced, #375-378 gauge/guard improvements overlap, #378 achieves lower normal paid with weaker 36-bit guarantee; no additive counts. #368 loan not physically established. Preserve main/submissions.
+
+Six local Lean declarations, pinned strict axiom CI; not full circuit proof. Source, local KMBs, actual CRT48 suffix, compiler, panels and receipts in companion archive GVQCC_DQI_JointTransport48_sources_receipts.zip (SHA256 1d01c0a99ef56a5acb346e057b19ed240c42106820d8a6a549831a0c0327196e). Full compressed KMB provided separately. Do not merge or submit.
