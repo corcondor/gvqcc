@@ -1,0 +1,41 @@
+name: DQI joint subfield22 certificates
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_joint_subfield22/**'
+      - '.github/workflows/dqi-joint-subfield22.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_joint_subfield22/Proof.lean | tee new.log
+          lean -DwarningAsError=true research/dqi_reachable_guard_pooling/ReachableGuardPooling.lean | tee previous.log
+          python3 - <<'PY'
+          import re
+          for fn in ('new.log','previous.log'):
+              s=open(fn).read()
+              rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+              assert len(rows)+s.count('does not depend on any axioms')==8,s
+              for row in rows:
+                  assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},row
+          PY
+  kickmix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - run: python research/dqi_joint_subfield22/check_native_carry.py
