@@ -1,0 +1,43 @@
+name: Exact histogram admission research
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_exact_histogram_admission/**'
+      - 'research/dqi_cutoff18_strict/ExactHistogram.lean'
+      - '.github/workflows/dqi-exact-histogram-admission.yml'
+  push:
+    branches: [research/dqi-exact-histogram-admission-20261129]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/dqi_exact_histogram_admission/selector.mjs
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: research/dqi_cutoff18_strict
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake env lean -DwarningAsError=true ExactHistogram.lean | tee histogram.log
+          python3 - <<'PY'
+          import re
+          s=open('histogram.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(rows)+s.count('does not depend on any axioms')==5
+          for row in rows:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},row
+          PY
