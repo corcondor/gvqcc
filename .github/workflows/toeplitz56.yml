@@ -1,0 +1,29 @@
+name: Toeplitz56 strict Lean audit
+on:
+  pull_request:
+    paths:
+      - 'research/toeplitz56/**'
+      - '.github/workflows/toeplitz56.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict proof
+        run: |
+          set -o pipefail
+          lean -DwarningAsError=true research/toeplitz56/ToeplitzGuard.lean | tee proof.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' proof.log)" -eq 8
+          if grep -E 'sorryAx|ofReduceBool|Lean.ofReduce|sorry' proof.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toeplitz56-proof
+          path: proof.log
