@@ -1,0 +1,54 @@
+name: D10D11 Hybrid strict Lean and native guard
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_d10d11_hybrid/**'
+      - '.github/workflows/dqi-d10d11-hybrid.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict proofs and axiom audit
+        run: |
+          set -eo pipefail
+          lean -DwarningAsError=true research/dqi_d10d11_hybrid/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          records=re.findall(r"depends on axioms: \[([^\]]*)\]|does not depend on any axioms",s)
+          assert len(records)==9, s
+          for row in records:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strict-lean-log
+          path: lean.log
+  kickmix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - name: Native serialized local guard
+        run: |
+          set -eo pipefail
+          python research/dqi_d10d11_hybrid/native_ghost36.py --native --out /tmp/ghost36 | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-guard-receipts
+          path: |
+            native.log
+            /tmp/ghost36
