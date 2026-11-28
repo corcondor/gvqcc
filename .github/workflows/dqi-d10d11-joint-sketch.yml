@@ -1,0 +1,30 @@
+name: DQI D10D11 joint sketch research
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_d10d11_joint_sketch/**'
+      - '.github/workflows/dqi-d10d11-joint-sketch.yml'
+  workflow_dispatch:
+jobs:
+  local-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and check exact research source
+        run: |
+          base64 -d research/dqi_d10d11_joint_sketch/sources.tar.gz.b64 > /tmp/d10d11.tar.gz
+          echo '39c17f92b885429e550b2a3d6d655db7032bab7892a371b107d07711620e806d  /tmp/d10d11.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/d10d11
+          tar -xzf /tmp/d10d11.tar.gz -C /tmp/d10d11
+      - name: Rebuild and audit the local KMB
+        run: |
+          cd /tmp/d10d11
+          python3 joint_sketch.py --out joint_sketch.kmb
+          echo '293e3036f0ed728c6b269a282680dd2006d1a4900f1232d5864cd45c5b814eeb  joint_sketch.kmb' | sha256sum -c -
+          g++ -std=c++17 -O3 orbit_patch.cpp -o orbit_patch
+          g++ -std=c++17 -O3 extract_c.cpp -o extract_c
+      - name: Local Lean identities
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" research/dqi_d10d11_joint_sketch/Proof.lean
