@@ -55,7 +55,7 @@ def write(g,p):
         for name,vs,qu in [('S',range(840),True),('Flag',[0],False)]:
             n=name.encode();vs=list(vs);pkt(f,0,struct.pack('<II',len(n),len(vs))+n+b''.join(u(x|(0x80000000 if qu else 0)) for x in vs))
         for k,v in ss.items():pkt(f,k,v)
-        for k in (10,11):pkt(f,k,b'')
+        pkt(f,10,b'');pkt(f,11,bytes(8))
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def sequence(seed):
     w=list(seed)
