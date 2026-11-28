@@ -26,7 +26,7 @@ def emit(data,n,name):
     def reg(name,v):
         return pkt(0,struct.pack("<II",len(name),len(v))+name+struct.pack("<%dI"%len(v),*v))
     p=D/(name+".kmb")
-    p.write_bytes(bytes.fromhex("d750c7d5c329d326e3cc9f6834f2b8bf")+struct.pack("<4I",2,7,45,2)+struct.pack("<9Q",len(ops),len(a[2]),len(a[5]),len(a[7]),len(a[8]),len(a[9]),0,0,0)+reg(b"Q",[(1<<31)|j for j in range(7)])+reg(b"B",list(range(45)))+pkt(1,ops)+b"".join(pkt(t,struct.pack("<%dI"%len(a[t]),*a[t])) for t in range(2,10))+pkt(10,b"")+pkt(11,b""))
+    p.write_bytes(bytes.fromhex("d750c7d5c329d326e3cc9f6834f2b8bf")+struct.pack("<4I",2,7,45,2)+struct.pack("<9Q",len(ops),len(a[2]),len(a[5]),len(a[7]),len(a[8]),len(a[9]),0,0,0)+reg(b"Q",[(1<<31)|j for j in range(7)])+reg(b"B",list(range(45)))+pkt(1,ops)+b"".join(pkt(t,struct.pack("<%dI"%len(a[t]),*a[t])) for t in range(2,10))+pkt(10,b"")+pkt(11,struct.pack("<Q",0)))
     return p
 off=0;receipt=[]
 for k in range(6):
