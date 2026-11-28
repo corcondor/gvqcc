@@ -1,0 +1,33 @@
+name: DQI cubic transport pooling 36
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_cubic_transport_pooling36/**'
+      - '.github/workflows/dqi-cubic-transport-pooling36.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/dqi_cubic_transport_pooling36/verify_chart.py
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: research/dqi_cubic_transport_pooling36
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake env lean -DwarningAsError=true Transport.lean | tee proof.log
+          python3 - <<'PY'
+          import re
+          s=open('proof.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(rows)+s.count("does not depend on any axioms")==8,s
+          for row in rows:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},row
+          PY
