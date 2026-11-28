@@ -1,0 +1,35 @@
+name: D16 exact guard and phase model
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_d16_exact4026/**'
+      - '.github/workflows/dqi-d16-exact4026.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_d16_exact4026/ExactGuard.lean | tee proof.log
+          python - <<'PY'
+          import re
+          s=open('proof.log').read()
+          assert 'sorryAx' not in s
+          rows=re.findall(r'depends on axioms: \[(.*?)\]',s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}
+          assert len(rows)+s.count('does not depend on any axioms')==6, s
+          PY
+  kickmix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install kickmix==1.0.0 numpy
+      - run: python research/dqi_d16_exact4026/native_model.py
