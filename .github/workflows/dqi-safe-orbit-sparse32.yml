@@ -1,0 +1,33 @@
+name: Safe orbit sparse recurrence strict proof
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_safe_orbit_sparse32/**'
+      - '.github/workflows/dqi-safe-orbit-sparse32.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_safe_orbit_sparse32/SafeOrbit.lean | tee proof.log
+          python3 - <<'PY'
+          import re
+          s=open('proof.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(rows)+len(re.findall(r'does not depend on any axioms',s))==6, s
+          for row in rows:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},row
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: safe-orbit-proof
+          path: proof.log
