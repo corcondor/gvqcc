@@ -17,6 +17,8 @@ jobs:
           set -euo pipefail
           python3 research/dqi_d10d11_tower_forney/emit.py --out leaf.kmb | tee leaf.log
           sha256sum leaf.kmb
+          g++ -O3 -std=c++17 research/dqi_d10d11_tower_forney/stage.cpp -o stage
+          ./stage leaf.kmb | tee stage.log
       - run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -37,4 +39,5 @@ jobs:
           path: |
             leaf.kmb
             leaf.log
+            stage.log
             proof.log
