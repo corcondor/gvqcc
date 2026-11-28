@@ -1,0 +1,29 @@
+name: DQI orbit transport contract
+on:
+  push:
+    branches: ['research/dqi-v110-phase-witness-repair-20261128']
+    paths:
+      - 'research/dqi_v110_phase_witness_repair/orbit_transport36/FusionContract.lean'
+      - '.github/workflows/dqi-orbit-transport-contract.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -eo pipefail
+          lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/orbit_transport36/FusionContract.lean | tee proof.log
+          python3 - <<'PY'
+          import re
+          s=open('proof.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(rows)+s.count('does not depend on any axioms')==4,s
+          for row in rows:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}, row
+          PY
