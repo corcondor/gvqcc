@@ -1,0 +1,42 @@
+name: Invariant rank pad phase component
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_gray128_firstpole/**'
+      - 'research/dqi_cutoff18_strict/InvariantRankPad.lean'
+      - '.github/workflows/dqi-invariant-rank-pad.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - run: python research/dqi_gray128_firstpole/invariant_guard.py
+      - run: python research/dqi_gray128_firstpole/conditional_pad_sdk.py
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: research/dqi_cutoff18_strict
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake env lean -DwarningAsError=true InvariantRankPad.lean | tee pad.log
+          python3 - <<'PY'
+          import re
+          s=open('pad.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(rows)+len(re.findall(r'does not depend on any axioms',s))==5
+          for row in rows:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},row
+          PY
