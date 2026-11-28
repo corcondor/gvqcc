@@ -1,0 +1,33 @@
+name: DQI Task5 fused56 chart
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_task5_fused56/**'
+      - '.github/workflows/dqi-task5-fused56.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_task5_fused56/ChartFusion.lean | tee chart-proof.log
+          python3 - <<'PY'
+          import re
+          s=open('chart-proof.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(rows)+len(re.findall(r'does not depend on any axioms',s))==5
+          for row in rows:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},row
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chart-proof
+          path: chart-proof.log
