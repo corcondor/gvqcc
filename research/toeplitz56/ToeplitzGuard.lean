@@ -2,7 +2,7 @@ import Std
 
 namespace ToeplitzGuard
 
-theorem xor_cancel (a b : Bool) : (a ^^ b) ^^ b = a := by
+theorem xor_cancel (a b : Bool) : ((a ^^ b) ^^ b) = a := by
   cases a <;> cases b <;> decide
 
 /-- A causal row equation, after conditioning on nonpivot seed bits. -/
