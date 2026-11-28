@@ -16,7 +16,7 @@ theorem cubic_shared_pair (a b c d : Bool) :
     x (a && b && c) (a && b && d) = (a && b && x c d) := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
-theorem cubic_duplicate (a b : Bool) : a && a && b = a && b := by
+theorem cubic_duplicate (a b : Bool) : (a && a && b) = (a && b) := by
   cases a <;> cases b <;> decide
 
 theorem triangular_pivot_unique (a b c : Bool) :
