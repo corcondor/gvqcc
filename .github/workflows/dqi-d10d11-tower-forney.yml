@@ -1,0 +1,43 @@
+name: D10 D11 tower Forney leaf
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_d10d11_tower_forney/**'
+      - '.github/workflows/dqi-d10d11-tower-forney.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emit-and-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 research/dqi_d10d11_tower_forney/emit.py --out leaf.kmb | tee leaf.log
+          sha256sum leaf.kmb
+          g++ -O3 -std=c++17 research/dqi_d10d11_tower_forney/stage.cpp -o stage
+          ./stage leaf.kmb | tee stage.log
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_d10d11_tower_forney/Proof.lean | tee proof.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' proof.log)" -eq 6
+          python3 - <<'PY'
+          import re
+          s=open('proof.log').read()
+          for row in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}, row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dqi-d10d11-leaf-proof
+          path: |
+            leaf.kmb
+            leaf.log
+            stage.log
+            proof.log
