@@ -11,14 +11,21 @@ raw=zlib.decompress(base64.b64decode((D/"physical_blocks.b64").read_text()))
 assert len(raw)==31356
 def emit(data,n,name):
     ops=bytearray();a=[[] for _ in range(10)]
-    for op,u,v,t,b,c in struct.iter_unpack("6B",data):
+    def put(op,u,v,t,b,c):
         ops.append(op);q=(op&48)>>4;k=op&127
         if q==3:a[2].append(u);a[3].append(v);a[4].append(t)
         elif q==2:a[5].append(u);a[6].append(v)
         elif q==1:a[7].append(u)
         if op&64 and k not in (6,7):a[8].append(b)
-        if op&128:a[9].append((c&127)|((c>>7)<<31))
-    assert len(ops)==n
+        if op&128:a[9].append(c)
+    for op,u,v,t,b,c in struct.iter_unpack("6B",data):
+        if op&128 and c&128:
+            put(65,0,0,0,45,0)
+            put(192,0,0,0,45,c&127)
+            c=45
+        put(op,u,v,t,b,c)
+    assert len(data)==6*n
+    put(64,0,0,0,45,0)
     # Same harmless two-X and two-bit-flip markers on both circuits; these
     # ensure declared quantum/classical widths even when a line is unused.
     ops.extend([17,17,66,66]);a[7].extend([6,6]);a[8].extend([44,44])
@@ -26,7 +33,7 @@ def emit(data,n,name):
     def reg(name,v):
         return pkt(0,struct.pack("<II",len(name),len(v))+name+struct.pack("<%dI"%len(v),*v))
     p=D/(name+".kmb")
-    p.write_bytes(bytes.fromhex("d750c7d5c329d326e3cc9f6834f2b8bf")+struct.pack("<4I",2,7,45,2)+struct.pack("<9Q",len(ops),len(a[2]),len(a[5]),len(a[7]),len(a[8]),len(a[9]),0,0,0)+reg(b"Q",[(1<<31)|j for j in range(7)])+reg(b"B",list(range(45)))+pkt(1,ops)+b"".join(pkt(t,struct.pack("<%dI"%len(a[t]),*a[t])) for t in range(2,10))+pkt(10,b"")+pkt(11,struct.pack("<Q",0)))
+    p.write_bytes(bytes.fromhex("d750c7d5c329d326e3cc9f6834f2b8bf")+struct.pack("<4I",2,7,46,2)+struct.pack("<9Q",len(ops),len(a[2]),len(a[5]),len(a[7]),len(a[8]),len(a[9]),0,0,0)+reg(b"Q",[(1<<31)|j for j in range(7)])+reg(b"B",list(range(46)))+pkt(1,ops)+b"".join(pkt(t,struct.pack("<%dI"%len(a[t]),*a[t])) for t in range(2,10))+pkt(10,b"")+pkt(11,struct.pack("<Q",0)))
     return p
 off=0;receipt=[]
 for k in range(6):
@@ -38,10 +45,10 @@ for k in range(6):
     assert int(c.operation_statistics().num_toffoli_like)==9
     assert int(d.operation_statistics().num_toffoli_like)==3
     Q=km.array([km.q(i) for i in range(7)])
-    B=km.array([km.b(i) for i in range(45)])
+    B=km.array([km.b(i) for i in range(46)])
     for f in flags:
         X=((np.arange(128,dtype=np.uint16)[None,:]>>np.arange(7,dtype=np.uint16)[:,None])&1).astype(bool)
-        Y=np.repeat((((f>>np.arange(45,dtype=np.int64))&1)!=0)[:,None],128,axis=1)
+        Y=np.repeat((((f>>np.arange(46,dtype=np.int64))&1)!=0)[:,None],128,axis=1)
         outs=[]
         for circ in (c,d):
             sim=km.Simulator(batch_size=128,seed=20261129,debug_print=False,counting_operations=True)
