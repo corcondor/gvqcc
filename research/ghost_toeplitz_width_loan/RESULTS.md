@@ -1,0 +1,27 @@
+# Exact recurrence-coordinate loan: research only, not a submission
+## Baseline and scope
+#361 uses G2(X)=X²+1301X+2602 over GF(4096) (modulus 0x1053). Its chart is a residual/guard chart, NOT a proof that the physical live state at a width peak obeys this recurrence. #363's G3=X³+X+7 is a constructed root-free example, NOT an identified live factor. #219/#223 obtained complete 896Q circuits at mean paid 421343/419430, not a 316k candidate. #365 still reports 900Q. No whole Gray128 binary or generator is available in this runtime; the PRs explicitly store those archives outside GitHub. Do not count a local loan as a complete width or score improvement.
+
+## Theory: selective block-Toeplitz loan plus discrete inverse transport
+For fixed monic G of degree d, choose any word j>=d. Its 12 rows of the recurrence residual have disjoint target bits; each row is a parity on the preceding d words plus the target. On the certified relation locus, clear only k selected rows with CX, never hash. The caller must establish at the physical entry seam that each selected row vanishes identically on all admitted reachable states, not just on captured shots; body may not access the selected original targets. The baseline scratch must be zero both at entry and exit. A permutation of wire labels maps baseline scratch to the cleared targets. The body acts identically on the encoded state; its phase and HMR outcomes are preserved for each measurement history. Return uses the exact Boolean polynomial f composed with inverse state transport, not the stale recurrence. Thus any supported degree is permitted, not just 2 and 3.
+
+In ANF, a CX update x_t'=x_t+x_a transports old x_t to x_t'+x_a'; CCX uses x_t'+x_a'x_b'. Monomial substitutions multiply and XOR modulo x_i²=x_i; cancellations occur before paid synthesis. SWAP relabels, X adds 1. Z/CZ/CCZ do not alter values; HMR is accepted only when the measured coordinate is absent from the transported support. Classical conditional value gates are rejected. Once baseline scratch zero at exit is independently established, drop monomials containing those scratch coordinates. Reject if selected targets appear in the return, if degree>2 remains, or if additional paid exceeds budget (default zero). Never infer zero scratch or an entry relation from sampled replay. Loan source code is a candidate planner, not a certified whole-tape parser or general optimizer. Gate input must contain valid distinct quantum operands. Strictly conditional theorem exact_loan in Lean records phase equality for a supplied body and inverse proof; it does not prove all premises for a physical circuit.
+
+For a genuine sparse physical syndrome S_j=sum_i e_i alpha_i^j, the degree-d residual is sum_i e_i G(alpha_i) alpha_i^(j-d). If G is root-free on the physical locators and there are w distinct nonzero-error locators with 1<=w<=70-d, the first w residual equations form an invertible Vandermonde system. The entire syndrome cannot be a pure ghost. In particular, a restoration-difference ghost does NOT imply a pure-ghost physical state. Use exact mixed-register invariants or an actual intermediate recurrence; never overwrite arbitrary syndrome data. The negative fixture deliberately flips one selected target and verifies the loan is not clean. There is no probabilistic hash collision in this method.
+
+## Measured local gate-level simulation
+Fixed 70 GF words + 56 arbitrary live wires, 4 simultaneous scratch products and phase observers, plus live CX changing the source after scratch return. This is a constructed test body, not a segment extracted from Gray128. The phase is compared, not assumed zero. The HMR test enumerates all 16 coin histories for each test input. Zero and every basis seed plus 4096 seeded random initial recurrence states per degree. No observed state/phase/dirty discrepancies.
+
+| degree | HMR | width | paid | CX overhead | inputs | input/history pairs |
+|---|---|---|---|---:|---:|---:|
+|2|no|900->896|8->8|62|4121|4121|
+|2|yes|900->896|4->4|62|4121|65936|
+|3|no|900->896|8->8|34|4133|4133|
+|3|yes|900->896|4->4|34|4133|66128|
+Total 140318 paired checks. Degree-2 chosen target indices [828,839,835,838]; degree-3 [828,829,831,836] in this fixture only. Single CCX creates a quadratic transport term; a second identical CCX cancels it, tested independently. No claim these target indices are free at an actual physical width peak.
+
+## Native and proof audit
+Loan.lean: nine conditional Boolean declarations, strict pinned Lean 4.35.0 CI with axiom allowlist. loan.py --native emits actual parent/candidate KMB, reads them back, runs paired KickMix 1.0.0 with two seeds and checks restoration and phase; CI uploads the KMB and receipts. Local Python independent replay passed; local environment cannot install Lean or KickMix (DNS blocked). CI must pass before saying native/Lean passed.
+
+## Required physical splice admission
+Obtain exact full source and KMB hashes for the competitive ~316k parent, physical peak traces and entry formulas. Establish a live invariant on each peak separately, or transport a common invariant across intervening gates; check target exclusion, independent scratch proof, inverse support and phase. Apply globally consistent physical relabeling across peak windows, then verify complete KMB on ordinary, low weight, dense, zero, batch165, multiple HMR seeds and official salt, and compare width, paid, ops and actual score on matched conditions. Do not merge/submit as it stands. Existing dense restoration faults are not repaired by this loan.
