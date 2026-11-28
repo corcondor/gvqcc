@@ -1,0 +1,24 @@
+name: DQI reachable guard pooling
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_reachable_guard_pooling/**'
+      - '.github/workflows/dqi-reachable-guard-pooling.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check finite identities
+        run: |
+          set -o pipefail
+          lean research/dqi_reachable_guard_pooling/ReachableGuardPooling.lean | tee lean.log
+          ! grep -E 'sorryAx|depends on axioms: \[[^]]' lean.log
+          test "$(grep -c 'does not depend on any axioms' lean.log)" -eq 8
