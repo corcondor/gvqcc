@@ -1,0 +1,58 @@
+name: DQI mixed-degree PIT strict Lean and native guard
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_mixed_degree_pit/**'
+      - '.github/workflows/dqi-mixed-degree-pit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict proofs and axiom audit
+        run: |
+          set -eo pipefail
+          lean -DwarningAsError=true research/dqi_mixed_degree_pit/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          records=re.findall(r"depends on axioms: \[([^\]]*)\]|does not depend on any axioms",s)
+          assert len(records)==8, s
+          for row in records:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strict-lean-log
+          path: lean.log
+  kickmix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - name: Reconstruct exact archived sources and native circuit
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/mixed-src
+          base64 -d research/dqi_mixed_degree_pit/ci_sources.tar.gz.b64 > /tmp/mixed-src/ci.tar.gz
+          echo '5a7fa88f5754e8f2a446ec76f2274c2f3bfdf7aab6344453ffd2d41f1e66de1c  /tmp/mixed-src/ci.tar.gz' | sha256sum -c
+          tar -xzf /tmp/mixed-src/ci.tar.gz -C /tmp/mixed-src
+          python /tmp/mixed-src/mixed_residual.py --native --out /tmp/mixed-src/mixed.kmb | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-mixed-receipts
+          path: |
+            native.log
+            /tmp/mixed-src/*.kmb
