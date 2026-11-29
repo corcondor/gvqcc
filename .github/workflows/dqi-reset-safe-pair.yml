@@ -1,0 +1,43 @@
+name: DQI reset-safe parity witness
+on:
+  push:
+    branches: ['research/dqi-v110-phase-witness-repair-20261128']
+    paths:
+      - 'research/dqi_v110_phase_witness_repair/reset_safe_pair/**'
+      - '.github/workflows/dqi-reset-safe-pair.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -eo pipefail
+          lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/reset_safe_pair/Proof.lean | tee proof.log
+          python3 - <<'PY'
+          import re
+          t=open('proof.log').read()
+          a=re.findall(r'depends on axioms: \[([^\]]*)\]',t)
+          assert len(a)+t.count('does not depend on any axioms')==18,t
+          for r in a:assert {x.strip() for x in r.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'},r
+          PY
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install kickmix==1.0.0 numpy==2.2.6
+      - run: |
+          cd research/dqi_v110_phase_witness_repair/reset_safe_pair
+          g++ -O3 -std=c++17 compact.cpp -o compact
+          python check.py ./compact
+          python check.py ./compact --native
+          GVQCC_SINGLE_ONLY=1 python check.py ./compact --native
