@@ -1,0 +1,90 @@
+--- affine.hpp
++++ affine.hpp
+@@ -10,7 +10,7 @@
+ struct Affine {
+  struct Undo {U id,stamp; Form old;};
+  struct Frame {size_t start;uint8_t mode;};
+- vector<Form> q;vector<U> marks;vector<Undo> log;vector<Frame> f;U atoms=0; optional<Gate> tail; bool pairs=true; L pair_ccx=0,pair_ccz=0; ProductAtoms products; L reused_ccx=0,reused_ccz=0;
++ vector<Form> q;vector<U> marks;vector<Undo> log;vector<Frame> f;U atoms=0; optional<Gate> tail; bool pairs=true; L pair_ccx=0,pair_ccz=0, total_queries=0, absent_atom=0, triple=0, span=0; ProductAtoms products; L reused_ccx=0,reused_ccz=0;
+  Affine(U Q):q(Q),marks(Q){f.push_back({0,1});}
+  Form fresh(){Form x;x.n=1;x.a[0]=++atoms;assert(atoms);return x;}
+  Form sum(Form const&a,Form const&b){Form z;z.c=a.c^b.c;unsigned i=0,j=0;while(i<a.n||j<b.n){if(i<a.n&&j<b.n&&a.a[i]==b.a[j]){++i;++j;continue;}if(z.n==Form::cap)return fresh();z.a[z.n++]=(j==b.n||(i<a.n&&a.a[i]<b.a[j]))?a.a[i++]:b.a[j++];}return z;}
+@@ -39,12 +39,67 @@
+    // Reuse bucket capacity across product queries. Index tags by wire.
+    idx.clear(); wireTags.resize(q.size());
+    auto t=tag(p);
++   array<unsigned,Form::cap> incidence{};
++   for(U i=0;i<q.size();i++)if(i!=forbid){
++     auto const&a=q[i];unsigned k=0,l=0;
++     while(k<p.n&&l<a.n){
++       if(p.a[k]==a.a[l]){++incidence[k];++k;++l;}
++       else if(p.a[k]<a.a[l])++k;else ++l;
++     }
++   }
++   ++total_queries;
++   unsigned pivot=min_element(incidence.begin(),incidence.begin()+p.n)-incidence.begin();
++   if(p.n&&incidence[pivot]==0){++absent_atom;return nullopt;}
++
+    for(U i=0;i<q.size();++i)if(i!=forbid){auto ti=tag(q[i]);wireTags[i]=ti;idx.emplace_back(ti,i);}
+    sort(idx.begin(),idx.end());
+    for(U i=0;i<q.size();++i)if(i!=forbid){auto k=t^wireTags[i];
+      for(auto j=lower_bound(idx.begin(),idx.end(),make_pair(k,i+1));j!=idx.end()&&j->first==k;++j)
+        if(parity(q[i],q[j->second],p))return make_pair(i,j->second);
+    }
++   if(p.n){
++     U rare=p.a[pivot];bool found=false;
++     // A parity of any size producing p uses a wire containing its rarest atom.
++     for(U a=0;a<q.size()&&!found;++a)if(a!=forbid&&binary_search(q[a].a.begin(),q[a].a.begin()+q[a].n,rare)){
++       for(U b=0;b<q.size()&&!found;++b)if(b!=a&&b!=forbid){
++         auto k=t^wireTags[a]^wireTags[b];
++         for(auto j=lower_bound(idx.begin(),idx.end(),make_pair(k,b+1));j!=idx.end()&&j->first==k;++j)if(j->second!=a){
++           auto w=j->second;
++           array<U,3*Form::cap> keys{};
++           unsigned n=0;
++           for(U m:{a,b,w})for(unsigned l=0;l<q[m].n;++l)keys[n++]=q[m].a[l];
++           sort(keys.begin(),keys.begin()+n);
++           unsigned at=0;
++           bool eq=(q[a].c^q[b].c^q[w].c)==p.c;
++           for(unsigned x=0,y;x<n&&eq;x=y){
++             for(y=x+1;y<n&&keys[y]==keys[x];++y){}
++             if((y-x)&1){if(at==p.n||keys[x]!=p.a[at])eq=false;else ++at;}
++           }
++           if(eq&&at==p.n){found=true;break;}
++         }
++       }
++     }
++     if(found)++triple;
++     // Independent GF(2) Gaussian elimination on arbitrary-length live forms.
++     unordered_map<U,vector<U>> pivots;
++     auto flat=[](Form const&f){vector<U> r;if(f.c)r.push_back(0);
++       r.insert(r.end(),f.a.begin(),f.a.begin()+f.n);return r;};
++     auto reduce=[&](vector<U> v){
++       vector<U> scratch;
++       while(!v.empty()){
++         auto it=pivots.find(v.back());if(it==pivots.end())break;
++         scratch.clear();
++         set_symmetric_difference(v.begin(),v.end(),it->second.begin(),it->second.end(),back_inserter(scratch));
++         v.swap(scratch);
++       }return v;
++     };
++     for(U i=0;i<q.size();++i)if(i!=forbid){
++       auto row=reduce(flat(q[i]));
++       if(!row.empty()){U k=row.back();pivots.emplace(k,move(row));}
++     }
++     if(reduce(flat(p)).empty()){++span;cerr<<"span hit "<<forbid<<" "<<p.n+0<<'\n';}
++
++   }
+    return nullopt;
+  }
+  vector<pair<uint64_t,U>> idx;vector<uint64_t> wireTags;
+--- compact.cpp
++++ compact.cpp
+@@ -18,7 +18,7 @@
+ struct Change{L i;Gate g;optional<Gate> tail;};
+ Gate gone(){Gate g;g.op=255;return g;}
+ struct Plan{vector<Change> forward;vector<L> backward;L count[256]={},old[256]={},droppedForward=0,dead=0;};
+-Plan plan(Reader&r,bool pairs){Plan p;Optimizer o(r);o.f.pairs=pairs;for(L i=0;i<r.counts[0];i++){auto g=r.read(i);p.old[g.op]++;auto h=o.step(g);if(!h){p.forward.push_back({i,gone()});p.droppedForward++;}else if(!(*h==g)||o.f.tail)p.forward.push_back({i,*h,o.f.tail});}assert(o.a.f.size()==1&&o.f.f.size()==1);cerr<<"exact product witnesses CCX "<<o.f.reused_ccx<<" CCZ "<<o.f.reused_ccz<<'\n';cerr<<"exact parity CCX "<<o.f.pair_ccx<<" CCZ "<<o.f.pair_ccz<<'\n';cerr<<"forward changes "<<p.forward.size()<<" dropped "<<p.droppedForward<<'\n';
++Plan plan(Reader&r,bool pairs){Plan p;Optimizer o(r);o.f.pairs=pairs;for(L i=0;i<r.counts[0];i++){auto g=r.read(i);p.old[g.op]++;auto h=o.step(g);if(!h){p.forward.push_back({i,gone()});p.droppedForward++;}else if(!(*h==g)||o.f.tail)p.forward.push_back({i,*h,o.f.tail});}assert(o.a.f.size()==1&&o.f.f.size()==1);cerr<<"exact product witnesses CCX "<<o.f.reused_ccx<<" CCZ "<<o.f.reused_ccz<<'\n';cerr<<"exact parity CCX "<<o.f.pair_ccx<<" CCZ "<<o.f.pair_ccz<<'\n';cerr<<"probe queries "<<o.f.total_queries<<" missing atom "<<o.f.absent_atom<<" exact triples "<<o.f.triple<<" any length "<<o.f.span<<'\n';cerr<<"forward changes "<<p.forward.size()<<" dropped "<<p.droppedForward<<'\n';
+  Reverse rv(r);Live l(r.B);size_t j=p.forward.size();for(L i=r.counts[0];i-->0;){Gate g=rv.read(i);if(j&&p.forward[j-1].i==i){auto &c=p.forward[--j];g=c.g;if(g.op==255)continue;if(c.tail){assert(l.keep(*c.tail));p.count[c.tail->op]++;}}if(!l.keep(g)){p.backward.push_back(i);p.dead++;}else p.count[g.op]++;}assert(!j&&l.frames.size()==1);for(int k=2;k<=9;k++)assert(!rv.p[k]);reverse(p.backward.begin(),p.backward.end());return p;}
+ struct E{L pos;U del;U v;bool add;};
+ struct Pack{array<vector<E>,10> e;array<L,10> n{};};
