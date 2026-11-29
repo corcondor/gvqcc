@@ -1,13 +1,13 @@
 {
-  "captured_utc": "2026-11-29T06:32:52.553614+00:00",
+  "captured_utc": "2026-11-29T14:48:59.793995+00:00",
   "baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
   "scope": "all PR numbers >=350 at snapshot, all states",
-  "latest_pr": 389,
+  "latest_pr": 392,
   "excluded_prs": [
     387
   ],
-  "expected": 39,
-  "fetched": 39,
+  "expected": 42,
+  "fetched": 42,
   "rows": [
     {
       "number": 350,
@@ -3551,6 +3551,201 @@
           "event": "pull_request",
           "url": "https://github.com/corcondor/gvqcc/actions/runs/46206736663",
           "head_sha": "faf1408b92412da579b99f3dee4c83f57be32478"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 390,
+      "title": "Exact38: compact all anchors and global scoped DCE (-9,649,848 ops)",
+      "url": "https://github.com/corcondor/gvqcc/pull/390",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055",
+      "base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "merge_base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-exact38-compact-proof.yml",
+        "A\tresearch/dqi_exact38_compact_global_dce/CompactProof.lean",
+        "A\tresearch/dqi_exact38_compact_global_dce/RESULTS.md",
+        "A\tresearch/dqi_exact38_compact_global_dce/receipt.json"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-exact38-compact-proof.yml",
+          "size": 1184,
+          "sha256": "da715791fc8b05bad868cd4325908eeb90ca9c7da97b4f2374e56018e2f1fc7b"
+        },
+        {
+          "path": "research/dqi_exact38_compact_global_dce/CompactProof.lean",
+          "size": 983,
+          "sha256": "6c720e68576aecbca91cf92502683c0a4556eb4376aef93016719ce49d7ee225"
+        },
+        {
+          "path": "research/dqi_exact38_compact_global_dce/RESULTS.md",
+          "size": 2491,
+          "sha256": "03b5039ed0b56c720376582dcf61fd3c2a6ad88446dc638b61f6e8f6064a7a25"
+        },
+        {
+          "path": "research/dqi_exact38_compact_global_dce/receipt.json",
+          "size": 1658,
+          "sha256": "6c53fb7ad631c4087ccb486be7edbad9b110ee0611a5ea7a9c5fdef910431b80"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "0d3278637b4cb977a2de2bb0d198a482a2c1e15dc8b9b62d852dae23079458cc",
+      "lean_files": [
+        "research/dqi_exact38_compact_global_dce/CompactProof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46236298324,
+          "name": "Exact38 compact local proofs",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46236298324",
+          "head_sha": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055"
+        },
+        {
+          "id": 46236298307,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46236298307",
+          "head_sha": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 391,
+      "title": "Compact38: exact Toeplitz transport and full native 2048 comparison",
+      "url": "https://github.com/corcondor/gvqcc/pull/391",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b70d0f656afd741a7c3fe4820870eb63863072db",
+      "base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "merge_base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-compact38-toeplitz.yml",
+        "A\tresearch/dqi_compact38_toeplitz/Proof.lean",
+        "A\tresearch/dqi_compact38_toeplitz/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-compact38-toeplitz.yml",
+          "size": 1190,
+          "sha256": "354cb16c431bae8a0158007c1923c8efd7ab7cc7f2a21a0f8bad8692593cdcbd"
+        },
+        {
+          "path": "research/dqi_compact38_toeplitz/Proof.lean",
+          "size": 2506,
+          "sha256": "92ece6febaa090f9dc2ba93a959d603c3533b2c85d2eb9638123e562a226dd1f"
+        },
+        {
+          "path": "research/dqi_compact38_toeplitz/RESULTS.md",
+          "size": 2507,
+          "sha256": "53b4fbe6f088a9178f6f9ae9c3bd26b9125b2e7391cf154ec01381901136250f"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "cc45d85b398fefaa0d485fa955bf4dc8b4a7dbd1c00a82f3225d76e9162ea0f6",
+      "lean_files": [
+        "research/dqi_compact38_toeplitz/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46237684364,
+          "name": "Compact38 strict local algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46237684364",
+          "head_sha": "b70d0f656afd741a7c3fe4820870eb63863072db"
+        },
+        {
+          "id": 46237684037,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46237684037",
+          "head_sha": "b70d0f656afd741a7c3fe4820870eb63863072db"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 392,
+      "title": "Gray128 Hybrid12 Compact: 495.79M ops, 317958 paid, paired nonincrease",
+      "url": "https://github.com/corcondor/gvqcc/pull/392",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "0a893be7d57dac7f155852efc87916828a9d5373",
+      "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/gray128-hybrid12-compact495m.yml",
+        "A\tresearch/gray128_hybrid12_compact495m/Proof.lean",
+        "A\tresearch/gray128_hybrid12_compact495m/RESULTS.md",
+        "A\tresearch/gray128_hybrid12_compact495m/make_hybrid12_compact.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/gray128-hybrid12-compact495m.yml",
+          "size": 1219,
+          "sha256": "4db3805acaec69ae545907d88a2ef233d08593773bd8defd88cfd48a8f056dc9"
+        },
+        {
+          "path": "research/gray128_hybrid12_compact495m/Proof.lean",
+          "size": 1298,
+          "sha256": "ad323d83c1d7f69541d47c4c6788a06f1d7acecbcec3973dc0e610c941722524"
+        },
+        {
+          "path": "research/gray128_hybrid12_compact495m/RESULTS.md",
+          "size": 3045,
+          "sha256": "33b62d811d72ba42b75c3f5da4639e95c7b9e5017f82bbde04567e2fa2401172"
+        },
+        {
+          "path": "research/gray128_hybrid12_compact495m/make_hybrid12_compact.py",
+          "size": 982,
+          "sha256": "217054e65b54b8909f40f5896f419907a732d71c7528ecbd49f6ce4bbf55868e"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "8cb4f7ca12f5e4230c99f896dd9e785f1f629c9aa1e196397ea8e81f00fa441c",
+      "lean_files": [
+        "research/gray128_hybrid12_compact495m/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46274019647,
+          "name": "Hybrid12 Compact strict local laws",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46274019647",
+          "head_sha": "0a893be7d57dac7f155852efc87916828a9d5373"
+        },
+        {
+          "id": 46274019483,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46274019483",
+          "head_sha": "0a893be7d57dac7f155852efc87916828a9d5373"
         }
       ],
       "log_errors": []

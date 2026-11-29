@@ -2,7 +2,7 @@
 
 固定基準は e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43 です。以下の費用や全回路結果は各PRの報告値であり、今回の全回路再実測値ではありません。今回取得した差分、証明、CIの実ログを同梱しました。
 
-取得時点の対象は#350〜#389の39件です。開いているPR、閉じたPR、並行ブランチを区別せず取得しました。監査自身のPRとして除外した番号は[387]です。取得エラーは0件でした。正確な取得時刻と全SHAは [audit_index.json](audit_index.json) にあります。
+取得時点の対象は#350〜#392の42件です。開いているPR、閉じたPR、並行ブランチを区別せず取得しました。監査自身のPRとして除外した番号は[387]です。取得エラーは0件でした。正確な取得時刻と全SHAは [audit_index.json](audit_index.json) にあります。
 
 | PR | 直接の親 | 成果の範囲 | 接続時に監査する条件 | 当該SHAに関連するPR用CI |
 |---|---|---|---|---|
@@ -45,6 +45,9 @@
 | [#386](https://github.com/corcondor/gvqcc/pull/386) | e8bd03bfe1a1 | 固定基準用の変換器と別の診断 | 分岐を含むアフィン関係と古典線の生存解析 | 取得した実行は成功 |
 | [#388](https://github.com/corcondor/gvqcc/pull/388) | #385 | 実テープ用の変換器と局所回路 | 既存量子線が保持する積の厳密な再利用 | 失敗あり |
 | [#389](https://github.com/corcondor/gvqcc/pull/389) | #385 | 完全一致再生成した全回路の報告 | Exact30の復元と8基点の厳密な拡張 | 取得した実行は成功 |
+| [#390](https://github.com/corcondor/gvqcc/pull/390) | #389 | 全回路の命令圧縮 | 共有線形演算とスコープ内生存解析 | 取得した実行は成功 |
+| [#391](https://github.com/corcondor/gvqcc/pull/391) | #389 | 全回路の命令圧縮とnative比較 | Toeplitz漸化式の共有線形演算 | 取得した実行は成功 |
+| [#392](https://github.com/corcondor/gvqcc/pull/392) | 7e4c8d8987e2 | 499M以内の全回路の報告 | Hybrid12の候補抽出と厳密支持数採択 | 取得した実行は成功 |
 
 PRイベントのCIには、GitHubが合成したマージ参照の検査が含まれます。headそのものの局所再検査は、別途記録した元ソースのSHAで識別します。ジョブのないpush失敗も原データに残し、回路テストの失敗と同一視しません。
 
@@ -1003,3 +1006,68 @@ PR用CIの実行結果:
 今回の元ソースの局所再検査:
 
 - `research/dqi_sparse24_exact38_recovered/Guard.lean`：成功。[ログ](logs/lean-pr389-Guard.log)。元ソースの表示対象は2宣言です。
+
+### #390: Exact38: compact all anchors and global scoped DCE (-9,649,848 ops)
+
+9649848命令減ですが969863157命令で499Mを超えます。paidは不変です。
+
+原典: [PR #390](https://github.com/corcondor/gvqcc/pull/390)、[固定SHAのソース](https://github.com/corcondor/gvqcc/tree/fab0ac0d01be0aad2ae2e8e572ed1b9659c49055)。差分の起点は `faf1408b92412da579b99f3dee4c83f57be32478`、終点は `fab0ac0d01be0aad2ae2e8e572ed1b9659c49055` です。
+
+取得した差分は4ファイルです。 [原差分](evidence/pr390/diff.patch.gz)、[変更後ソース](evidence/pr390/changed_sources.zip)、[CI・コメント・レビューの原データ](evidence/pr390/github.json.gz) に保存しました。
+
+- [.github/workflows/dqi-exact38-compact-proof.yml](https://github.com/corcondor/gvqcc/blob/fab0ac0d01be0aad2ae2e8e572ed1b9659c49055/.github/workflows/dqi-exact38-compact-proof.yml) — SHA-256 `da715791fc8b05bad868cd4325908eeb90ca9c7da97b4f2374e56018e2f1fc7b`。
+- [research/dqi_exact38_compact_global_dce/CompactProof.lean](https://github.com/corcondor/gvqcc/blob/fab0ac0d01be0aad2ae2e8e572ed1b9659c49055/research/dqi_exact38_compact_global_dce/CompactProof.lean) — SHA-256 `6c720e68576aecbca91cf92502683c0a4556eb4376aef93016719ce49d7ee225`。
+- [research/dqi_exact38_compact_global_dce/RESULTS.md](https://github.com/corcondor/gvqcc/blob/fab0ac0d01be0aad2ae2e8e572ed1b9659c49055/research/dqi_exact38_compact_global_dce/RESULTS.md) — SHA-256 `03b5039ed0b56c720376582dcf61fd3c2a6ad88446dc638b61f6e8f6064a7a25`。
+- [research/dqi_exact38_compact_global_dce/receipt.json](https://github.com/corcondor/gvqcc/blob/fab0ac0d01be0aad2ae2e8e572ed1b9659c49055/research/dqi_exact38_compact_global_dce/receipt.json) — SHA-256 `6c53fb7ad631c4087ccb486be7edbad9b110ee0611a5ea7a9c5fdef910431b80`。
+
+PR用CIの実行結果:
+
+- [Exact38 compact local proofs](https://github.com/corcondor/gvqcc/actions/runs/46236298324)：pull_request、success。
+- [Validate DQI analysis tools](https://github.com/corcondor/gvqcc/actions/runs/46236298307)：pull_request、success。
+
+今回の元ソースの局所再検査:
+
+- `research/dqi_exact38_compact_global_dce/CompactProof.lean`：成功。[ログ](logs/lean-pr390-CompactProof.log)。元ソースの表示対象は7宣言です。
+
+### #391: Compact38: exact Toeplitz transport and full native 2048 comparison
+
+945684974命令で499Mを超えます。同じ2048件で平均316097.253418の報告を、別パネルの値と混ぜません。
+
+原典: [PR #391](https://github.com/corcondor/gvqcc/pull/391)、[固定SHAのソース](https://github.com/corcondor/gvqcc/tree/b70d0f656afd741a7c3fe4820870eb63863072db)。差分の起点は `faf1408b92412da579b99f3dee4c83f57be32478`、終点は `b70d0f656afd741a7c3fe4820870eb63863072db` です。
+
+取得した差分は3ファイルです。 [原差分](evidence/pr391/diff.patch.gz)、[変更後ソース](evidence/pr391/changed_sources.zip)、[CI・コメント・レビューの原データ](evidence/pr391/github.json.gz) に保存しました。
+
+- [.github/workflows/dqi-compact38-toeplitz.yml](https://github.com/corcondor/gvqcc/blob/b70d0f656afd741a7c3fe4820870eb63863072db/.github/workflows/dqi-compact38-toeplitz.yml) — SHA-256 `354cb16c431bae8a0158007c1923c8efd7ab7cc7f2a21a0f8bad8692593cdcbd`。
+- [research/dqi_compact38_toeplitz/Proof.lean](https://github.com/corcondor/gvqcc/blob/b70d0f656afd741a7c3fe4820870eb63863072db/research/dqi_compact38_toeplitz/Proof.lean) — SHA-256 `92ece6febaa090f9dc2ba93a959d603c3533b2c85d2eb9638123e562a226dd1f`。
+- [research/dqi_compact38_toeplitz/RESULTS.md](https://github.com/corcondor/gvqcc/blob/b70d0f656afd741a7c3fe4820870eb63863072db/research/dqi_compact38_toeplitz/RESULTS.md) — SHA-256 `53b4fbe6f088a9178f6f9ae9c3bd26b9125b2e7391cf154ec01381901136250f`。
+
+PR用CIの実行結果:
+
+- [Compact38 strict local algebra](https://github.com/corcondor/gvqcc/actions/runs/46237684364)：pull_request、success。
+- [Validate DQI analysis tools](https://github.com/corcondor/gvqcc/actions/runs/46237684037)：pull_request、success。
+
+今回の元ソースの局所再検査:
+
+- `research/dqi_compact38_toeplitz/Proof.lean`：成功。[ログ](logs/lean-pr391-Proof.log)。元ソースの表示対象は10宣言です。
+
+### #392: Gray128 Hybrid12 Compact: 495.79M ops, 317958 paid, paired nonincrease
+
+495793857命令ですが、通常512件は316088.8828125で#377の316087.185546875を維持しません。1312入力×2乱数のC++比較で位相と値を保存した報告です。nativeと公式102400は未完了。
+
+原典: [PR #392](https://github.com/corcondor/gvqcc/pull/392)、[固定SHAのソース](https://github.com/corcondor/gvqcc/tree/0a893be7d57dac7f155852efc87916828a9d5373)。差分の起点は `7e4c8d8987e236d70f61e237baea5e59cd252368`、終点は `0a893be7d57dac7f155852efc87916828a9d5373` です。
+
+取得した差分は4ファイルです。 [原差分](evidence/pr392/diff.patch.gz)、[変更後ソース](evidence/pr392/changed_sources.zip)、[CI・コメント・レビューの原データ](evidence/pr392/github.json.gz) に保存しました。
+
+- [.github/workflows/gray128-hybrid12-compact495m.yml](https://github.com/corcondor/gvqcc/blob/0a893be7d57dac7f155852efc87916828a9d5373/.github/workflows/gray128-hybrid12-compact495m.yml) — SHA-256 `4db3805acaec69ae545907d88a2ef233d08593773bd8defd88cfd48a8f056dc9`。
+- [research/gray128_hybrid12_compact495m/Proof.lean](https://github.com/corcondor/gvqcc/blob/0a893be7d57dac7f155852efc87916828a9d5373/research/gray128_hybrid12_compact495m/Proof.lean) — SHA-256 `ad323d83c1d7f69541d47c4c6788a06f1d7acecbcec3973dc0e610c941722524`。
+- [research/gray128_hybrid12_compact495m/RESULTS.md](https://github.com/corcondor/gvqcc/blob/0a893be7d57dac7f155852efc87916828a9d5373/research/gray128_hybrid12_compact495m/RESULTS.md) — SHA-256 `33b62d811d72ba42b75c3f5da4639e95c7b9e5017f82bbde04567e2fa2401172`。
+- [research/gray128_hybrid12_compact495m/make_hybrid12_compact.py](https://github.com/corcondor/gvqcc/blob/0a893be7d57dac7f155852efc87916828a9d5373/research/gray128_hybrid12_compact495m/make_hybrid12_compact.py) — SHA-256 `217054e65b54b8909f40f5896f419907a732d71c7528ecbd49f6ce4bbf55868e`。
+
+PR用CIの実行結果:
+
+- [Hybrid12 Compact strict local laws](https://github.com/corcondor/gvqcc/actions/runs/46274019647)：pull_request、success。
+- [Validate DQI analysis tools](https://github.com/corcondor/gvqcc/actions/runs/46274019483)：pull_request、success。
+
+今回の元ソースの局所再検査:
+
+- `research/gray128_hybrid12_compact495m/Proof.lean`：成功。[ログ](logs/lean-pr392-Proof.log)。元ソースの表示対象は5宣言です。

@@ -1,6 +1,8 @@
 # e8bd03を固定基準とした回路接続の監査
 
-**#350〜#389の39件を監査し、#381の生成ソースと10個の物理パッチを取得しました。リセット保持を修正した#388の変換器を、900Qの部品と実物の10区間に接続して検査しました。新しい全回路の生成、密入力68件の修復、採用版に対するpaid削減は未達です。** 自分の#387は監査件数から除外しています。採用版のraw KMBが不足しているため、局所検査を全回路検証として扱いません。公式スコアの更新もありません。[統合原票と適用範囲](INTEGRATION_RESULTS.md)
+**Hybrid12の命令数・CCX・paidを同時に扱う実装を追加しました。** 最新#392は495793857命令ですが、#377のpaid改善をすべて維持していません。#392の選択器と四つの位相観測パッチを接続する組立器、圧縮KMBのストリーム処理、局所CCX 42→0・2795→1643命令の回路を実装しました。完成候補の496202203命令・CCX168個減は計数予測であり、まだ全KMBの実測ではありません。必要な実物と再生成手順は [HYBRID12_JOINT.md](HYBRID12_JOINT.md) にあります。
+
+**#350〜#392の42件を監査し、#381の生成ソースと10個の物理パッチを取得しました。リセット保持を修正した#388の変換器を、900Qの部品と実物の10区間に接続して検査しました。新しい全回路の生成、密入力68件の修復、採用版に対するpaid削減は未達です。** 自分の#387は監査件数から除外しています。採用版のraw KMBが不足しているため、局所検査を全回路検証として扱いません。公式スコアの更新もありません。[統合原票と適用範囲](INTEGRATION_RESULTS.md)
 
 その後、進行中の元基準枝から20コミット・118ファイルと40件のCI記録を追加取得しました。#385の再生成15ソースも照合済みです。並行枝の15883命令のToeplitz位相回路、測定乱数消費を保つ構成、665-CX保存部品を独立再実行しました。通称dense144の68失敗が低重み1〜17に対応すること、最初の診断区間が可逆な非線形座標移動であることなど、新しい観察は [PARALLEL_BRANCH_FINDINGS.md](PARALLEL_BRANCH_FINDINGS.md) にまとめています。PRの比較先はe8bd03そのものを指す専用枝へ固定し直しました。
 
@@ -14,10 +16,10 @@
 
 | 成果物 | 内容 |
 |---|---|
-| [PR_AUDIT.md](PR_AUDIT.md) | 39件それぞれの差分、直接の親、ソースSHA、関連CI、接続条件 |
-| [audit_index.json](audit_index.json) | 全PRの固定SHAと取得範囲。191件の関連CI実行を記録 |
+| [PR_AUDIT.md](PR_AUDIT.md) | 42件それぞれの差分、直接の親、ソースSHA、関連CI、接続条件 |
+| [audit_index.json](audit_index.json) | 全PRの固定SHAと取得範囲。197件の関連CI実行を記録 |
 | [evidence/](evidence/) | PR本文、コメント、レビュー、CI・ジョブログ、全差分、変更後ソースの圧縮保存 |
-| [artifact_index.json](artifact_index.json) | ダウンロード・ZIP整合性検査を行った88件のCI成果物。元のartifact IDと内容SHAを保持 |
+| [artifact_index.json](artifact_index.json) | ダウンロード・ZIP整合性検査を行った94件のCI成果物。元のartifact IDと内容SHAを保持 |
 | [SESSION_INTEGRATION.md](SESSION_INTEGRATION.md) | 他セッションの報告と固定SHA・公開原票の照合 |
 | [PARALLEL_BRANCH_FINDINGS.md](PARALLEL_BRANCH_FINDINGS.md) | PR番号の追跡だけでは見落としていた進行中の枝の診断、今回の独立再実行 |
 | [INTEGRATION_RESULTS.md](INTEGRATION_RESULTS.md) | ソース受け渡し、RESET保持修正、実パッチ10区間と構成部品の前後比較 |
@@ -25,7 +27,7 @@
 | [sparse_guard.py](sparse_guard.py) | 量子線の配置を指定できる900Qの二次漸化式・Toeplitz位相判定部品 |
 | [sparse_guard_receipt.json](sparse_guard_receipt.json) | 実際にシリアライズした部品のKickMix 1.0.0検査 |
 | [donor_native_receipt.json](donor_native_receipt.json) | #362/#368/#374/#375/#376/#377/#378の元ソースに対する8個の再実行 |
-| [lean_receipt.json](lean_receipt.json) | 元の36個のLeanファイルについての局所再検査。Mathlib不足を証明失敗と区別 |
+| [lean_receipt.json](lean_receipt.json) | 元の39個のLeanファイルについての局所再検査。Mathlib不足を証明失敗と区別 |
 | [repairs/](repairs/) | #380の警告修正、#367の等値判定修正案、#360の不足した公理出力検査 |
 | [full_comparison_status.json](full_comparison_status.json) | 同一512/2048/stress/102400件比較に必要な実物と未充足条件 |
 
@@ -89,7 +91,7 @@
 | #367 | 抽象体の`b = 0`に対するDecidable指定がない | `safe`をclassicalを使う非計算的な数学定義にした修正案を分離。Mathlib付きCIで検証 |
 | #380 | `h0`が明示的に使われない警告2個 | 型と結論を保って引数名を`_h0`に変更。6宣言の厳格検査をローカルで確認 |
 
-#367の元ログに出るsorryAxは、未解決の定義からLeanが生成した不完全項の依存です。ソースに意図的なsorryを追加したという意味ではありません。全36ファイルのローカル再検査では27個が通り、8個はこのPCにMathlibがないため検査できず、#380だけがそれ以外の理由で失敗しました。#360は元ソースに公理出力指定がないため、別途8宣言を追加出力して検査しました。[元CIログと今回の再検査, 2026/11, PR_AUDIT.md・lean_receipt.json・logs/joint-sketch-axioms.log]
+#367の元ログに出るsorryAxは、未解決の定義からLeanが生成した不完全項の依存です。ソースに意図的なsorryを追加したという意味ではありません。全39ファイルのローカル再検査では30個が通り、8個はこのPCにMathlibがないため検査できず、#380だけがそれ以外の理由で失敗しました。#360は元ソースに公理出力指定がないため、別途8宣言を追加出力して検査しました。[元CIログと今回の再検査, 2026/11, PR_AUDIT.md・lean_receipt.json・logs/joint-sketch-axioms.log]
 
 ## 固定基準の報告値と未実施の比較
 
@@ -118,7 +120,7 @@ CIは新しい接続定理・警告修正・部品実行のほか、Mathlibを�
 
 [固定基準, 2026/11] corcondor/gvqcc. e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43. [コミット](https://github.com/corcondor/gvqcc/commit/e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43)。[AUDIT24.md](../dqi_v110_phase_witness_repair/late_flag_sparse24/AUDIT24.md)、[official24_2048.json](../dqi_v110_phase_witness_repair/late_flag_sparse24/official24_2048.json)。
 
-[各PR, 2026/11] corcondor/gvqcc. #350〜#389、自分の#387を除外。[個別の原典・固定SHA・実ログ](PR_AUDIT.md)。
+[各PR, 2026/11] corcondor/gvqcc. #350〜#392、自分の#387を除外。[個別の原典・固定SHA・実ログ](PR_AUDIT.md)。
 
 [今回の実測・定理・設計・取得記録, 2026/11] このブランチのPython/LeanファイルとJSON/ログ。再実行した結果と、外部PRの報告値を上記で区別しています。
 
