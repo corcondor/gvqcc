@@ -1,0 +1,109 @@
+{
+  "scope": "transport candidate on adopted Gray128; native value-span, no phase or score claim",
+  "sha256": "a6dfafe8ec823e7aaf02e652fb47c45f8278224f0f23fddfc8d284a1bbf396f9",
+  "train": 2048,
+  "train_weight": 17,
+  "seed": 202611290528,
+  "seed_rank": 48,
+  "holdouts": {
+    "w17": 192,
+    "w15": 64,
+    "w18": 64,
+    "w35": 64
+  },
+  "cuts": [
+    {
+      "cut": 3131123,
+      "raw_value_errors": 2432,
+      "rank_W": 840,
+      "deficit": 0,
+      "holdout": {
+        "w17": 192,
+        "w15": 64,
+        "w18": 64,
+        "w35": 64
+      }
+    },
+    {
+      "cut": 393205985,
+      "raw_value_errors": 2432,
+      "rank_W": 888,
+      "deficit": 600
+    },
+    {
+      "cut": 393210989,
+      "raw_value_errors": 2432,
+      "rank_W": 888,
+      "deficit": 600
+    },
+    {
+      "cut": 393211013,
+      "raw_value_errors": 2432,
+      "rank_W": 864,
+      "deficit": 624
+    },
+    {
+      "cut": 437614889,
+      "raw_value_errors": 2304,
+      "rank_W": 840,
+      "deficit": 48
+    }
+  ],
+  "output_only": {
+    "rank_W": 840,
+    "deficit": 48
+  },
+  "paired_with_final": [
+    {
+      "earlier_cut": 3131123,
+      "added_rank": 48,
+      "necessary_information_recovered": 48,
+      "seed_reconstruction_deficit": 48,
+      "seed_holdout": null,
+      "rank_W": 888,
+      "deficit": 0,
+      "holdout": {
+        "w17": 192,
+        "w15": 0,
+        "w18": 64,
+        "w35": 64
+      }
+    },
+    {
+      "earlier_cut": 393205985,
+      "added_rank": 672,
+      "necessary_information_recovered": 24,
+      "seed_reconstruction_deficit": 48,
+      "seed_holdout": null,
+      "rank_W": 1512,
+      "deficit": 24
+    },
+    {
+      "earlier_cut": 393210989,
+      "added_rank": 672,
+      "necessary_information_recovered": 24,
+      "seed_reconstruction_deficit": 48,
+      "seed_holdout": null,
+      "rank_W": 1512,
+      "deficit": 24
+    },
+    {
+      "earlier_cut": 393211013,
+      "added_rank": 648,
+      "necessary_information_recovered": 0,
+      "seed_reconstruction_deficit": 48,
+      "seed_holdout": null,
+      "rank_W": 1488,
+      "deficit": 48
+    },
+    {
+      "earlier_cut": 437614889,
+      "added_rank": 0,
+      "necessary_information_recovered": 0,
+      "seed_reconstruction_deficit": 48,
+      "seed_holdout": null,
+      "rank_W": 840,
+      "deficit": 48
+    }
+  ]
+}

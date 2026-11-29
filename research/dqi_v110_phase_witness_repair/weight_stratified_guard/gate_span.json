@@ -1,0 +1,823 @@
+{
+  "scope": "unmodified SHA-pinned #385; affine witness conditioned on fixed public mask and sampling",
+  "sha256": "9c2eaf6383f096a9cfad72c13c97f70126f491431d5bf6d4d35b372f92cf79d9",
+  "train": 2048,
+  "heldout": 192,
+  "seed": 202611290528,
+  "windows": [
+    {
+      "begin": 777600000,
+      "end": 777725000,
+      "deficit_before": 0,
+      "deficit_after": 24,
+      "foreign_value_gates": 0,
+      "rank_increasing_witnesses": 24,
+      "verified_native_endpoint": true,
+      "kind_scans": {
+        "49": 231
+      },
+      "events": [
+        {
+          "gate": 777651838,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            86,
+            87
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 0,
+          "after": 1,
+          "exact_with_witness": true,
+          "witness_sha256": "722f3020263881048da621e72cf10ebbf0d365609cf7a2a703efcd1bb7d7bc08"
+        },
+        {
+          "gate": 777652405,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            6,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 1,
+          "after": 2,
+          "exact_with_witness": true,
+          "witness_sha256": "df028ee6b7c37bafb0b3dd68867d1d9e27fd85ac55b5ad4d2580504ca30b673d"
+        },
+        {
+          "gate": 777653403,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            86,
+            65
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 2,
+          "after": 3,
+          "exact_with_witness": true,
+          "witness_sha256": "9d4f6bfecc5efadb149b7d70188baf31ed3602c6d3841486038731d6ac112e11"
+        },
+        {
+          "gate": 777653953,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            6,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 3,
+          "after": 4,
+          "exact_with_witness": true,
+          "witness_sha256": "98a959276ea7f92a3548ea78a82f4234bfac371707a3c751fd160fbdea691e50"
+        },
+        {
+          "gate": 777654974,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            86,
+            60
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 4,
+          "after": 5,
+          "exact_with_witness": true,
+          "witness_sha256": "9222979c5bbbc69371077c094f728a3b65eecb9ab773ac938b7e512d7d98cd4a"
+        },
+        {
+          "gate": 777655567,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            0,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 5,
+          "after": 6,
+          "exact_with_witness": true,
+          "witness_sha256": "f67d60854974711e0d11d9dbceb9304059d5282bf28136b5db64b2a4c7c8c07f"
+        },
+        {
+          "gate": 777656486,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            321,
+            86,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 6,
+          "after": 7,
+          "exact_with_witness": true,
+          "witness_sha256": "8102739d920ba1a8dddabc4b5862679121cd77e4ff724c355d9c52d8797b27e4"
+        },
+        {
+          "gate": 777657063,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            0,
+            60
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 7,
+          "after": 8,
+          "exact_with_witness": true,
+          "witness_sha256": "afcd4afe309967be000c92ef509fc49b818fa443fe136128025fce84fbda84d7"
+        },
+        {
+          "gate": 777658055,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            321,
+            631,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 8,
+          "after": 9,
+          "exact_with_witness": true,
+          "witness_sha256": "9b6129d737d274e2676989992b38537510c5ac5610e15dccc7b599f5f490a878"
+        },
+        {
+          "gate": 777658562,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            420,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 9,
+          "after": 10,
+          "exact_with_witness": true,
+          "witness_sha256": "7bc26154abd6d12160dacd6f15a623f1495f842636984a0a6b8cf503ba7fd240"
+        },
+        {
+          "gate": 777659662,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            789,
+            86,
+            65
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 10,
+          "after": 11,
+          "exact_with_witness": true,
+          "witness_sha256": "45c563255407abf1b326723f29b204f94b876e73c31e16b9728df8efabfd187e"
+        },
+        {
+          "gate": 777660198,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            97,
+            117,
+            65
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 11,
+          "after": 12,
+          "exact_with_witness": true,
+          "witness_sha256": "b0fb478be45472660d86f631d685503a70b73a57b65efe6fe6e115f772f7b22d"
+        },
+        {
+          "gate": 777674569,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            86,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 12,
+          "after": 13,
+          "exact_with_witness": true,
+          "witness_sha256": "77ad1cd756e4ddedcc38146627232ea353a0894334b9c7f901f8ba1e3ead5990"
+        },
+        {
+          "gate": 777675156,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            232,
+            6,
+            60
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 13,
+          "after": 14,
+          "exact_with_witness": true,
+          "witness_sha256": "06051dd8cb62e76bdb12777fc58f4abfa00a0163634af067f2106f08739c056b"
+        },
+        {
+          "gate": 777676279,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            86,
+            65
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 14,
+          "after": 15,
+          "exact_with_witness": true,
+          "witness_sha256": "f7c68d8125e4d995f5831a909d43945cabe89eee2d9bb6aa1c9838b80ed9f955"
+        },
+        {
+          "gate": 777676877,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            6,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 15,
+          "after": 16,
+          "exact_with_witness": true,
+          "witness_sha256": "482f211b54b56d8195777e2ffa63631ee2b8f5f5f9d94c045bc340957117c739"
+        },
+        {
+          "gate": 777677765,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            321,
+            86,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 16,
+          "after": 17,
+          "exact_with_witness": true,
+          "witness_sha256": "bde32d239dd39134c6ac6f4aeee28f0b87dab90e2507f39350103b78484a3f18"
+        },
+        {
+          "gate": 777678330,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            321,
+            0,
+            67
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 17,
+          "after": 18,
+          "exact_with_witness": true,
+          "witness_sha256": "6e9b2e44c3d81143f92b9ddb0b826fb62d59e5269d85924cbbaaf854668f657d"
+        },
+        {
+          "gate": 777679239,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            655,
+            86,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 18,
+          "after": 19,
+          "exact_with_witness": true,
+          "witness_sha256": "5b3467061ca5f2e6182cf65895a6c4615ee4f935bd08cf4d20b0885162725668"
+        },
+        {
+          "gate": 777679753,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            97,
+            0,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 19,
+          "after": 20,
+          "exact_with_witness": true,
+          "witness_sha256": "9b0eedac18e394f715077fd78a8baab1abe3925f853c1c157fb3742574512cab"
+        },
+        {
+          "gate": 777680839,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            789,
+            631,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 20,
+          "after": 21,
+          "exact_with_witness": true,
+          "witness_sha256": "0fc25a89e18fc1a225c40e317c36e3dc8477c55d0bca7559d3a9fa554df9ddcd"
+        },
+        {
+          "gate": 777681348,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            789,
+            420,
+            67
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 21,
+          "after": 22,
+          "exact_with_witness": true,
+          "witness_sha256": "37550239989aa46ab5a1093a2b7acea4cdd3ccebb5d18ba4b9dd534c24563f9c"
+        },
+        {
+          "gate": 777682441,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            97,
+            86,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 22,
+          "after": 23,
+          "exact_with_witness": true,
+          "witness_sha256": "91dd249ca2faf51780ae31c35573eb804a43c83e6aa5254af1fa06f1c3239ae5"
+        },
+        {
+          "gate": 777682927,
+          "opcode": 49,
+          "op": 49,
+          "controls_or_target": [
+            131,
+            117,
+            64
+          ],
+          "measurement_bit": 0,
+          "source": "CCX_product",
+          "before": 23,
+          "after": 24,
+          "exact_with_witness": true,
+          "witness_sha256": "428be7b3e953e8bbe830cdda8ae0487c4e5e80ae3be8573293d374137f06745c"
+        }
+      ],
+      "own_witness_recovery": {
+        "rank_W": 1404,
+        "deficit": 24
+      },
+      "cumulative_witness_recovery": {
+        "rank_W": 1404,
+        "deficit": 24
+      }
+    },
+    {
+      "begin": 778225000,
+      "end": 778350000,
+      "deficit_before": 24,
+      "deficit_after": 48,
+      "foreign_value_gates": 1034,
+      "rank_increasing_witnesses": 24,
+      "verified_native_endpoint": true,
+      "kind_scans": {
+        "80": 386,
+        "18": 300,
+        "49": 1071
+      },
+      "events": [
+        {
+          "gate": 778310880,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            224,
+            0,
+            0
+          ],
+          "measurement_bit": 49503,
+          "source": "HMR_target",
+          "before": 24,
+          "after": 25,
+          "exact_with_witness": true,
+          "witness_sha256": "8ff3df0016c5b7be59a4375914e83092ab71baf53e9c5aa1db63b4522343c448"
+        },
+        {
+          "gate": 778311091,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            166,
+            0,
+            0
+          ],
+          "measurement_bit": 52592,
+          "source": "HMR_target",
+          "before": 25,
+          "after": 26,
+          "exact_with_witness": true,
+          "witness_sha256": "2ba1ca498f156bd04af767159451c9b155d2321aec1b315797771a2d00d71eb8"
+        },
+        {
+          "gate": 778311305,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            564,
+            0,
+            0
+          ],
+          "measurement_bit": 52711,
+          "source": "HMR_target",
+          "before": 26,
+          "after": 27,
+          "exact_with_witness": true,
+          "witness_sha256": "2de7eb9f0b62ded87841de2d2891bea2ac6076cf169f45d6b822afbbe6ccd523"
+        },
+        {
+          "gate": 778311519,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            80,
+            0,
+            0
+          ],
+          "measurement_bit": 52701,
+          "source": "HMR_target",
+          "before": 27,
+          "after": 28,
+          "exact_with_witness": true,
+          "witness_sha256": "5d443266769ddbcf88a1c6ec48f55b6b5380d598a344a95b80ad9f7ab43c77bc"
+        },
+        {
+          "gate": 778311752,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            126,
+            0,
+            0
+          ],
+          "measurement_bit": 52868,
+          "source": "HMR_target",
+          "before": 28,
+          "after": 29,
+          "exact_with_witness": true,
+          "witness_sha256": "c529e57f9e4b6134dcd58010e2ddd579baca360e7e37d76950a4237574ea927f"
+        },
+        {
+          "gate": 778311972,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            899,
+            0,
+            0
+          ],
+          "measurement_bit": 52933,
+          "source": "HMR_target",
+          "before": 29,
+          "after": 30,
+          "exact_with_witness": true,
+          "witness_sha256": "cc73f24f3dc237c42613187e3b7460567debe7dcbad0bf07dc16ca8f0b0317b3"
+        },
+        {
+          "gate": 778312203,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            713,
+            0,
+            0
+          ],
+          "measurement_bit": 52708,
+          "source": "HMR_target",
+          "before": 30,
+          "after": 31,
+          "exact_with_witness": true,
+          "witness_sha256": "a1b7c6f07ee26e3e73bc42257481dd74a48138a8f936445ce09d17a43747434e"
+        },
+        {
+          "gate": 778312411,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            550,
+            0,
+            0
+          ],
+          "measurement_bit": 52712,
+          "source": "HMR_target",
+          "before": 31,
+          "after": 32,
+          "exact_with_witness": true,
+          "witness_sha256": "21cba3dc0c8a3c6a31ba811ad4318cd269ca9a760adaa8e64daa58d2f6b02e6a"
+        },
+        {
+          "gate": 778312650,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            473,
+            0,
+            0
+          ],
+          "measurement_bit": 52771,
+          "source": "HMR_target",
+          "before": 32,
+          "after": 33,
+          "exact_with_witness": true,
+          "witness_sha256": "11b2ca8a08418502319bd3768e47aabc98e9d798974b5eaf36b7c00a9a9a7db2"
+        },
+        {
+          "gate": 778312886,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            466,
+            0,
+            0
+          ],
+          "measurement_bit": 52877,
+          "source": "HMR_target",
+          "before": 33,
+          "after": 34,
+          "exact_with_witness": true,
+          "witness_sha256": "69618c69c644992b7b3a2e61c1ee0668e4d63b2e212c6c462b6b5e8c76ca481a"
+        },
+        {
+          "gate": 778313096,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            898,
+            0,
+            0
+          ],
+          "measurement_bit": 52942,
+          "source": "HMR_target",
+          "before": 34,
+          "after": 35,
+          "exact_with_witness": true,
+          "witness_sha256": "4dd54ebd138c77f59233d1aa171a6b8514f8e7f77b4299e4f710a47d6946bc89"
+        },
+        {
+          "gate": 778313318,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            814,
+            0,
+            0
+          ],
+          "measurement_bit": 52523,
+          "source": "HMR_target",
+          "before": 35,
+          "after": 36,
+          "exact_with_witness": true,
+          "witness_sha256": "70fee926257bb5d1786f08ef191644af9387946107eb30ddcfeb27310248766c"
+        },
+        {
+          "gate": 778313544,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            155,
+            0,
+            0
+          ],
+          "measurement_bit": 51459,
+          "source": "HMR_target",
+          "before": 36,
+          "after": 37,
+          "exact_with_witness": true,
+          "witness_sha256": "1b4851da15735422155c060d8a52fa441955ee036084b0901f9ca4b82d1e5fc1"
+        },
+        {
+          "gate": 778313758,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            295,
+            0,
+            0
+          ],
+          "measurement_bit": 53226,
+          "source": "HMR_target",
+          "before": 37,
+          "after": 38,
+          "exact_with_witness": true,
+          "witness_sha256": "f1dbc1238a912a95e22a4a3d14da2eeeac6c22d5b4431a5b6208b0a40d65ff60"
+        },
+        {
+          "gate": 778313972,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            41,
+            0,
+            0
+          ],
+          "measurement_bit": 53235,
+          "source": "HMR_target",
+          "before": 38,
+          "after": 39,
+          "exact_with_witness": true,
+          "witness_sha256": "fefba25dc7433db4debfe82068084ed82892de7896068614b69a21b0bf2c9c37"
+        },
+        {
+          "gate": 778314166,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            628,
+            0,
+            0
+          ],
+          "measurement_bit": 53150,
+          "source": "HMR_target",
+          "before": 39,
+          "after": 40,
+          "exact_with_witness": true,
+          "witness_sha256": "ae0bd2c7510675d490c490c19f7365b51928240955dd2fd0d5bf5ef35c355fb3"
+        },
+        {
+          "gate": 778314382,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            871,
+            0,
+            0
+          ],
+          "measurement_bit": 53112,
+          "source": "HMR_target",
+          "before": 40,
+          "after": 41,
+          "exact_with_witness": true,
+          "witness_sha256": "a6d180ed00bbbf8bbb26af2d7539bd73e0829c31cddd210fa9f295c4a1a3c0f8"
+        },
+        {
+          "gate": 778314612,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            164,
+            0,
+            0
+          ],
+          "measurement_bit": 52983,
+          "source": "HMR_target",
+          "before": 41,
+          "after": 42,
+          "exact_with_witness": true,
+          "witness_sha256": "a8ea7945503ab5b074bbaadd2b9f28f8066d5b823ff2036a464e671a952b6b25"
+        },
+        {
+          "gate": 778314825,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            862,
+            0,
+            0
+          ],
+          "measurement_bit": 53201,
+          "source": "HMR_target",
+          "before": 42,
+          "after": 43,
+          "exact_with_witness": true,
+          "witness_sha256": "7305180b39196213f4b228f73dd2144eea41a07230e35f0e3ed38cb5bf5db692"
+        },
+        {
+          "gate": 778315035,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            181,
+            0,
+            0
+          ],
+          "measurement_bit": 53003,
+          "source": "HMR_target",
+          "before": 43,
+          "after": 44,
+          "exact_with_witness": true,
+          "witness_sha256": "5dd4e9ffc1dac7516306daf546964b0568d51f4d9b52907a5e64eadbc02a8491"
+        },
+        {
+          "gate": 778315239,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            424,
+            0,
+            0
+          ],
+          "measurement_bit": 53031,
+          "source": "HMR_target",
+          "before": 44,
+          "after": 45,
+          "exact_with_witness": true,
+          "witness_sha256": "dd9c5da1ddfa8e67d597d5cb692676b000f9cbfdb0a421ebd4c84710078d21ab"
+        },
+        {
+          "gate": 778315454,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            556,
+            0,
+            0
+          ],
+          "measurement_bit": 53298,
+          "source": "HMR_target",
+          "before": 45,
+          "after": 46,
+          "exact_with_witness": true,
+          "witness_sha256": "9df7169f4939986eba550db33f7b8d102dea037fa1d2a0a5c013bd4c2a8ba604"
+        },
+        {
+          "gate": 778315681,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            514,
+            0,
+            0
+          ],
+          "measurement_bit": 52900,
+          "source": "HMR_target",
+          "before": 46,
+          "after": 47,
+          "exact_with_witness": true,
+          "witness_sha256": "1da309daaf9c270bfbd4b47d66939375080e428e6ab86ad3fd18fef6c8b44773"
+        },
+        {
+          "gate": 778315907,
+          "opcode": 80,
+          "op": 80,
+          "controls_or_target": [
+            102,
+            0,
+            0
+          ],
+          "measurement_bit": 53130,
+          "source": "HMR_target",
+          "before": 47,
+          "after": 48,
+          "exact_with_witness": true,
+          "witness_sha256": "2144f81be93b33bed57155110f7fe4d25a64116ee467c4ac628f45c72fabaccc"
+        }
+      ],
+      "own_witness_recovery": {
+        "rank_W": 1515,
+        "deficit": 24
+      },
+      "cumulative_witness_recovery": {
+        "rank_W": 1539,
+        "deficit": 24
+      }
+    }
+  ]
+}
