@@ -19,6 +19,7 @@ struct Abstract {
  optional<Gate> step(Gate g){int t=g.op&127;if(g.op==129){enter(g.cond);return g;}if(g.op==1){exit();return g;}if(f.back().mode==0)return g;
  uint8_t c=(g.op&128)?cond(g.cond):1;
  if(t==80){assign(g.a,0,c);assign(nq+g.bit,2,c);return g;}
+ if(t==18){assign(g.a,0,c);return g;}
  if(c==0)return nullopt;
  Gate h=g; if(c==1){h.op=t;h.cond=0;}
  auto gate=[&](int op,U a=0,U b=0,U z=0){h.op=op|(c==2?128:0);h.a=a;h.b=b;h.t=z;};
