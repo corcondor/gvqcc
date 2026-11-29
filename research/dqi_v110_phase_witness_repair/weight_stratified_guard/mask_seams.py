@@ -28,7 +28,7 @@ def audit(inputs):
                                unique=int(np.unique(z).size),min_mask=int(z.min()),max_mask=int(z.max()),
                                ops={str(i):int(np.count_nonzero(o[hit]==i)) for i in np.unique(o[hit])}))
             assert shift==len(flat)
-            del flat
+            del flat, row, o
         del ops
     return windows
 if __name__=='__main__':
