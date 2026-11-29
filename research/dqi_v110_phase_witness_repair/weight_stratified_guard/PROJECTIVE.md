@@ -68,3 +68,14 @@ phase fails on 25 lanes at final output. This is evidence of common phase
 debt and syndrome damage inside the enabled branch, not evidence that a
 specific CNOT near the branch entry is wrong. It does not certify other
 nonzero masks or clear the phase for submission.
+
+A second measurement coin seed on the same inputs reproduces the
+64/64 relative phase success after the 808,534,362 cut and at final
+output. Absolute final phase misses are 25 and 32 under the two seeds,
+matching lane-by-lane between the two active masks. Syndrome output
+hashes match across all four active runs.
+
+An independent follow-up probe may take a nonzero row-space mask
+E=H^T l, so its expected phase is the directly known syndrome parity
+l·S even when enabling the nonzero branch. This is the binary adjoint
+of the syndrome map H, not a proposed fix or cheaper decoder by itself.
