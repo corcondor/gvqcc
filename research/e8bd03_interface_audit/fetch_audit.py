@@ -5,6 +5,7 @@ Raw API responses/patches/logs are compressed to reduce local storage use.
 """
 from __future__ import annotations
 import concurrent.futures as cf
+import argparse
 import datetime as dt
 import gzip
 import hashlib
@@ -113,7 +114,10 @@ def audit(pr):
     return row
 
 def main():
-    prs = [p for p in pages(f"{API}/pulls?state=all&sort=created&direction=desc") if p["number"] >= 350]
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--through',type=int,help='Inclusive snapshot end; excludes this audit PR and later arrivals.')
+    args=parser.parse_args()
+    prs = [p for p in pages(f"{API}/pulls?state=all&sort=created&direction=desc") if p["number"] >= 350 and (args.through is None or p['number']<=args.through)]
     save(ROOT / "evidence" / "pulls.json.gz", prs)
     rows, errors = [], []
     def cached(pr):

@@ -1,10 +1,10 @@
 {
-  "captured_utc": "2026-11-28T23:44:27.428500+00:00",
+  "captured_utc": "2026-11-29T00:05:33.524490+00:00",
   "baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
   "scope": "all PR numbers >=350 at snapshot, all states",
-  "latest_pr": 383,
-  "expected": 34,
-  "fetched": 34,
+  "latest_pr": 386,
+  "expected": 37,
+  "fetched": 37,
   "rows": [
     {
       "number": 350,
@@ -3135,6 +3135,249 @@
           "event": "push",
           "url": "https://github.com/corcondor/gvqcc/actions/runs/46202593249",
           "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 384,
+      "title": "Mixed-degree Frobenius PIT: 668→640 paid; sampled exact-support full-tape audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/384",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e5eb314f71cc92f3134ade3f5b0e132e3627c290",
+      "base": "99adc18b1241d69e581d05402e9889ca4510e11c",
+      "merge_base": "99adc18b1241d69e581d05402e9889ca4510e11c",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-mixed-degree-pit.yml",
+        "A\tresearch/dqi_mixed_degree_pit/Proof.lean",
+        "A\tresearch/dqi_mixed_degree_pit/RESULTS.md",
+        "A\tresearch/dqi_mixed_degree_pit/ci_sources.tar.gz.b64"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-mixed-degree-pit.yml",
+          "size": 2208,
+          "sha256": "c54690e83ac927109edb890b08399232819c53e9552358967de059410b32e5e4"
+        },
+        {
+          "path": "research/dqi_mixed_degree_pit/Proof.lean",
+          "size": 1482,
+          "sha256": "8d42ddd83acc108953af9007258a8abc96fcf3c3cfff64d65b2d6307499885df"
+        },
+        {
+          "path": "research/dqi_mixed_degree_pit/RESULTS.md",
+          "size": 4246,
+          "sha256": "bd6cc1ef66cc00046264b09393a0d7f5fe3771195483e7eaed9ab7404e8edb50"
+        },
+        {
+          "path": "research/dqi_mixed_degree_pit/ci_sources.tar.gz.b64",
+          "size": 8649,
+          "sha256": "d25a4b5410117e5fb4817e2799d71e70b79b81931d4a7329ec4f732b0196f1f5"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "e1ef9250b9bf076e265fe43c4354f409a4e891df212a4bacdf47ea8ed814d1fe",
+      "lean_files": [
+        "research/dqi_mixed_degree_pit/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46202897787,
+          "name": "DQI mixed-degree PIT strict Lean and native guard",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202897787",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        },
+        {
+          "id": 46202897793,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202897793",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        },
+        {
+          "id": 46202883451,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202883451",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        },
+        {
+          "id": 46202882275,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202882275",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 385,
+      "title": "Sparse24: joint exact30 gauge reserve and shadow DCE",
+      "url": "https://github.com/corcondor/gvqcc/pull/385",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "merge_base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-sparse24-global30.yml",
+        "A\tresearch/dqi_sparse24_global30/GlobalReserve.lean",
+        "A\tresearch/dqi_sparse24_global30/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-sparse24-global30.yml",
+          "size": 1195,
+          "sha256": "6ec045d575fdb55b46e298fef9da703eb53799a2780780490fa86bcdb67c7ded"
+        },
+        {
+          "path": "research/dqi_sparse24_global30/GlobalReserve.lean",
+          "size": 2110,
+          "sha256": "dd66813c47e287b350486e1db67344be374e077dc8d436374dffff310ad9a058"
+        },
+        {
+          "path": "research/dqi_sparse24_global30/RESULTS.md",
+          "size": 4683,
+          "sha256": "cc48b5e861e0b2ceaab51d891e0d2196e2270074dcdbb1f18f04750aee90139d"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "b993593fed896b7dc639bf0505196856363febc31dedada33a7031f3bef3465d",
+      "lean_files": [
+        "research/dqi_sparse24_global30/GlobalReserve.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46203963360,
+          "name": "Sparse24 global reserve strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46203963360",
+          "head_sha": "459c9901380610b318d05a24971e3e16a78f0d26"
+        },
+        {
+          "id": 46203963312,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46203963312",
+          "head_sha": "459c9901380610b318d05a24971e3e16a78f0d26"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 386,
+      "title": "Sparse24: scope-aware affine / classical-liveness compactor, exact parent pin",
+      "url": "https://github.com/corcondor/gvqcc/pull/386",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e0a4642e68fe98c31015084af5844e4a94b4982b",
+      "base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "merge_base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-sparse24-affine.yml",
+        "A\tresearch/dqi_sparse24_scope_affine/Proof.lean",
+        "A\tresearch/dqi_sparse24_scope_affine/RESULTS.md",
+        "A\tresearch/dqi_sparse24_scope_affine/abstract.hpp",
+        "A\tresearch/dqi_sparse24_scope_affine/affine.hpp",
+        "A\tresearch/dqi_sparse24_scope_affine/check.py",
+        "A\tresearch/dqi_sparse24_scope_affine/compact.cpp",
+        "A\tresearch/dqi_sparse24_scope_affine/native.hpp",
+        "A\tresearch/dqi_sparse24_scope_affine/run_target.sh"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-sparse24-affine.yml",
+          "size": 1822,
+          "sha256": "273b29bc9407174c38faed1be381d546a990ce637c2d509c0ef118f877cc9a7e"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/Proof.lean",
+          "size": 1439,
+          "sha256": "9e41012eab2547f85134a42a7bf8cdb201c56bda253e0f5931d31c51fa32dd1e"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/RESULTS.md",
+          "size": 4232,
+          "sha256": "cff6ebb01a6e4a126e30a83e3799828ba3b1d4385be5c60f13bfb4fe66b2427d"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/abstract.hpp",
+          "size": 3182,
+          "sha256": "d321bfb46eb6d61795754ee65c52f09423ef2edd51982e76998f50f21aacd562"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/affine.hpp",
+          "size": 3541,
+          "sha256": "6256fc5bb849004c064ec449a3d81aff4a1e7c2d9ba4a8b2af135766b84dcce3"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/check.py",
+          "size": 6188,
+          "sha256": "ed9f030d63b2cf38097e9d481888a7633a0cd967d3672c2a67a9a13ef5f12308"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/compact.cpp",
+          "size": 4685,
+          "sha256": "62281c7c87f6358af50d756c734a58a83018caa0f323ebddd81579c72c92eb02"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/native.hpp",
+          "size": 1496,
+          "sha256": "aaaf3d643089462633be710c593d61cee22db60a281dbfeb8695e1d9c4d6c811"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/run_target.sh",
+          "size": 602,
+          "sha256": "fd6bc3645745eae6780f1b972774b71a64a1a0e009418c1e6cd05086b9a731ea"
+        }
+      ],
+      "files_api_count": 9,
+      "changed_file_count": 9,
+      "diff_sha256": "558a76b74c7376f53f7c843d6487c4968b64c3c0baa206e2c89e2a9edd7860c9",
+      "lean_files": [
+        "research/dqi_sparse24_scope_affine/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46204673147,
+          "name": "Validate DQI analysis tools",
+          "status": "in_progress",
+          "conclusion": null,
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204673147",
+          "head_sha": "e0a4642e68fe98c31015084af5844e4a94b4982b"
+        },
+        {
+          "id": 46204673077,
+          "name": "Sparse24 scope affine compactor",
+          "status": "in_progress",
+          "conclusion": null,
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204673077",
+          "head_sha": "e0a4642e68fe98c31015084af5844e4a94b4982b"
         }
       ],
       "log_errors": []

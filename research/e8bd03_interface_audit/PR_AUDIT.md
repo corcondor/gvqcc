@@ -2,7 +2,7 @@
 
 固定基準は e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43 です。以下の費用や全回路結果は各PRの報告値であり、今回の全回路再実測値ではありません。今回取得した差分、証明、CIの実ログを同梱しました。
 
-取得時点の対象は#350〜#383の34件です。開いているPR、閉じたPR、並行ブランチを区別せず取得しました。取得エラーは0件でした。正確な取得時刻と全SHAは [audit_index.json](audit_index.json) にあります。
+取得時点の対象は#350〜#386の37件です。開いているPR、閉じたPR、並行ブランチを区別せず取得しました。取得エラーは0件でした。正確な取得時刻と全SHAは [audit_index.json](audit_index.json) にあります。
 
 | PR | 直接の親 | 成果の範囲 | 接続時に監査する条件 | 当該SHAに関連するPR用CI |
 |---|---|---|---|---|
@@ -40,6 +40,9 @@
 | [#381](https://github.com/corcondor/gvqcc/pull/381) | #372 | 固定基準の生成元に関する報告 | 安全な軌道採否と疎な二次漸化式 | 取得した実行は成功 |
 | [#382](https://github.com/corcondor/gvqcc/pull/382) | 7e4c8d8987e2 | 全回路と局所解析の報告 | shadow古典線の生存解析 | 取得した実行は成功 |
 | [#383](https://github.com/corcondor/gvqcc/pull/383) | #379 | 全回路の診断報告 | q548の反例と別の28ビット判定 | 取得した実行は成功 |
+| [#384](https://github.com/corcondor/gvqcc/pull/384) | #377 | 局所核と別の全回路の報告 | 混合次数のFrobenius評価とサンプル軌道 | 取得した実行は成功 |
+| [#385](https://github.com/corcondor/gvqcc/pull/385) | e8bd03bfe1a1 | 固定基準に直接比較した全回路の報告 | 30基点の厳密支持数と全域予備費とshadow生存解析 | 取得した実行は成功 |
+| [#386](https://github.com/corcondor/gvqcc/pull/386) | e8bd03bfe1a1 | 固定基準用の変換器と別の診断 | 分岐を含むアフィン関係と古典線の生存解析 | 実行中を含む |
 
 PRイベントのCIには、GitHubが合成したマージ参照の検査が含まれます。headそのものの局所再検査は、別途記録した元ソースのSHAで識別します。ジョブのないpush失敗も原データに残し、回路テストの失敗と同一視しません。
 
@@ -876,3 +879,75 @@ PR用CIの実行結果:
 今回の元ソースの局所再検査:
 
 - `research/dqi_q548_sparse_guard/SparseGuard.lean`：成功。[ログ](logs/lean-pr383-SparseGuard.log)。元ソースの表示対象は9宣言です。
+
+### #384: Mixed-degree Frobenius PIT: 668→640 paid; sampled exact-support full-tape audit
+
+640-paidは局所残差核です。別の全回路での154実行paid減と加算できず、通常平均は採用版より高い報告です。
+
+原典: [PR #384](https://github.com/corcondor/gvqcc/pull/384)、[固定SHAのソース](https://github.com/corcondor/gvqcc/tree/e5eb314f71cc92f3134ade3f5b0e132e3627c290)。差分の起点は `99adc18b1241d69e581d05402e9889ca4510e11c`、終点は `e5eb314f71cc92f3134ade3f5b0e132e3627c290` です。
+
+取得した差分は4ファイルです。 [原差分](evidence/pr384/diff.patch.gz)、[変更後ソース](evidence/pr384/changed_sources.zip)、[CI・コメント・レビューの原データ](evidence/pr384/github.json.gz) に保存しました。
+
+- [.github/workflows/dqi-mixed-degree-pit.yml](https://github.com/corcondor/gvqcc/blob/e5eb314f71cc92f3134ade3f5b0e132e3627c290/.github/workflows/dqi-mixed-degree-pit.yml) — SHA-256 `c54690e83ac927109edb890b08399232819c53e9552358967de059410b32e5e4`。
+- [research/dqi_mixed_degree_pit/Proof.lean](https://github.com/corcondor/gvqcc/blob/e5eb314f71cc92f3134ade3f5b0e132e3627c290/research/dqi_mixed_degree_pit/Proof.lean) — SHA-256 `8d42ddd83acc108953af9007258a8abc96fcf3c3cfff64d65b2d6307499885df`。
+- [research/dqi_mixed_degree_pit/RESULTS.md](https://github.com/corcondor/gvqcc/blob/e5eb314f71cc92f3134ade3f5b0e132e3627c290/research/dqi_mixed_degree_pit/RESULTS.md) — SHA-256 `bd6cc1ef66cc00046264b09393a0d7f5fe3771195483e7eaed9ab7404e8edb50`。
+- [research/dqi_mixed_degree_pit/ci_sources.tar.gz.b64](https://github.com/corcondor/gvqcc/blob/e5eb314f71cc92f3134ade3f5b0e132e3627c290/research/dqi_mixed_degree_pit/ci_sources.tar.gz.b64) — SHA-256 `d25a4b5410117e5fb4817e2799d71e70b79b81931d4a7329ec4f732b0196f1f5`。
+
+PR用CIの実行結果:
+
+- [DQI mixed-degree PIT strict Lean and native guard](https://github.com/corcondor/gvqcc/actions/runs/46202897787)：pull_request、success。
+- [Validate DQI analysis tools](https://github.com/corcondor/gvqcc/actions/runs/46202897793)：pull_request、success。
+- [.github/workflows/dqi316k-joint-crt.yml](https://github.com/corcondor/gvqcc/actions/runs/46202883451)：push、failure。
+- [.github/workflows/dqi-kickmix-runtime.yml](https://github.com/corcondor/gvqcc/actions/runs/46202882275)：push、failure。
+
+今回の元ソースの局所再検査:
+
+- `research/dqi_mixed_degree_pit/Proof.lean`：成功。[ログ](logs/lean-pr384-Proof.log)。元ソースの表示対象は8宣言です。
+
+### #385: Sparse24: joint exact30 gauge reserve and shadow DCE
+
+e8bd03の同じ2048件で平均316098.515625から316097.6884765625という報告です。密入力の復元68件と採用版に対する通常平均の劣化は残ります。全生成アーカイブの実物を照合する必要があります。
+
+原典: [PR #385](https://github.com/corcondor/gvqcc/pull/385)、[固定SHAのソース](https://github.com/corcondor/gvqcc/tree/459c9901380610b318d05a24971e3e16a78f0d26)。差分の起点は `e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43`、終点は `459c9901380610b318d05a24971e3e16a78f0d26` です。
+
+取得した差分は3ファイルです。 [原差分](evidence/pr385/diff.patch.gz)、[変更後ソース](evidence/pr385/changed_sources.zip)、[CI・コメント・レビューの原データ](evidence/pr385/github.json.gz) に保存しました。
+
+- [.github/workflows/dqi-sparse24-global30.yml](https://github.com/corcondor/gvqcc/blob/459c9901380610b318d05a24971e3e16a78f0d26/.github/workflows/dqi-sparse24-global30.yml) — SHA-256 `6ec045d575fdb55b46e298fef9da703eb53799a2780780490fa86bcdb67c7ded`。
+- [research/dqi_sparse24_global30/GlobalReserve.lean](https://github.com/corcondor/gvqcc/blob/459c9901380610b318d05a24971e3e16a78f0d26/research/dqi_sparse24_global30/GlobalReserve.lean) — SHA-256 `dd66813c47e287b350486e1db67344be374e077dc8d436374dffff310ad9a058`。
+- [research/dqi_sparse24_global30/RESULTS.md](https://github.com/corcondor/gvqcc/blob/459c9901380610b318d05a24971e3e16a78f0d26/research/dqi_sparse24_global30/RESULTS.md) — SHA-256 `cc48b5e861e0b2ceaab51d891e0d2196e2270074dcdbb1f18f04750aee90139d`。
+
+PR用CIの実行結果:
+
+- [Sparse24 global reserve strict proof](https://github.com/corcondor/gvqcc/actions/runs/46203963360)：pull_request、success。
+- [Validate DQI analysis tools](https://github.com/corcondor/gvqcc/actions/runs/46203963312)：pull_request、success。
+
+今回の元ソースの局所再検査:
+
+- `research/dqi_sparse24_global30/GlobalReserve.lean`：成功。[ログ](logs/lean-pr385-GlobalReserve.log)。元ソースの表示対象は7宣言です。
+
+### #386: Sparse24: scope-aware affine / classical-liveness compactor, exact parent pin
+
+joint24の正確なraw SHAを入口で要求しますが、基準KMBが未取得で新しい全回路は未生成という報告です。合成した12288件の部品比較を全回路比較と区別します。
+
+原典: [PR #386](https://github.com/corcondor/gvqcc/pull/386)、[固定SHAのソース](https://github.com/corcondor/gvqcc/tree/e0a4642e68fe98c31015084af5844e4a94b4982b)。差分の起点は `e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43`、終点は `e0a4642e68fe98c31015084af5844e4a94b4982b` です。
+
+取得した差分は9ファイルです。 [原差分](evidence/pr386/diff.patch.gz)、[変更後ソース](evidence/pr386/changed_sources.zip)、[CI・コメント・レビューの原データ](evidence/pr386/github.json.gz) に保存しました。
+
+- [.github/workflows/dqi-sparse24-affine.yml](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/.github/workflows/dqi-sparse24-affine.yml) — SHA-256 `273b29bc9407174c38faed1be381d546a990ce637c2d509c0ef118f877cc9a7e`。
+- [research/dqi_sparse24_scope_affine/Proof.lean](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/Proof.lean) — SHA-256 `9e41012eab2547f85134a42a7bf8cdb201c56bda253e0f5931d31c51fa32dd1e`。
+- [research/dqi_sparse24_scope_affine/RESULTS.md](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/RESULTS.md) — SHA-256 `cff6ebb01a6e4a126e30a83e3799828ba3b1d4385be5c60f13bfb4fe66b2427d`。
+- [research/dqi_sparse24_scope_affine/abstract.hpp](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/abstract.hpp) — SHA-256 `d321bfb46eb6d61795754ee65c52f09423ef2edd51982e76998f50f21aacd562`。
+- [research/dqi_sparse24_scope_affine/affine.hpp](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/affine.hpp) — SHA-256 `6256fc5bb849004c064ec449a3d81aff4a1e7c2d9ba4a8b2af135766b84dcce3`。
+- [research/dqi_sparse24_scope_affine/check.py](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/check.py) — SHA-256 `ed9f030d63b2cf38097e9d481888a7633a0cd967d3672c2a67a9a13ef5f12308`。
+- [research/dqi_sparse24_scope_affine/compact.cpp](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/compact.cpp) — SHA-256 `62281c7c87f6358af50d756c734a58a83018caa0f323ebddd81579c72c92eb02`。
+- [research/dqi_sparse24_scope_affine/native.hpp](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/native.hpp) — SHA-256 `aaaf3d643089462633be710c593d61cee22db60a281dbfeb8695e1d9c4d6c811`。
+- [research/dqi_sparse24_scope_affine/run_target.sh](https://github.com/corcondor/gvqcc/blob/e0a4642e68fe98c31015084af5844e4a94b4982b/research/dqi_sparse24_scope_affine/run_target.sh) — SHA-256 `fd6bc3645745eae6780f1b972774b71a64a1a0e009418c1e6cd05086b9a731ea`。
+
+PR用CIの実行結果:
+
+- [Validate DQI analysis tools](https://github.com/corcondor/gvqcc/actions/runs/46204673147)：pull_request、in_progress。
+- [Sparse24 scope affine compactor](https://github.com/corcondor/gvqcc/actions/runs/46204673077)：pull_request、in_progress。
+
+今回の元ソースの局所再検査:
+
+- `research/dqi_sparse24_scope_affine/Proof.lean`：成功。[ログ](logs/lean-pr386-Proof.log)。元ソースの表示対象は10宣言です。

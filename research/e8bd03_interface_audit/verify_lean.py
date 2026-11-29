@@ -11,13 +11,16 @@ ROOT=Path(__file__).resolve().parent
 ALLOWED={'propext','Classical.choice','Quot.sound'}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--lean',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--lean',required=True)
+    p.add_argument('--only-pr',type=int,nargs='+');a=p.parse_args()
     lean=Path(a.lean).resolve()
     version=subprocess.run([str(lean),'--version'],capture_output=True,text=True,check=True).stdout.strip()
     assert '4.35.0' in version,version
-    rows=[]
+    previous=json.loads((ROOT/'lean_receipt.json').read_text()) if a.only_pr and (ROOT/'lean_receipt.json').exists() else None
+    rows=[r for r in previous['rows'] if r['pr'] not in a.only_pr] if previous else []
     for archive in sorted((ROOT/'evidence').glob('pr*/changed_sources.zip')):
         n=int(archive.parent.name[2:])
+        if a.only_pr and n not in a.only_pr:continue
         with zipfile.ZipFile(archive) as z:
             for name in z.namelist():
                 if not name.endswith('.lean'): continue
@@ -43,7 +46,7 @@ def main():
     out=subprocess.run([str(lean),'-j1','-DwarningAsError=true',str(baseline)],capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=180)
     (ROOT/'logs'/'lean-baseline.log').write_text(out.stdout+out.stderr,encoding='utf-8')
     result=dict(lean_version=version,mode='original changed files; warnings as errors; printed axiom whitelist',
-        baseline_exit_code=out.returncode,rows=rows,failures=[r for r in rows if not r['strict_success']],
+        baseline_exit_code=out.returncode,rows=sorted(rows,key=lambda r:r['pr']),failures=[r for r in rows if not r['strict_success']],
         limitation='Axiom-print coverage is audited as written; this does not formalize full KMB semantics or unprinted declarations.')
     (ROOT/'lean_receipt.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 

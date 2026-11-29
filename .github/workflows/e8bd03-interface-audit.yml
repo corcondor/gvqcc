@@ -81,6 +81,8 @@ jobs:
           lake env python3 ../verify_lean.py --lean "$(command -v lean)"
           lake env lean -j1 -DwarningAsError=true ../repairs/PreLoss24.lean | tee ../preloss-repaired.log
           python3 ../check_axioms.py ../preloss-repaired.log 10
+          lake env lean -j1 -DwarningAsError=true ../repairs/ChartShift.lean | tee ../chartshift-repaired.log
+          python3 ../check_axioms.py ../chartshift-repaired.log 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -89,4 +91,5 @@ jobs:
             research/e8bd03_interface_audit/lean_receipt.json
             research/e8bd03_interface_audit/logs/lean-*.log
             research/e8bd03_interface_audit/preloss-repaired.log
+            research/e8bd03_interface_audit/chartshift-repaired.log
             research/e8bd03_interface_audit/mathlib/lake-manifest.json

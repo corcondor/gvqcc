@@ -41,6 +41,9 @@ DECISIONS={
 381:('固定基準の生成元に関する報告','安全な軌道採否と疎な二次漸化式','32ビット版でありe8bd03の24ビット版とは別ハッシュです。全生成ソースはPR内にありません。'),
 382:('全回路と局所解析の報告','shadow古典線の生存解析','502554減は命令数です。paid減ではありません。#376のビット範囲を#381へそのまま移してはいけません。'),
 383:('全回路の診断報告','q548の反例と別の28ビット判定','q548は局所12ビットの零判定です。1815合法入力の33反例により大域的零判定への置換が棄却されています。'),
+384:('局所核と別の全回路の報告','混合次数のFrobenius評価とサンプル軌道','640-paidは局所残差核です。別の全回路での154実行paid減と加算できず、通常平均は採用版より高い報告です。'),
+385:('固定基準に直接比較した全回路の報告','30基点の厳密支持数と全域予備費とshadow生存解析','e8bd03の同じ2048件で平均316098.515625から316097.6884765625という報告です。密入力の復元68件と採用版に対する通常平均の劣化は残ります。全生成アーカイブの実物を照合する必要があります。'),
+386:('固定基準用の変換器と別の診断','分岐を含むアフィン関係と古典線の生存解析','joint24の正確なraw SHAを入口で要求しますが、基準KMBが未取得で新しい全回路は未生成という報告です。合成した12288件の部品比較を全回路比較と区別します。'),
 }
 
 def main():
@@ -56,7 +59,7 @@ def main():
         n=r['number'];scope,interface,decision=DECISIONS[n]
         runs=[x for x in r['workflow_runs'] if x['event']=='pull_request']
         failures=[x for x in runs if x['conclusion']=='failure']
-        status='失敗あり' if failures else '取得した実行は成功' if runs else '実行なし'
+        status='失敗あり' if failures else '実行中を含む' if any(x['status']!='completed' for x in runs) else '取得した実行は成功' if runs else '実行なし'
         parent=f"#{by_head[r['base']]}" if r['base'] in by_head else r['base'][:12]
         lines.append(f"| [#{n}]({r['url']}) | {parent} | {scope} | {interface} | {status} |")
     lines+=['','PRイベントのCIには、GitHubが合成したマージ参照の検査が含まれます。headそのものの局所再検査は、別途記録した元ソースのSHAで識別します。ジョブのないpush失敗も原データに残し、回路テストの失敗と同一視しません。','',
