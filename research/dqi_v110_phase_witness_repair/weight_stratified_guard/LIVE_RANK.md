@@ -81,3 +81,25 @@ affine output readout. With 840 syndrome output lines and at most
 affine suffix approach cannot solve this panel, even if all 60
 remaining lines are repurposed freely. This does not forbid
 nonlinear, conditionally measured, or sequential return schemes.
+
+### Refined #385 capture
+
+Joining each sampled state to the final B finds a two-step loss of its
+affine complement relevant to S: 48/48 directions at 777,600,000,
+24/48 at 777,725,000 through 778,225,000, and 0/48 from 778,350,000 in
+this scan. These are sampled boundaries, not exact culprit gates.
+Focused capture outputs coefficient forms in the centered replay
+coordinates and check them on independent weight panels.
+
+For the weight-17 capture relative to final B, native in-place basis
+changes for 48 early linear forms take 665 CX at cut 776,566,000
+or 1,163 CX at cut 777,006,000, both zero paid. KickMix checked all
+900 binary basis vectors and inverse restoration in each case.
+This applies only to the early linear coordinate change; affine
+constants and XOR terms from B are not part of this local KMB.
+Neither a 48-line lifetime through the subsequent arithmetic,
+nor the w15 method or phase repayment, has been solved. These
+local numbers must not be subtracted from full-circuit cost.
+
+`python3.12 capture_kickmix.py capture_forms.json` verifies the
+published 665-CX early coordinate transformation.
