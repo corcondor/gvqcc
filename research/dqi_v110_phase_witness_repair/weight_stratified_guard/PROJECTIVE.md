@@ -37,16 +37,34 @@ decoding a mask. Paired relative phase is diagnostic, not a general
 attribution to specific instructions unless the measurement and
 temporaries at both boundaries are jointly understood.
 
-## Paired-mask native result
+For two common measurement seeds and the same 64 legal w17 syndromes,
+uniform public E gives 64/64 syndrome failures; zero E gives 0/64.
+Within each mask the entire syndrome hash is unchanged across both
+coin seeds. Zero E disables the outer frozen condition on b692730 at
+3,131,123 (normal E 64/64 true; zero E 0/64 true). Thus the zero mask
+is a *bypass control*, not proof that in-branch value computation is
+correct. The first persistent sampled quantum divergence in the narrow
+window is between the cuts 776,565,900 and 776,566,000: 0→64 lanes and
+0→11 affected quantum lines. The 100-gate slice has 36 CX and no
+paid operation, and is under the long frozen scope. The activation is
+data-dependent but by design; the value that fails to cancel on return,
+not the existence of the branch, is the repair target.
 
-On the same 64 weight-17 syndromes, two independent common-seed
-comparisons yielded 64/64 value failures with the ordinary random E but
-0/64 with all-zero E. The final syndrome hash is stable across the two
-seeds for each E. Dirty ancillary and E-register mismatches are zero.
-Final wrong phase is 25 and 32 under random E, and zero in both zero-E
-runs. This rules out an E-independent value failure on these 64 inputs.
-It does not establish that decoder arithmetic is correct under arbitrary
-E or localize a particular quantum gate. Quantum states are equal at the
-sampled 776,563,051 boundary but differ in all lanes by 799,029,284.
-Late guard cut 867,974,972 through output does not reduce those counts.
-See paired_mask.json; every comparison is on the unchanged circuit.
+The 260-cut scaled contiguous-word scan yielded no R, A, Q or N hit.
+Its latest receipt is projective_fast.json. Neither the diagnostic
+scan nor the positive arithmetic oracle authorizes a new splice.
+
+## Nonzero branch control
+
+Changing the query from random to one correct-aligned physical mask bit
+keeps the outer guard true. The expected phase of the constructed one-bit
+query is 1 in every lane (the support position and nonzero amplitude
+come from an independent syndrome locator and Forney evaluation).
+The two active-branch runs return the **same corrupted syndrome** in
+64/64 cases, and their sampled quantum states agree. At the late mask-use
+boundary 808,534,362 and at final output, their XOR phase agrees with
+the independent expected XOR on all 64 lanes, even though each absolute
+phase fails on 25 lanes at final output. This is evidence of common phase
+debt and syndrome damage inside the enabled branch, not evidence that a
+specific CNOT near the branch entry is wrong. It does not certify other
+nonzero masks or clear the phase for submission.
