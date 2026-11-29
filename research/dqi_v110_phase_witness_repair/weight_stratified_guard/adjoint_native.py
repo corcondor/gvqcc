@@ -64,7 +64,7 @@ def execute(path, inputs, jobs, markers):
 def digest(x):
     return hashlib.sha256(np.packbits(x,axis=1).tobytes()).hexdigest()
 
-def run(path,n,seed,coins):
+def run(path,n,seed,coins,translated=False):
     assert version('kickmix')=='1.0.0'
     spec=v.ProblemSpecDQI.benchmark_instance(); tab=v.FieldTables(km.GF2Field(12))
     s,e,p=v.sample_shots(spec,tab,np.random.default_rng(seed),n,np.eye(36)[17])
@@ -81,12 +81,14 @@ def run(path,n,seed,coins):
     v0=np.repeat(masks[4,0][None,:],n,axis=0)
     u=masks[changed//12,changed%12]; w=masks[4,1][None,:]
     quads=[v0,v0^u,v0^w,v0^u^w]
+    if translated:quads=[e^m for m in quads]
     assert all(m.any(axis=1).all() for m in quads)
     phase_v=sq[48]
     phase_u=sq[changed,np.arange(n)]
     phase_w=sq[49]
     variants=('v','vu','vw','vuw')
     expect=[phase_v,phase_v^phase_u,phase_v^phase_w,phase_v^phase_u^phase_w]
+    if translated:expect=[p^q for q in expect]
     jobs=[]
     for coin in coins:
         jobs += [(f'{coin}_{label}',coin,v.to_bits(mm,12),ph) for label,mm,ph in zip(variants,quads,expect,strict=True)]
@@ -109,9 +111,10 @@ def run(path,n,seed,coins):
         finales.append(dict(coin=coin,
             syndrome_hashes=[digest(x[-1]['syndrome']) for x in blocks],
             matches_corrupted_normal=[int((x[-1]['syndrome']==original['syndrome']).all(axis=0).sum()) for x in blocks],
-            dirty=[int(x[-1]['dirty'].sum()) for x in blocks]))
+            dirty=[int(x[-1]['dirty'].sum()) for x in blocks],
+            exact_restoration=[int((x[-1]['syndrome']==sq).all(axis=0).sum()) for x in blocks]))
     with path.open('rb') as f: sh=hashlib.file_digest(f,'sha256').hexdigest()
-    return dict(scope='native unmodified circuit; sampled row-space phase diagnostic only',sha256=sh,
+    return dict(scope='native unmodified circuit; sampled row-space phase diagnostic only',sha256=sh, translated=translated,
         input_seed=seed,shots=n,normal_syndrome_sha256=digest(original['syndrome']),
         picked_word_counts=np.bincount(changed//12,minlength=4).tolist(),rows=rows,finals=finales)
 
@@ -120,5 +123,6 @@ if __name__=='__main__':
     parser.add_argument('kmb',type=Path)
     parser.add_argument('--shots',type=int,default=64)
     parser.add_argument('--seed',type=int,default=202611290418)
+    parser.add_argument('--translated',action='store_true')
     args=parser.parse_args()
-    print(json.dumps(run(args.kmb,args.shots,args.seed,(args.seed+1,args.seed+2)),indent=2))
+    print(json.dumps(run(args.kmb,args.shots,args.seed,(args.seed+1,args.seed+2),args.translated),indent=2))
