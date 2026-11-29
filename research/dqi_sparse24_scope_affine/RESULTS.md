@@ -17,3 +17,6 @@ Latest overlap: #382's shadow liveness is a conceptual antecedent, not an additi
 Use `python check.py ./compact --native` with KickMix 1.0.0 for SDK local comparison.
 For the exact requested raw file, `./run_target.sh joint24.kmb result.kmb.zst`.
 A new full-circuit paired KickMix run and independent official-sampler and stress panels are required before adoption. Do not submit.
+
+## Follow-up
+#385 directly compares to the requested Sparse24 on the same 2048 official-source shots: 316098.515625 -> 316097.6884765625, 317980 static, zero observed errors; dense restoration68 unchanged. Its selector/shadow DCE overlaps this compactor, so the 1198946 diagnostic commands cannot be added to its reported savings. Its PR contains source notes/proof, not the raw KMB. First CI run 46204444885: Lean 10 laws and independent 12288-check test passed; native fixture parsing failed on tagged classical condition operands. The second CI uses untagged conditions for the native subset and keeps tagged cases in independent tests. No new whole-target replay.
