@@ -30,6 +30,8 @@ jobs:
           cd research/e8bd03_interface_audit
           lean -j1 -DwarningAsError=true Interfaces.lean | tee interfaces.log
           python3 check_axioms.py interfaces.log 11
+          lean -j1 -DwarningAsError=true FusedResidual.lean | tee fused-residual.log
+          python3 check_axioms.py fused-residual.log 11
           lean -j1 -DwarningAsError=true repairs/GuardReserve.lean | tee reserve.log
           python3 check_axioms.py reserve.log 6
           lean -j1 -DwarningAsError=true repairs/JointSketchAxiomAudit.lean | tee joint-sketch.log
@@ -62,6 +64,7 @@ jobs:
           python research/e8bd03_interface_audit/verify_toeplitz_pipeline.py
           python research/e8bd03_interface_audit/verify_routed_phase.py > research/e8bd03_interface_audit/routed_phase_receipt.json
           python research/e8bd03_interface_audit/phase_product_joint.py
+          python research/e8bd03_interface_audit/fused_residual/verify_fused.py
           python research/e8bd03_interface_audit/verify_stream_joint_splice.py
           python research/e8bd03_interface_audit/verify_selector_program.py
           python research/e8bd03_interface_audit/verify_reproduction_sources.py
@@ -86,6 +89,7 @@ jobs:
             research/e8bd03_interface_audit/toeplitz_pipeline_receipt.json
             research/e8bd03_interface_audit/routed_phase_receipt.json
             research/e8bd03_interface_audit/phase_product_joint_receipt.json
+            research/e8bd03_interface_audit/fused_residual_receipt.json
             research/e8bd03_interface_audit/stream_splice_receipt.json
             research/e8bd03_interface_audit/selector_program_receipt.json
             research/e8bd03_interface_audit/reproduction_source_receipt.json
@@ -98,6 +102,13 @@ jobs:
             research/e8bd03_interface_audit/logs/physical-*.log
             research/e8bd03_interface_audit/donor_native_receipt.json
             research/e8bd03_interface_audit/logs/native-*.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fused-residual-900q
+          path: |
+            research/e8bd03_interface_audit/artifacts/fused_residual/fused.clean.kmb
+            research/e8bd03_interface_audit/artifacts/fused_residual/fused_conditional.kmb
+            research/e8bd03_interface_audit/fused_residual_receipt.json
   audit-original-mathlib:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -119,7 +130,7 @@ jobs:
           lake env lean -j1 -DwarningAsError=true ../repairs/ChartShift.lean | tee ../chartshift-repaired.log
           python3 ../check_axioms.py ../chartshift-repaired.log 4
           lake env lean -j1 -DwarningAsError=true ../ToeplitzInterfaces.lean | tee ../toeplitz-interfaces.log
-          python3 ../check_axioms.py ../toeplitz-interfaces.log 5
+          python3 ../check_axioms.py ../toeplitz-interfaces.log 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:

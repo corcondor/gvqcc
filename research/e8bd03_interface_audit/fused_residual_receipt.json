@@ -1,0 +1,470 @@
+{
+  "scope": "Standalone 900Q AB+CD residual detector; no full decoder splice",
+  "baseline": {
+    "pr384_head": "e5eb314f71cc92f3134ade3f5b0e132e3627c290",
+    "tar_sha256": "5a7fa88f5754e8f2a446ec76f2274c2f3bfdf7aab6344453ffd2d41f1e66de1c",
+    "sources": [
+      {
+        "archive_member": "primitives.py",
+        "saved_as": "primitives.py",
+        "sha256": "f61ac1ebaf4bee86786b235ebe72496b6a9710a50ae15eb1f10ccd2531edae3e"
+      },
+      {
+        "archive_member": "mixed_residual.py",
+        "saved_as": "donor_mixed.py",
+        "sha256": "a58980d93b1210c092401184a6235c3294e689a6991f3983f90b9c5f13475fda"
+      },
+      {
+        "archive_member": "rank99.txt",
+        "saved_as": "rank99.txt",
+        "sha256": "9b655d50dbc3870fe1b113459c1d95b67b4eb78f098804edd903a92d23280385"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "pr384",
+      "instructions": 788059,
+      "bits": 33286,
+      "static_ccx": 639,
+      "static_ccz": 1,
+      "static_paid": 640,
+      "hmr": 916,
+      "sha256": "a35666265ba62a5f124dd339cba1a5780301e393fbd174b9d9bbe58661fcba6f",
+      "details": {
+        "conditional_debt": false,
+        "root_coin_observer": null
+      },
+      "replay": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid": 327680,
+          "ccx": 327168,
+          "collisions": 0
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid": 327680,
+          "ccx": 327168,
+          "collisions": 0
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid": 327680,
+          "ccx": 327168,
+          "collisions": 0
+        }
+      ],
+      "native": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 249998974,
+          "conditional_coin_ones": null,
+          "collisions": 0
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 250398890,
+          "conditional_coin_ones": null,
+          "collisions": 0
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 250115925,
+          "conditional_coin_ones": null,
+          "collisions": 0
+        }
+      ],
+      "native_next_coin": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 249999998,
+          "conditional_coin_ones": null,
+          "collisions": 126
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 250399914,
+          "conditional_coin_ones": null,
+          "collisions": 115
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 250116949,
+          "conditional_coin_ones": null,
+          "collisions": 122
+        }
+      ]
+    },
+    {
+      "name": "fused_unconditional",
+      "instructions": 429732,
+      "bits": 20539,
+      "static_ccx": 639,
+      "static_ccz": 1,
+      "static_paid": 640,
+      "hmr": 916,
+      "sha256": "dff1d51591196e90f6b2de7080d13010ef9000c9e80e2bf4fd71c5affb062b8b",
+      "details": {
+        "qubits": 900,
+        "instructions": 429732,
+        "bits": 20539,
+        "static_ccx": 639,
+        "static_ccz": 1,
+        "xor_block_sizes": {
+          "toeplitz_rows": 7,
+          "field_matrices": 2,
+          "extension_forms": 6,
+          "adjoint_forms": 3
+        },
+        "static_paid": 640,
+        "hmr": 916,
+        "conditional_debt": false,
+        "root_coin_observer": null,
+        "row_requests": 15510,
+        "row_linear_forms": 12739,
+        "cm_coefficient_checks": 2400,
+        "adjoint_linear_forms": 448,
+        "matrix_linear_forms": 4324,
+        "classical_rank42_multiplications": 84,
+        "linear_squares": 4
+      },
+      "replay": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid": 327680,
+          "ccx": 327168,
+          "collisions": 0
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid": 327680,
+          "ccx": 327168,
+          "collisions": 0
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid": 327680,
+          "ccx": 327168,
+          "collisions": 0
+        }
+      ],
+      "native": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 120736496,
+          "conditional_coin_ones": null,
+          "collisions": 0
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 120848863,
+          "conditional_coin_ones": null,
+          "collisions": 0
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 120833394,
+          "conditional_coin_ones": null,
+          "collisions": 0
+        }
+      ],
+      "native_next_coin": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 120737520,
+          "conditional_coin_ones": null,
+          "collisions": 126
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 120849887,
+          "conditional_coin_ones": null,
+          "collisions": 115
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 327680,
+          "paid_mean": 640.0,
+          "executed_ccx_from_branch_counts": 327168,
+          "executed_ccx_mean": 639.0,
+          "executed_instructions": 120834418,
+          "conditional_coin_ones": null,
+          "collisions": 122
+        }
+      ]
+    },
+    {
+      "name": "fused_conditional",
+      "instructions": 429779,
+      "bits": 20540,
+      "static_ccx": 638,
+      "static_ccz": 2,
+      "static_paid": 640,
+      "hmr": 916,
+      "sha256": "87c9de762031993e6da8fd65936864f383b37c2083664309609deba1d0851f45",
+      "details": {
+        "qubits": 900,
+        "instructions": 429779,
+        "bits": 20540,
+        "static_ccx": 638,
+        "static_ccz": 2,
+        "xor_block_sizes": {
+          "toeplitz_rows": 7,
+          "field_matrices": 2,
+          "extension_forms": 6,
+          "adjoint_forms": 3
+        },
+        "static_paid": 640,
+        "hmr": 916,
+        "conditional_debt": true,
+        "root_coin_observer": 20036,
+        "row_requests": 15510,
+        "row_linear_forms": 12739,
+        "cm_coefficient_checks": 2400,
+        "adjoint_linear_forms": 448,
+        "matrix_linear_forms": 4324,
+        "classical_rank42_multiplications": 84,
+        "linear_squares": 4
+      },
+      "replay": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid": 321723,
+          "ccx": 320958,
+          "collisions": 0
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid": 321608,
+          "ccx": 320848,
+          "collisions": 0
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid": 321861,
+          "ccx": 321090,
+          "collisions": 0
+        }
+      ],
+      "native": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 321976,
+          "paid_mean": 628.859375,
+          "executed_ccx_from_branch_counts": 321200,
+          "executed_ccx_mean": 627.34375,
+          "executed_instructions": 120752314,
+          "conditional_coin_ones": 264,
+          "collisions": 0
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 321631,
+          "paid_mean": 628.185546875,
+          "executed_ccx_from_branch_counts": 320870,
+          "executed_ccx_mean": 626.69921875,
+          "executed_instructions": 120864304,
+          "conditional_coin_ones": 249,
+          "collisions": 0
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 321401,
+          "paid_mean": 627.736328125,
+          "executed_ccx_from_branch_counts": 320650,
+          "executed_ccx_mean": 626.26953125,
+          "executed_instructions": 120848412,
+          "conditional_coin_ones": 239,
+          "collisions": 0
+        }
+      ],
+      "native_next_coin": [
+        {
+          "seed": 17,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 321976,
+          "paid_mean": 628.859375,
+          "executed_ccx_from_branch_counts": 321200,
+          "executed_ccx_mean": 627.34375,
+          "executed_instructions": 120753338,
+          "conditional_coin_ones": 264,
+          "collisions": 126
+        },
+        {
+          "seed": 391,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 321631,
+          "paid_mean": 628.185546875,
+          "executed_ccx_from_branch_counts": 320870,
+          "executed_ccx_mean": 626.69921875,
+          "executed_instructions": 120865328,
+          "conditional_coin_ones": 249,
+          "collisions": 115
+        },
+        {
+          "seed": 20261129,
+          "shots": 512,
+          "errors": 0,
+          "paid_total": 321401,
+          "paid_mean": 627.736328125,
+          "executed_ccx_from_branch_counts": 320650,
+          "executed_ccx_mean": 626.26953125,
+          "executed_instructions": 120849436,
+          "conditional_coin_ones": 239,
+          "collisions": 122
+        }
+      ]
+    }
+  ],
+  "clean": {
+    "qubits": 900,
+    "instructions": 429975,
+    "bits": 20539,
+    "static_ccx": 638,
+    "static_ccz": 2,
+    "xor_block_sizes": {
+      "toeplitz_rows": 7,
+      "field_matrices": 2,
+      "extension_forms": 6,
+      "adjoint_forms": 3
+    },
+    "static_paid": 640,
+    "hmr": 916,
+    "conditional_debt": true,
+    "root_coin_observer": null,
+    "row_requests": 15510,
+    "row_linear_forms": 12739,
+    "cm_coefficient_checks": 2400,
+    "adjoint_linear_forms": 448,
+    "matrix_linear_forms": 4324,
+    "classical_rank42_multiplications": 84,
+    "linear_squares": 4,
+    "sha256": "9fdd996e6f0509e72da567176625313eb4655d76a438894e8ebcb62ad09aa436"
+  },
+  "fixtures": {
+    "shots": 512,
+    "seed": 20261129,
+    "sha256": "7ee411b2f201695bfbb28f53dd50f4e555f94a95e98f616aad3735c17e8a56ab",
+    "types": [
+      "AB+AB",
+      "AB+BA",
+      "random AB+CD",
+      "32 distinct base roots"
+    ]
+  },
+  "paired_seeds": [
+    17,
+    391,
+    20261129
+  ],
+  "same_sampled_parameters": true,
+  "full_quantum_state_errors": 0,
+  "private_classical_errors": 0,
+  "phase_errors": 0,
+  "next_observable_hmr_errors": 0,
+  "collision_bound": {
+    "numerator": 12587009,
+    "denominator": 302231454903657293676544,
+    "upper": 4.164691925932189e-17
+  },
+  "expected_executed_paid": 628.5,
+  "expected_executed_ccx": 627,
+  "full_decoder_verified": false,
+  "official_score_updated": false,
+  "seconds": 12.41441297531128
+}
