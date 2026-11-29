@@ -39,3 +39,5 @@ jobs:
           cd research/dqi_v110_phase_witness_repair/routed_toeplitz_phase
           python verify_grouped.py
           g++ -Wall -Wextra -O3 -std=c++17 phase_lifetime.cpp -o phase_lifetime
+          g++ -Wall -Wextra -O3 -std=c++17 early_coin.cpp -o early_coin
+          python verify_seams.py
