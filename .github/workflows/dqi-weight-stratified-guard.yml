@@ -19,10 +19,12 @@ jobs:
       - run: |
           set -eo pipefail
           lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/weight_stratified_guard/GuardOdds.lean | tee proof.log
+          lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/weight_stratified_guard/Bridge.lean | tee -a proof.log
+          python3 research/dqi_v110_phase_witness_repair/weight_stratified_guard/bridge.py
           python3 - <<'PY'
           import re
           t=open('proof.log').read()
           a=re.findall(r'depends on axioms: \[([^\]]*)\]',t)
-          assert len(a)+t.count('does not depend on any axioms')==5,t
+          assert len(a)+t.count('does not depend on any axioms')==7,t
           for r in a:assert {x.strip() for x in r.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'},r
           PY
