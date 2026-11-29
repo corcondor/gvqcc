@@ -75,22 +75,26 @@ theorem joinWitness {n : Nat} (g : Bits n → Prop) (a p x : Bits n) :
   · intro hx
     apply generatedSubst ?_ x hx
     intro v hv
-    rcases hv with g0 | rfl | rfl
+    rcases hv with g0 | hv | hv
     · exact Generated.gen v (Or.inl g0)
-    · have hx : Generated (fun v => g v ∨ v = add a p ∨ v = p) (add (add a p) p) :=
+    · rw [hv]
+      have hx : Generated (fun v => g v ∨ v = add a p ∨ v = p) (add (add a p) p) :=
         Generated.sum (add a p) p
           (Generated.gen _ (Or.inr (Or.inl rfl))) (Generated.gen _ (Or.inr (Or.inr rfl)))
       rw [h] at hx
       exact hx
-    · exact Generated.gen _ (Or.inr (Or.inr rfl))
+    · rw [hv]
+      exact Generated.gen _ (Or.inr (Or.inr rfl))
   · intro hx
     apply generatedSubst ?_ x hx
     intro v hv
-    rcases hv with g0 | rfl | rfl
+    rcases hv with g0 | hv | hv
     · exact Generated.gen v (Or.inl g0)
-    · exact Generated.sum a p
+    · rw [hv]
+      exact Generated.sum a p
         (Generated.gen _ (Or.inr (Or.inl rfl))) (Generated.gen _ (Or.inr (Or.inr rfl)))
-    · exact Generated.gen _ (Or.inr (Or.inr rfl))
+    · rw [hv]
+      exact Generated.gen _ (Or.inr (Or.inr rfl))
 
 #print axioms generatedSubst
 #print axioms joinWitness
