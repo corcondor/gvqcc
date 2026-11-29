@@ -39,9 +39,22 @@ def main():
         patches.append(dict(name=p.name,start=start,end=end,instructions=count,bits=bits,
                             static_paid=paid,hmr=hmr,reset=reset))
     assert len(patches)==10
+    exact30=ROOT.parent/'pr385_reproduction'
+    exact30_manifest=[]
+    for line in (exact30/'SHA256SUMS').read_text().splitlines():
+        sha,name=line.split('  ',1)
+        raw=(exact30/name).read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==sha
+        exact30_manifest.append(dict(path=name,sha256=sha,bytes=len(raw)))
+    # This transferred source retains the 32-bit bound in one comment only.
+    received=(exact30/'hybrid_sparse24.cpp').read_text()
+    assert received.replace('collision probability <= 2^-32','collision probability <= 2^-24')==derived.read_text()
     result=dict(source_commit='2bc58f851a5e74517058f8784d2fd0f0b504ab3e',
                 original_archive_sha256='871e072a6fa9ed930656d792ba73d1889b219f0c0945737d6579441192480095',
                 verified_source_files=manifest,patches=patches,
+                exact30_source_commit='9a2dd9141fbd4bd501e4f368b7a15261df980fab',
+                exact30_verified_sources=exact30_manifest,
+                sparse24_generator_matches_exact30_except_stale_comment=True,
                 sparse24_derivation=str(derived.relative_to(ROOT)),
                 sparse24_source_sha256=hashlib.sha256(derived.read_bytes()).hexdigest(),
                 independent_chart_check=json.loads(chart.stdout),

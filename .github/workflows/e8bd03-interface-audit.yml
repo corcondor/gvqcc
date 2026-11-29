@@ -5,11 +5,13 @@ on:
     paths:
       - 'research/e8bd03_interface_audit/**'
       - 'research/pr381_reproduction/**'
+      - 'research/pr385_reproduction/**'
       - '.github/workflows/e8bd03-interface-audit.yml'
   pull_request:
     paths:
       - 'research/e8bd03_interface_audit/**'
       - 'research/pr381_reproduction/**'
+      - 'research/pr385_reproduction/**'
       - '.github/workflows/e8bd03-interface-audit.yml'
   workflow_dispatch:
 permissions:
@@ -32,11 +34,19 @@ jobs:
           python3 check_axioms.py reserve.log 6
           lean -j1 -DwarningAsError=true repairs/JointSketchAxiomAudit.lean | tee joint-sketch.log
           python3 check_axioms.py joint-sketch.log 8
+          python3 verify_parallel_components.py --lean "$(command -v lean)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: interface-strict-proofs
           path: research/e8bd03_interface_audit/*.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parallel-strict-proofs
+          path: |
+            research/e8bd03_interface_audit/parallel_lean_receipt.json
+            research/e8bd03_interface_audit/logs/parallel-lean-*.log
   native-components:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -54,6 +64,7 @@ jobs:
           python research/e8bd03_interface_audit/verify_compactor_integration.py
           python research/e8bd03_interface_audit/diagnose_compactor_native.py
           python research/e8bd03_interface_audit/verify_physical_patch_integration.py
+          python research/e8bd03_interface_audit/verify_parallel_components.py --native
           python research/e8bd03_interface_audit/verify_prior_native.py
           python - <<'PY'
           import json
@@ -70,6 +81,8 @@ jobs:
             research/e8bd03_interface_audit/sparse_guard_receipt.json
             research/e8bd03_interface_audit/toeplitz_pipeline_receipt.json
             research/e8bd03_interface_audit/reproduction_source_receipt.json
+            research/e8bd03_interface_audit/parallel_native_receipt.json
+            research/e8bd03_interface_audit/logs/parallel-*.log
             research/e8bd03_interface_audit/compactor_integration_receipt.json
             research/e8bd03_interface_audit/compactor_native_diagnostic.json
             research/e8bd03_interface_audit/physical_patch_integration_receipt.json
