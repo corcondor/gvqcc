@@ -25,6 +25,7 @@ def packed(words):
 def main():
     source=ROOT.parent/'pr381_reproduction/orbit_joint.cpp'
     coeff=ROOT.parent/'pr381_reproduction/coeff.txt'
+    (ROOT/'donor_work').mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT/'donor_work') as td:
         out=Path(td)/'exact-invariant-program.zst'
         info=emit(source,source.with_name('native.hpp'),coeff,out,
