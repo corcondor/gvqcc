@@ -19,7 +19,7 @@ struct Affine {
  void exit(){auto frame=f.back();vector<pair<U,Form>> z;while(log.size()>frame.start){auto a=log.back();log.pop_back();Form cur=q[a.id];q[a.id]=a.old;marks[a.id]=a.stamp;if(!(cur==a.old)&&frame.mode)z.push_back({a.id,frame.mode==1?cur:fresh()});}f.pop_back();for(auto &[i,x]:z)set(i,x);}
  static Form constant(bool x){Form z;z.c=x;return z;}
  Form prod(Form const&a,Form const&b){if(!a.n)return a.c?b:a;if(!b.n)return b.c?a:b;if(a.sameSupport(b))return a.c==b.c?a:constant(0);return fresh();}
- optional<Gate> step(Gate g,uint8_t c,uint8_t scope){int t=g.op&127;if(g.op==129){enter(scope==0?0:c);return g;}if(g.op==1){exit();return g;}if(scope==0||t>=64&&t!=80)return g;if(t==80){assign(g.a,constant(0),c);return g;}if(c==0)return nullopt;
+ optional<Gate> step(Gate g,uint8_t c,uint8_t scope){int t=g.op&127;if(g.op==129){enter(scope==0?0:c);return g;}if(g.op==1){exit();return g;}if(scope==0||t>=64&&t!=80)return g;if(t==80||t==18){assign(g.a,constant(0),c);return g;}if(c==0)return nullopt;
  Gate h=g;auto change=[&](int op,U a=0,U b=0,U z=0){h.op=op|(g.op&128);h.a=a;h.b=b;h.t=z;};auto flip=[&](U i,Form const&x){assign(i,sum(q[i],x),c);};
  switch(t){case 0:return h;case 16:case 32:case 48:{U a[3]={g.a,g.b,g.t},s[3]={};int n=(t>>4)&3,j=0;for(int i=0;i<n;i++){auto x=q[a[i]];if(!x.n){if(!x.c)return nullopt;continue;}bool dup=false;for(int k=0;k<j;k++)if(x.sameSupport(q[s[k]])){if(x.c!=q[s[k]].c)return nullopt;dup=true;}if(!dup)s[j++]=a[i];}change(j<<4,s[0],s[1],s[2]);return h;}
  case 17:flip(g.a,constant(1));return h;case 18:assign(g.a,constant(0),c);return h;
