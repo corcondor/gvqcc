@@ -30,7 +30,21 @@ def guard_cut(mm,ps,B):
     cond=int(np.frombuffer(mm,'<u4',1,ps[9][0]+4*j)[0])
     rng=np.frombuffer(mm,'<u4',839,ps[8][0]+4*k)
     assert cond==B-843 and np.array_equal(rng,np.arange(B-839,B,dtype=np.uint32))
-    return i,cond
+    return int(i),cond
+
+def hash_hit(syndrome,coins,tables):
+    # Run the independent GF chart on the expected restored legal input only.
+    n=syndrome.shape[1]
+    wt=(1<<np.arange(12))[:,None]
+    words=(syndrome.reshape(70,12,n)*wt).sum(axis=1)
+    def mul(x,a):
+        y=tables.antilog[(tables.log[x]+tables.log[a])%tables.order]
+        return np.where(x,y,0)
+    rb=words[2:]^mul(words[1:-1],1301)^mul(words[:-2],2602)
+    bs=((rb[:,None,:]>>np.arange(12)[None,:,None])&1).reshape(816,n).astype(bool)
+    x=syndrome[:24].copy()
+    for i in range(24):x[i]^=np.bitwise_xor.reduce(bs&coins[i+np.arange(815,-1,-1)],axis=0)
+    return ~x.any(axis=0)
 
 def replay(path,seed,n,weights,guard):
     assert version("kickmix")=="1.0.0"
@@ -44,15 +58,18 @@ def replay(path,seed,n,weights,guard):
         E=[x for i in range(spec.m) for x in named["E"+str(i)]]
         sr=km.array([km.q(i) for i in S]);er=km.array([km.b(i) for i in E])
         ar=km.array([km.q(i) for i in sorted(set(range(Q))-set(S))])
-        if guard:br=km.array([km.b(bit)])
+        tap_seam=seam+840 if guard else None
+        if guard:
+            br=km.array([km.b(bit)])
+            coinr=km.array([km.b(i) for i in range(B-839,B)])
         sims=[];done=0
         def snap(sim,S0,E0,ph):
             so=sim.read_across_shots(sr);ao=sim.read_across_shots(ar);eo=sim.read_across_shots(er)
             value=(so!=S0).any(axis=0)|ao.any(axis=0);mask=(eo!=E0).any(axis=0)
             phase=sim.read_phase_flipped_across_shots()^ph
             return value,mask,phase
-        pre={};pfs={}
-        for src in chunks(mm,Q,B,named,regs,ps,Path(td)/"sc.kmb",cuts=() if not guard else (seam,)):
+        pre={};pfs={};hit={}
+        for src in chunks(mm,Q,B,named,regs,ps,Path(td)/"sc.kmb",cuts=() if not guard else (seam,tap_seam)):
             c=km.Circuit.from_file(str(src))
             if not done:
                 for w in weights:
@@ -74,6 +91,9 @@ def replay(path,seed,n,weights,guard):
                     pre[w]=(value,mask,phase,act)
                     stats=sim.operation_statistics()
                     pfs[w]=int(stats.num_toffoli_like)
+            if done==tap_seam:
+                for w,sim,S0,E0,ph in sims:
+                    hit[w]=hash_hit(S0,sim.read_across_shots(coinr),tabs)
             del c
         assert done==ps[1][1]
         rows=[]
@@ -89,15 +109,17 @@ def replay(path,seed,n,weights,guard):
                 assert np.array_equal(ve,vv) and np.array_equal(me,mmask)
                 toggled=pe^pp
                 assert not (toggled&~ac).any()
+                assert not ((toggled^(ac&hit[w]))&~ve&~me).any(),w
                 # This branch must always toggle an active correctly restored zero syndrome.
                 if w==0:assert not ((toggled^ac)&~ve&~me).any()
                 obj.update(activation=cnt(ac),correct_active=cnt(ac&~vv&~mmask&~pp),
                            phase_wrong_active=cnt(ac&~vv&~mmask&pp),toggled=cnt(toggled),
+                           hash_prediction_correct_restorations=int((~ve&~me).sum()),
                            paid_guard=int(stats.num_toffoli_like)-pfs[w])
                 assert obj["paid_guard"]==22*obj["activation"]
             rows.append(obj)
     return dict(version=version("kickmix"),sha256=hashlib.file_digest(path.open("rb"),"sha256").hexdigest(),
-                seed=seed,Q=Q,ops=done,guard=guard,cut=seam,guard_bit=bit,rows=rows,
+                seed=seed,Q=Q,ops=done,guard=guard,cut=seam,tap_cut=tap_seam,guard_bit=bit,rows=rows,
                 weights_mass=sum(r["p"] for r in rows))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("path",type=Path);p.add_argument("--guard",action="store_true")

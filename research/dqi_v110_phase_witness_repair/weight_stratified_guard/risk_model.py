@@ -33,7 +33,18 @@ def model():
     eps=[v.clopper_pearson_upper_bound(k,N) for k in (0,1)]
     rep=[v.repetition_overhead(x) for x in eps]
     error_gate_cost=base*(rep[1]/rep[0]-1)
-    return dict(p0=float(p[0]),p26_35=float(sum(p[26:])),p29_35=float(sum(p[29:])),
+    def panel_score_effect(a):
+        mass=float(sum(p[a:18]))
+        x=math.exp(N*math.log1p(-mass))
+        ratio=0.
+        for k in range(12):
+            ratio+=x*(v.repetition_overhead(v.clopper_pearson_upper_bound(k,N))/rep[0]-1)
+            x*=((N-k)/(k+1))*(mass/(1-mass))
+        return dict(prob_at_least_one=-math.expm1(N*math.log1p(-mass)),
+                    paid_equiv_in_model=base*ratio)
+    return dict(low_weight_model={str(j):panel_score_effect(j) for j in (1,16,17)},
+                fraction_weights_1_to_17_at_weight_17=float(p[17]/sum(p[1:18])),
+                p0=float(p[0]),p26_35=float(sum(p[26:])),p29_35=float(sum(p[29:])),
                 p_zero_panel=-math.expm1(N*math.log1p(-p[0])),p_le17=float(sum(p[:18])),
                 eps_bound=eps,repetition=rep,paid_equiv_one_error=error_gate_cost,
                 break_even_panel_fraction=9.3671875/error_gate_cost,
@@ -50,7 +61,12 @@ def combine(a,b):
     C=contrib(lambda w,r:r["correct_active"] if w else 0)
     W=contrib(lambda w,r:r["phase_wrong_active"] if w else 0)
     p_new=C*2**-24;p_fix=W*2**-24
+    d=contrib(lambda w,r:r["paid"]-pa[w]["paid"])
+    gp=contrib(lambda w,r:r["paid_guard"])
     return dict(covered_weight_mass=mass,omitted_weight_mass=1-mass,
+                paid_difference_mean_over_tested_weights=d/mass,
+                guard_paid_mean_over_tested_weights=gp/mass,
+                pre_guard_paid_difference_mean_over_tested_weights=(d-gp)/mass,
                 stratified_weighted_paid_difference_contribution=contrib(lambda w,r:r["paid"]-pa[w]["paid"]),
                 stratified_weighted_guard_paid_contribution=contrib(lambda w,r:r["paid_guard"]),
                 stratified_weighted_error_delta_contribution=contrib(lambda w,r:r["union"]-pa[w]["union"]),
