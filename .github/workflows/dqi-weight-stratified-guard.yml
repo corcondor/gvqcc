@@ -22,11 +22,12 @@ jobs:
           lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/weight_stratified_guard/Bridge.lean | tee -a proof.log
           lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/weight_stratified_guard/Projective.lean | tee -a proof.log
           lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/weight_stratified_guard/AdjointMask.lean | tee -a proof.log
+          lean -DwarningAsError=true research/dqi_v110_phase_witness_repair/weight_stratified_guard/AffineReadout.lean | tee -a proof.log
           python3 research/dqi_v110_phase_witness_repair/weight_stratified_guard/bridge.py
           python3 - <<'PY'
           import re
           t=open('proof.log').read()
           a=re.findall(r'depends on axioms: \[([^\]]*)\]',t)
-          assert len(a)+t.count('does not depend on any axioms')==12,t
+          assert len(a)+t.count('does not depend on any axioms')==15,t
           for r in a:assert {x.strip() for x in r.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'},r
           PY
