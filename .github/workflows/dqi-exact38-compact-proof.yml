@@ -1,0 +1,33 @@
+name: Exact38 compact local proofs
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_exact38_compact_global_dce/**'
+      - '.github/workflows/dqi-exact38-compact-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_exact38_compact_global_dce/CompactProof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          a=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(a)==7,s
+          for row in a:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact38-compact-local-proof
+          path: lean.log
