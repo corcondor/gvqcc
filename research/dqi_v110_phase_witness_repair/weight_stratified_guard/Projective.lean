@@ -6,6 +6,7 @@ variable {α : Type} (m : α → α → α) (one : α)
 variable (assoc : ∀ a b c, m (m a b) c = m a (m b c))
 variable (comm : ∀ a b, m a b = m b a)
 variable (unit : ∀ a, m one a = a)
+include assoc comm unit
 
 -- Abstract multiplication in the quotient by the fixed reciprocal
 -- annihilator, or scalar multiplication in the Forney root evaluation.
