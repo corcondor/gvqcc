@@ -47,6 +47,7 @@ jobs:
       - run: |
           set -euo pipefail
           python research/e8bd03_interface_audit/verify_sparse_guard.py
+          python research/e8bd03_interface_audit/verify_toeplitz_pipeline.py
           python research/e8bd03_interface_audit/verify_prior_native.py
           python - <<'PY'
           import json
@@ -61,6 +62,7 @@ jobs:
           name: interface-native-component-receipts
           path: |
             research/e8bd03_interface_audit/sparse_guard_receipt.json
+            research/e8bd03_interface_audit/toeplitz_pipeline_receipt.json
             research/e8bd03_interface_audit/donor_native_receipt.json
             research/e8bd03_interface_audit/logs/native-*.log
   audit-original-mathlib:
@@ -83,6 +85,8 @@ jobs:
           python3 ../check_axioms.py ../preloss-repaired.log 10
           lake env lean -j1 -DwarningAsError=true ../repairs/ChartShift.lean | tee ../chartshift-repaired.log
           python3 ../check_axioms.py ../chartshift-repaired.log 4
+          lake env lean -j1 -DwarningAsError=true ../ToeplitzInterfaces.lean | tee ../toeplitz-interfaces.log
+          python3 ../check_axioms.py ../toeplitz-interfaces.log 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -92,4 +96,5 @@ jobs:
             research/e8bd03_interface_audit/logs/lean-*.log
             research/e8bd03_interface_audit/preloss-repaired.log
             research/e8bd03_interface_audit/chartshift-repaired.log
+            research/e8bd03_interface_audit/toeplitz-interfaces.log
             research/e8bd03_interface_audit/mathlib/lake-manifest.json
