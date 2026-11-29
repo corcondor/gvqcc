@@ -90,7 +90,7 @@ def emit(source_path,header_path,coeff_path,output,expected=CANONICAL,anchors=12
             sha.update(block);nbytes+=len(block);head.extend(block[:max(0,104-len(head))]);sink.write(block)
         stderr=proc.stderr.read().decode(errors='replace');code=proc.wait()
     log='selector392-emitter.log' if expected==CANONICAL else 'selector-program-emitter.log'
-    (ROOT/'logs'/log).write_text(stderr,encoding='utf-8')
+    (ROOT/'logs'/log).write_text(stderr.replace('\r\n','\n'),encoding='utf-8',newline='\n')
     assert code==0,stderr
     version,q,b,nregs,*counts=struct.unpack_from('<4I9Q',head,16)
     assert (version,q,nregs)==(2,0,0) and counts[1:4]==[0,0,0]
