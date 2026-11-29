@@ -1,0 +1,50 @@
+{
+  "scope": "Quantum-mask phase-product component; not a complete Hybrid12 tape",
+  "before": {
+    "instructions": 2795,
+    "ccx": 42,
+    "ccz": 0,
+    "static_paid": 42,
+    "hmr": 55,
+    "sha256": "a7173cb1fa43283cc7107819a486eaa282322fbc511d55fb9c156bf0b1cbeadf"
+  },
+  "after": {
+    "instructions": 1643,
+    "ccx": 0,
+    "ccz": 42,
+    "static_paid": 42,
+    "hmr": 55,
+    "sha256": "24d32504831c9d12e37f4f43c2a23251d0580c94fd6ee6ca85538941946a79b7"
+  },
+  "rows": [
+    {
+      "seed": 1701,
+      "shots": 512,
+      "qubits": 900,
+      "state_phase_all_bits_errors": 0,
+      "next_hmr_matches": true
+    },
+    {
+      "seed": 9701,
+      "shots": 512,
+      "qubits": 900,
+      "state_phase_all_bits_errors": 0,
+      "next_hmr_matches": true
+    },
+    {
+      "seed": 20261129,
+      "shots": 512,
+      "qubits": 900,
+      "state_phase_all_bits_errors": 0,
+      "next_hmr_matches": true
+    }
+  ],
+  "assumptions": [
+    "A/B/W retained and disjoint",
+    "product/workspace clean",
+    "internal HMR coins have no live external consumers",
+    "same active scope and condition"
+  ],
+  "paid_reduction": 0,
+  "full_decoder_verified": false
+}

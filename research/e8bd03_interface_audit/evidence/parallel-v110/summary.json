@@ -1,0 +1,945 @@
+{
+  "base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "head": "3af04472b5f3ad3791cc39f09e17670198cbbc8c",
+  "branch": "research/dqi-v110-phase-witness-repair-20261128",
+  "fixed_pr_base_branch": "research/e8bd03-fixed-base-20261129",
+  "commits": [
+    "3af04472b5f3ad3791cc39f09e17670198cbbc8c",
+    "69172f8f0157c58a0413a4ca81fc9260ae626165",
+    "8b32b82c48330f86ebc12e41bf8d2b5d561cc8e5",
+    "4438891a086d4670f103ea881995eb108a34f366",
+    "32da30367b5e9f059b4b804ec775b71900afc8b2",
+    "cd21714d86641a0c4a86b64617b33448c5f15415",
+    "a277059aff369dd9c2020830cd037484e156cdd0",
+    "d238210168777f479b4c982441b5259ed63c2062",
+    "2e83ce555dd4daaf479f95936ff363a90f000ec8",
+    "f70f1a4c865fe3006ffba3147be10d2df57aa17e",
+    "4575d3983da27bbf8860dbb08c08b78c7b577d16",
+    "f9e8d5450f1ef5edff2866cb0889be2ad7d94913",
+    "31f61ddf4cb662bae01a674a43b6b9d331fac631",
+    "e73934d0e47695c8cfbbe110dc4df4f4bf55e4fd",
+    "865d1f725e841ecd451ec171d18f32a1f7125c79",
+    "56afc76727f3eac8dfc0db35c95c02e0d94013fb",
+    "3f7a51260a1f0d599d8c2a1501f7f229eaf0a149",
+    "1054abd6c364c8bc28026a3020788671b963b284",
+    "c73fe942aef2cdcf1b691813fb7afd44dee6f540",
+    "8d3f10dbb3ec6614f751b88f41d2f05cc10554de"
+  ],
+  "sources": [
+    {
+      "path": ".github/workflows/dqi-reset-safe-pair.yml",
+      "sha256": "607ed600e44a6ded86fc3698fa4984cd0fb6865e4523509a4a0bf43867a05e8c",
+      "bytes": 1645
+    },
+    {
+      "path": ".github/workflows/dqi-routed-toeplitz-phase.yml",
+      "sha256": "1d24e6f0ab506627221a8829038ba55b76c6c8e14e547dbdbf1d314f994e7eea",
+      "bytes": 1685
+    },
+    {
+      "path": ".github/workflows/dqi-weight-stratified-guard.yml",
+      "sha256": "843427ee401320426800c74a14be6c3cd6c7f2549ad7fae1c25fe8384b23a8cf",
+      "bytes": 1774
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/Proof.lean",
+      "sha256": "616ac47d3c2009c3a1515ea7eea5992836c82558520c9d368231561af2710373",
+      "bytes": 2988
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/README.md",
+      "sha256": "3e7f45417709cae112f2e88df829e9d2f1850c9d4e6914c5f3a635438e866935",
+      "bytes": 6079
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/abstract.hpp",
+      "sha256": "3138b6ebe7a00a82967ff3f0aed1cd5f23c8b6a37f212f05dd57e6e5ceb0f15e",
+      "bytes": 3174
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/affine.hpp",
+      "sha256": "eebaab4431d2a8e7086401685d6ae262ce35c231fd66928850ae5a3975fda677",
+      "bytes": 6070
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/check.py",
+      "sha256": "44bdc58e3c5e0fcaac325850aaa335fd3cd620bb898781aabbe85baf1034db83",
+      "bytes": 7996
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/commute_census.cpp",
+      "sha256": "d989efe20f1d622cfe2e4a6f27ad2de49a3fd9010aea3866d8535e36cdcea595",
+      "bytes": 1326
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/compact.cpp",
+      "sha256": "5e7f0fe279316a5d0dd0407b6d616bdc100cdddf3e9536b0323a510205719bbe",
+      "bytes": 5164
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/full.log",
+      "sha256": "9574bde67090caea00f2dc1cc750c86308e4945dc8f865cbacc7d120b10455d9",
+      "bytes": 451
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/full_check.py",
+      "sha256": "be186df0e3555cddf43f3a0c02e247d6b6d4e3af32a117ab92e42149c88c2b03",
+      "bytes": 6874
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/native.hpp",
+      "sha256": "aaaf3d643089462633be710c593d61cee22db60a281dbfeb8695e1d9c4d6c811",
+      "bytes": 1496
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/paired_2048.json",
+      "sha256": "8f2c2d86989963d1eb2331485342853f42f619ff18fe463406ba9195cb292042",
+      "bytes": 403
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/paired_archived_1312.json",
+      "sha256": "20bf38dd8e6f22f3c0c24df4fb1a420d32cfa8dbe7a8e493c14755434ac8c64a",
+      "bytes": 769
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/product_atoms.hpp",
+      "sha256": "c8d51c8a7dbe71f20f9afa713b55ef391eff5ca56415e9bde18361f19617fcff",
+      "bytes": 2089
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/span.log",
+      "sha256": "824dd70bb5013617708e51ad41cb3c394e71424bee0d33243dbadd9d8d4cb9d8",
+      "bytes": 521
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/reset_safe_pair/span_census.patch",
+      "sha256": "a0ad69d34f6a423037c8878615302b4e078c039ef6ad4b47fb48d926cb9f208d",
+      "bytes": 5944
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/GroupedPhase.lean",
+      "sha256": "c27a26c09109de0bed00f9700e95fd55056958e6a7e5da73290622f7db653e5b",
+      "bytes": 1552
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/README.md",
+      "sha256": "979eae45d43ea02c63566a63d6b6c43d3123c20c5760b5b6b160d7e5dba25bf6",
+      "bytes": 5706
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/coin_compatible.py",
+      "sha256": "73c67e867befa56dceccc9532323ff2fc191c178fa9dbadd268c28076f519353",
+      "bytes": 1607
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/early385.log",
+      "sha256": "d6acb59ca17b254a308ab4ea031cfd7cb7a2f475cf098216a38f11c11795294b",
+      "bytes": 67
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/early_coin.cpp",
+      "sha256": "118d7d42dca20cf650bb921cb76d1a0fb4855dde7b1df12ac56dfa9f1f497af1",
+      "bytes": 2172
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/exact30_native_2048.json",
+      "sha256": "220a0bdee4f645d4cc6a86f0b0f5cf69ed675018920b34b435cb5ad0dbf1719f",
+      "bytes": 403
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/exact30_native_archived.json",
+      "sha256": "3e5d80c3ad86b81e90e33752888a5f493cdc9b48e82de449dd9a8d15803a0ce6",
+      "bytes": 768
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/exact30_rebuild.log",
+      "sha256": "aa7d39e3f104b6802560c8d1a43826c2c654bb8f8f847e67dc444f35c8f728a3",
+      "bytes": 1630
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/exact30_seams.log",
+      "sha256": "d406d607333ee87c4bd35abf8e0d89f0cad673631acaa799ff06e36fcdd21878",
+      "bytes": 115
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/exact30_witness.log",
+      "sha256": "32a9f7aec5df2331163c2c4e992352c4c22cdf9880bb1e70569c31977df720fd",
+      "bytes": 461
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/grouped.py",
+      "sha256": "e956a5867adba71b35c5e325d6ed65a0765308696b21494cf3603275b5bfc219",
+      "bytes": 3994
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/native.hpp",
+      "sha256": "7a995129d012cd4c991bad367a3406f655d4f211cd1cbb019fd9a114b96cd1ee",
+      "bytes": 1497
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/phase_lifetime.cpp",
+      "sha256": "209025eaa024dd583cc1c3ce59d4ff96a95b12587c37516779899648d9eda221",
+      "bytes": 2611
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/rank42.py",
+      "sha256": "9ad33349bf853833dff61d2a9e459c222ab0cdbe4a7400b8f22df32733044227",
+      "bytes": 2455
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/receipt.json",
+      "sha256": "53bc43b299a81e7d7b1f271a6ce30cf70fa5d9a604d1e10108b4749b161d0731",
+      "bytes": 5977
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/reconstruct_385.sh",
+      "sha256": "18d0b096d5c39aebdf28aa6991b0eb00596029f133129240a283ce68a7c88360",
+      "bytes": 2259
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/sparse_guard.py",
+      "sha256": "d656cd039d282391bdfa5a2796e7d7af7aba7122fb813f44d7ac962e51eac241",
+      "bytes": 3963
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/toeplitz_pipeline.py",
+      "sha256": "0d90921cfe690318283931eac426daffad0722c53e34bfffa0f64b19436cc6f0",
+      "bytes": 6289
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/verify_grouped.py",
+      "sha256": "2c1e54652fcf407cecbbb17217eee54a32b554fe665b8937daa5f140a6874ead",
+      "bytes": 4753
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/routed_toeplitz_phase/verify_seams.py",
+      "sha256": "b59ec5c940cd0e1547cb821cdca3729718b511834408ad8bcaf57990e1e1f0cd",
+      "bytes": 2414
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/ADJOINT_AND_AFFINE.md",
+      "sha256": "829b95b5c7bf1411aabdfa92f27a02927de5bb9b9b499f20f788f8f9eb0b15d3",
+      "bytes": 4152
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/AdjointMask.lean",
+      "sha256": "a1786d38b0003ce69e5b2eae071382f3f994c9a7d5dd1d758661370ac57d1104",
+      "bytes": 905
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/AffineReadout.lean",
+      "sha256": "4922f8e4e153a64d6e146f7df7b40c3282124eb712812e3a3e8a49d6b2c48b2b",
+      "bytes": 2245
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/BRIDGE.md",
+      "sha256": "6fa12c5367c6a7ba8ca0c6f0bb0eb981a44a7c5e0dae689f86e40feec18665ec",
+      "bytes": 4236
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/Bridge.lean",
+      "sha256": "f947721330243c540c1a57e949398740736474b3dbea9b37f2e32b7c07a40305",
+      "bytes": 1598
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/GuardOdds.lean",
+      "sha256": "940892d3f7e12576b76b5e82b5b9372d1f86ede7145ecaaa9513c81f12a681c2",
+      "bytes": 1484
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/LIVE_RANK.md",
+      "sha256": "b6220178a7013c51ecd5252964b44cfc05b9a88f0608cee3720d11796221cea6",
+      "bytes": 5442
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/LOSS_WINDOWS.md",
+      "sha256": "07ff76458616471b8ba37621e53bec5afe7a3a0e6dbe960303187123d37cda76",
+      "bytes": 2078
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/PROJECTIVE.md",
+      "sha256": "783ae66e97013e06dfb83989fae5b9abeb3cda6bd3f990abffeaf4d2cfbc62dc",
+      "bytes": 4749
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/Projective.lean",
+      "sha256": "7497fe766d420bf865fa24f1cdff085a0d244ebd41e5517b8ab9c3d4247c6e95",
+      "bytes": 1530
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/README.md",
+      "sha256": "2f07cf07b9fe478f1e434cec74651bed7824034cf76f2fc6fcba6440378b9634",
+      "bytes": 8480
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/adjoint_coset.json",
+      "sha256": "0ad0312e6de4d18a9777276d8ea5e38eea56c72de3cd9e7fd85b35aca992f70d",
+      "bytes": 7824
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/adjoint_native.json",
+      "sha256": "67a886aae28c1d86a8ed0bb46b5a89fcc6f35899a9868cfb11fb72ea9b90cfdc",
+      "bytes": 7514
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/adjoint_native.py",
+      "sha256": "19db9e0557c532513932895a9672c53eca5ee93ad555c320b2b07a654077d78c",
+      "bytes": 6366
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/adopted.json",
+      "sha256": "dc47d7445acfc6b2504ffac4df403f4356361c5fe7d3925c9b5aeeb3889fc257",
+      "bytes": 3876
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/affine_fixed_mask.json",
+      "sha256": "95e9dc79742493ea4f1828fa58e40f99ab4e44e7e0657159ce2e7ef717e4f36c",
+      "bytes": 523
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/affine_obstruction.json",
+      "sha256": "fc1b5503206d6f490b724c7f4a87b0db08b113866985afb64d22c4e2b712ea8b",
+      "bytes": 494
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/affine_obstruction.py",
+      "sha256": "613165882b85ad9cad53482c0022ff5da168fe04e8d542134d239a5028f4444c",
+      "bytes": 3537
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/amplitude_affine.json",
+      "sha256": "7b3f41019d8778d81bb50593c28a84910713cc198143b18d29e04cdfc954b9e9",
+      "bytes": 349
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/amplitude_affine.py",
+      "sha256": "1a25698aebcfb24952bd5ddeb4e719a5a67444d55da7ce912f9db6c8b1ab312a",
+      "bytes": 2208
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/amplitude_linearity.json",
+      "sha256": "45445da1ad6fe8cc43db4530f9a6656d775daa1da7c73f79fa8015c37ac62b9f",
+      "bytes": 750
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/amplitude_linearity.py",
+      "sha256": "d14e98407a40885325d27be8abbc935c901dd4e0c4f574c653821b62e116cb74",
+      "bytes": 3103
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/bridge.py",
+      "sha256": "54ba62d274b84931722090251754127c1957daad84c9a5ec09f2e6bc379aa28e",
+      "bytes": 3995
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/bridge_native.json",
+      "sha256": "298b23bfb3a21a3bdcbf5f994fbe8f7c0e1b2188fd2472049d20c71e894e7fd4",
+      "bytes": 1361
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/bridge_native.py",
+      "sha256": "0f97c5a7e06bb36db4321cc19dc748565ca0e14f275c2874c4e5156b666210a6",
+      "bytes": 4899
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/capture.json",
+      "sha256": "c981686602a2933466be1455ed32fe88b405bd2d4410dd2b1770498080e83663",
+      "bytes": 1377
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/capture_forms.json",
+      "sha256": "085009e212f23e6ff36afacb1ca4f22555cab409972b6995c8bea84c41749e1d",
+      "bytes": 10819
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/capture_kickmix.py",
+      "sha256": "a7a51acadc68f0e891ad4b46061ff1a63e17e55c48bea2d3959b7a97db73a924",
+      "bytes": 2731
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/chart_kickmix.json",
+      "sha256": "67a97324bbedfed54d321ab4fd40879d1b3d503353443d3e046d3307c4f05552",
+      "bytes": 984
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/chart_kickmix.py",
+      "sha256": "0b2828a12fef3ffac39610f76a3e498428d47d2e28dcd0c98afe212ca85757c4",
+      "bytes": 4891
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/combined.json",
+      "sha256": "dcb6c35202d4c3f3311dd8590e8572b9758f9f4cc9c5eb8805e1a188693994a5",
+      "bytes": 2171
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/dense_profile.json",
+      "sha256": "33ba1152d344dd8c97151a3358d354afc4abb1173307001d476f02755ad79ea6",
+      "bytes": 3858
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/dense_profile.py",
+      "sha256": "14af41e560ad0b427d6fda179b4e07bad34c94b34f955aebc3529dba42b99ca9",
+      "bytes": 3606
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/exact30.json",
+      "sha256": "6685808b5ebcfc0a8fbb6fe20e9a6d5c3980065c36491c33029bdabfbef666d9",
+      "bytes": 6086
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/first_window.cpp",
+      "sha256": "b305d7f2dd25a75012008ff7713e1eef92f607893fcd9fa76fd5bf5291259067",
+      "bytes": 285
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/first_window.json",
+      "sha256": "3e557a344f7d6b32de817edbb23d85b66a4065897d887ea86cbf92deb91d9ccc",
+      "bytes": 292
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/first_window.py",
+      "sha256": "8f5dabd9f8de14dbc9ea5513de3d9e4d3dcabf50b3f9e1d4ca2c388a354e722a",
+      "bytes": 2174
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/focused_capture.py",
+      "sha256": "5fb077a8c80f8572ee8633b58b66fd79675b3d17a9b1395d87480170d1b1ac50",
+      "bytes": 8121
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/focused_summary.json",
+      "sha256": "fad253e2c8d0e68612626ffcb0564f8f2f18f33dadd6d893b8aa775a1ef5b9b0",
+      "bytes": 3312
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/full_check.py",
+      "sha256": "02021eb081252bd9f8b2c0398eaecf2ae55f0569649f75759cfd0800187e2ed1",
+      "bytes": 6917
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/live_rank.json",
+      "sha256": "5a8a69558b751bf4b598f2362a925c9a97ea7fe9b433aebae04e97acbeefae44",
+      "bytes": 12385
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/live_rank.py",
+      "sha256": "134a0c2cd6593524790431096e165c1f6570c6384167170d2b387078a08bc188",
+      "bytes": 7555
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/live_rank_narrow.json",
+      "sha256": "9ac6f30d1b119a2474a09fcee5068a3bb9f9fedeef274b997a5a70b00fd833c6",
+      "bytes": 18482
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/live_rank_w15.json",
+      "sha256": "7db748250e3d7e290ce2bb3625f1bd1fb9a506a1a675e5473b3235f427a610f2",
+      "bytes": 1887
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/loss_scope.cpp",
+      "sha256": "70e3f9ea945406af030aef1de70d9c57d88eecd2a0a589aa622c00190e341849",
+      "bytes": 1144
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/loss_scope.log",
+      "sha256": "8cc33e977e154b19a8c5268986b5cdaea649e6a0412b29863f75fc62753427f1",
+      "bytes": 281
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/loss_shape.json",
+      "sha256": "52b4e25dbd5cae009e541c0f2670169878c2691d3e6939224e6e73f04c657a37",
+      "bytes": 10773
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/loss_shape.py",
+      "sha256": "914763cdb9ea2f4dd80256743a0a152cf869bb941844aa5d0846bd0bc9825ec0",
+      "bytes": 7845
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/low_exact30.json",
+      "sha256": "9d38dba79ea352d2fb2bf7a8d5c339a0f0ebd55eee902ddca07aa4cdff406a0b",
+      "bytes": 4893
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/low_weight.py",
+      "sha256": "403ef67103a97e880c88b4ef3cbdd22ba59836aca5b540e50d2790c7156af208",
+      "bytes": 2889
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/mask_seams.json",
+      "sha256": "d4b3285381768329373a5d094bbf984746516bf9330f2f9a813d24e12032e0e0",
+      "bytes": 2994
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/mask_seams.py",
+      "sha256": "e7a03f04e0463b54f5c77735d6d36377b49e62ac005a328b2ce009cfb58e61cb",
+      "bytes": 1712
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/model_only.json",
+      "sha256": "e0f6c7bed8a004485b0d22b3d3761a975274c4ba8a65bd4e25f7192720c7c0fe",
+      "bytes": 934
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paid_tail.json",
+      "sha256": "164ebeddbb8d731eec17d68ac7d86cab33d9b54f31e2e4f275439380f2a9ade6",
+      "bytes": 7226
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paid_tail.py",
+      "sha256": "37a10dd573002ce9f1e03b4a4947ae001e655a25173dc763fdcc690ca380a54a",
+      "bytes": 699
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_mask.json",
+      "sha256": "956d31548b69644cfd968a31fdb30edd7c0872a2d76abaac958593d4c07e5d27",
+      "bytes": 4291
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_mask.py",
+      "sha256": "10f75f1ec67dfc2e8adec7d21e085485949d8f60750d533eed63706d69a2b9e1",
+      "bytes": 2981
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_narrow.py",
+      "sha256": "1313616f0722af3182992d170af6bdf4a9d27dec8c9bdc86ffa13c0a90fc2d62",
+      "bytes": 3063
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_narrow_compact.json",
+      "sha256": "936e37b9ea4e4000795610649f223086a056d7b40c3eab10fa4df9fb0266a780",
+      "bytes": 1495
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_nonzero.json",
+      "sha256": "cd8065ac672bd8945c4fbea5c3badda8543972142e43115ed252a44eb818a9b5",
+      "bytes": 2729
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_nonzero.py",
+      "sha256": "ebf975a08e067fe1a3eaaef0dd4c44c0b070e00f68e81a55f630d513dc438e0f",
+      "bytes": 3582
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_nonzero_twoseeds.json",
+      "sha256": "82bc45df592fd2266851b807658f7a73244d9f72683fbe6716344f52674e3195",
+      "bytes": 5303
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_nonzero_twoseeds.py",
+      "sha256": "51402e6db83fe7a0c2da2dd838838640abb94668a292c377e89d0217e3dd1bc8",
+      "bytes": 3588
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_scope.json",
+      "sha256": "93e436d7dc890a271f55ee0285695478690c0fdb69cd11a19911871ccf8f4b88",
+      "bytes": 2633
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/paired_scope.py",
+      "sha256": "fa0647a21f4c9de0127888fbbe149fe21d09fc684856331867cf036cd0fda630",
+      "bytes": 3120
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/projective.py",
+      "sha256": "0c7b3d1c36121afdf4d90c3594f917b60c68a29a93c37e9c3dc2feb1788df71f",
+      "bytes": 8556
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/projective_fast.json",
+      "sha256": "909adc450f6d2052a7d3c45223a0a17b37eb9ec19f69134d47ac4c32ee2f6313",
+      "bytes": 1904
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/quantum_liveness.cpp",
+      "sha256": "c4eac7128bb6cc440d9e7da12caa64f8a5eccf4d3c140c68bec36ae13b44ca4f",
+      "bytes": 951
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/quantum_liveness.json",
+      "sha256": "5a961ff68b89b8539bcbbe9f88541663c30591a5c221a7ea9a065f8e17a8bc2c",
+      "bytes": 84
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/rational_chart.json",
+      "sha256": "716759ae9b536ac5746d46ed9a638c44e62a5d317485f90ad9916891893d6084",
+      "bytes": 1077
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/rational_chart.py",
+      "sha256": "2ab2cf7884210d63018f492d0a71e42929e77b1bf0a2bfd0ad4196f946aafe69",
+      "bytes": 2855
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/residual_profile.json",
+      "sha256": "8d817a6ae14aedc3a3288d100fd3a59cda406c0d5c236b80a4a7e7d9cd4bd8f6",
+      "bytes": 5474
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/residual_profile.py",
+      "sha256": "0370b3043d1a10adf66e9a7d17497e40a4d7e8a335275f336e1e222176cf5259",
+      "bytes": 3261
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/reverse_match.cpp",
+      "sha256": "377045e1cfa490f7c63d7031d8a1f9e3858f134791619c6175b50cbefd26a7be",
+      "bytes": 1716
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/reverse_match.json",
+      "sha256": "f3da3cde86b0cf701da06771f82d3c8442ccc885338d7b494359a73057c9d4e2",
+      "bytes": 98
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/risk_model.py",
+      "sha256": "1445f687c14dce783ade84209cbc53864d82cde709e3ef1199a4641077d710db",
+      "bytes": 4678
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/scope_cut.cpp",
+      "sha256": "85dc815a44cad45f39f2ee95b12ab72ca191246a3755b2717fdc19886f59edcc",
+      "bytes": 661
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/stratified.py",
+      "sha256": "e0beefe1df196c3835b266210a4acd8ff321ad674746cf435648f885a939604a",
+      "bytes": 6775
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/w17_measure.py",
+      "sha256": "ee45d7688ca91dbdb1233ea95f81b75b5fd0f6c69f30e6c17d3beb8fb4f8e716",
+      "bytes": 4600
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/w17_rank.json",
+      "sha256": "69e98cd38f92a7a4b7d67844fd7d807fde5131bf3b4c789eb276af4ebb88b6c2",
+      "bytes": 704
+    }
+  ],
+  "source_zip_sha256": "5f5ae15cba8345dd2fc726170df5cb6c4d24dfd4dd6be55badc4918f4c82016c",
+  "diff_sha256": "cecbcb1608c0528a32bb943680a56a4b6de37d1da69281604dfd347ae0d781b4",
+  "workflow_runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 46234134014,
+      "headSha": "3af04472b5f3ad3791cc39f09e17670198cbbc8c",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46234134014"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46234134068,
+      "headSha": "3af04472b5f3ad3791cc39f09e17670198cbbc8c",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46234134068"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46233678498,
+      "headSha": "69172f8f0157c58a0413a4ca81fc9260ae626165",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46233678498"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46233678501,
+      "headSha": "69172f8f0157c58a0413a4ca81fc9260ae626165",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46233678501"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46233520063,
+      "headSha": "8b32b82c48330f86ebc12e41bf8d2b5d561cc8e5",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46233520063"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46233520043,
+      "headSha": "8b32b82c48330f86ebc12e41bf8d2b5d561cc8e5",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46233520043"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46233177719,
+      "headSha": "4438891a086d4670f103ea881995eb108a34f366",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46233177719"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46233177709,
+      "headSha": "4438891a086d4670f103ea881995eb108a34f366",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46233177709"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46228942684,
+      "headSha": "32da30367b5e9f059b4b804ec775b71900afc8b2",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46228942684"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46228942680,
+      "headSha": "32da30367b5e9f059b4b804ec775b71900afc8b2",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46228942680"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46228708404,
+      "headSha": "cd21714d86641a0c4a86b64617b33448c5f15415",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46228708404"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46228708399,
+      "headSha": "cd21714d86641a0c4a86b64617b33448c5f15415",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46228708399"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46228625761,
+      "headSha": "a277059aff369dd9c2020830cd037484e156cdd0",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46228625761"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46228625775,
+      "headSha": "a277059aff369dd9c2020830cd037484e156cdd0",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46228625775"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46225979905,
+      "headSha": "d238210168777f479b4c982441b5259ed63c2062",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46225979905"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46225979891,
+      "headSha": "d238210168777f479b4c982441b5259ed63c2062",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46225979891"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46225940813,
+      "headSha": "2e83ce555dd4daaf479f95936ff363a90f000ec8",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46225940813"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46225940879,
+      "headSha": "2e83ce555dd4daaf479f95936ff363a90f000ec8",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46225940879"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46225726051,
+      "headSha": "f70f1a4c865fe3006ffba3147be10d2df57aa17e",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46225726051"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46225726030,
+      "headSha": "f70f1a4c865fe3006ffba3147be10d2df57aa17e",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46225726030"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46224938793,
+      "headSha": "4575d3983da27bbf8860dbb08c08b78c7b577d16",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46224938793"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46224938742,
+      "headSha": "4575d3983da27bbf8860dbb08c08b78c7b577d16",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46224938742"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46220275689,
+      "headSha": "f9e8d5450f1ef5edff2866cb0889be2ad7d94913",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46220275689"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46220275714,
+      "headSha": "f9e8d5450f1ef5edff2866cb0889be2ad7d94913",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46220275714"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46220194087,
+      "headSha": "31f61ddf4cb662bae01a674a43b6b9d331fac631",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46220194087"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46220194062,
+      "headSha": "31f61ddf4cb662bae01a674a43b6b9d331fac631",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46220194062"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46216515686,
+      "headSha": "e73934d0e47695c8cfbbe110dc4df4f4bf55e4fd",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46216515686"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46216515612,
+      "headSha": "e73934d0e47695c8cfbbe110dc4df4f4bf55e4fd",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46216515612"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46216290938,
+      "headSha": "865d1f725e841ecd451ec171d18f32a1f7125c79",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46216290938"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46216290945,
+      "headSha": "865d1f725e841ecd451ec171d18f32a1f7125c79",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46216290945"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46215979924,
+      "headSha": "56afc76727f3eac8dfc0db35c95c02e0d94013fb",
+      "name": "DQI conditional score diagnostics",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46215979924"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46215979687,
+      "headSha": "56afc76727f3eac8dfc0db35c95c02e0d94013fb",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46215979687"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46211540038,
+      "headSha": "3f7a51260a1f0d599d8c2a1501f7f229eaf0a149",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46211540038"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46211540027,
+      "headSha": "3f7a51260a1f0d599d8c2a1501f7f229eaf0a149",
+      "name": "DQI grouped phase observer",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46211540027"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46211317396,
+      "headSha": "1054abd6c364c8bc28026a3020788671b963b284",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46211317396"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46211317440,
+      "headSha": "1054abd6c364c8bc28026a3020788671b963b284",
+      "name": "DQI grouped phase observer",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46211317440"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46206971871,
+      "headSha": "c73fe942aef2cdcf1b691813fb7afd44dee6f540",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46206971871"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46206971886,
+      "headSha": "c73fe942aef2cdcf1b691813fb7afd44dee6f540",
+      "name": "DQI reset-safe parity witness",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46206971886"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46206694815,
+      "headSha": "8d3f10dbb3ec6614f751b88f41d2f05cc10554de",
+      "name": "DQI reset-safe parity witness",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46206694815"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46206694777,
+      "headSha": "8d3f10dbb3ec6614f751b88f41d2f05cc10554de",
+      "name": "V110 phase witness port",
+      "status": "completed",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46206694777"
+    }
+  ],
+  "interpretation": "Source/receipt audit of a parallel diagnostic branch; original baseline remains e8bd03."
+}

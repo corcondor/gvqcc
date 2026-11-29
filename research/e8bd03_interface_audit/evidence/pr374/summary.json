@@ -1,0 +1,91 @@
+{
+  "number": 374,
+  "title": "DQI: joint invariant orbit / 9-to-3 ternary pooling and cubic zero-shadow repair",
+  "url": "https://github.com/corcondor/gvqcc/pull/374",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a",
+  "base": "253c37cfb428ad05b06249dd50097234dd322a50",
+  "merge_base": "253c37cfb428ad05b06249dd50097234dd322a50",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-orbit-ternary-shadow.yml",
+    "A\tresearch/dqi_orbit_ternary_shadow/OrbitTernaryShadow.lean",
+    "A\tresearch/dqi_orbit_ternary_shadow/RESULTS.md",
+    "A\tresearch/dqi_orbit_ternary_shadow/physical_blocks.b64",
+    "A\tresearch/dqi_orbit_ternary_shadow/verify_native.py"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-orbit-ternary-shadow.yml",
+      "size": 1716,
+      "sha256": "296bb6e5b5d1b75342def84118adf7ac9dd8c543cbdd69f09ca6f04f78f024fe"
+    },
+    {
+      "path": "research/dqi_orbit_ternary_shadow/OrbitTernaryShadow.lean",
+      "size": 2209,
+      "sha256": "7f7b7df3fe1e8d6eea6716335a28f950e8e04d83605d01238f9ac0822e948fb9"
+    },
+    {
+      "path": "research/dqi_orbit_ternary_shadow/RESULTS.md",
+      "size": 5591,
+      "sha256": "d6a047118de65c451fbb746f39f9a046a24f9b01d38a105db723a320ece92f60"
+    },
+    {
+      "path": "research/dqi_orbit_ternary_shadow/physical_blocks.b64",
+      "size": 5773,
+      "sha256": "67a34b9fd3a3cc263b80d37b406355d7d6400e8c6fbaab1c5bc8cbaaaabb4377"
+    },
+    {
+      "path": "research/dqi_orbit_ternary_shadow/verify_native.py",
+      "size": 3467,
+      "sha256": "d850a927049812943a39a8c8c0670e95740ef811755f9896f5d207be043373d1"
+    }
+  ],
+  "files_api_count": 5,
+  "changed_file_count": 5,
+  "diff_sha256": "f8cdde9e9d0324ebbf609fd141b9a2f1891b37388c8a1fb7de128a01d651b13e",
+  "lean_files": [
+    "research/dqi_orbit_ternary_shadow/OrbitTernaryShadow.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46200362662,
+      "name": "Joint orbit ternary shadow local verification",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200362662",
+      "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+    },
+    {
+      "id": 46200362706,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200362706",
+      "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+    },
+    {
+      "id": 46200357561,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200357561",
+      "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+    },
+    {
+      "id": 46200358414,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200358414",
+      "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+    }
+  ],
+  "log_errors": []
+}

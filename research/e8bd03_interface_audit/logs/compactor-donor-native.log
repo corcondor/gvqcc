@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\81808\.openclaw\gvqcc_wt_interface\research\e8bd03_interface_audit\donor_work\pr388-integration\check.py", line 124, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\81808\.openclaw\gvqcc_wt_interface\research\e8bd03_interface_audit\donor_work\pr388-integration\check.py", line 122, in main
+    if args.native:native(a,b)
+                   ^^^^^^^^^^^
+  File "C:\Users\81808\.openclaw\gvqcc_wt_interface\research\e8bd03_interface_audit\donor_work\pr388-integration\check.py", line 88, in native
+    circuits=[km.Circuit.from_file(str(p)) for p in (before,after)]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: num_bits from header wasn't one more than maximum used bit id (else 0).

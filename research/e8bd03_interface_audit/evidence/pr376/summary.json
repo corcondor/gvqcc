@@ -1,0 +1,73 @@
+{
+  "number": 376,
+  "title": "Gray128: joint exact orbit search and sparse Ghost32/36 full-circuit fusion",
+  "url": "https://github.com/corcondor/gvqcc/pull/376",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "ef3b85119995e44420b1ece1b1cc36417a096b0c",
+  "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/gray128-joint-orbit-ghost.yml",
+    "A\tresearch/gray128_joint_orbit_ghost/Proof.lean",
+    "A\tresearch/gray128_joint_orbit_ghost/RESULTS.md",
+    "A\tresearch/gray128_joint_orbit_ghost/native_chart.py",
+    "A\tresearch/gray128_joint_orbit_ghost/verify_sparse_chart.py"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/gray128-joint-orbit-ghost.yml",
+      "size": 1946,
+      "sha256": "da5df207217d5f368c7af1353da8d15c7f5891e6338c15ce698b152df80fe540"
+    },
+    {
+      "path": "research/gray128_joint_orbit_ghost/Proof.lean",
+      "size": 2528,
+      "sha256": "0aa18df7ad08d14965208d4eef0a2fbfa4901d65ea44a9cf79e26a89b9ae4c85"
+    },
+    {
+      "path": "research/gray128_joint_orbit_ghost/RESULTS.md",
+      "size": 7727,
+      "sha256": "00d80b247a3fb539d6c82f23297a386ec7210055ccb8fbb99143bd9d49f35578"
+    },
+    {
+      "path": "research/gray128_joint_orbit_ghost/native_chart.py",
+      "size": 1873,
+      "sha256": "01452b6f4ff46f900628e3260b4d5b609a348e4f38e92ca4fbbba8331ac6401a"
+    },
+    {
+      "path": "research/gray128_joint_orbit_ghost/verify_sparse_chart.py",
+      "size": 2127,
+      "sha256": "1d0475634f7326fac7cc7032fe3a11eb9ef07096284308615d09d29b9cd264ff"
+    }
+  ],
+  "files_api_count": 5,
+  "changed_file_count": 5,
+  "diff_sha256": "f9d569f35c6f6d03dce29d3b851629ea0dfe11346ec8756fa7a2bb51c201aaef",
+  "lean_files": [
+    "research/gray128_joint_orbit_ghost/Proof.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46200152748,
+      "name": "Gray128 joint orbit ghost transport strict and native",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200152748",
+      "head_sha": "ef3b85119995e44420b1ece1b1cc36417a096b0c"
+    },
+    {
+      "id": 46200152734,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200152734",
+      "head_sha": "ef3b85119995e44420b1ece1b1cc36417a096b0c"
+    }
+  ],
+  "log_errors": []
+}

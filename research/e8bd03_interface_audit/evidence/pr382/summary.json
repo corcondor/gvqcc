@@ -1,0 +1,73 @@
+{
+  "number": 382,
+  "title": "Ghost32: exact shadow liveness, -502554 instructions, dense phase causal audit",
+  "url": "https://github.com/corcondor/gvqcc/pull/382",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "e530229b68deb81988e1c21dd6640035e835f3af",
+  "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/ghost32-shadow-liveness.yml",
+    "A\tresearch/ghost32_shadow_liveness/Liveness.lean",
+    "A\tresearch/ghost32_shadow_liveness/RESULTS.md",
+    "A\tresearch/ghost32_shadow_liveness/native.hpp",
+    "A\tresearch/ghost32_shadow_liveness/shadow_dce.cpp"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/ghost32-shadow-liveness.yml",
+      "size": 1214,
+      "sha256": "cd641f9054339f86ed65c71321064e02a7dead94d948c441a0359d0be74dc5ae"
+    },
+    {
+      "path": "research/ghost32_shadow_liveness/Liveness.lean",
+      "size": 1916,
+      "sha256": "746617e7acd160dade22c1120379692c7a8fa13801356099af1c8c772a392473"
+    },
+    {
+      "path": "research/ghost32_shadow_liveness/RESULTS.md",
+      "size": 3511,
+      "sha256": "7554bc709109b2dbb5f4128b01bd24f1e011f1096fa129bbed1a4b012fb79886"
+    },
+    {
+      "path": "research/ghost32_shadow_liveness/native.hpp",
+      "size": 890,
+      "sha256": "bc37cc4962af1cca76c4e7812fe6546e4901d3694f66baf6403fd58268aa9a18"
+    },
+    {
+      "path": "research/ghost32_shadow_liveness/shadow_dce.cpp",
+      "size": 2548,
+      "sha256": "915ae62984976afe34d303dd6844654bd59d31f84790ca5a662f4230f008ecd0"
+    }
+  ],
+  "files_api_count": 5,
+  "changed_file_count": 5,
+  "diff_sha256": "8a91ba900c767c0b5b747a0b71bff313d0172e9949cec2fd71c594debdf40173",
+  "lean_files": [
+    "research/ghost32_shadow_liveness/Liveness.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46201824942,
+      "name": "Ghost32 shadow liveness strict",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46201824942",
+      "head_sha": "e530229b68deb81988e1c21dd6640035e835f3af"
+    },
+    {
+      "id": 46201824856,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46201824856",
+      "head_sha": "e530229b68deb81988e1c21dd6640035e835f3af"
+    }
+  ],
+  "log_errors": []
+}

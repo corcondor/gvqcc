@@ -1,0 +1,3755 @@
+{
+  "captured_utc": "2026-11-29T14:48:59.793995+00:00",
+  "baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "scope": "all PR numbers >=350 at snapshot, all states",
+  "latest_pr": 392,
+  "excluded_prs": [
+    387
+  ],
+  "expected": 42,
+  "fetched": 42,
+  "rows": [
+    {
+      "number": 350,
+      "title": "Gray128: full phase-repair guard 1618 → 778 paid, conditional HMR",
+      "url": "https://github.com/corcondor/gvqcc/pull/350",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+      "base": "b0b465257833c9a33164959d1a61bf10a9d29a2f",
+      "merge_base": "b0b465257833c9a33164959d1a61bf10a9d29a2f",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-short-zero-guard.yml",
+        "A\tresearch/dqi_cutoff18_strict/ShortZeroGuard.lean",
+        "A\tresearch/dqi_zero_shadow/SHORT_GUARD_RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-short-zero-guard.yml",
+          "size": 1342,
+          "sha256": "b58b1cf2568c3f4d558da05dc4241420e6afebbf762642a66749b64439a0037d"
+        },
+        {
+          "path": "research/dqi_cutoff18_strict/ShortZeroGuard.lean",
+          "size": 1965,
+          "sha256": "a1426431d209242ac675f89b7d6b1204f646b30c062ec5a2edcfa47cff880803"
+        },
+        {
+          "path": "research/dqi_zero_shadow/SHORT_GUARD_RESULTS.md",
+          "size": 2323,
+          "sha256": "f7e23ce9885d76e75142cfbf5103fc767848386c6c1aed4d7b45ce9cbfe4724f"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "70a89159b9ddb0a0e1f4c74ca415adade3edff7dd03c6253f667cbde8bcaa212",
+      "lean_files": [
+        "research/dqi_cutoff18_strict/ShortZeroGuard.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46191674223,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46191674223",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46191675062,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46191675062",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46191257217,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46191257217",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46191258167,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46191258167",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46185363380,
+          "name": "Exact zero-input shadow phase audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363380",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46185363673,
+          "name": "Adaptive half-GCD unified strict Lean audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363673",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46185363412,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363412",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46185363447,
+          "name": "Short zero guard strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363447",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46185363394,
+          "name": "DQI 316k affine padding strict repair algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363394",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46185358902,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46185358902",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        },
+        {
+          "id": 46185357963,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46185357963",
+          "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 351,
+      "title": "D08/D09: zero-remainder pivot cache across recursive blocked GCD",
+      "url": "https://github.com/corcondor/gvqcc/pull/351",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "c54ba3090300c695aded879e9429e5acd21f1c86",
+      "base": "04aa81efde58ffff3436c54ece2af8e3a853bc51",
+      "merge_base": "04aa81efde58ffff3436c54ece2af8e3a853bc51",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-parked-pivot.yml",
+        "A\tresearch/dqi_cutoff18_strict/ParkedPivot.lean",
+        "A\tresearch/dqi_frobenius_packed_return/parked_residue.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-parked-pivot.yml",
+          "size": 2000,
+          "sha256": "391c0de4092cd4cee7988736c7930be305c525acef3e5b574c29a08dcad40f94"
+        },
+        {
+          "path": "research/dqi_cutoff18_strict/ParkedPivot.lean",
+          "size": 743,
+          "sha256": "a9c83c28a947aff6d54f9ee0f30de6b1ed6c84706971af67d29ee4c424426b4f"
+        },
+        {
+          "path": "research/dqi_frobenius_packed_return/parked_residue.py",
+          "size": 8151,
+          "sha256": "dc27a51d08312e35627789c7e7dc783807bb0105f5b61511df0a4528fd370e13"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "22dc5469ad80edd313265e855dbb9456956d56051414a4e8aae69feccdccb228",
+      "lean_files": [
+        "research/dqi_cutoff18_strict/ParkedPivot.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46193661117,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193661117",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46193660154,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193660154",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189617253,
+          "name": "Packed quotient and continuant native strict audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617253",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189617275,
+          "name": "Parked pivot residue GCD native and Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617275",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189617147,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617147",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189617075,
+          "name": "Frobenius packed return native and strict algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617075",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189617142,
+          "name": "Adaptive half-GCD unified strict Lean audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617142",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189617184,
+          "name": "DQI 316k affine padding strict repair algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617184",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189594542,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189594542",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        },
+        {
+          "id": 46189595284,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46189595284",
+          "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 352,
+      "title": "D10/D11: 80-paid root-gated Forney leaf and 887Q post-locator stage",
+      "url": "https://github.com/corcondor/gvqcc/pull/352",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "4a3c8edc53e3ec384492417e69f8644c159d1987",
+      "base": "ae173b31a1e136b0bf8b7687e240becf7aa12fde",
+      "merge_base": "ae173b31a1e136b0bf8b7687e240becf7aa12fde",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-d10d11-tower-forney.yml",
+        "A\tresearch/dqi_d10d11_tower_forney/Proof.lean",
+        "A\tresearch/dqi_d10d11_tower_forney/RESULTS.md",
+        "A\tresearch/dqi_d10d11_tower_forney/emit.py",
+        "A\tresearch/dqi_d10d11_tower_forney/stage.cpp"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-d10d11-tower-forney.yml",
+          "size": 1579,
+          "sha256": "5b2ba725ef0c85b39522b7332b757f204d64051832127054057a633a969049a5"
+        },
+        {
+          "path": "research/dqi_d10d11_tower_forney/Proof.lean",
+          "size": 2202,
+          "sha256": "f552ee6d2460d0b291fcb43d227df33f6c22a6665e687f40b957c7ac10dc8ab9"
+        },
+        {
+          "path": "research/dqi_d10d11_tower_forney/RESULTS.md",
+          "size": 4046,
+          "sha256": "4184f717777cf400ca2a03a352689f765842b64324b2d911f533477c05cc38ab"
+        },
+        {
+          "path": "research/dqi_d10d11_tower_forney/emit.py",
+          "size": 10248,
+          "sha256": "6149b5210ba240c48d8c35097cf284fb104d5534c1231e121b1d6a99e1531d6f"
+        },
+        {
+          "path": "research/dqi_d10d11_tower_forney/stage.cpp",
+          "size": 6631,
+          "sha256": "3c85716653f9fb53b386cd58ff464b004b4be28c318a5b64d6f7a78e0ccdd157"
+        }
+      ],
+      "files_api_count": 5,
+      "changed_file_count": 5,
+      "diff_sha256": "2d2431b93248a92029baeacc6b2ba3eaa14dde5b85fb00352b0f483b91bfa11a",
+      "lean_files": [
+        "research/dqi_d10d11_tower_forney/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46190088022,
+          "name": "D10 D11 tower Forney leaf",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46190088022",
+          "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+        },
+        {
+          "id": 46190088081,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46190088081",
+          "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+        },
+        {
+          "id": 46190085504,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46190085504",
+          "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+        },
+        {
+          "id": 46190084578,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46190084578",
+          "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 353,
+      "title": "D12–D15: fused chart-shift repair 138→35 paid, measured full diagnostic",
+      "url": "https://github.com/corcondor/gvqcc/pull/353",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "7b9a45df6146748234e754c850f0c4cb9fb67c93",
+      "base": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+      "merge_base": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\tresearch/dqi_task5_chart_shift/ChartShift.lean",
+        "A\tresearch/dqi_task5_chart_shift/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": "research/dqi_task5_chart_shift/ChartShift.lean",
+          "size": 509,
+          "sha256": "f8c7535cb6dd0a8c5f415010ca5690eef1fbcd4a846164854eda89e6340b22c4"
+        },
+        {
+          "path": "research/dqi_task5_chart_shift/RESULTS.md",
+          "size": 3628,
+          "sha256": "3e4944c49921b19498f00cc89cf5c42eadd38d63e4ebe016d7f3405fb1f7e2ac"
+        }
+      ],
+      "files_api_count": 2,
+      "changed_file_count": 2,
+      "diff_sha256": "696c2540e9d7396f3de1949c50346cb5f4cf85efbb1f2c93564f03bcf05abf94",
+      "lean_files": [
+        "research/dqi_task5_chart_shift/ChartShift.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46193849763,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193849763",
+          "head_sha": "7b9a45df6146748234e754c850f0c4cb9fb67c93"
+        },
+        {
+          "id": 46193850732,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193850732",
+          "head_sha": "7b9a45df6146748234e754c850f0c4cb9fb67c93"
+        },
+        {
+          "id": 46193334547,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193334547",
+          "head_sha": "7b9a45df6146748234e754c850f0c4cb9fb67c93"
+        },
+        {
+          "id": 46193333493,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193333493",
+          "head_sha": "7b9a45df6146748234e754c850f0c4cb9fb67c93"
+        },
+        {
+          "id": 46191336968,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46191336968",
+          "head_sha": "7b9a45df6146748234e754c850f0c4cb9fb67c93"
+        },
+        {
+          "id": 46191325334,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46191325334",
+          "head_sha": "7b9a45df6146748234e754c850f0c4cb9fb67c93"
+        },
+        {
+          "id": 46191324423,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46191324423",
+          "head_sha": "7b9a45df6146748234e754c850f0c4cb9fb67c93"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 354,
+      "title": "Toeplitz56: randomized phase-guard 778→54 paid (research, not submission)",
+      "url": "https://github.com/corcondor/gvqcc/pull/354",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "7538197fbf64a1cb0f6ca5fbe10005a86d796790",
+      "base": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+      "merge_base": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/toeplitz56.yml",
+        "A\tresearch/toeplitz56/RECEIPT.md",
+        "A\tresearch/toeplitz56/ToeplitzGuard.lean"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/toeplitz56.yml",
+          "size": 1013,
+          "sha256": "cc4dae627b8211e127e4bf4ad30e2d39f8e9922065ae136615c59c089598537e"
+        },
+        {
+          "path": "research/toeplitz56/RECEIPT.md",
+          "size": 2451,
+          "sha256": "1d65ffedfc62771a343b99722ea1b43d066fddc2fb2774d96e62a7a8d593c185"
+        },
+        {
+          "path": "research/toeplitz56/ToeplitzGuard.lean",
+          "size": 1983,
+          "sha256": "58a81873021f4b0e7c288729a147ef652a2ff511361d7d072a68701e8e71dc2f"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "cf65e0ef2292661d4f3041201c28f7e710f47be6b2a85ac74665dbd0a4df377c",
+      "lean_files": [
+        "research/toeplitz56/ToeplitzGuard.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46193107752,
+          "name": "Toeplitz56 strict Lean audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193107752",
+          "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+        },
+        {
+          "id": 46193107730,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193107730",
+          "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+        },
+        {
+          "id": 46193104427,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193104427",
+          "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+        },
+        {
+          "id": 46193103674,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193103674",
+          "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 355,
+      "title": "Gray128 D01–D04: 24 exact reachable Frobenius norm identities and physical observer audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/355",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "06c49edbc5db0683919dd49ddb3288e58b4c724d",
+      "base": "67c150e4e6f8b41698600cacc9704b10875d06f0",
+      "merge_base": "67c150e4e6f8b41698600cacc9704b10875d06f0",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\tresearch/dqi_gray128_reachable_norm/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": "research/dqi_gray128_reachable_norm/RESULTS.md",
+          "size": 3845,
+          "sha256": "95c412f9b0f5afc8ac563ec38e2d62ed9d09a090ccf442c854bdc0fdf545b3f4"
+        }
+      ],
+      "files_api_count": 1,
+      "changed_file_count": 1,
+      "diff_sha256": "95f68c2dbc9693e69916160bb1ae050b366d5e1337cc2e8ebfd1801326b6c38b",
+      "lean_files": [],
+      "workflow_runs": [
+        {
+          "id": 46195395764,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195395764",
+          "head_sha": "06c49edbc5db0683919dd49ddb3288e58b4c724d"
+        },
+        {
+          "id": 46195395026,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195395026",
+          "head_sha": "06c49edbc5db0683919dd49ddb3288e58b4c724d"
+        },
+        {
+          "id": 46192547331,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46192547331",
+          "head_sha": "06c49edbc5db0683919dd49ddb3288e58b4c724d"
+        },
+        {
+          "id": 46192536562,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46192536562",
+          "head_sha": "06c49edbc5db0683919dd49ddb3288e58b4c724d"
+        },
+        {
+          "id": 46192535709,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46192535709",
+          "head_sha": "06c49edbc5db0683919dd49ddb3288e58b4c724d"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 356,
+      "title": "Research: reversible exact ghost chart before Toeplitz32, and cross-task audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/356",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "584c779140543b34951c176b3d51c21f6f0feba9",
+      "base": "7b9a45df6146748234e754c850f0c4cb9fb67c93",
+      "merge_base": "7b9a45df6146748234e754c850f0c4cb9fb67c93",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/hybrid-ghost-chart.yml",
+        "A\tresearch/hybrid_ghost_toeplitz/HybridChart.lean"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/hybrid-ghost-chart.yml",
+          "size": 1214,
+          "sha256": "fe4ea58a21b84969d1668b8e4832bb7caae047ab321b27560e71c6d69ff3cfb2"
+        },
+        {
+          "path": "research/hybrid_ghost_toeplitz/HybridChart.lean",
+          "size": 2022,
+          "sha256": "dfbceba325246492b949aa69c54bdc3f2ad0ba8ee41f9639484f2f0c6d95bd21"
+        }
+      ],
+      "files_api_count": 2,
+      "changed_file_count": 2,
+      "diff_sha256": "52df7e7d1cb68277457085cc1edbd8a41d3ab11aa21f88a66964f53bc1f3d89e",
+      "lean_files": [
+        "research/hybrid_ghost_toeplitz/HybridChart.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46196461750,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196461750",
+          "head_sha": "584c779140543b34951c176b3d51c21f6f0feba9"
+        },
+        {
+          "id": 46196460531,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196460531",
+          "head_sha": "584c779140543b34951c176b3d51c21f6f0feba9"
+        },
+        {
+          "id": 46193434297,
+          "name": "Hybrid ghost chart strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193434297",
+          "head_sha": "584c779140543b34951c176b3d51c21f6f0feba9"
+        },
+        {
+          "id": 46193434270,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193434270",
+          "head_sha": "584c779140543b34951c176b3d51c21f6f0feba9"
+        },
+        {
+          "id": 46193370286,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193370286",
+          "head_sha": "584c779140543b34951c176b3d51c21f6f0feba9"
+        },
+        {
+          "id": 46193369336,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193369336",
+          "head_sha": "584c779140543b34951c176b3d51c21f6f0feba9"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 357,
+      "title": "D08/D09: exact guard-cost geometric selector on full Gray128",
+      "url": "https://github.com/corcondor/gvqcc/pull/357",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197",
+      "base": "c54ba3090300c695aded879e9429e5acd21f1c86",
+      "merge_base": "c54ba3090300c695aded879e9429e5acd21f1c86",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\tresearch/dqi_exact_guard_cost/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": "research/dqi_exact_guard_cost/RESULTS.md",
+          "size": 2979,
+          "sha256": "b3003f6efb62baf241ff4836c3ba6b65a2a87900af0a6b6afa877b49ed90b1d9"
+        }
+      ],
+      "files_api_count": 1,
+      "changed_file_count": 1,
+      "diff_sha256": "d3774ada56f6332e8ffcb8e40bd635ba51381ec089feebeac719934b07d761d0",
+      "lean_files": [],
+      "workflow_runs": [
+        {
+          "id": 46195497265,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195497265",
+          "head_sha": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197"
+        },
+        {
+          "id": 46195496370,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195496370",
+          "head_sha": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197"
+        },
+        {
+          "id": 46193699555,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193699555",
+          "head_sha": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197"
+        },
+        {
+          "id": 46193689591,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193689591",
+          "head_sha": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197"
+        },
+        {
+          "id": 46193688650,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46193688650",
+          "head_sha": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 358,
+      "title": "D12–D15: exact dual-gauge selector and conditional cubic synthesis; measured full paid reduction",
+      "url": "https://github.com/corcondor/gvqcc/pull/358",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "5bc2d942be1f2bc81b1807f706605997a23b63a7",
+      "base": "7b9a45df6146748234e754c850f0c4cb9fb67c93",
+      "merge_base": "7b9a45df6146748234e754c850f0c4cb9fb67c93",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-task5-gauge8.yml",
+        "A\tresearch/dqi_cutoff18_strict/Task5Gauge8.lean",
+        "A\tresearch/dqi_task5_gauge8/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-task5-gauge8.yml",
+          "size": 1332,
+          "sha256": "e1659741140634d384f1d6b5f063b3fdab1c1e06282d24a064439f724de7f1fb"
+        },
+        {
+          "path": "research/dqi_cutoff18_strict/Task5Gauge8.lean",
+          "size": 1828,
+          "sha256": "e3c352e26d63f0b8e874c9a77b1847020a9143cadd686ef7da1f8eb8a94c9058"
+        },
+        {
+          "path": "research/dqi_task5_gauge8/RESULTS.md",
+          "size": 3562,
+          "sha256": "de17597d9bb7f78d5ed4c0fef74ff40cac2acdad849b6daaa96d1c98aca77e9a"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "b535a3d5cfbc2f106bbad2d765d4f3b102dd061a158bc7c62b6c205cd978a324",
+      "lean_files": [
+        "research/dqi_cutoff18_strict/Task5Gauge8.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46195148486,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195148486",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        },
+        {
+          "id": 46195149244,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195149244",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        },
+        {
+          "id": 46194200284,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194200284",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        },
+        {
+          "id": 46194200305,
+          "name": "DQI Task5 gauge8 and cubic laws",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194200305",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        },
+        {
+          "id": 46194200295,
+          "name": "Adaptive half-GCD unified strict Lean audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194200295",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        },
+        {
+          "id": 46194200281,
+          "name": "DQI 316k affine padding strict repair algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194200281",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        },
+        {
+          "id": 46194186098,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194186098",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        },
+        {
+          "id": 46194187027,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194187027",
+          "head_sha": "5bc2d942be1f2bc81b1807f706605997a23b63a7"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 359,
+      "title": "DQI D05-D07: GF(4) joint norm tensor certificate and whole-tape audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/359",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "8581a0b4f42478b92ad9cd9582aba7762b375277",
+      "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-d05-d07-joint-norm.yml",
+        "A\tresearch/dqi_d05_d07_joint_norm/JointNorm.lean",
+        "A\tresearch/dqi_d05_d07_joint_norm/README.md",
+        "A\tresearch/dqi_d05_d07_joint_norm/verify_norm_kernel.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-d05-d07-joint-norm.yml",
+          "size": 1312,
+          "sha256": "73eb3749b44e25921026cc3d30c4944eb95acb2b77f1972532d40b006de85cd2"
+        },
+        {
+          "path": "research/dqi_d05_d07_joint_norm/JointNorm.lean",
+          "size": 2184,
+          "sha256": "3ded07bfef242462a6f3fa0ad5da8906aed40dbfdb580436f4ceb0179c38bdf8"
+        },
+        {
+          "path": "research/dqi_d05_d07_joint_norm/README.md",
+          "size": 2903,
+          "sha256": "8b603e3bd84b749d249845357c8996e64d00290957ddda884f9196db110301b9"
+        },
+        {
+          "path": "research/dqi_d05_d07_joint_norm/verify_norm_kernel.py",
+          "size": 2924,
+          "sha256": "2a2777b472d95ea0a1c4e952e803ed51797322aca8807bf531295e17611aa8ab"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "c9957b22f4b2168f30dc19f46dc2c4747f5829d4e70fa9baec948e4f2fee9d41",
+      "lean_files": [
+        "research/dqi_d05_d07_joint_norm/JointNorm.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46194225863,
+          "name": "DQI D05-D07 joint norm certificate",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194225863",
+          "head_sha": "8581a0b4f42478b92ad9cd9582aba7762b375277"
+        },
+        {
+          "id": 46194225780,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194225780",
+          "head_sha": "8581a0b4f42478b92ad9cd9582aba7762b375277"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 360,
+      "title": "D10-D11: Gray128 Exact8 dual gauge and 852-CCX joint randomized residual oracle",
+      "url": "https://github.com/corcondor/gvqcc/pull/360",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "1d0710b59cb89697615619061346331d1e293fff",
+      "base": "7538197fbf64a1cb0f6ca5fbe10005a86d796790",
+      "merge_base": "97e8fcab7f0cb09df0235aa954f5ce1f51d5fa40",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-d10d11-joint-sketch.yml",
+        "A\tresearch/dqi_d10d11_joint_sketch/Proof.lean",
+        "A\tresearch/dqi_d10d11_joint_sketch/README.md",
+        "A\tresearch/dqi_d10d11_joint_sketch/sources.tar.gz.b64"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-d10d11-joint-sketch.yml",
+          "size": 1329,
+          "sha256": "8edf9cc58e2468f58ffe72d062f990fd35e6d53ad7fc35458ecb405822a733d6"
+        },
+        {
+          "path": "research/dqi_d10d11_joint_sketch/Proof.lean",
+          "size": 872,
+          "sha256": "f7b6b4782d8d77f2a32652d6776c2a2122eea5b9736c18688e874765312c2b64"
+        },
+        {
+          "path": "research/dqi_d10d11_joint_sketch/README.md",
+          "size": 6665,
+          "sha256": "0160e302ca6775b9a78fa92de2b2062b2dea555b6f45abace2e4d1bd379eba93"
+        },
+        {
+          "path": "research/dqi_d10d11_joint_sketch/sources.tar.gz.b64",
+          "size": 27322,
+          "sha256": "a5d62fcbcba9950b5eafc92521ec0bdf5b753a283a84e040d70bc66c665d903d"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "40e7f27330da21161a1945bfb67b31b579b6b79c843ad17c0d0b8c6109a5a49a",
+      "lean_files": [
+        "research/dqi_d10d11_joint_sketch/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46199866257,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199866257",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46199865241,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199865241",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46195984862,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195984862",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46195983953,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195983953",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46195950752,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195950752",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46195949873,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195949873",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46194430617,
+          "name": "DQI D10D11 joint sketch research",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194430617",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46194430513,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194430513",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46194412308,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194412308",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        },
+        {
+          "id": 46194411192,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46194411192",
+          "head_sha": "1d0710b59cb89697615619061346331d1e293fff"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 361,
+      "title": "DQI: fuse Toeplitz56 zero-phase repair, ghost chart and cubic/gauge optimizations",
+      "url": "https://github.com/corcondor/gvqcc/pull/361",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "8f855e263e0566d1ce765f1e20fa164696cba195",
+      "base": "5bc2d942be1f2bc81b1807f706605997a23b63a7",
+      "merge_base": "5bc2d942be1f2bc81b1807f706605997a23b63a7",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-task5-fused56.yml",
+        "A\tresearch/dqi_task5_fused56/ChartFusion.lean",
+        "A\tresearch/dqi_task5_fused56/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-task5-fused56.yml",
+          "size": 1185,
+          "sha256": "792cfbf820a6c011c5da80c39535b7628c9d148891652ee8783cb708080eb7ad"
+        },
+        {
+          "path": "research/dqi_task5_fused56/ChartFusion.lean",
+          "size": 1173,
+          "sha256": "138e7e851cb4a4fa11c4b0d3cc6b4e0a58af59163fa5ded3bee6d34a1f4d0b28"
+        },
+        {
+          "path": "research/dqi_task5_fused56/RESULTS.md",
+          "size": 2945,
+          "sha256": "8f6abaa33ee74a4b26364157e243810f356a85de80237cdb79ecff8dcc598ac7"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "9b04ee74d345954577254dd11152c912f901fc368072b578e57ceba55f02cf22",
+      "lean_files": [
+        "research/dqi_task5_fused56/ChartFusion.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46197384284,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197384284",
+          "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+        },
+        {
+          "id": 46197383396,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197383396",
+          "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+        },
+        {
+          "id": 46195263434,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195263434",
+          "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+        },
+        {
+          "id": 46195263512,
+          "name": "DQI Task5 fused56 chart",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195263512",
+          "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+        },
+        {
+          "id": 46195248806,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195248806",
+          "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+        },
+        {
+          "id": 46195248025,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195248025",
+          "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 362,
+      "title": "Gray128: exact exclusive phase frame mux 317994 -> 317958 static paid",
+      "url": "https://github.com/corcondor/gvqcc/pull/362",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "cfc31d847fa197062521736904455a7a7aca8d7b",
+      "base": "06c49edbc5db0683919dd49ddb3288e58b4c724d",
+      "merge_base": "06c49edbc5db0683919dd49ddb3288e58b4c724d",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-gray128-cubic-mux.yml",
+        "A\tresearch/dqi_gray128_cubic_mux/FrameMux.lean",
+        "A\tresearch/dqi_gray128_cubic_mux/RESULTS.md",
+        "A\tresearch/dqi_gray128_cubic_mux/check_normalized.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-gray128-cubic-mux.yml",
+          "size": 1719,
+          "sha256": "8c0b87f505b08a7cf880689926a3cc2243116f5b7508705e719a31693e18cfda"
+        },
+        {
+          "path": "research/dqi_gray128_cubic_mux/FrameMux.lean",
+          "size": 2318,
+          "sha256": "d45059bd27025899e37954d3baa5ed8606679105658dd4fc01b4f1177abeb125"
+        },
+        {
+          "path": "research/dqi_gray128_cubic_mux/RESULTS.md",
+          "size": 3706,
+          "sha256": "81b5d149dc65431d06eb3454990a1ac08c43b0b263d97d7eb50cf71eb94cafcd"
+        },
+        {
+          "path": "research/dqi_gray128_cubic_mux/check_normalized.py",
+          "size": 4332,
+          "sha256": "ccaf4852ed925539821e879f71b47ae50a34a304dcb2cb716ed74a46ed989d5c"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "c5ab2a32192f583238185641cf40dc570dc9ff4d260d1f70a5ffbea301aa2c16",
+      "lean_files": [
+        "research/dqi_gray128_cubic_mux/FrameMux.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46197590607,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197590607",
+          "head_sha": "cfc31d847fa197062521736904455a7a7aca8d7b"
+        },
+        {
+          "id": 46197591725,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197591725",
+          "head_sha": "cfc31d847fa197062521736904455a7a7aca8d7b"
+        },
+        {
+          "id": 46195918451,
+          "name": "Gray128 exclusive phase frame mux",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195918451",
+          "head_sha": "cfc31d847fa197062521736904455a7a7aca8d7b"
+        },
+        {
+          "id": 46195918357,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195918357",
+          "head_sha": "cfc31d847fa197062521736904455a7a7aca8d7b"
+        },
+        {
+          "id": 46195831251,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195831251",
+          "head_sha": "cfc31d847fa197062521736904455a7a7aca8d7b"
+        },
+        {
+          "id": 46195830397,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195830397",
+          "head_sha": "cfc31d847fa197062521736904455a7a7aca8d7b"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 363,
+      "title": "Joint Gray128 exterior/gauge fusion and quadratic–cubic ghost CRT projection",
+      "url": "https://github.com/corcondor/gvqcc/pull/363",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "253c37cfb428ad05b06249dd50097234dd322a50",
+      "base": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197",
+      "merge_base": "8a4b2d1dca28c5c9a55823e5f3ef1dc3cce1c197",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-joint-ghost-crt.yml",
+        "A\tresearch/dqi_cutoff18_strict/GhostCRT.lean",
+        "A\tresearch/dqi_joint_exterior_ghost/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-joint-ghost-crt.yml",
+          "size": 1321,
+          "sha256": "021d48cb6a47d00b7323c6e4c7a60163fb438501da14caa38eb462a642a5909f"
+        },
+        {
+          "path": "research/dqi_cutoff18_strict/GhostCRT.lean",
+          "size": 1015,
+          "sha256": "a4dfab80a5c9432fd4c10f93580663f31f62c283d5366e78070524d8eb21a235"
+        },
+        {
+          "path": "research/dqi_joint_exterior_ghost/RESULTS.md",
+          "size": 4069,
+          "sha256": "f168fbc32b5eb1f228cab7532b47530f0c0b0b2c0ca54065247747baa34f22d0"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "5d6ebb3d3c38378f3636093ea1276c9f9593e041a9ff78b0ed2c0be1d021746c",
+      "lean_files": [
+        "research/dqi_cutoff18_strict/GhostCRT.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46199453284,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199453284",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        },
+        {
+          "id": 46199452180,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199452180",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        },
+        {
+          "id": 46195992172,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195992172",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        },
+        {
+          "id": 46195992185,
+          "name": "Adaptive half-GCD unified strict Lean audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195992185",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        },
+        {
+          "id": 46195992165,
+          "name": "DQI 316k affine padding strict repair algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195992165",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        },
+        {
+          "id": 46195992218,
+          "name": "Joint ghost CRT algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195992218",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        },
+        {
+          "id": 46195976440,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195976440",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        },
+        {
+          "id": 46195975595,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46195975595",
+          "head_sha": "253c37cfb428ad05b06249dd50097234dd322a50"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 364,
+      "title": "Toeplitz Field8: joint residual 852→758 paid at 888Q; 746 at 900Q",
+      "url": "https://github.com/corcondor/gvqcc/pull/364",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "4f02df1a837d313f7e80301078def315d10d91bb",
+      "base": "1d0710b59cb89697615619061346331d1e293fff",
+      "merge_base": "1d0710b59cb89697615619061346331d1e293fff",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/toeplitz-field8.yml",
+        "A\tresearch/toeplitz_field8/Field8.lean",
+        "A\tresearch/toeplitz_field8/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/toeplitz-field8.yml",
+          "size": 1076,
+          "sha256": "c3ee0b26c191ab734feea986b086f3122fa4647fce0e2acf693a8a0a8173b4ba"
+        },
+        {
+          "path": "research/toeplitz_field8/Field8.lean",
+          "size": 1820,
+          "sha256": "a54a58f1ed04f74410ff38b0be43257a3193a70b9f035d51c9aa86f92a111d71"
+        },
+        {
+          "path": "research/toeplitz_field8/RESULTS.md",
+          "size": 2655,
+          "sha256": "f8a3bd6fb14ee289d5bcc675c969763ba08b76a8623044ab45ecc0ee8f181d37"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "034ef46920b9d9ad1e57b0e31dec556932e52d8004b86e8793504b21cd0e199d",
+      "lean_files": [
+        "research/toeplitz_field8/Field8.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46199730760,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199730760",
+          "head_sha": "4f02df1a837d313f7e80301078def315d10d91bb"
+        },
+        {
+          "id": 46199729925,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199729925",
+          "head_sha": "4f02df1a837d313f7e80301078def315d10d91bb"
+        },
+        {
+          "id": 46196032604,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196032604",
+          "head_sha": "4f02df1a837d313f7e80301078def315d10d91bb"
+        },
+        {
+          "id": 46196032732,
+          "name": "Toeplitz Field8 local strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196032732",
+          "head_sha": "4f02df1a837d313f7e80301078def315d10d91bb"
+        },
+        {
+          "id": 46196027642,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196027642",
+          "head_sha": "4f02df1a837d313f7e80301078def315d10d91bb"
+        },
+        {
+          "id": 46196026645,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196026645",
+          "head_sha": "4f02df1a837d313f7e80301078def315d10d91bb"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 365,
+      "title": "D16: fixed-invariant orbit and cubic phase fusion on complete Gray128",
+      "url": "https://github.com/corcondor/gvqcc/pull/365",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933",
+      "base": "1d0710b59cb89697615619061346331d1e293fff",
+      "merge_base": "1d0710b59cb89697615619061346331d1e293fff",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-d16-orbit-cubic.yml",
+        "A\tresearch/dqi_d16_orbit_cubic/PhaseObserver.lean",
+        "A\tresearch/dqi_d16_orbit_cubic/RESULTS.md",
+        "A\tresearch/dqi_d16_orbit_cubic/gf4_joint.cpp"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-d16-orbit-cubic.yml",
+          "size": 1140,
+          "sha256": "9d1a3ec12d47c6641fd1e97829b06bac1e458e791285ca02267f05c67c1cf4c6"
+        },
+        {
+          "path": "research/dqi_d16_orbit_cubic/PhaseObserver.lean",
+          "size": 873,
+          "sha256": "221d66e93dfc36c0d4291e0881df62a7941cb43b676d8bd6c82edc9420cffd6c"
+        },
+        {
+          "path": "research/dqi_d16_orbit_cubic/RESULTS.md",
+          "size": 3484,
+          "sha256": "530c1b7ea8912444d51249bfada8ea5d81f5fc0d372643b8e8f87d4371ff5307"
+        },
+        {
+          "path": "research/dqi_d16_orbit_cubic/gf4_joint.cpp",
+          "size": 1716,
+          "sha256": "b56e31d4c278036ca3dfeeae14078a84ad5bdf97aba790c9894c48b6f7ce3407"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "7096a9f222c75f6895fdacaf263d4809dec92d1a429db6ad409cbaebc9b90277",
+      "lean_files": [
+        "research/dqi_d16_orbit_cubic/PhaseObserver.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46196140323,
+          "name": "D16 local observer identities and GF4 quotient audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196140323",
+          "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+        },
+        {
+          "id": 46196140354,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196140354",
+          "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+        },
+        {
+          "id": 46196125842,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196125842",
+          "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+        },
+        {
+          "id": 46196124883,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196124883",
+          "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 366,
+      "title": "DQI: reachable-guard CCZ pooling (-36 static) and GF(8) gauge experiment",
+      "url": "https://github.com/corcondor/gvqcc/pull/366",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "9f094994c3fac924b8eb64ce39d94a4490a818c3",
+      "base": "8581a0b4f42478b92ad9cd9582aba7762b375277",
+      "merge_base": "8581a0b4f42478b92ad9cd9582aba7762b375277",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-reachable-guard-pooling.yml",
+        "A\tresearch/dqi_reachable_guard_pooling/README.md",
+        "A\tresearch/dqi_reachable_guard_pooling/ReachableGuardPooling.lean"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-reachable-guard-pooling.yml",
+          "size": 869,
+          "sha256": "07987ba0ce35061116a95dc19b0fecc5d5ab92e80eb659a7ebdcbdf92a36ea98"
+        },
+        {
+          "path": "research/dqi_reachable_guard_pooling/README.md",
+          "size": 3024,
+          "sha256": "6d998fb6297ae44a6fe503e2f7a1ad3de42f24b02b5fd06979c3505edb22edd7"
+        },
+        {
+          "path": "research/dqi_reachable_guard_pooling/ReachableGuardPooling.lean",
+          "size": 2272,
+          "sha256": "0b6422bb1aceea9e3be66d544fb48b24dc3ff2337188180249650794be2f1e57"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "8f45251c0bec319e4682c944d7feb85ff2feb5f99c37ae3151247662e4ee4f90",
+      "lean_files": [
+        "research/dqi_reachable_guard_pooling/ReachableGuardPooling.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46196482965,
+          "name": "DQI reachable guard pooling",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196482965",
+          "head_sha": "9f094994c3fac924b8eb64ce39d94a4490a818c3"
+        },
+        {
+          "id": 46196482972,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196482972",
+          "head_sha": "9f094994c3fac924b8eb64ce39d94a4490a818c3"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 367,
+      "title": "Pre-loss24: grouped HMR repayment and physical joint phase contraction (research)",
+      "url": "https://github.com/corcondor/gvqcc/pull/367",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec",
+      "base": "584c779140543b34951c176b3d51c21f6f0feba9",
+      "merge_base": "584c779140543b34951c176b3d51c21f6f0feba9",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/preloss24.yml",
+        "A\tresearch/dqi_cutoff18_strict/PreLoss24.lean",
+        "A\tresearch/preloss24_grouped/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/preloss24.yml",
+          "size": 1323,
+          "sha256": "f725abb9911bac91cd1bfa9009bbb1fa9c22a758431474538a64ab202121c11b"
+        },
+        {
+          "path": "research/dqi_cutoff18_strict/PreLoss24.lean",
+          "size": 1739,
+          "sha256": "87745762ad491db331f3f27dabfec37b6cc52503a0098b8d89e29a18ac7d7e8c"
+        },
+        {
+          "path": "research/preloss24_grouped/RESULTS.md",
+          "size": 4485,
+          "sha256": "9014f85c00302cd1b2c6afdb828b626fde3b8096653c29649c07f541c52c8a78"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "a4f745f2e13457311e284818df20d866c4364ff4b2bbae53d2d93b801913b2e6",
+      "lean_files": [
+        "research/dqi_cutoff18_strict/PreLoss24.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46199923581,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199923581",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46199922782,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199922782",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46198751534,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46198751534",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46198752370,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46198752370",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46196560599,
+          "name": "Adaptive half-GCD unified strict Lean audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196560599",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46196560609,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196560609",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46196560584,
+          "name": "DQI 316k affine padding strict repair algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196560584",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46196560605,
+          "name": "Pre-loss chart and grouped HMR repayment",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196560605",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46196555933,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196555933",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        },
+        {
+          "id": 46196554940,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196554940",
+          "head_sha": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 368,
+      "title": "Exact ghost Toeplitz width loan: 900→896 local, zero added paid, inverse ANF transport",
+      "url": "https://github.com/corcondor/gvqcc/pull/368",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "0caf222f0120f4c44bf9c173dbc75bd1f9ed969b",
+      "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/ghost-toeplitz-width-loan.yml",
+        "A\tresearch/ghost_toeplitz_width_loan/Loan.lean",
+        "A\tresearch/ghost_toeplitz_width_loan/RESULTS.md",
+        "A\tresearch/ghost_toeplitz_width_loan/loan.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/ghost-toeplitz-width-loan.yml",
+          "size": 1973,
+          "sha256": "604c1fa49bfcbfde0ce29b1513fb4ae5eb5b2ec9a2f3efea22339ed831f42426"
+        },
+        {
+          "path": "research/ghost_toeplitz_width_loan/Loan.lean",
+          "size": 2408,
+          "sha256": "173c7d704f669ac1902f7a2da5f397780d84cc46e9e7a677d97134f5e979acd6"
+        },
+        {
+          "path": "research/ghost_toeplitz_width_loan/RESULTS.md",
+          "size": 5551,
+          "sha256": "15c54253b14777bc856d151e1941c64634c2b210fcdfc56fabeeefb70c3cb2ea"
+        },
+        {
+          "path": "research/ghost_toeplitz_width_loan/loan.py",
+          "size": 8397,
+          "sha256": "8a5055ed0f12b792272cee5c1083c7f762d9cd0983ca71e5d54640345e673f12"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "90b4e76d5e056dc6dd569f7d484759006bb6e26c1daa37ae3b5cf74459e47763",
+      "lean_files": [
+        "research/ghost_toeplitz_width_loan/Loan.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46196857283,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196857283",
+          "head_sha": "0caf222f0120f4c44bf9c173dbc75bd1f9ed969b"
+        },
+        {
+          "id": 46196857442,
+          "name": "Ghost Toeplitz width loan strict and native",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46196857442",
+          "head_sha": "0caf222f0120f4c44bf9c173dbc75bd1f9ed969b"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 369,
+      "title": "Generalized discrete transport CRT48: repeated-root ghost chart and degree-five residual oracle",
+      "url": "https://github.com/corcondor/gvqcc/pull/369",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "7f87ae6cc10511a1c653a346d0c6d63d6c964477",
+      "base": "8f855e263e0566d1ce765f1e20fa164696cba195",
+      "merge_base": "8f855e263e0566d1ce765f1e20fa164696cba195",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-transport-crt.yml",
+        "A\tresearch/dqi_cutoff18_strict/TransportCRT.lean",
+        "A\tresearch/dqi_transport_crt/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-transport-crt.yml",
+          "size": 797,
+          "sha256": "4f09b049890fba66556f8b3df7f98a2655a94f51de1f47e3a6fc80842fb03ad2"
+        },
+        {
+          "path": "research/dqi_cutoff18_strict/TransportCRT.lean",
+          "size": 2190,
+          "sha256": "6454e0d338410977d4d16e79e827e234521543fbf961478beb948af46f9e66db"
+        },
+        {
+          "path": "research/dqi_transport_crt/RESULTS.md",
+          "size": 4377,
+          "sha256": "3f42be0bb276b9709fbaa10315b09add08c360a6690466723ad8d46c35236f2d"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "9145cd983f491d4c7bb2285b86613ccde141428e9b4e691a531f666715eacb4f",
+      "lean_files": [
+        "research/dqi_cutoff18_strict/TransportCRT.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200645707,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200645707",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        },
+        {
+          "id": 46200644896,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200644896",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        },
+        {
+          "id": 46197537982,
+          "name": "DQI transport CRT strict Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197537982",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        },
+        {
+          "id": 46197537926,
+          "name": "Adaptive half-GCD unified strict Lean audit",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197537926",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        },
+        {
+          "id": 46197537954,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197537954",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        },
+        {
+          "id": 46197537970,
+          "name": "DQI 316k affine padding strict repair algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197537970",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        },
+        {
+          "id": 46197493831,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197493831",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        },
+        {
+          "id": 46197493033,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197493033",
+          "head_sha": "7f87ae6cc10511a1c653a346d0c6d63d6c964477"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 370,
+      "title": "Gray128 joint phase-frame and orbit support: -198 paired executed paid, native SDK -44",
+      "url": "https://github.com/corcondor/gvqcc/pull/370",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "f219001fe1d75fd901c672806c2d680907e73371",
+      "base": "cfc31d847fa197062521736904455a7a7aca8d7b",
+      "merge_base": "cfc31d847fa197062521736904455a7a7aca8d7b",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-joint-orbit-support.yml",
+        "A\tresearch/dqi_joint_orbit_support/JointOrbit.lean",
+        "A\tresearch/dqi_joint_orbit_support/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-joint-orbit-support.yml",
+          "size": 1250,
+          "sha256": "88aef8f7631badcb785d5b629b651a196d08c08744f5c6dde72dee2a422b5d80"
+        },
+        {
+          "path": "research/dqi_joint_orbit_support/JointOrbit.lean",
+          "size": 1795,
+          "sha256": "beeecc8bd1992374d63c116b0e69867d5dd150e3d6b2f3f247deb0472cfff9a9"
+        },
+        {
+          "path": "research/dqi_joint_orbit_support/RESULTS.md",
+          "size": 4752,
+          "sha256": "9dee702ab3f9eb45be984a81908da4a11bf8deb8a64fce8cb130dee6b512af21"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "9cefa0e1b9db77353dff83214cd1f20d2e5d59158dd6d31c0b5a3d5ff9151836",
+      "lean_files": [
+        "research/dqi_joint_orbit_support/JointOrbit.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46197759357,
+          "name": "DQI joint orbit and exact support admission",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197759357",
+          "head_sha": "f219001fe1d75fd901c672806c2d680907e73371"
+        },
+        {
+          "id": 46197759317,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197759317",
+          "head_sha": "f219001fe1d75fd901c672806c2d680907e73371"
+        },
+        {
+          "id": 46197746286,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197746286",
+          "head_sha": "f219001fe1d75fd901c672806c2d680907e73371"
+        },
+        {
+          "id": 46197745364,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46197745364",
+          "head_sha": "f219001fe1d75fd901c672806c2d680907e73371"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 371,
+      "title": "DQI: 317992-paid complete fusion, sparse cubic ghost transport and reachable pooling",
+      "url": "https://github.com/corcondor/gvqcc/pull/371",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "847892b289d4e54feee9a474342342c8100489e9",
+      "base": "9f094994c3fac924b8eb64ce39d94a4490a818c3",
+      "merge_base": "9f094994c3fac924b8eb64ce39d94a4490a818c3",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-cubic-transport-pooling36.yml",
+        "A\tresearch/dqi_cubic_transport_pooling36/RESULTS.md",
+        "A\tresearch/dqi_cubic_transport_pooling36/Transport.lean",
+        "A\tresearch/dqi_cubic_transport_pooling36/lakefile.toml",
+        "A\tresearch/dqi_cubic_transport_pooling36/lean-toolchain",
+        "A\tresearch/dqi_cubic_transport_pooling36/verify_chart.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-cubic-transport-pooling36.yml",
+          "size": 1254,
+          "sha256": "4c61f58e447a059a934095ce74720a06f82b42967890124d9b8bed3f7cd92a9d"
+        },
+        {
+          "path": "research/dqi_cubic_transport_pooling36/RESULTS.md",
+          "size": 3407,
+          "sha256": "f716574e8f425f791ebbff2857c24ab2cde670f792fc03eabeea551bd736c8f5"
+        },
+        {
+          "path": "research/dqi_cubic_transport_pooling36/Transport.lean",
+          "size": 1827,
+          "sha256": "ff2eab66f8896f12ad20803db81d730611542d26d28ac8f516e90951b38fa81f"
+        },
+        {
+          "path": "research/dqi_cubic_transport_pooling36/lakefile.toml",
+          "size": 158,
+          "sha256": "9d82f28e0d62ad8235559198d79a76499b463c3e3e44bd8195d7aa019f395be2"
+        },
+        {
+          "path": "research/dqi_cubic_transport_pooling36/lean-toolchain",
+          "size": 25,
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+        },
+        {
+          "path": "research/dqi_cubic_transport_pooling36/verify_chart.py",
+          "size": 1496,
+          "sha256": "b388f2932b372ec8ca787825b88a30d5613720fb0c98fd9db40373ff0465be13"
+        }
+      ],
+      "files_api_count": 6,
+      "changed_file_count": 6,
+      "diff_sha256": "6b659eff529f2882c149a334659f2ae3e1b5404168d2e8456c394f3b341e9a73",
+      "lean_files": [
+        "research/dqi_cubic_transport_pooling36/Transport.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46198032553,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46198032553",
+          "head_sha": "847892b289d4e54feee9a474342342c8100489e9"
+        },
+        {
+          "id": 46198032656,
+          "name": "DQI cubic transport pooling 36",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46198032656",
+          "head_sha": "847892b289d4e54feee9a474342342c8100489e9"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 372,
+      "title": "Phase-observer adjoint and transported joint tensor; 317988 static DQI with Toeplitz32",
+      "url": "https://github.com/corcondor/gvqcc/pull/372",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "864555b642ae1879869067d9100a8738c7af721d",
+      "base": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec",
+      "merge_base": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-phase-observer.yml",
+        "A\tresearch/dqi_phase_observer/PhaseObserver.lean",
+        "A\tresearch/dqi_phase_observer/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-phase-observer.yml",
+          "size": 1212,
+          "sha256": "47bb618b19049da338c7b4e0698afe156c4296f8855aaa0bf90080be05fd6a95"
+        },
+        {
+          "path": "research/dqi_phase_observer/PhaseObserver.lean",
+          "size": 2610,
+          "sha256": "0f0b25060929d3a77b6fb57e1fbab9937c1b1987d9ad2711548ad73b3b86217d"
+        },
+        {
+          "path": "research/dqi_phase_observer/RESULTS.md",
+          "size": 3037,
+          "sha256": "840814013259e4a67261491374e9c9008038cee432f48c398ec2d68ec11aba23"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "3cec0705033271ab4237498e41b42bf98f38c0c11dc930d75838b37daf2bcc96",
+      "lean_files": [
+        "research/dqi_phase_observer/PhaseObserver.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200712920,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200712920",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        },
+        {
+          "id": 46200713717,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200713717",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        },
+        {
+          "id": 46200614897,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200614897",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        },
+        {
+          "id": 46200614044,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200614044",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        },
+        {
+          "id": 46199059041,
+          "name": "Phase observer tensor strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199059041",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        },
+        {
+          "id": 46199058984,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199058984",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        },
+        {
+          "id": 46199054108,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199054108",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        },
+        {
+          "id": 46199053206,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199053206",
+          "head_sha": "864555b642ae1879869067d9100a8738c7af721d"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 373,
+      "title": "Phase-field Ext3: rank99 residual 668 paid, strict coefficients and observer obstruction",
+      "url": "https://github.com/corcondor/gvqcc/pull/373",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "a2f4b44081a5b6ab1ca2860b4d3813e11fce882d",
+      "base": "4f02df1a837d313f7e80301078def315d10d91bb",
+      "merge_base": "4f02df1a837d313f7e80301078def315d10d91bb",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/phase-field-ext3.yml",
+        "A\tresearch/phase_field_ext3/RESULTS.md",
+        "A\tresearch/phase_field_ext3/Rank99.lean"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/phase-field-ext3.yml",
+          "size": 1087,
+          "sha256": "7a0f099a8681cb447180a5dae6b79e3919b0389e6aaa7464d25c439439b6c50d"
+        },
+        {
+          "path": "research/phase_field_ext3/RESULTS.md",
+          "size": 4533,
+          "sha256": "df001c06977c2f976ca29df38f16af91ad5f52064be1c3ee78fd0421bee784d5"
+        },
+        {
+          "path": "research/phase_field_ext3/Rank99.lean",
+          "size": 6549,
+          "sha256": "fb1446d6b03048a8ed199805e0707d093e9dec1f9096b300304e5743687d29b1"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "3faa4c369459d592c0bf1999c7b7f6df700676334a260c183f49cac9b2e0cc12",
+      "lean_files": [
+        "research/phase_field_ext3/Rank99.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46199909433,
+          "name": "Phase-field extension rank99 strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199909433",
+          "head_sha": "a2f4b44081a5b6ab1ca2860b4d3813e11fce882d"
+        },
+        {
+          "id": 46199909330,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199909330",
+          "head_sha": "a2f4b44081a5b6ab1ca2860b4d3813e11fce882d"
+        },
+        {
+          "id": 46199904405,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199904405",
+          "head_sha": "a2f4b44081a5b6ab1ca2860b4d3813e11fce882d"
+        },
+        {
+          "id": 46199903636,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46199903636",
+          "head_sha": "a2f4b44081a5b6ab1ca2860b4d3813e11fce882d"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 374,
+      "title": "DQI: joint invariant orbit / 9-to-3 ternary pooling and cubic zero-shadow repair",
+      "url": "https://github.com/corcondor/gvqcc/pull/374",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a",
+      "base": "253c37cfb428ad05b06249dd50097234dd322a50",
+      "merge_base": "253c37cfb428ad05b06249dd50097234dd322a50",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-orbit-ternary-shadow.yml",
+        "A\tresearch/dqi_orbit_ternary_shadow/OrbitTernaryShadow.lean",
+        "A\tresearch/dqi_orbit_ternary_shadow/RESULTS.md",
+        "A\tresearch/dqi_orbit_ternary_shadow/physical_blocks.b64",
+        "A\tresearch/dqi_orbit_ternary_shadow/verify_native.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-orbit-ternary-shadow.yml",
+          "size": 1716,
+          "sha256": "296bb6e5b5d1b75342def84118adf7ac9dd8c543cbdd69f09ca6f04f78f024fe"
+        },
+        {
+          "path": "research/dqi_orbit_ternary_shadow/OrbitTernaryShadow.lean",
+          "size": 2209,
+          "sha256": "7f7b7df3fe1e8d6eea6716335a28f950e8e04d83605d01238f9ac0822e948fb9"
+        },
+        {
+          "path": "research/dqi_orbit_ternary_shadow/RESULTS.md",
+          "size": 5591,
+          "sha256": "d6a047118de65c451fbb746f39f9a046a24f9b01d38a105db723a320ece92f60"
+        },
+        {
+          "path": "research/dqi_orbit_ternary_shadow/physical_blocks.b64",
+          "size": 5773,
+          "sha256": "67a34b9fd3a3cc263b80d37b406355d7d6400e8c6fbaab1c5bc8cbaaaabb4377"
+        },
+        {
+          "path": "research/dqi_orbit_ternary_shadow/verify_native.py",
+          "size": 3467,
+          "sha256": "d850a927049812943a39a8c8c0670e95740ef811755f9896f5d207be043373d1"
+        }
+      ],
+      "files_api_count": 5,
+      "changed_file_count": 5,
+      "diff_sha256": "f8cdde9e9d0324ebbf609fd141b9a2f1891b37388c8a1fb7de128a01d651b13e",
+      "lean_files": [
+        "research/dqi_orbit_ternary_shadow/OrbitTernaryShadow.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200362662,
+          "name": "Joint orbit ternary shadow local verification",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200362662",
+          "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+        },
+        {
+          "id": 46200362706,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200362706",
+          "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+        },
+        {
+          "id": 46200357561,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200357561",
+          "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+        },
+        {
+          "id": 46200358414,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200358414",
+          "head_sha": "74eeaf0a0563006a2eedf8b600c775bcaecbfb7a"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 375,
+      "title": "D16: exact 4026-guard selector and compact pre-loss phase (research)",
+      "url": "https://github.com/corcondor/gvqcc/pull/375",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "6f77ae92d13dea3613039d202f098c8b969ed6f1",
+      "base": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec",
+      "merge_base": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-d16-exact4026.yml",
+        "A\tresearch/dqi_d16_exact4026/ExactGuard.lean",
+        "A\tresearch/dqi_d16_exact4026/README.md",
+        "A\tresearch/dqi_d16_exact4026/native_model.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-d16-exact4026.yml",
+          "size": 1275,
+          "sha256": "3b97b8c3bfa1e7a536e456e7b3530e2780cdd331108f2316d2b83dd964fa36bc"
+        },
+        {
+          "path": "research/dqi_d16_exact4026/ExactGuard.lean",
+          "size": 1122,
+          "sha256": "77b61e73d0fef0b6b21b1115b7684e0be55e43d041b2f86bda4eafe2d471c1e6"
+        },
+        {
+          "path": "research/dqi_d16_exact4026/README.md",
+          "size": 4420,
+          "sha256": "ed2bcfc0a950e6bc0d4e1f90f10a12298c1eb2abca247aaa89320983acb526d5"
+        },
+        {
+          "path": "research/dqi_d16_exact4026/native_model.py",
+          "size": 3575,
+          "sha256": "72ab784ca6c14a0656d6b8123401ad8637f8bcf52b8ae074520396cc8bb49066"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "89e001da39f5af8b25d627629f21d9fc26730d626a0066bc8d0ecca94404658b",
+      "lean_files": [
+        "research/dqi_d16_exact4026/ExactGuard.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200071611,
+          "name": "D16 exact guard and phase model",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200071611",
+          "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+        },
+        {
+          "id": 46200071514,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200071514",
+          "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+        },
+        {
+          "id": 46200059826,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200059826",
+          "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+        },
+        {
+          "id": 46200059165,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200059165",
+          "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 376,
+      "title": "Gray128: joint exact orbit search and sparse Ghost32/36 full-circuit fusion",
+      "url": "https://github.com/corcondor/gvqcc/pull/376",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "ef3b85119995e44420b1ece1b1cc36417a096b0c",
+      "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/gray128-joint-orbit-ghost.yml",
+        "A\tresearch/gray128_joint_orbit_ghost/Proof.lean",
+        "A\tresearch/gray128_joint_orbit_ghost/RESULTS.md",
+        "A\tresearch/gray128_joint_orbit_ghost/native_chart.py",
+        "A\tresearch/gray128_joint_orbit_ghost/verify_sparse_chart.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/gray128-joint-orbit-ghost.yml",
+          "size": 1946,
+          "sha256": "da5df207217d5f368c7af1353da8d15c7f5891e6338c15ce698b152df80fe540"
+        },
+        {
+          "path": "research/gray128_joint_orbit_ghost/Proof.lean",
+          "size": 2528,
+          "sha256": "0aa18df7ad08d14965208d4eef0a2fbfa4901d65ea44a9cf79e26a89b9ae4c85"
+        },
+        {
+          "path": "research/gray128_joint_orbit_ghost/RESULTS.md",
+          "size": 7727,
+          "sha256": "00d80b247a3fb539d6c82f23297a386ec7210055ccb8fbb99143bd9d49f35578"
+        },
+        {
+          "path": "research/gray128_joint_orbit_ghost/native_chart.py",
+          "size": 1873,
+          "sha256": "01452b6f4ff46f900628e3260b4d5b609a348e4f38e92ca4fbbba8331ac6401a"
+        },
+        {
+          "path": "research/gray128_joint_orbit_ghost/verify_sparse_chart.py",
+          "size": 2127,
+          "sha256": "1d0475634f7326fac7cc7032fe3a11eb9ef07096284308615d09d29b9cd264ff"
+        }
+      ],
+      "files_api_count": 5,
+      "changed_file_count": 5,
+      "diff_sha256": "f9d569f35c6f6d03dce29d3b851629ea0dfe11346ec8756fa7a2bb51c201aaef",
+      "lean_files": [
+        "research/gray128_joint_orbit_ghost/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200152748,
+          "name": "Gray128 joint orbit ghost transport strict and native",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200152748",
+          "head_sha": "ef3b85119995e44420b1ece1b1cc36417a096b0c"
+        },
+        {
+          "id": 46200152734,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200152734",
+          "head_sha": "ef3b85119995e44420b1ece1b1cc36417a096b0c"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 377,
+      "title": "D10/D11: Hybrid12 exact gauge + cubic differential Toeplitz36 fusion",
+      "url": "https://github.com/corcondor/gvqcc/pull/377",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "99adc18b1241d69e581d05402e9889ca4510e11c",
+      "base": "1d0710b59cb89697615619061346331d1e293fff",
+      "merge_base": "1d0710b59cb89697615619061346331d1e293fff",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-d10d11-hybrid.yml",
+        "A\tresearch/dqi_d10d11_hybrid/Proof.lean",
+        "A\tresearch/dqi_d10d11_hybrid/RESULTS.md",
+        "A\tresearch/dqi_d10d11_hybrid/native_ghost36.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-d10d11-hybrid.yml",
+          "size": 1842,
+          "sha256": "6bea6c97ece72e1a0c237b83ccbf93d5367d0d0764c09c8cb5fe9e51e08bedd0"
+        },
+        {
+          "path": "research/dqi_d10d11_hybrid/Proof.lean",
+          "size": 1565,
+          "sha256": "4ed79851014889a25b414a56cbb3d7d1fb1be977d6e4a459dcdfe3ecf79296eb"
+        },
+        {
+          "path": "research/dqi_d10d11_hybrid/RESULTS.md",
+          "size": 5291,
+          "sha256": "6a447d44ddb8b975b18f61847338948f79ab13d710ae0a5be84184c77384d6b3"
+        },
+        {
+          "path": "research/dqi_d10d11_hybrid/native_ghost36.py",
+          "size": 6422,
+          "sha256": "c6402e4c4143c41ff7838c26f87dfdf0cd0a7c35f295d5c4794d5c9497476610"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "6b93a4a8e86552ed8baa532c14ae9e7a180373d03df85d6e94610a7d56bf86e2",
+      "lean_files": [
+        "research/dqi_d10d11_hybrid/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46202392846,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202392846",
+          "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+        },
+        {
+          "id": 46202392141,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202392141",
+          "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+        },
+        {
+          "id": 46201651803,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46201651803",
+          "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+        },
+        {
+          "id": 46201651804,
+          "name": "D10D11 Hybrid strict Lean and native guard",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46201651804",
+          "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+        },
+        {
+          "id": 46201646422,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46201646422",
+          "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+        },
+        {
+          "id": 46201645692,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46201645692",
+          "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 378,
+      "title": "DQI joint GF8/GF16 exact support and compact selector: -2255 executed paid vs #371",
+      "url": "https://github.com/corcondor/gvqcc/pull/378",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "a5e57d77f764b788baa0ad5544e59364d060bf9d",
+      "base": "847892b289d4e54feee9a474342342c8100489e9",
+      "merge_base": "847892b289d4e54feee9a474342342c8100489e9",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-joint-subfield22.yml",
+        "A\tresearch/dqi_joint_subfield22/Proof.lean",
+        "A\tresearch/dqi_joint_subfield22/RESULTS.md",
+        "A\tresearch/dqi_joint_subfield22/check_native_carry.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-joint-subfield22.yml",
+          "size": 1556,
+          "sha256": "976ed986d4d33a3a849171317d3d4332836b7a519327eb37c28ffb90bb96f94d"
+        },
+        {
+          "path": "research/dqi_joint_subfield22/Proof.lean",
+          "size": 1838,
+          "sha256": "33bbbf1874a9e59c73096cb0ecf1ced6257957f14a45db5d454ee12428888af6"
+        },
+        {
+          "path": "research/dqi_joint_subfield22/RESULTS.md",
+          "size": 3334,
+          "sha256": "10fc7a4247d2727efd09b3c0f42d57eca1df8260d7d4836b6d428dcfaa56c848"
+        },
+        {
+          "path": "research/dqi_joint_subfield22/check_native_carry.py",
+          "size": 3118,
+          "sha256": "1c23ee538d4d32b13c7c0f7186ccc19c0b22dbe40af1b57341b81c9918094e96"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "0dd138a4d7cc8854b03679a8579f870a6d477a5bdba3010108a24e546c5e4034",
+      "lean_files": [
+        "research/dqi_joint_subfield22/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200379995,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200379995",
+          "head_sha": "a5e57d77f764b788baa0ad5544e59364d060bf9d"
+        },
+        {
+          "id": 46200380100,
+          "name": "DQI joint subfield22 certificates",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200380100",
+          "head_sha": "a5e57d77f764b788baa0ad5544e59364d060bf9d"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 379,
+      "title": "Gray128 #360 + #372: physical full-tape integration, -1848 executed paid",
+      "url": "https://github.com/corcondor/gvqcc/pull/379",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2",
+      "base": "864555b642ae1879869067d9100a8738c7af721d",
+      "merge_base": "864555b642ae1879869067d9100a8738c7af721d",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\tresearch/dqi_phase_observer/EXACT8_INTEGRATION.md"
+      ],
+      "source_files": [
+        {
+          "path": "research/dqi_phase_observer/EXACT8_INTEGRATION.md",
+          "size": 2823,
+          "sha256": "906391b1cb3db7517d8cd717ef05eb779785d2aa2d72734cf4ae8ab6f4ef3e26"
+        }
+      ],
+      "files_api_count": 1,
+      "changed_file_count": 1,
+      "diff_sha256": "6655f76e4548316bdf9196acca23350dc698d59180fb684be84b90d0855414af",
+      "lean_files": [],
+      "workflow_runs": [
+        {
+          "id": 46202517761,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202517761",
+          "head_sha": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2"
+        },
+        {
+          "id": 46202516917,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202516917",
+          "head_sha": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2"
+        },
+        {
+          "id": 46200622503,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200622503",
+          "head_sha": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2"
+        },
+        {
+          "id": 46200617679,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200617679",
+          "head_sha": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2"
+        },
+        {
+          "id": 46200616976,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200616976",
+          "head_sha": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 380,
+      "title": "DQI CRT48 fusion: reachable pooling, guard-reserve admission, dense factor audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/380",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9",
+      "base": "7f87ae6cc10511a1c653a346d0c6d63d6c964477",
+      "merge_base": "7f87ae6cc10511a1c653a346d0c6d63d6c964477",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-crt48-guard-reserve.yml",
+        "A\tresearch/dqi_crt48_guard_reserve/Proof.lean",
+        "A\tresearch/dqi_crt48_guard_reserve/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-crt48-guard-reserve.yml",
+          "size": 1068,
+          "sha256": "3173ef6e7cee37e31bca7d53990b7354bd1fda6d9075cf54fcfc8708f412b8a8"
+        },
+        {
+          "path": "research/dqi_crt48_guard_reserve/Proof.lean",
+          "size": 1749,
+          "sha256": "e18ece4e4ceba2193bd5e1ec03fd3bb620137fad10961a18f31f2bed315e55f2"
+        },
+        {
+          "path": "research/dqi_crt48_guard_reserve/RESULTS.md",
+          "size": 3930,
+          "sha256": "d8df4516a1bab18574d11790e88b128dc64fc6b83c018d02b3ea1b56d48da1b6"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "d6001b5ed7a4c7360ca0fdf1ce633fe8e621844ef904480a0b962a7c6b5cfd08",
+      "lean_files": [
+        "research/dqi_crt48_guard_reserve/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200826771,
+          "name": "DQI CRT48 guard reserve proofs",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200826771",
+          "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+        },
+        {
+          "id": 46200826683,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200826683",
+          "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+        },
+        {
+          "id": 46200821715,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200821715",
+          "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+        },
+        {
+          "id": 46200822456,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200822456",
+          "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 381,
+      "title": "Exact guard admission and sparse GF(4096) recurrence: joint full-circuit repair audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/381",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "a92adb9800f44415b2198afc10fc4037ed33361e",
+      "base": "864555b642ae1879869067d9100a8738c7af721d",
+      "merge_base": "864555b642ae1879869067d9100a8738c7af721d",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-safe-orbit-sparse32.yml",
+        "A\tresearch/dqi_safe_orbit_sparse32/RESULTS.md",
+        "A\tresearch/dqi_safe_orbit_sparse32/SafeOrbit.lean"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-safe-orbit-sparse32.yml",
+          "size": 1209,
+          "sha256": "d4d8b0564855932417fd43efae3aa3ba31757f15bd512ee1af6812673d253bcd"
+        },
+        {
+          "path": "research/dqi_safe_orbit_sparse32/RESULTS.md",
+          "size": 3283,
+          "sha256": "b836467b04faf0f279b7814f3f64d545f1c8f6234b3fc9c14b8c891306eb7f5f"
+        },
+        {
+          "path": "research/dqi_safe_orbit_sparse32/SafeOrbit.lean",
+          "size": 2183,
+          "sha256": "df38aa4792ba9d273dd11ed515e3889c130e7c88377a818527d66bfcfdf81333"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "d353bcc72be445a437cc8495372f59eaf3adb7a109ae3ab291609efb9b605abb",
+      "lean_files": [
+        "research/dqi_safe_orbit_sparse32/SafeOrbit.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46200856418,
+          "name": "Safe orbit sparse recurrence strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200856418",
+          "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+        },
+        {
+          "id": 46200856378,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200856378",
+          "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+        },
+        {
+          "id": 46200836359,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200836359",
+          "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+        },
+        {
+          "id": 46200835381,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46200835381",
+          "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 382,
+      "title": "Ghost32: exact shadow liveness, -502554 instructions, dense phase causal audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/382",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e530229b68deb81988e1c21dd6640035e835f3af",
+      "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/ghost32-shadow-liveness.yml",
+        "A\tresearch/ghost32_shadow_liveness/Liveness.lean",
+        "A\tresearch/ghost32_shadow_liveness/RESULTS.md",
+        "A\tresearch/ghost32_shadow_liveness/native.hpp",
+        "A\tresearch/ghost32_shadow_liveness/shadow_dce.cpp"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/ghost32-shadow-liveness.yml",
+          "size": 1214,
+          "sha256": "cd641f9054339f86ed65c71321064e02a7dead94d948c441a0359d0be74dc5ae"
+        },
+        {
+          "path": "research/ghost32_shadow_liveness/Liveness.lean",
+          "size": 1916,
+          "sha256": "746617e7acd160dade22c1120379692c7a8fa13801356099af1c8c772a392473"
+        },
+        {
+          "path": "research/ghost32_shadow_liveness/RESULTS.md",
+          "size": 3511,
+          "sha256": "7554bc709109b2dbb5f4128b01bd24f1e011f1096fa129bbed1a4b012fb79886"
+        },
+        {
+          "path": "research/ghost32_shadow_liveness/native.hpp",
+          "size": 890,
+          "sha256": "bc37cc4962af1cca76c4e7812fe6546e4901d3694f66baf6403fd58268aa9a18"
+        },
+        {
+          "path": "research/ghost32_shadow_liveness/shadow_dce.cpp",
+          "size": 2548,
+          "sha256": "915ae62984976afe34d303dd6844654bd59d31f84790ca5a662f4230f008ecd0"
+        }
+      ],
+      "files_api_count": 5,
+      "changed_file_count": 5,
+      "diff_sha256": "8a91ba900c767c0b5b747a0b71bff313d0172e9949cec2fd71c594debdf40173",
+      "lean_files": [
+        "research/ghost32_shadow_liveness/Liveness.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46201824942,
+          "name": "Ghost32 shadow liveness strict",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46201824942",
+          "head_sha": "e530229b68deb81988e1c21dd6640035e835f3af"
+        },
+        {
+          "id": 46201824856,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46201824856",
+          "head_sha": "e530229b68deb81988e1c21dd6640035e835f3af"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 383,
+      "title": "q548 global-zero counterexamples; sparse Toeplitz28 full diagnostic",
+      "url": "https://github.com/corcondor/gvqcc/pull/383",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "6059d5095afc04fbff2ca8378856044d3c22c564",
+      "base": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2",
+      "merge_base": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-q548-sparse.yml",
+        "A\tresearch/dqi_q548_sparse_guard/RESULTS.md",
+        "A\tresearch/dqi_q548_sparse_guard/SparseGuard.lean"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-q548-sparse.yml",
+          "size": 1203,
+          "sha256": "49a2dd4e971d65055e3ee8d005f6ee6b88ac90d4c103e023b0ee841afb97ffff"
+        },
+        {
+          "path": "research/dqi_q548_sparse_guard/RESULTS.md",
+          "size": 3976,
+          "sha256": "0ac63fdce77b64da9548907c28f25e7723e60d99573183e4c857129ee60b6d6e"
+        },
+        {
+          "path": "research/dqi_q548_sparse_guard/SparseGuard.lean",
+          "size": 1675,
+          "sha256": "909bd1ce2f9df5853f38c587df2c6080c0f325830612f818e5fee3156b803a34"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "336c1a92f4d242e85d35b243c991ea79a00828e111ecadbc01e72fb7d000b9f9",
+      "lean_files": [
+        "research/dqi_q548_sparse_guard/SparseGuard.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46202597882,
+          "name": "q548 sparse guard strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202597882",
+          "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+        },
+        {
+          "id": 46202597807,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202597807",
+          "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+        },
+        {
+          "id": 46202593838,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202593838",
+          "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+        },
+        {
+          "id": 46202593249,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202593249",
+          "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 384,
+      "title": "Mixed-degree Frobenius PIT: 668→640 paid; sampled exact-support full-tape audit",
+      "url": "https://github.com/corcondor/gvqcc/pull/384",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e5eb314f71cc92f3134ade3f5b0e132e3627c290",
+      "base": "99adc18b1241d69e581d05402e9889ca4510e11c",
+      "merge_base": "99adc18b1241d69e581d05402e9889ca4510e11c",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-mixed-degree-pit.yml",
+        "A\tresearch/dqi_mixed_degree_pit/Proof.lean",
+        "A\tresearch/dqi_mixed_degree_pit/RESULTS.md",
+        "A\tresearch/dqi_mixed_degree_pit/ci_sources.tar.gz.b64"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-mixed-degree-pit.yml",
+          "size": 2208,
+          "sha256": "c54690e83ac927109edb890b08399232819c53e9552358967de059410b32e5e4"
+        },
+        {
+          "path": "research/dqi_mixed_degree_pit/Proof.lean",
+          "size": 1482,
+          "sha256": "8d42ddd83acc108953af9007258a8abc96fcf3c3cfff64d65b2d6307499885df"
+        },
+        {
+          "path": "research/dqi_mixed_degree_pit/RESULTS.md",
+          "size": 4246,
+          "sha256": "bd6cc1ef66cc00046264b09393a0d7f5fe3771195483e7eaed9ab7404e8edb50"
+        },
+        {
+          "path": "research/dqi_mixed_degree_pit/ci_sources.tar.gz.b64",
+          "size": 8649,
+          "sha256": "d25a4b5410117e5fb4817e2799d71e70b79b81931d4a7329ec4f732b0196f1f5"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "e1ef9250b9bf076e265fe43c4354f409a4e891df212a4bacdf47ea8ed814d1fe",
+      "lean_files": [
+        "research/dqi_mixed_degree_pit/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46202897787,
+          "name": "DQI mixed-degree PIT strict Lean and native guard",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202897787",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        },
+        {
+          "id": 46202897793,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202897793",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        },
+        {
+          "id": 46202883451,
+          "name": ".github/workflows/dqi316k-joint-crt.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202883451",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        },
+        {
+          "id": 46202882275,
+          "name": ".github/workflows/dqi-kickmix-runtime.yml",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "push",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46202882275",
+          "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 385,
+      "title": "Sparse24: joint exact30 gauge reserve and shadow DCE",
+      "url": "https://github.com/corcondor/gvqcc/pull/385",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "merge_base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-sparse24-global30.yml",
+        "A\tresearch/dqi_sparse24_global30/GlobalReserve.lean",
+        "A\tresearch/dqi_sparse24_global30/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-sparse24-global30.yml",
+          "size": 1195,
+          "sha256": "6ec045d575fdb55b46e298fef9da703eb53799a2780780490fa86bcdb67c7ded"
+        },
+        {
+          "path": "research/dqi_sparse24_global30/GlobalReserve.lean",
+          "size": 2110,
+          "sha256": "dd66813c47e287b350486e1db67344be374e077dc8d436374dffff310ad9a058"
+        },
+        {
+          "path": "research/dqi_sparse24_global30/RESULTS.md",
+          "size": 4683,
+          "sha256": "cc48b5e861e0b2ceaab51d891e0d2196e2270074dcdbb1f18f04750aee90139d"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "b993593fed896b7dc639bf0505196856363febc31dedada33a7031f3bef3465d",
+      "lean_files": [
+        "research/dqi_sparse24_global30/GlobalReserve.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46203963360,
+          "name": "Sparse24 global reserve strict proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46203963360",
+          "head_sha": "459c9901380610b318d05a24971e3e16a78f0d26"
+        },
+        {
+          "id": 46203963312,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46203963312",
+          "head_sha": "459c9901380610b318d05a24971e3e16a78f0d26"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 386,
+      "title": "Sparse24: scope-aware affine / classical-liveness compactor, exact parent pin",
+      "url": "https://github.com/corcondor/gvqcc/pull/386",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "a4f039a12c63b38f70697745826a5671ce706446",
+      "base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "merge_base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-sparse24-affine.yml",
+        "A\tresearch/dqi_sparse24_scope_affine/Proof.lean",
+        "A\tresearch/dqi_sparse24_scope_affine/RESULTS.md",
+        "A\tresearch/dqi_sparse24_scope_affine/abstract.hpp",
+        "A\tresearch/dqi_sparse24_scope_affine/affine.hpp",
+        "A\tresearch/dqi_sparse24_scope_affine/check.py",
+        "A\tresearch/dqi_sparse24_scope_affine/compact.cpp",
+        "A\tresearch/dqi_sparse24_scope_affine/native.hpp",
+        "A\tresearch/dqi_sparse24_scope_affine/run_target.sh"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-sparse24-affine.yml",
+          "size": 1822,
+          "sha256": "273b29bc9407174c38faed1be381d546a990ce637c2d509c0ef118f877cc9a7e"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/Proof.lean",
+          "size": 1439,
+          "sha256": "9e41012eab2547f85134a42a7bf8cdb201c56bda253e0f5931d31c51fa32dd1e"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/RESULTS.md",
+          "size": 5269,
+          "sha256": "47bf7a700584fb73c641c654cc43c49bc5397e6fffe8edeb519b40c841b0655b"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/abstract.hpp",
+          "size": 3182,
+          "sha256": "d321bfb46eb6d61795754ee65c52f09423ef2edd51982e76998f50f21aacd562"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/affine.hpp",
+          "size": 3541,
+          "sha256": "6256fc5bb849004c064ec449a3d81aff4a1e7c2d9ba4a8b2af135766b84dcce3"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/check.py",
+          "size": 6188,
+          "sha256": "ed9f030d63b2cf38097e9d481888a7633a0cd967d3672c2a67a9a13ef5f12308"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/compact.cpp",
+          "size": 4685,
+          "sha256": "62281c7c87f6358af50d756c734a58a83018caa0f323ebddd81579c72c92eb02"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/native.hpp",
+          "size": 1496,
+          "sha256": "aaaf3d643089462633be710c593d61cee22db60a281dbfeb8695e1d9c4d6c811"
+        },
+        {
+          "path": "research/dqi_sparse24_scope_affine/run_target.sh",
+          "size": 602,
+          "sha256": "fd6bc3645745eae6780f1b972774b71a64a1a0e009418c1e6cd05086b9a731ea"
+        }
+      ],
+      "files_api_count": 9,
+      "changed_file_count": 9,
+      "diff_sha256": "aee1f7f81a357a834c4fe019647b24fcbec4513b8e196e27c6e02948f8e19bb5",
+      "lean_files": [
+        "research/dqi_sparse24_scope_affine/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46204796779,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204796779",
+          "head_sha": "a4f039a12c63b38f70697745826a5671ce706446"
+        },
+        {
+          "id": 46204796838,
+          "name": "Sparse24 scope affine compactor",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204796838",
+          "head_sha": "a4f039a12c63b38f70697745826a5671ce706446"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 388,
+      "title": "Exact30: canonical product witnesses in scope-aware physical KMB compactor",
+      "url": "https://github.com/corcondor/gvqcc/pull/388",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b7fe865b2a42b38362ed334dc702ca32f6f5944d",
+      "base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "merge_base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-exact30-product-reuse.yml",
+        "A\tresearch/dqi_exact30_product_reuse/Proof.lean",
+        "A\tresearch/dqi_exact30_product_reuse/RESULTS.md",
+        "A\tresearch/dqi_exact30_product_reuse/abstract.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/affine.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/check.py",
+        "A\tresearch/dqi_exact30_product_reuse/compact.cpp",
+        "A\tresearch/dqi_exact30_product_reuse/native.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/product_atoms.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/run_target.sh"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-exact30-product-reuse.yml",
+          "size": 1828,
+          "sha256": "c5e64a2024711ecff49130840162028d7b227c54a3941aceff8fe25eefe895f0"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/Proof.lean",
+          "size": 2058,
+          "sha256": "88afb0da8826c132af698e97b7c90e12178cb643f920962a38a287d59d3bc3ff"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/RESULTS.md",
+          "size": 2527,
+          "sha256": "b1f5ee6ec4b6c549c5357b1c3803d8e15d88f9fb006be37d7a37463a119dd77c"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/abstract.hpp",
+          "size": 3144,
+          "sha256": "dc0c836e4e7585104be1e1058eb21dab226b9422b86b1a046798b7440e9a1d6e"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/affine.hpp",
+          "size": 4217,
+          "sha256": "6ec7178cdb7795a225b528ab4b97c72401fd5c0b61c7de9ef0ae3985d2171b10"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/check.py",
+          "size": 6708,
+          "sha256": "1e0cb6494fbabb2f459bb71b9d700c1d5cdd7e7ccc0199c61d9f8785069e546f"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/compact.cpp",
+          "size": 4769,
+          "sha256": "8bacbf375dd16b3c44eabbd12aa57855e493e9a91f038e2ad8c81db2854af117"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/native.hpp",
+          "size": 1496,
+          "sha256": "aaaf3d643089462633be710c593d61cee22db60a281dbfeb8695e1d9c4d6c811"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/product_atoms.hpp",
+          "size": 2089,
+          "sha256": "c8d51c8a7dbe71f20f9afa713b55ef391eff5ca56415e9bde18361f19617fcff"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/run_target.sh",
+          "size": 602,
+          "sha256": "0b625faab80b864757c3dd50d1a620bbf85e401d78e2b8392d51d7d14f11e0e0"
+        }
+      ],
+      "files_api_count": 10,
+      "changed_file_count": 10,
+      "diff_sha256": "c215a6a2f373feabb14945be23591a78d63cbc6abdfa4cc416b4447106b6213a",
+      "lean_files": [
+        "research/dqi_exact30_product_reuse/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46204894738,
+          "name": "Exact30 product witness compactor",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204894738",
+          "head_sha": "b7fe865b2a42b38362ed334dc702ca32f6f5944d"
+        },
+        {
+          "id": 46204894621,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204894621",
+          "head_sha": "b7fe865b2a42b38362ed334dc702ca32f6f5944d"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 389,
+      "title": "Exact38: byte-exact #385 recovery and measured full-circuit paid reduction",
+      "url": "https://github.com/corcondor/gvqcc/pull/389",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "merge_base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-exact38-recovered.yml",
+        "A\tresearch/dqi_sparse24_exact38_recovered/Guard.lean",
+        "A\tresearch/dqi_sparse24_exact38_recovered/RESULTS.md",
+        "A\tresearch/dqi_sparse24_exact38_recovered/comparison_final.json"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-exact38-recovered.yml",
+          "size": 1148,
+          "sha256": "0334abb0b84368e9a5e5d1fb79b7b77f6b58cc95e2d4a745e6b35f02e4ae3222"
+        },
+        {
+          "path": "research/dqi_sparse24_exact38_recovered/Guard.lean",
+          "size": 723,
+          "sha256": "bc6d9bf4b5493d29a74bb31fa722590e7031c33425c1202006de37a18cd94b31"
+        },
+        {
+          "path": "research/dqi_sparse24_exact38_recovered/RESULTS.md",
+          "size": 4444,
+          "sha256": "9ce6ebef0ccd20d189ab77958ed581620bb774a9abe5c2ac467c8160a93a436e"
+        },
+        {
+          "path": "research/dqi_sparse24_exact38_recovered/comparison_final.json",
+          "size": 854,
+          "sha256": "880152d41f0d0cc4dc4470f38cbe73bcd3f51e33f881560b42949c0923b344e8"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "119af7ee44c8a574137ec78f87309e0d83837c7cd7de04195666074900b9504b",
+      "lean_files": [
+        "research/dqi_sparse24_exact38_recovered/Guard.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46206736709,
+          "name": "Exact38 guard extension proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46206736709",
+          "head_sha": "faf1408b92412da579b99f3dee4c83f57be32478"
+        },
+        {
+          "id": 46206736663,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46206736663",
+          "head_sha": "faf1408b92412da579b99f3dee4c83f57be32478"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 390,
+      "title": "Exact38: compact all anchors and global scoped DCE (-9,649,848 ops)",
+      "url": "https://github.com/corcondor/gvqcc/pull/390",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055",
+      "base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "merge_base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-exact38-compact-proof.yml",
+        "A\tresearch/dqi_exact38_compact_global_dce/CompactProof.lean",
+        "A\tresearch/dqi_exact38_compact_global_dce/RESULTS.md",
+        "A\tresearch/dqi_exact38_compact_global_dce/receipt.json"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-exact38-compact-proof.yml",
+          "size": 1184,
+          "sha256": "da715791fc8b05bad868cd4325908eeb90ca9c7da97b4f2374e56018e2f1fc7b"
+        },
+        {
+          "path": "research/dqi_exact38_compact_global_dce/CompactProof.lean",
+          "size": 983,
+          "sha256": "6c720e68576aecbca91cf92502683c0a4556eb4376aef93016719ce49d7ee225"
+        },
+        {
+          "path": "research/dqi_exact38_compact_global_dce/RESULTS.md",
+          "size": 2491,
+          "sha256": "03b5039ed0b56c720376582dcf61fd3c2a6ad88446dc638b61f6e8f6064a7a25"
+        },
+        {
+          "path": "research/dqi_exact38_compact_global_dce/receipt.json",
+          "size": 1658,
+          "sha256": "6c53fb7ad631c4087ccb486be7edbad9b110ee0611a5ea7a9c5fdef910431b80"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "0d3278637b4cb977a2de2bb0d198a482a2c1e15dc8b9b62d852dae23079458cc",
+      "lean_files": [
+        "research/dqi_exact38_compact_global_dce/CompactProof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46236298324,
+          "name": "Exact38 compact local proofs",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46236298324",
+          "head_sha": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055"
+        },
+        {
+          "id": 46236298307,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46236298307",
+          "head_sha": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 391,
+      "title": "Compact38: exact Toeplitz transport and full native 2048 comparison",
+      "url": "https://github.com/corcondor/gvqcc/pull/391",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b70d0f656afd741a7c3fe4820870eb63863072db",
+      "base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "merge_base": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-compact38-toeplitz.yml",
+        "A\tresearch/dqi_compact38_toeplitz/Proof.lean",
+        "A\tresearch/dqi_compact38_toeplitz/RESULTS.md"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-compact38-toeplitz.yml",
+          "size": 1190,
+          "sha256": "354cb16c431bae8a0158007c1923c8efd7ab7cc7f2a21a0f8bad8692593cdcbd"
+        },
+        {
+          "path": "research/dqi_compact38_toeplitz/Proof.lean",
+          "size": 2506,
+          "sha256": "92ece6febaa090f9dc2ba93a959d603c3533b2c85d2eb9638123e562a226dd1f"
+        },
+        {
+          "path": "research/dqi_compact38_toeplitz/RESULTS.md",
+          "size": 2507,
+          "sha256": "53b4fbe6f088a9178f6f9ae9c3bd26b9125b2e7391cf154ec01381901136250f"
+        }
+      ],
+      "files_api_count": 3,
+      "changed_file_count": 3,
+      "diff_sha256": "cc45d85b398fefaa0d485fa955bf4dc8b4a7dbd1c00a82f3225d76e9162ea0f6",
+      "lean_files": [
+        "research/dqi_compact38_toeplitz/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46237684364,
+          "name": "Compact38 strict local algebra",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46237684364",
+          "head_sha": "b70d0f656afd741a7c3fe4820870eb63863072db"
+        },
+        {
+          "id": 46237684037,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46237684037",
+          "head_sha": "b70d0f656afd741a7c3fe4820870eb63863072db"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 392,
+      "title": "Gray128 Hybrid12 Compact: 495.79M ops, 317958 paid, paired nonincrease",
+      "url": "https://github.com/corcondor/gvqcc/pull/392",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "0a893be7d57dac7f155852efc87916828a9d5373",
+      "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/gray128-hybrid12-compact495m.yml",
+        "A\tresearch/gray128_hybrid12_compact495m/Proof.lean",
+        "A\tresearch/gray128_hybrid12_compact495m/RESULTS.md",
+        "A\tresearch/gray128_hybrid12_compact495m/make_hybrid12_compact.py"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/gray128-hybrid12-compact495m.yml",
+          "size": 1219,
+          "sha256": "4db3805acaec69ae545907d88a2ef233d08593773bd8defd88cfd48a8f056dc9"
+        },
+        {
+          "path": "research/gray128_hybrid12_compact495m/Proof.lean",
+          "size": 1298,
+          "sha256": "ad323d83c1d7f69541d47c4c6788a06f1d7acecbcec3973dc0e610c941722524"
+        },
+        {
+          "path": "research/gray128_hybrid12_compact495m/RESULTS.md",
+          "size": 3045,
+          "sha256": "33b62d811d72ba42b75c3f5da4639e95c7b9e5017f82bbde04567e2fa2401172"
+        },
+        {
+          "path": "research/gray128_hybrid12_compact495m/make_hybrid12_compact.py",
+          "size": 982,
+          "sha256": "217054e65b54b8909f40f5896f419907a732d71c7528ecbd49f6ce4bbf55868e"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "8cb4f7ca12f5e4230c99f896dd9e785f1f629c9aa1e196397ea8e81f00fa441c",
+      "lean_files": [
+        "research/gray128_hybrid12_compact495m/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46274019647,
+          "name": "Hybrid12 Compact strict local laws",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46274019647",
+          "head_sha": "0a893be7d57dac7f155852efc87916828a9d5373"
+        },
+        {
+          "id": 46274019483,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46274019483",
+          "head_sha": "0a893be7d57dac7f155852efc87916828a9d5373"
+        }
+      ],
+      "log_errors": []
+    }
+  ],
+  "errors": []
+}

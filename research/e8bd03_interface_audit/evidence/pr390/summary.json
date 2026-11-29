@@ -1,0 +1,67 @@
+{
+  "number": 390,
+  "title": "Exact38: compact all anchors and global scoped DCE (-9,649,848 ops)",
+  "url": "https://github.com/corcondor/gvqcc/pull/390",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055",
+  "base": "faf1408b92412da579b99f3dee4c83f57be32478",
+  "merge_base": "faf1408b92412da579b99f3dee4c83f57be32478",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-exact38-compact-proof.yml",
+    "A\tresearch/dqi_exact38_compact_global_dce/CompactProof.lean",
+    "A\tresearch/dqi_exact38_compact_global_dce/RESULTS.md",
+    "A\tresearch/dqi_exact38_compact_global_dce/receipt.json"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-exact38-compact-proof.yml",
+      "size": 1184,
+      "sha256": "da715791fc8b05bad868cd4325908eeb90ca9c7da97b4f2374e56018e2f1fc7b"
+    },
+    {
+      "path": "research/dqi_exact38_compact_global_dce/CompactProof.lean",
+      "size": 983,
+      "sha256": "6c720e68576aecbca91cf92502683c0a4556eb4376aef93016719ce49d7ee225"
+    },
+    {
+      "path": "research/dqi_exact38_compact_global_dce/RESULTS.md",
+      "size": 2491,
+      "sha256": "03b5039ed0b56c720376582dcf61fd3c2a6ad88446dc638b61f6e8f6064a7a25"
+    },
+    {
+      "path": "research/dqi_exact38_compact_global_dce/receipt.json",
+      "size": 1658,
+      "sha256": "6c53fb7ad631c4087ccb486be7edbad9b110ee0611a5ea7a9c5fdef910431b80"
+    }
+  ],
+  "files_api_count": 4,
+  "changed_file_count": 4,
+  "diff_sha256": "0d3278637b4cb977a2de2bb0d198a482a2c1e15dc8b9b62d852dae23079458cc",
+  "lean_files": [
+    "research/dqi_exact38_compact_global_dce/CompactProof.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46236298324,
+      "name": "Exact38 compact local proofs",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46236298324",
+      "head_sha": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055"
+    },
+    {
+      "id": 46236298307,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46236298307",
+      "head_sha": "fab0ac0d01be0aad2ae2e8e572ed1b9659c49055"
+    }
+  ],
+  "log_errors": []
+}

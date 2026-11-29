@@ -1,0 +1,55 @@
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:9:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (b = 0)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:11:45: error: unsolved goals
+case pos
+K : Type u_1
+inst✝ : Field K
+b : K
+h : b = 0
+⊢ ¬sorry () = 0
+
+case neg
+K : Type u_1
+inst✝ : Field K
+b : K
+h : ¬b = 0
+⊢ ¬sorry () = 0
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:13:31: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:18:47: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a : K
+⊢ a * sorry () = a
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:19:8: error: declaration uses `sorry`
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:22:26: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a b : K
+h : b ≠ 0
+⊢ sorry () = b ∨ a = 0
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:23:8: error: declaration uses `sorry`
+/home/runner/work/gvqcc/gvqcc/research/e8bd03_interface_audit/lean_sources/pr367/research/dqi_cutoff18_strict/PreLoss24.lean:23:14: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [safe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GVQCC.PreLoss24.safe_ne_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GVQCC.PreLoss24.store_recover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GVQCC.PreLoss24.zero_chart' depends on axioms: [propext, sorryAx, Quot.sound]
+'GVQCC.PreLoss24.ordinary_chart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GVQCC.PreLoss24.shift_derivative' depends on axioms: [propext, Quot.sound]
+'GVQCC.PreLoss24.pooled_phase' does not depend on any axioms
+'GVQCC.PreLoss24.group_root' does not depend on any axioms
+'GVQCC.PreLoss24.hmr_root_repay' does not depend on any axioms
+'GVQCC.PreLoss24.count_grouped' does not depend on any axioms
+'GVQCC.PreLoss24.count_saving' does not depend on any axioms

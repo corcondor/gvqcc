@@ -1,0 +1,91 @@
+{
+  "number": 352,
+  "title": "D10/D11: 80-paid root-gated Forney leaf and 887Q post-locator stage",
+  "url": "https://github.com/corcondor/gvqcc/pull/352",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "4a3c8edc53e3ec384492417e69f8644c159d1987",
+  "base": "ae173b31a1e136b0bf8b7687e240becf7aa12fde",
+  "merge_base": "ae173b31a1e136b0bf8b7687e240becf7aa12fde",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-d10d11-tower-forney.yml",
+    "A\tresearch/dqi_d10d11_tower_forney/Proof.lean",
+    "A\tresearch/dqi_d10d11_tower_forney/RESULTS.md",
+    "A\tresearch/dqi_d10d11_tower_forney/emit.py",
+    "A\tresearch/dqi_d10d11_tower_forney/stage.cpp"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-d10d11-tower-forney.yml",
+      "size": 1579,
+      "sha256": "5b2ba725ef0c85b39522b7332b757f204d64051832127054057a633a969049a5"
+    },
+    {
+      "path": "research/dqi_d10d11_tower_forney/Proof.lean",
+      "size": 2202,
+      "sha256": "f552ee6d2460d0b291fcb43d227df33f6c22a6665e687f40b957c7ac10dc8ab9"
+    },
+    {
+      "path": "research/dqi_d10d11_tower_forney/RESULTS.md",
+      "size": 4046,
+      "sha256": "4184f717777cf400ca2a03a352689f765842b64324b2d911f533477c05cc38ab"
+    },
+    {
+      "path": "research/dqi_d10d11_tower_forney/emit.py",
+      "size": 10248,
+      "sha256": "6149b5210ba240c48d8c35097cf284fb104d5534c1231e121b1d6a99e1531d6f"
+    },
+    {
+      "path": "research/dqi_d10d11_tower_forney/stage.cpp",
+      "size": 6631,
+      "sha256": "3c85716653f9fb53b386cd58ff464b004b4be28c318a5b64d6f7a78e0ccdd157"
+    }
+  ],
+  "files_api_count": 5,
+  "changed_file_count": 5,
+  "diff_sha256": "2d2431b93248a92029baeacc6b2ba3eaa14dde5b85fb00352b0f483b91bfa11a",
+  "lean_files": [
+    "research/dqi_d10d11_tower_forney/Proof.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46190088022,
+      "name": "D10 D11 tower Forney leaf",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46190088022",
+      "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+    },
+    {
+      "id": 46190088081,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46190088081",
+      "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+    },
+    {
+      "id": 46190085504,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46190085504",
+      "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+    },
+    {
+      "id": 46190084578,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46190084578",
+      "head_sha": "4a3c8edc53e3ec384492417e69f8644c159d1987"
+    }
+  ],
+  "log_errors": []
+}

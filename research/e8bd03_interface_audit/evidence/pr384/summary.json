@@ -1,0 +1,85 @@
+{
+  "number": 384,
+  "title": "Mixed-degree Frobenius PIT: 668→640 paid; sampled exact-support full-tape audit",
+  "url": "https://github.com/corcondor/gvqcc/pull/384",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "e5eb314f71cc92f3134ade3f5b0e132e3627c290",
+  "base": "99adc18b1241d69e581d05402e9889ca4510e11c",
+  "merge_base": "99adc18b1241d69e581d05402e9889ca4510e11c",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-mixed-degree-pit.yml",
+    "A\tresearch/dqi_mixed_degree_pit/Proof.lean",
+    "A\tresearch/dqi_mixed_degree_pit/RESULTS.md",
+    "A\tresearch/dqi_mixed_degree_pit/ci_sources.tar.gz.b64"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-mixed-degree-pit.yml",
+      "size": 2208,
+      "sha256": "c54690e83ac927109edb890b08399232819c53e9552358967de059410b32e5e4"
+    },
+    {
+      "path": "research/dqi_mixed_degree_pit/Proof.lean",
+      "size": 1482,
+      "sha256": "8d42ddd83acc108953af9007258a8abc96fcf3c3cfff64d65b2d6307499885df"
+    },
+    {
+      "path": "research/dqi_mixed_degree_pit/RESULTS.md",
+      "size": 4246,
+      "sha256": "bd6cc1ef66cc00046264b09393a0d7f5fe3771195483e7eaed9ab7404e8edb50"
+    },
+    {
+      "path": "research/dqi_mixed_degree_pit/ci_sources.tar.gz.b64",
+      "size": 8649,
+      "sha256": "d25a4b5410117e5fb4817e2799d71e70b79b81931d4a7329ec4f732b0196f1f5"
+    }
+  ],
+  "files_api_count": 4,
+  "changed_file_count": 4,
+  "diff_sha256": "e1ef9250b9bf076e265fe43c4354f409a4e891df212a4bacdf47ea8ed814d1fe",
+  "lean_files": [
+    "research/dqi_mixed_degree_pit/Proof.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46202897787,
+      "name": "DQI mixed-degree PIT strict Lean and native guard",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202897787",
+      "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+    },
+    {
+      "id": 46202897793,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202897793",
+      "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+    },
+    {
+      "id": 46202883451,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202883451",
+      "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+    },
+    {
+      "id": 46202882275,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202882275",
+      "head_sha": "e5eb314f71cc92f3134ade3f5b0e132e3627c290"
+    }
+  ],
+  "log_errors": []
+}

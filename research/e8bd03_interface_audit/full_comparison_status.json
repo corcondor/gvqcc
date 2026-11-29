@@ -1,0 +1,90 @@
+{
+  "updated_utc": "2026-11-29T17:28:32.209518+00:00",
+  "fixed_commit": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "inputs": {
+    "adopted": {
+      "path": "C:\\Users\\81808\\.openclaw\\gvqcc_wt_interface\\research\\e8bd03_interface_audit\\full\\adopted.kmb",
+      "available": false
+    },
+    "fixed_e8bd03": {
+      "path": "C:\\Users\\81808\\.openclaw\\gvqcc_wt_interface\\research\\e8bd03_interface_audit\\full\\joint24.kmb",
+      "available": false
+    }
+  },
+  "adopted_compressed": {
+    "path": "C:\\Users\\81808\\Downloads\\GVQCC_Gray128_Reciprocal_ADOPTED_CANDIDATE.kmb.zst",
+    "available": true,
+    "compressed_sha256": "261dd433f2ae7f6ee34f9c9e2dba6cb177ce8d27dbcfa802e4a5305d9138847a"
+  },
+  "available_saved_fixtures": [
+    "PR392 source ZIP: ordinary512, dense144, zero144, known512; two simulator seeds"
+  ],
+  "free_disk_bytes": 3880792064,
+  "completed_full_comparison": false,
+  "blockers": [
+    "Fixed e8bd03 raw has not been regenerated locally",
+    "New 616-paid detector has no proven whole-decoder seam",
+    "Full official SDK and required common 2048/102400 replay remain incomplete"
+  ],
+  "required_panels": [
+    "original ordinary512 fixture",
+    "official-source common seed 20261129 / 2048",
+    "original dense144 / zero144 / batch165-512 fixtures",
+    "common reference-distribution 102400 if feasible"
+  ],
+  "pairing_requirements": [
+    "same input bits and public masks, recorded SHA256",
+    "same simulator seed recorded separately from input seed",
+    "raw phase recorded independently of restoration",
+    "official phase errors exclude value-error lanes",
+    "all ancillas and public masks checked",
+    "paid compared per lane and on identical denominators"
+  ],
+  "bounds": {
+    "24": {
+      "per_eligible_nonzero_query": "1/16777216",
+      "union_upper_bound_102400": 0.006103515625,
+      "exact_union_bound": "25/4096"
+    },
+    "28": {
+      "per_eligible_nonzero_query": "1/268435456",
+      "union_upper_bound_102400": 0.0003814697265625,
+      "exact_union_bound": "25/65536"
+    },
+    "32": {
+      "per_eligible_nonzero_query": "1/4294967296",
+      "union_upper_bound_102400": 2.384185791015625e-05,
+      "exact_union_bound": "25/1048576"
+    },
+    "36": {
+      "per_eligible_nonzero_query": "1/68719476736",
+      "union_upper_bound_102400": 1.4901161193847656e-06,
+      "exact_union_bound": "25/16777216"
+    },
+    "40": {
+      "per_eligible_nonzero_query": "1/1099511627776",
+      "union_upper_bound_102400": 9.313225746154785e-08,
+      "exact_union_bound": "25/268435456"
+    },
+    "48": {
+      "per_eligible_nonzero_query": "1/281474976710656",
+      "union_upper_bound_102400": 3.637978807091713e-10,
+      "exact_union_bound": "25/68719476736"
+    },
+    "56": {
+      "per_eligible_nonzero_query": "1/72057594037927936",
+      "union_upper_bound_102400": 1.4210854715202004e-12,
+      "exact_union_bound": "25/17592186044416"
+    }
+  },
+  "guard_assumptions": [
+    "one eligible nonzero query per shot for this union bound",
+    "fresh seed independent of the queried nonzero state, conditional on prior history"
+  ],
+  "official_score_claimed": false,
+  "completed_PR392_paired_comparison": {
+    "shots": 2624,
+    "receipt": "full_joint_comparison_receipt.json",
+    "official_SDK": false
+  }
+}
