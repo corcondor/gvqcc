@@ -77,7 +77,7 @@ def run():
         seeds=np.array([[rng.randrange(4096) for _ in range(d)] for _ in range(batch)])
         delta=np.array([extend(list(map(int,a)),h,70) for a in seeds])
         unrelated=np.array([[rng.randrange(2) for _ in range(q-12*(70+d))] for _ in range(batch)],dtype=bool)
-        def pack(a):return ((a[:,:,None]>>np.arange(12))&1).reshape(batch,-1).astype(bool)
+        def pack(a):return ((a[:,:,None]>>np.arange(12))&1).reshape(len(a),-1).astype(bool)
         inputs=np.column_stack((pack(x),pack(seeds),unrelated)).T
         expected=np.column_stack((pack(x^delta),pack(seeds),unrelated)).T
         for method in ['direct','chart','grouped']:
@@ -94,7 +94,20 @@ def run():
             assert np.array_equal(sim.read_across_shots(qr),expected)
             assert not sim.read_phase_flipped_across_shots().any()
             assert sim.operation_statistics().num_toffoli_like==0
-            rows.append(dict(h_order=d,method=method,qubits=q,shots=batch,cx=len(body),paid=0,mismatches=0))
+            basis=np.eye(q,dtype=bool)
+            answer=basis.copy()
+            for word in range(d):
+                for bit in range(12):
+                    u=[0]*d
+                    u[word]=1<<bit
+                    delta=extend(u,h,70)
+                    answer[:840,840+word*12+bit]^=pack(np.array([delta]))[0]
+            bs=km.Simulator(batch_size=q,seed=119,debug_print=False)
+            bs.use_same_registers_as(c);bs.write_across_shots(qr,basis);bs.do(c)
+            assert np.array_equal(bs.read_across_shots(qr),answer)
+            assert not bs.read_phase_flipped_across_shots().any()
+            rows.append(dict(h_order=d,method=method,qubits=q,shots=batch,basis_cases=q,
+                             cx=len(body),paid=0,mismatches=0))
     return rows
 if __name__=='__main__':
     print(json.dumps(run(),indent=2))

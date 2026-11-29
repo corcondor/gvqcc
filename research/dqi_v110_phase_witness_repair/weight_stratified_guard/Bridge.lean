@@ -13,7 +13,7 @@ theorem middle_window (short long wanted exponent : Nat)
   by_cases hq : exponent / long = 0
   · rw [h, hq, Nat.mul_zero, Nat.add_zero] at hd
     exact hd.symm
-  · have hqpos : 1 ≤ exponent / long := by omega
+  · have hqpos : 1 ≤ exponent / long := Nat.pos_of_ne_zero hq
     have hm := Nat.mul_le_mul_left long hqpos
     rw [Nat.mul_one] at hm
     omega
@@ -25,7 +25,7 @@ theorem recurrence_prefix_unique {α : Type} (d : Nat) (x y : Nat → α)
     (seed : ∀ i, i < d → x i = y i)
     (step : ∀ n, d ≤ n → (∀ j, j < n → x j = y j) → x n = y n) :
     ∀ i, x i = y i := by
-  have prefix : ∀ n, ∀ i, i < n → x i = y i := by
+  have agreeUpTo : ∀ n, ∀ i, i < n → x i = y i := by
     intro n
     induction n with
     | zero => intro i hi; omega
@@ -38,7 +38,7 @@ theorem recurrence_prefix_unique {α : Type} (d : Nat) (x y : Nat → α)
         by_cases lt : n < d
         · exact seed n lt
         · exact step n (by omega) ih
-  exact fun i => prefix (i + 1) i (by omega)
+  exact fun i => agreeUpTo (i + 1) i (by omega)
 
 #print axioms middle_window
 #print axioms recurrence_prefix_unique

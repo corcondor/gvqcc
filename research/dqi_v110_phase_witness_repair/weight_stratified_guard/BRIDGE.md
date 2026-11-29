@@ -51,13 +51,26 @@ wire hits are only a sampled exact-signature test: absence excludes the
 tested unencoded layouts at sampled cuts, not a scaled or encoded
 representation, and not an entire execution interval.
 
-## Native linear component
+## Full-tape receipt and next integration gate
 
-With four independent residual seed words, an in-place parity grouping
-schedule emits 3,700 CX rather than 9,510 CX (zero paid in both),
-at 900Q, preserving the 48 seed qubits and unrelated wires. The observed
-errors were zero on 512 KickMix cases for each realization, with arbitrary
-other inputs. For weight 15 the corresponding free-seed demonstrator uses
-936Q, exceeding the 900Q budget. Neither demonstrator generates its seed
-words nor repays phase incurred upstream. Never add its savings to the
-full-circuit benchmark.
+Native replay of the SHA-pinned #385 on 384 fresh legal inputs: w15 and
+w17 both had 128/128 value failures before repair and both had the
+predeclared filter match on 128/128. The 38-word oracle recovered both
+sets of true locators. For w17 the full recovered residual matched
+all 8,960 words. Native w18 control was clean, and all panels had zero
+dirty ancilla/mask mismatches. Raw wrong phases on already value-failing
+lanes (52 for w15, 57 for w17) are not corrected by the classical oracle.
+
+At 115 sampled cuts, the 252 final corrupted-prefix bits were all live
+at the phase suffix, but not one nonconstant exact bit signature of
+unencoded P or PH was observed at those cuts. This rejects a direct
+late splice with those unencoded words. It does not reject a short-lived,
+projective, reciprocal, or transformed representation. Locate a native
+arithmetic boundary and test its projective convention before compiling
+more nonlinear work.
+
+The linear component was additionally tested on all 900 or 936 binary
+basis vectors, respectively. The schedules are CNOT-only, so basis
+agreement plus linearity certifies the whole value map for that local
+interface. The history-bit phase of the full circuit is not part of
+this component certificate.
