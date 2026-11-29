@@ -22,7 +22,7 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 6580224,
-      "seconds": 0.062000000001717126
+      "seconds": 0.06300000000192085
     },
     {
       "n": 17,
@@ -41,7 +41,7 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 6580224,
-      "seconds": 0.06299999999828287
+      "seconds": 0.046999999998661224
     },
     {
       "n": 17,
@@ -60,7 +60,7 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 6580224,
-      "seconds": 0.062000000001717126
+      "seconds": 0.0459999999984575
     },
     {
       "n": 17,
@@ -79,7 +79,7 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 1419264,
-      "seconds": 0.06299999999828287
+      "seconds": 0.06300000000192085
     },
     {
       "n": 17,
@@ -98,7 +98,7 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 1419264,
-      "seconds": 0.07800000000133878
+      "seconds": 0.06199999999807915
     },
     {
       "n": 17,
@@ -117,7 +117,7 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 1419264,
-      "seconds": 0.07800000000133878
+      "seconds": 0.06300000000192085
     },
     {
       "n": 17,
@@ -155,7 +155,7 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 0,
-      "seconds": 0.046999999998661224
+      "seconds": 0.030999999999039574
     },
     {
       "n": 17,
@@ -174,7 +174,76 @@
       "singular_matrix_cases": 128,
       "value_phase_workspace_mask_private_errors": 0,
       "executed_paid": 0,
-      "seconds": 0.030999999999039574
+      "seconds": 0.0319999999992433
+    },
+    {
+      "mode": "routed",
+      "instructions": 15883,
+      "static_paid": 0,
+      "cx": 4284,
+      "guarded_cz": 6426,
+      "classical": 5169,
+      "hmr": 0,
+      "raw_sha256": "6ff06ce5f3fa3448560d1bc186233e3263a010b3bec8caa9b82fc1317d74ad49",
+      "n": 17,
+      "qubits": 900,
+      "live_coefficient_words": 17,
+      "rhs_words": 17,
+      "target_words": 17,
+      "clean_workspace_qubits": 0,
+      "applicability": "product has only the specified classical-mask phase observer",
+      "seed": 1701,
+      "shots": 512,
+      "singular_matrix_cases": 128,
+      "value_phase_workspace_mask_private_errors": 0,
+      "executed_paid": 0,
+      "seconds": 0.0
+    },
+    {
+      "mode": "routed",
+      "instructions": 15883,
+      "static_paid": 0,
+      "cx": 4284,
+      "guarded_cz": 6426,
+      "classical": 5169,
+      "hmr": 0,
+      "raw_sha256": "6ff06ce5f3fa3448560d1bc186233e3263a010b3bec8caa9b82fc1317d74ad49",
+      "n": 17,
+      "qubits": 900,
+      "live_coefficient_words": 17,
+      "rhs_words": 17,
+      "target_words": 17,
+      "clean_workspace_qubits": 0,
+      "applicability": "product has only the specified classical-mask phase observer",
+      "seed": 9701,
+      "shots": 512,
+      "singular_matrix_cases": 128,
+      "value_phase_workspace_mask_private_errors": 0,
+      "executed_paid": 0,
+      "seconds": 0.014999999999417923
+    },
+    {
+      "mode": "routed",
+      "instructions": 15883,
+      "static_paid": 0,
+      "cx": 4284,
+      "guarded_cz": 6426,
+      "classical": 5169,
+      "hmr": 0,
+      "raw_sha256": "6ff06ce5f3fa3448560d1bc186233e3263a010b3bec8caa9b82fc1317d74ad49",
+      "n": 17,
+      "qubits": 900,
+      "live_coefficient_words": 17,
+      "rhs_words": 17,
+      "target_words": 17,
+      "clean_workspace_qubits": 0,
+      "applicability": "product has only the specified classical-mask phase observer",
+      "seed": 20261129,
+      "shots": 512,
+      "singular_matrix_cases": 128,
+      "value_phase_workspace_mask_private_errors": 0,
+      "executed_paid": 0,
+      "seconds": 0.0
     }
   ],
   "limitation": "Coefficient and RHS registers must remain live; phase-only form cannot replace a value consumer."

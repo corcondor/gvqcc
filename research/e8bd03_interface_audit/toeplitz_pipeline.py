@@ -78,7 +78,15 @@ def interpolation(n):
                 assert xor(mul(powers[t][i+j],weights[t][k]) for t in points)==int(i+j==k)
     return powers,weights
 
-def compile_map(n=17,mode='interpolated'):
+def compile_map(n=17,mode='interpolated',*,raw_tape=False):
+    if mode=='routed':
+        assert 1<=n<=17 and not raw_tape
+        from routed_phase import compile_grouped
+        c,info=compile_grouped(n,routed=True)
+        info.update(n=n,qubits=900,live_coefficient_words=n,rhs_words=n,
+                    target_words=n,clean_workspace_qubits=0,
+                    applicability='product has only the specified classical-mask phase observer')
+        return c,info
     assert 1<=n<=17 and mode in ('schoolbook','interpolated','phase_only')
     a=[list(range(12*j,12*j+12)) for j in range(n)]
     b=[list(range(12*(n+j),12*(n+j)+12)) for j in range(n)]
@@ -140,7 +148,7 @@ def compile_map(n=17,mode='interpolated'):
         target_words=n,clean_workspace_qubits=39,static_paid=sum(op in (48,49,50) for op,*_ in g),
         instructions=len(g),raw_sha256=hashlib.sha256(raw).hexdigest(),
         applicability='value map with coefficients retained' if mode!='phase_only' else 'product has only the specified classical-mask phase observer')
-    return km.Circuit.from_file(io.BytesIO(raw),format='kmb'),info
+    return (g if raw_tape else km.Circuit.from_file(io.BytesIO(raw),format='kmb')),info
 
 def phase_target(n):
     gates=[(144,(12*(2*n+j)+k,),0,12*j+k) for j in range(n) for k in range(12)]

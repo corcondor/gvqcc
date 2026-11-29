@@ -39,4 +39,6 @@
 
 今回は元ソースを固定ZIPから展開し、17語位相回路の512入力・3乱数種、次の観測可能なHMR、665-CX保存部品の900基底と逆、独立した有限体の修復恒等式を再実行しました。いずれも検査は通っています。加えて7ファイル・41宣言のLean厳格検査も通りました。全KMBが必要な物理追跡や全入力パネルの試行は、今回の再実行には含めていません。[再実行コード](verify_parallel_components.py)、[native原票](parallel_native_receipt.json)、[Lean原票](parallel_lean_receipt.json)
 
+その上で、15883命令の構成をこのブランチの [routed_phase.py](routed_phase.py) として取り込み、既存のToeplitz生成器の `mode='routed'` に接続しました。共通の値・位相・古典線検査も全12実行へ拡張しています。後続HMRをそろえる構成も [routed_phase_coin_compatible.py](routed_phase_coin_compatible.py) として接続し、独立した有限体参照値と比較しています。[共通検査](toeplitz_pipeline_receipt.json)、[測定乱数を含む検査](routed_phase_receipt.json)
+
 e8bd03・採用版・#385を同じ実物と入力で比較すること、24ビット判定の保証回復、900Q以内の全復号器への接続、低重みの値と位相の修復は未完了です。公式スコアの更新はありません。

@@ -32,17 +32,17 @@ def main():
     masks=km.array([km.b(i) for i in range(12*n)])
     private=km.array([km.b(i) for i in range(12*n,12*n+14)])
     observer=T.phase_target(n);rows=[]
-    for mode in ('schoolbook','interpolated','phase_only'):
+    for mode in ('schoolbook','interpolated','phase_only','routed'):
         c,info=T.compile_map(n,mode)
         assert int(c.operation_statistics().num_toffoli_like)==info['static_paid']
         for seed in (1701,9701,20261129):
             started=time.monotonic();sim=km.Simulator(batch_size=N,seed=seed,counting_operations=True)
             sim.use_same_registers_as(c);sim.write_across_shots(q,initial);sim.write_across_shots(masks,mask)
             sim.do(c)
-            value_expected=initial if mode=='phase_only' else target
+            value_expected=initial if mode in ('phase_only','routed') else target
             assert np.array_equal(sim.read_across_shots(q),value_expected)
             assert not sim.read_across_shots(private).any()
-            if mode=='phase_only':
+            if mode in ('phase_only','routed'):
                 # The direct adjoint supplies m*T(a)b. The untouched target's
                 # m*Y phase must still be included for the same full contract.
                 sim.do(observer)
@@ -58,7 +58,7 @@ def main():
                 executed_paid=int(sim.operation_statistics().num_toffoli_like),
                 seconds=time.monotonic()-started)
             rows.append(row);print(json.dumps(row),flush=True)
-    expected_costs={'schoolbook':6426,'interpolated':1386,'phase_only':0}
+    expected_costs={'schoolbook':6426,'interpolated':1386,'phase_only':0,'routed':0}
     assert all(r['static_paid']==expected_costs[r['mode']] for r in rows)
     result=dict(scope='17-word exact Toeplitz components only; no full decoder splice or score',
         kickmix_version=version('kickmix'),multiplication_tensor_coefficient_checks=144,

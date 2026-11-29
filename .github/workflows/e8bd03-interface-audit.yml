@@ -60,6 +60,7 @@ jobs:
           set -euo pipefail
           python research/e8bd03_interface_audit/verify_sparse_guard.py
           python research/e8bd03_interface_audit/verify_toeplitz_pipeline.py
+          python research/e8bd03_interface_audit/verify_routed_phase.py > research/e8bd03_interface_audit/routed_phase_receipt.json
           python research/e8bd03_interface_audit/verify_reproduction_sources.py
           python research/e8bd03_interface_audit/verify_compactor_integration.py
           python research/e8bd03_interface_audit/diagnose_compactor_native.py
@@ -80,6 +81,7 @@ jobs:
           path: |
             research/e8bd03_interface_audit/sparse_guard_receipt.json
             research/e8bd03_interface_audit/toeplitz_pipeline_receipt.json
+            research/e8bd03_interface_audit/routed_phase_receipt.json
             research/e8bd03_interface_audit/reproduction_source_receipt.json
             research/e8bd03_interface_audit/parallel_native_receipt.json
             research/e8bd03_interface_audit/logs/parallel-*.log
