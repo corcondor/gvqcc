@@ -42,7 +42,14 @@ def model():
             x*=((N-k)/(k+1))*(mass/(1-mass))
         return dict(prob_at_least_one=-math.expm1(N*math.log1p(-mass)),
                     paid_equiv_in_model=base*ratio)
-    return dict(low_weight_model={str(j):panel_score_effect(j) for j in (1,16,17)},
+    # Normalize the measured weight-17 annihilator against PR #227.
+    a,b=418,836
+    assert gmul(a,a)==120 and gmul(b,b)==480 and gmul(3431,120)==836
+    bases=[x for x in range(4096) if (gmul(x,x)^gmul(a,x)^b)==0]
+    assert not bases
+    return dict(w17_frozen_polynomial=dict(square_root_linear=a,square_root_constant=b,
+                                             normalized_kappa=3431,base_quadratic_roots=len(bases)),
+                low_weight_model={str(j):panel_score_effect(j) for j in (1,16,17)},
                 fraction_weights_1_to_17_at_weight_17=float(p[17]/sum(p[1:18])),
                 p0=float(p[0]),p26_35=float(sum(p[26:])),p29_35=float(sum(p[29:])),
                 p_zero_panel=-math.expm1(N*math.log1p(-p[0])),p_le17=float(sum(p[:18])),

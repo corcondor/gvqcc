@@ -23,6 +23,6 @@ jobs:
           import re
           t=open('proof.log').read()
           a=re.findall(r'depends on axioms: \[([^\]]*)\]',t)
-          assert len(a)+t.count('does not depend on any axioms')==4,t
+          assert len(a)+t.count('does not depend on any axioms')==5,t
           for r in a:assert {x.strip() for x in r.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'},r
           PY
