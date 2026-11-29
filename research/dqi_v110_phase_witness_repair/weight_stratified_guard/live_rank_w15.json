@@ -1,0 +1,91 @@
+{
+  "scope": "unchanged native #385; affine rank, not a new circuit",
+  "sha256": "9c2eaf6383f096a9cfad72c13c97f70126f491431d5bf6d4d35b372f92cf79d9",
+  "train": 1152,
+  "train_weight": 15,
+  "seed": 202611290528,
+  "seed_rank": 96,
+  "holdouts": {
+    "w15": 256
+  },
+  "cuts": [
+    {
+      "cut": 3131123,
+      "raw_value_errors": 1408,
+      "rank_W": 840,
+      "deficit": 0,
+      "holdout": {
+        "w15": 256
+      }
+    },
+    {
+      "cut": 776566000,
+      "raw_value_errors": 1408,
+      "rank_W": 840,
+      "deficit": 0,
+      "holdout": {
+        "w15": 256
+      }
+    },
+    {
+      "cut": 867600000,
+      "raw_value_errors": 1408,
+      "rank_W": 840,
+      "deficit": 96
+    },
+    {
+      "cut": 868033295,
+      "raw_value_errors": 1408,
+      "rank_W": 840,
+      "deficit": 96
+    }
+  ],
+  "output_only": {
+    "rank_W": 840,
+    "deficit": 96
+  },
+  "paired_with_final": [
+    {
+      "earlier_cut": 3131123,
+      "added_rank": 96,
+      "necessary_information_recovered": 96,
+      "seed_reconstruction_deficit": 96,
+      "seed_holdout": null,
+      "rank_W": 936,
+      "deficit": 0,
+      "holdout": {
+        "w15": 256
+      }
+    },
+    {
+      "earlier_cut": 776566000,
+      "added_rank": 96,
+      "necessary_information_recovered": 96,
+      "seed_reconstruction_deficit": 96,
+      "seed_holdout": null,
+      "rank_W": 936,
+      "deficit": 0,
+      "holdout": {
+        "w15": 256
+      }
+    },
+    {
+      "earlier_cut": 867600000,
+      "added_rank": 0,
+      "necessary_information_recovered": 0,
+      "seed_reconstruction_deficit": 96,
+      "seed_holdout": null,
+      "rank_W": 840,
+      "deficit": 96
+    },
+    {
+      "earlier_cut": 868033295,
+      "added_rank": 0,
+      "necessary_information_recovered": 0,
+      "seed_reconstruction_deficit": 96,
+      "seed_holdout": null,
+      "rank_W": 840,
+      "deficit": 96
+    }
+  ]
+}

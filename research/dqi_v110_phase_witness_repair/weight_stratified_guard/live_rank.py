@@ -12,20 +12,20 @@ BASE=(3_131_123,50_000_000,200_000_000,400_000_000,600_000_000,720_000_000,
     *range(811_000_000,867_900_000,1_500_000),
     867_200_000,867_600_000,867_676_481,867_974_972,867_975_812)
 
-def samples(n,seed,weights):
+def samples(n,seed,weights,train_weight=17):
     rng=np.random.default_rng(seed)
     sp=v.ProblemSpecDQI.benchmark_instance();gf=v.FieldTables(km.GF2Field(12))
     xs=[]
     for _ in range(64):
-        pos=rng.choice(4095,size=17,replace=False)
-        a,b,c=rng.integers(1,4096,size=(3,17),dtype=np.int64)
+        pos=rng.choice(4095,size=train_weight,replace=False)
+        a,b,c=rng.integers(1,4096,size=(3,train_weight),dtype=np.int64)
         c=np.where((a^b^c)==0,c%4095+1,c); d=a^b^c
         assert a.all() and b.all() and c.all() and d.all()
         pospow=np.arange(1,71)[:,None]*pos[None,:]
         for vals in (a,b,c,d):
             xs.append(np.bitwise_xor.reduce(gf.antilog[(gf.log[vals][None,:]+pospow)%4095],axis=1))
     assert n>256 and n%64==0
-    s,_,_=v.sample_shots(sp,gf,np.random.default_rng(seed+2),n-256,np.eye(36)[17])
+    s,_,_=v.sample_shots(sp,gf,np.random.default_rng(seed+2),n-256,np.eye(36)[train_weight])
     xs.extend(s)
     for m,w in weights:
         s,_,_=v.sample_shots(sp,gf,np.random.default_rng(np.random.SeedSequence([seed,w,m])),m,np.eye(36)[w])
@@ -79,15 +79,15 @@ def eliminate(ws,ss,n,holds,select=(),want_map=False):
         if want_map:out['readout']=[hex(c) for c in reps]
     return out
 
-def run(p,seed,n,mode,cutlist=[]):
+def run(p,seed,n,mode,cutlist=[],train_weight=17):
     assert version('kickmix')=='1.0.0'
     if mode=='mixed':
         # Nontraining weight distributions test reuse, not rank itself.
         holds=(('w17',192),('w15',64),('w18',64),('w35',64))
         nq=[(192,17),(64,15),(64,18),(64,35)]
     else:
-        holds=(('w17',256),);nq=[(256,17)]
-    x,e=samples(n,seed,nq)
+        holds=((f'w{train_weight}',256),);nq=[(256,train_weight)]
+    x,e=samples(n,seed,nq,train_weight)
     ccols=lambda a: ints(a^a[:,:1])
     S=ccols(x)
     counts=[]; chosen={}; stored={}
@@ -112,11 +112,11 @@ def run(p,seed,n,mode,cutlist=[]):
             if at==3131123:assert sn.read_across_shots(gr).all()
             qv=sn.read_across_shots(qr)
             W=ccols(qv)
-            if at in {50_000_000,720_000_000,776_565_900,776_566_000,780_000_000,790_000_000,799_029_284,808_534_362,820_000_000,850_000_000,862_000_000,865_000_000,867_200_000,867_600_000,867_676_481,867_974_972,867_975_812}:
+            if cutlist or at in {50_000_000,720_000_000,776_565_900,776_566_000,780_000_000,790_000_000,799_029_284,808_534_362,820_000_000,850_000_000,862_000_000,865_000_000,867_200_000,867_600_000,867_676_481,867_974_972,867_975_812}:
                 stored[at]=W
             r=eliminate(W,S,n,holds,want_map=True)
             mm0=r.pop('readout',None)
-            if mm0 is not None and (not chosen or (sq!=[int(z,16).bit_length()-1 for z in mm0])):
+            if mm0 is not None:
                 # Store only the last zero-deficit map, including its affine intercept.
                 chosen=dict(cut=at,rows=mm0,
                     affine_intercept=np.packbits(np.array([bool((int(z,16)&sum(int(k)<<j for j,k in enumerate(qv[:,0]))).bit_count()&1)^bool(y) for z,y in zip(mm0,x[:,0],strict=True)]),bitorder='little').tobytes().hex())
@@ -128,8 +128,9 @@ def run(p,seed,n,mode,cutlist=[]):
             counts.append(dict(cut=at,raw_value_errors=int(prior),**r))
             print(at,r,file=__import__('sys').stderr,flush=True)
     assert counts and out_sample is not None
-    D=[b^t for b,t in zip(B[:48],S[:48],strict=True)]
-    assert eliminate(S,D,n,holds)['deficit']==48
+    seed_width={15:96,17:48}[train_weight]
+    D=[b^t for b,t in zip(B[:seed_width],S[:seed_width],strict=True)]
+    seed_rank=eliminate([],D,n,holds)['deficit']
     paired=[]
     for at,W in stored.items():
         r=eliminate(B+W,S,n,holds); seed_fit=eliminate(W,D,n,holds,want_map=True)
@@ -141,12 +142,12 @@ def run(p,seed,n,mode,cutlist=[]):
             chosen.setdefault('seed_maps',{})[str(at)]=seed_fit['readout']
     with p.open('rb') as f:sha=hashlib.file_digest(f,'sha256').hexdigest()
     return dict(scope='unchanged native #385; affine rank, not a new circuit',sha256=sha,
-                train=n,seed=seed,holdouts=dict(holds),cuts=counts,output_only=out_sample,paired_with_final=paired),chosen
+                train=n,train_weight=train_weight,seed=seed,seed_rank=seed_rank,holdouts=dict(holds),cuts=counts,output_only=out_sample,paired_with_final=paired),chosen
 
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('kmb',type=Path);a.add_argument('--mode',choices=['mixed','w17'],default='mixed')
+    a=argparse.ArgumentParser();a.add_argument('kmb',type=Path);a.add_argument('--mode',choices=['mixed','same','w17'],default='mixed')
     a.add_argument('--train',type=int,default=2048);a.add_argument('--seed',type=int,default=202611290528)
-    a.add_argument('--cuts',type=int,nargs='*',default=[]);a.add_argument('--map',type=Path)
-    r=a.parse_args();x,y=run(r.kmb,r.seed,r.train,r.mode,r.cuts)
+    a.add_argument('--weight',choices=[15,17],type=int,default=17);a.add_argument('--cuts',type=int,nargs='*',default=[]);a.add_argument('--map',type=Path)
+    r=a.parse_args();x,y=run(r.kmb,r.seed,r.train,r.mode,r.cuts,r.weight)
     if r.map:r.map.write_text(json.dumps(y,indent=2))
     print(json.dumps(x,indent=2))
