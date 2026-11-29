@@ -1,0 +1,52 @@
+name: Exact30 product witness compactor
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_exact30_product_reuse/**'
+      - '.github/workflows/dqi-exact30-product-reuse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_exact30_product_reuse/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          a=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(a)==14,s
+          for row in a:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact30-product-proof
+          path: lean.log
+  serialized:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - run: |
+          set -euo pipefail
+          cd research/dqi_exact30_product_reuse
+          g++ -O3 -std=c++17 compact.cpp -o compact
+          python check.py ./compact | tee independent.log
+          python check.py ./compact --native | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact30-product-receipts
+          path: research/dqi_exact30_product_reuse/*.log
