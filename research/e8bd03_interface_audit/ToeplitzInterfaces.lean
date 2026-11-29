@@ -54,6 +54,25 @@ theorem tensor_observer_transport {K : Type*} [CommSemiring K] {r c t : Nat}
   intro j _
   ring
 
+/-- The PR377 cubic recurrence is a quadratic residual followed by one finite
+    difference. Prefix restoration is handled separately by XOR involution. -/
+theorem cubic_difference_factorization {K : Type*} [CommSemiring K]
+    (a b x0 x1 x2 x3 : K) :
+    (x3 + a*x2 + b*x1) + (x2 + a*x1 + b*x0) =
+      x3 + (a+1)*x2 + (b+a)*x1 + b*x0 := by ring
+
+/-- Scalar coordinate algebra for the quadratic extension. The physical bit
+    masks also require observer_transpose_rect for multiplication by delta. -/
+theorem extension_observer_pullback {K : Type*} [CommSemiring K]
+    (w0 w1 p q t delta : K) :
+    w0*(p+delta*q) + w1*(t+p) =
+      (w0+w1)*p + (delta*w0)*q + w1*t := by ring
+
+theorem observer_add {K : Type*} [CommSemiring K] {n : Nat}
+    (m x y : Fin n → K) :
+    (∑ i, m i * (x i + y i)) = (∑ i, m i*x i) + (∑ i, m i*y i) := by
+  simp only [mul_add, Finset.sum_add_distrib]
+
 /-- Retaining the coefficient and RHS registers permits an XOR update without
     requiring an inverse of the coefficient-dependent Toeplitz matrix. -/
 theorem retained_xor_update (x y : Bool) : ((y ^^ x) ^^ x) = y := by
@@ -79,6 +98,9 @@ theorem singular_toeplitz_not_injective {K : Type*} [Semiring K] [Nontrivial K]
 #print axioms observed_transpose
 #print axioms observer_transpose_rect
 #print axioms tensor_observer_transport
+#print axioms cubic_difference_factorization
+#print axioms extension_observer_pullback
+#print axioms observer_add
 #print axioms retained_xor_update
 #print axioms singular_toeplitz_collision
 #print axioms singular_toeplitz_not_injective

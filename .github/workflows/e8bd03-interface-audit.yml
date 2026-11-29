@@ -65,6 +65,8 @@ jobs:
           python research/e8bd03_interface_audit/verify_routed_phase.py > research/e8bd03_interface_audit/routed_phase_receipt.json
           python research/e8bd03_interface_audit/phase_product_joint.py
           python research/e8bd03_interface_audit/fused_residual/verify_fused.py
+          python research/e8bd03_interface_audit/verify_observer_applications.py
+          python research/e8bd03_interface_audit/cubic_chart_factor.py --out research/e8bd03_interface_audit/artifacts/observer_applications/cubic377.clean.kmb
           python research/e8bd03_interface_audit/verify_stream_joint_splice.py
           python research/e8bd03_interface_audit/verify_selector_program.py
           python research/e8bd03_interface_audit/verify_reproduction_sources.py
@@ -90,6 +92,7 @@ jobs:
             research/e8bd03_interface_audit/routed_phase_receipt.json
             research/e8bd03_interface_audit/phase_product_joint_receipt.json
             research/e8bd03_interface_audit/fused_residual_receipt.json
+            research/e8bd03_interface_audit/observer_applications_receipt.json
             research/e8bd03_interface_audit/stream_splice_receipt.json
             research/e8bd03_interface_audit/selector_program_receipt.json
             research/e8bd03_interface_audit/reproduction_source_receipt.json
@@ -109,6 +112,12 @@ jobs:
             research/e8bd03_interface_audit/artifacts/fused_residual/fused.clean.kmb
             research/e8bd03_interface_audit/artifacts/fused_residual/fused_conditional.kmb
             research/e8bd03_interface_audit/fused_residual_receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observer-applications-900q
+          path: |
+            research/e8bd03_interface_audit/artifacts/observer_applications/*.kmb
+            research/e8bd03_interface_audit/observer_applications_receipt.json
   audit-original-mathlib:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -130,7 +139,7 @@ jobs:
           lake env lean -j1 -DwarningAsError=true ../repairs/ChartShift.lean | tee ../chartshift-repaired.log
           python3 ../check_axioms.py ../chartshift-repaired.log 4
           lake env lean -j1 -DwarningAsError=true ../ToeplitzInterfaces.lean | tee ../toeplitz-interfaces.log
-          python3 ../check_axioms.py ../toeplitz-interfaces.log 7
+          python3 ../check_axioms.py ../toeplitz-interfaces.log 10
       - uses: actions/upload-artifact@v4
         if: always()
         with:

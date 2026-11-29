@@ -6,18 +6,18 @@ import io
 import kickmix as km
 from toeplitz_pipeline import TERMS, bits, serialize
 
-def term_schedule(routed):
-    residues=set(range(len(TERMS)))
+def term_schedule(routed,*,terms=TERMS,width=12):
+    residues=set(range(len(terms)))
     if not routed:
-        for l,r,v in TERMS:yield next(bits(l)),next(bits(r)),[(l,r,v)]
+        for l,r,v in terms:yield next(bits(l)),next(bits(r)),[(l,r,v)]
         return
     while residues:
-        def supports(i,p,q):return (TERMS[i][0]>>p&1) and (TERMS[i][1]>>q&1)
+        def supports(i,p,q):return (terms[i][0]>>p&1) and (terms[i][1]>>q&1)
         _,lp,rp=max((sum(supports(i,p,q) for i in residues),p,q)
-                    for p in range(12) for q in range(12))
+                    for p in range(width) for q in range(width))
         group={i for i in residues if supports(i,lp,rp)}
         base=-1
-        def point(i):return TERMS[i][:2] if i>=0 else (1<<lp,1<<rp)
+        def point(i):return terms[i][:2] if i>=0 else (1<<lp,1<<rp)
         def cost(i,j):
             a,b=point(i);c,d=point(j)
             return (a^c).bit_count()+(b^d).bit_count()
@@ -41,14 +41,16 @@ def term_schedule(routed):
             return sum(cost(i,j) for i,j in zip(p,p[1:])),p[1:-1]
         picks=min(route(i) for i in sorted(group))[1]
         assert set(picks)==group
-        yield lp,rp,[TERMS[i] for i in picks]
+        yield lp,rp,[terms[i] for i in picks]
         residues-=group
 
-def grouped_gates(a,b,m,parity,*,routed=False):
+def grouped_gates(a,b,m,parity,*,routed=False,terms=TERMS,width=12):
     """Return a tape. The caller loans a clean classical parity bit."""
     n=len(a)
-    if not (0<n==len(b)==len(m) and all(len(w)==12 for w in [*a,*b,*m])):
-        raise ValueError("expected matched 12-bit words")
+    if not (0<n==len(b)==len(m) and all(len(w)==width for w in [*a,*b,*m])):
+        raise ValueError("expected matched tensor words")
+    if not terms or any(not (0<l<1<<width and 0<r<1<<width and 0<z<1<<width) for l,r,z in terms):
+        raise ValueError("tensor masks must be nonzero and fit word width")
     quantum=[q for w in [*a,*b] for q in w]
     classical=[c for w in m for c in w]
     if len(set(quantum))!=len(quantum) or parity in classical:
@@ -56,7 +58,7 @@ def grouped_gates(a,b,m,parity,*,routed=False):
     g=[]
     def emit(op,*args,bit=0,cond=0):g.append((op,args,bit,cond))
     # The caller loans an initially clean classical bit, restored to zero.
-    for lp,rp,batch in term_schedule(routed):
+    for lp,rp,batch in term_schedule(routed,terms=terms,width=width):
         def delta(words,d,p):
             assert not ((d>>p)&1)
             for w in words:

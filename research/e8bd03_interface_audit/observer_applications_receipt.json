@@ -1,0 +1,276 @@
+{
+  "scope": "New exact local applications; no full decoder splice",
+  "shots": 512,
+  "results": {
+    "cubic": {
+      "scope": "PR377 published cubic guard only; not full Hybrid12",
+      "source": {
+        "pr": 377,
+        "source": "research/dqi_d10d11_hybrid/native_ghost36.py",
+        "sha256": "c6402e4c4143c41ff7838c26f87dfdf0cd0a7c35f295d5c4794d5c9497476610"
+      },
+      "basis_columns": 840,
+      "results": [
+        {
+          "name": "pr377",
+          "instructions": 84969,
+          "ccx": 34,
+          "static_paid": 34,
+          "cx": 25192,
+          "hmr": 873,
+          "sha256": "3757ce5c3ba43c858cc337d51c03d0252c32ce1f3dc6c883c5343622460fde6c",
+          "rows": [
+            {
+              "seed": 19,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 12546,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 97,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 12546,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 20261129,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 12546,
+              "next_coin_matches": true
+            }
+          ]
+        },
+        {
+          "name": "factored",
+          "instructions": 78083,
+          "ccx": 34,
+          "static_paid": 34,
+          "cx": 18306,
+          "hmr": 873,
+          "sha256": "f3fdb64e025a6326d5f24072412209d973ec35d5e57c47d16c495fb11d0564a5",
+          "rows": [
+            {
+              "seed": 19,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 12546,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 97,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 12546,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 20261129,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 12546,
+              "next_coin_matches": true
+            }
+          ]
+        }
+      ],
+      "source_fixture_count": 176,
+      "fixtures_sha256": "d5b48b67c1b470ab02f30d8535214c54e33cbb4f3945eecc385edc355635e45f"
+    },
+    "quantum": {
+      "scope": "Exact quantum-mask GF4096^2 product phase observer",
+      "tensor_basis_checks": 576,
+      "results": [
+        {
+          "name": "three_base",
+          "instructions": 1807,
+          "ccx": 0,
+          "ccz": 126,
+          "static_paid": 126,
+          "hmr": 1,
+          "qubits": 900,
+          "bits": 2,
+          "sha256": "275c9586dbed4047ea445554e5cde78606916f74a422384238f11976c10a910c",
+          "rows": [
+            {
+              "seed": 1701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 42966,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 9701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 42966,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 20261129,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 42966,
+              "next_coin_matches": true
+            }
+          ]
+        },
+        {
+          "name": "rank99",
+          "instructions": 2584,
+          "ccx": 0,
+          "ccz": 99,
+          "static_paid": 99,
+          "hmr": 1,
+          "qubits": 900,
+          "bits": 2,
+          "sha256": "da5dcf965f1befa0dcfd097d9c8d26a6d24f8fe04446328581a86d8ff2a91e13",
+          "rows": [
+            {
+              "seed": 1701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 33759,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 9701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 33759,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 20261129,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 33759,
+              "next_coin_matches": true
+            }
+          ]
+        },
+        {
+          "name": "rank99_no_work",
+          "instructions": 2924,
+          "ccx": 0,
+          "ccz": 99,
+          "static_paid": 99,
+          "hmr": 1,
+          "qubits": 900,
+          "bits": 2,
+          "sha256": "e545fe72b0e2fe651fe71cd810a0d6001d6c86d2268cd751a76c13f25eac8d43",
+          "rows": [
+            {
+              "seed": 1701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 33759,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 9701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 33759,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 20261129,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 33759,
+              "next_coin_matches": true
+            }
+          ]
+        }
+      ],
+      "rank99_clean_work_qubits": 3,
+      "rank99_no_work_clean_qubits": 0,
+      "fixtures_sha256": "635c6484baf265e99b32a21d60f3005a69809a43b9a973a17969f771781d67fc"
+    },
+    "toeplitz": {
+      "scope": "17-word GF4096^2 Toeplitz product with only classical-mask phase consumers",
+      "n": 17,
+      "live_quantum_input_bits": 816,
+      "product_pairs": 153,
+      "results": [
+        {
+          "name": "streamed_product",
+          "instructions": 894596,
+          "ccx": 15147,
+          "ccz": 0,
+          "static_paid": 15147,
+          "hmr": 18820,
+          "qubits": 900,
+          "bits": 436,
+          "sha256": "bc63eda26e71b1ce7186b31fe3a5614a76f865eaa223f9bd39645ced2aa5ec48",
+          "rows": [
+            {
+              "seed": 1701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 5165127,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 9701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 5165127,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 20261129,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 5165127,
+              "next_coin_matches": true
+            }
+          ]
+        },
+        {
+          "name": "contracted_phase",
+          "instructions": 80942,
+          "ccx": 0,
+          "ccz": 0,
+          "static_paid": 0,
+          "hmr": 18820,
+          "qubits": 900,
+          "bits": 436,
+          "sha256": "849228561d8edb650d849c67db2035b77c95216cc844ae31e99c95aca06b5b34",
+          "rows": [
+            {
+              "seed": 1701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 0,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 9701,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 0,
+              "next_coin_matches": true
+            },
+            {
+              "seed": 20261129,
+              "shots": 512,
+              "errors": 0,
+              "paid_total": 0,
+              "next_coin_matches": true
+            }
+          ]
+        }
+      ],
+      "same_active_scopes": true,
+      "private_hmr_draw_count": 18819,
+      "fixtures_sha256": "68c48227853dcc08314ade225d96b69e1eaf346986612d3e4e145f85438553f6"
+    }
+  },
+  "full_decoder_verified": false,
+  "official_score_updated": false,
+  "seconds": 4.890550136566162
+}
