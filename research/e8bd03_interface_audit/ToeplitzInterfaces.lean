@@ -73,6 +73,24 @@ theorem observer_add {K : Type*} [CommSemiring K] {n : Nat}
     (∑ i, m i * (x i + y i)) = (∑ i, m i*x i) + (∑ i, m i*y i) := by
   simp only [mul_add, Finset.sum_add_distrib]
 
+/-- A dirty output can borrow another dirty output as a fanout pivot. The
+    original value cancels after the pivot increment, leaving only f v. -/
+theorem dirty_output_transport {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+    (f : A →+ B) (h : ∀ x : B, x+x=0) (y : B) (p v : A) :
+    (y + f p) + f (p+v) = y + f v := by
+  rw [map_add]
+  calc
+    y+f p+(f p+f v) = y+(f p+f p)+f v := by abel
+    _ = y+f v := by rw [h]; simp
+
+/-- Consecutive frames sharing the same pivot need only their sum as update. -/
+theorem shared_dirty_frame {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+    (f g : A →+ B) (h : ∀ x : B, x+x=0) (y : B) (p : A) :
+    (y+f p) + (f p+g p) = y+g p := by
+  calc
+    y+f p+(f p+g p) = y+(f p+f p)+g p := by abel
+    _ = y+g p := by rw [h]; simp
+
 /-- Retaining the coefficient and RHS registers permits an XOR update without
     requiring an inverse of the coefficient-dependent Toeplitz matrix. -/
 theorem retained_xor_update (x y : Bool) : ((y ^^ x) ^^ x) = y := by
@@ -101,6 +119,8 @@ theorem singular_toeplitz_not_injective {K : Type*} [Semiring K] [Nontrivial K]
 #print axioms cubic_difference_factorization
 #print axioms extension_observer_pullback
 #print axioms observer_add
+#print axioms dirty_output_transport
+#print axioms shared_dirty_frame
 #print axioms retained_xor_update
 #print axioms singular_toeplitz_collision
 #print axioms singular_toeplitz_not_injective
