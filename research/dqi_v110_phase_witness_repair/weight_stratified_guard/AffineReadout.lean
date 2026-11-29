@@ -56,7 +56,46 @@ theorem affineImpossible {n : Nat} (A : Bits n → Bits n)
   obtain ⟨i, hi⟩ := nz
   exact hi ((eq (D i)).symm.trans (ann i))
 
+theorem generatedSubst {n : Nat} {g h : Bits n → Prop}
+    (s : ∀ x, g x → Generated h x) (x : Bits n) (hx : Generated g x) :
+    Generated h x := by
+  induction hx with
+  | zero => exact Generated.zero
+  | gen x hx => exact s x hx
+  | sum x y _ _ ix iy => exact Generated.sum x y ix iy
+
+theorem joinWitness {n : Nat} (g : Bits n → Prop) (a p x : Bits n) :
+    Generated (fun v => g v ∨ v = a ∨ v = p) x ↔
+    Generated (fun v => g v ∨ v = add a p ∨ v = p) x := by
+  have h : add (add a p) p = a := by
+    funext j
+    change Bool.xor (Bool.xor (a j) (p j)) (p j) = a j
+    cases a j <;> cases p j <;> decide
+  constructor
+  · intro hx
+    apply generatedSubst ?_ x hx
+    intro v hv
+    rcases hv with g0 | rfl | rfl
+    · exact Generated.gen v (Or.inl g0)
+    · have hx : Generated (fun v => g v ∨ v = add a p ∨ v = p) (add (add a p) p) :=
+        Generated.sum (add a p) p
+          (Generated.gen _ (Or.inr (Or.inl rfl))) (Generated.gen _ (Or.inr (Or.inr rfl)))
+      rw [h] at hx
+      exact hx
+    · exact Generated.gen _ (Or.inr (Or.inr rfl))
+  · intro hx
+    apply generatedSubst ?_ x hx
+    intro v hv
+    rcases hv with g0 | rfl | rfl
+    · exact Generated.gen v (Or.inl g0)
+    · exact Generated.sum a p
+        (Generated.gen _ (Or.inr (Or.inl rfl))) (Generated.gen _ (Or.inr (Or.inr rfl)))
+    · exact Generated.gen _ (Or.inr (Or.inr rfl))
+
+#print axioms generatedSubst
+#print axioms joinWitness
 #print axioms subspaceAgree
 #print axioms pairedDifference
 #print axioms affineImpossible
 end AffineReadout
+
