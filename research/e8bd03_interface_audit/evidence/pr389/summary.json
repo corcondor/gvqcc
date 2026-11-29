@@ -1,0 +1,67 @@
+{
+  "number": 389,
+  "title": "Exact38: byte-exact #385 recovery and measured full-circuit paid reduction",
+  "url": "https://github.com/corcondor/gvqcc/pull/389",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "faf1408b92412da579b99f3dee4c83f57be32478",
+  "base": "459c9901380610b318d05a24971e3e16a78f0d26",
+  "merge_base": "459c9901380610b318d05a24971e3e16a78f0d26",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-exact38-recovered.yml",
+    "A\tresearch/dqi_sparse24_exact38_recovered/Guard.lean",
+    "A\tresearch/dqi_sparse24_exact38_recovered/RESULTS.md",
+    "A\tresearch/dqi_sparse24_exact38_recovered/comparison_final.json"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-exact38-recovered.yml",
+      "size": 1148,
+      "sha256": "0334abb0b84368e9a5e5d1fb79b7b77f6b58cc95e2d4a745e6b35f02e4ae3222"
+    },
+    {
+      "path": "research/dqi_sparse24_exact38_recovered/Guard.lean",
+      "size": 723,
+      "sha256": "bc6d9bf4b5493d29a74bb31fa722590e7031c33425c1202006de37a18cd94b31"
+    },
+    {
+      "path": "research/dqi_sparse24_exact38_recovered/RESULTS.md",
+      "size": 4444,
+      "sha256": "9ce6ebef0ccd20d189ab77958ed581620bb774a9abe5c2ac467c8160a93a436e"
+    },
+    {
+      "path": "research/dqi_sparse24_exact38_recovered/comparison_final.json",
+      "size": 854,
+      "sha256": "880152d41f0d0cc4dc4470f38cbe73bcd3f51e33f881560b42949c0923b344e8"
+    }
+  ],
+  "files_api_count": 4,
+  "changed_file_count": 4,
+  "diff_sha256": "119af7ee44c8a574137ec78f87309e0d83837c7cd7de04195666074900b9504b",
+  "lean_files": [
+    "research/dqi_sparse24_exact38_recovered/Guard.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46206736709,
+      "name": "Exact38 guard extension proof",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46206736709",
+      "head_sha": "faf1408b92412da579b99f3dee4c83f57be32478"
+    },
+    {
+      "id": 46206736663,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46206736663",
+      "head_sha": "faf1408b92412da579b99f3dee4c83f57be32478"
+    }
+  ],
+  "log_errors": []
+}

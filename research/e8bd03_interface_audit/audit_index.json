@@ -1,10 +1,13 @@
 {
-  "captured_utc": "2026-11-29T00:05:33.524490+00:00",
+  "captured_utc": "2026-11-29T06:32:52.553614+00:00",
   "baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
   "scope": "all PR numbers >=350 at snapshot, all states",
-  "latest_pr": 386,
-  "expected": 37,
-  "fetched": 37,
+  "latest_pr": 389,
+  "excluded_prs": [
+    387
+  ],
+  "expected": 39,
+  "fetched": 39,
   "rows": [
     {
       "number": 350,
@@ -3292,7 +3295,7 @@
       "state": "open",
       "draft": true,
       "merged": false,
-      "head": "e0a4642e68fe98c31015084af5844e4a94b4982b",
+      "head": "a4f039a12c63b38f70697745826a5671ce706446",
       "base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
       "merge_base": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
       "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
@@ -3320,8 +3323,8 @@
         },
         {
           "path": "research/dqi_sparse24_scope_affine/RESULTS.md",
-          "size": 4232,
-          "sha256": "cff6ebb01a6e4a126e30a83e3799828ba3b1d4385be5c60f13bfb4fe66b2427d"
+          "size": 5269,
+          "sha256": "47bf7a700584fb73c641c654cc43c49bc5397e6fffe8edeb519b40c841b0655b"
         },
         {
           "path": "research/dqi_sparse24_scope_affine/abstract.hpp",
@@ -3356,28 +3359,198 @@
       ],
       "files_api_count": 9,
       "changed_file_count": 9,
-      "diff_sha256": "558a76b74c7376f53f7c843d6487c4968b64c3c0baa206e2c89e2a9edd7860c9",
+      "diff_sha256": "aee1f7f81a357a834c4fe019647b24fcbec4513b8e196e27c6e02948f8e19bb5",
       "lean_files": [
         "research/dqi_sparse24_scope_affine/Proof.lean"
       ],
       "workflow_runs": [
         {
-          "id": 46204673147,
+          "id": 46204796779,
           "name": "Validate DQI analysis tools",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "event": "pull_request",
-          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204673147",
-          "head_sha": "e0a4642e68fe98c31015084af5844e4a94b4982b"
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204796779",
+          "head_sha": "a4f039a12c63b38f70697745826a5671ce706446"
         },
         {
-          "id": 46204673077,
+          "id": 46204796838,
           "name": "Sparse24 scope affine compactor",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "event": "pull_request",
-          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204673077",
-          "head_sha": "e0a4642e68fe98c31015084af5844e4a94b4982b"
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204796838",
+          "head_sha": "a4f039a12c63b38f70697745826a5671ce706446"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 388,
+      "title": "Exact30: canonical product witnesses in scope-aware physical KMB compactor",
+      "url": "https://github.com/corcondor/gvqcc/pull/388",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b7fe865b2a42b38362ed334dc702ca32f6f5944d",
+      "base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "merge_base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-exact30-product-reuse.yml",
+        "A\tresearch/dqi_exact30_product_reuse/Proof.lean",
+        "A\tresearch/dqi_exact30_product_reuse/RESULTS.md",
+        "A\tresearch/dqi_exact30_product_reuse/abstract.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/affine.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/check.py",
+        "A\tresearch/dqi_exact30_product_reuse/compact.cpp",
+        "A\tresearch/dqi_exact30_product_reuse/native.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/product_atoms.hpp",
+        "A\tresearch/dqi_exact30_product_reuse/run_target.sh"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-exact30-product-reuse.yml",
+          "size": 1828,
+          "sha256": "c5e64a2024711ecff49130840162028d7b227c54a3941aceff8fe25eefe895f0"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/Proof.lean",
+          "size": 2058,
+          "sha256": "88afb0da8826c132af698e97b7c90e12178cb643f920962a38a287d59d3bc3ff"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/RESULTS.md",
+          "size": 2527,
+          "sha256": "b1f5ee6ec4b6c549c5357b1c3803d8e15d88f9fb006be37d7a37463a119dd77c"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/abstract.hpp",
+          "size": 3144,
+          "sha256": "dc0c836e4e7585104be1e1058eb21dab226b9422b86b1a046798b7440e9a1d6e"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/affine.hpp",
+          "size": 4217,
+          "sha256": "6ec7178cdb7795a225b528ab4b97c72401fd5c0b61c7de9ef0ae3985d2171b10"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/check.py",
+          "size": 6708,
+          "sha256": "1e0cb6494fbabb2f459bb71b9d700c1d5cdd7e7ccc0199c61d9f8785069e546f"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/compact.cpp",
+          "size": 4769,
+          "sha256": "8bacbf375dd16b3c44eabbd12aa57855e493e9a91f038e2ad8c81db2854af117"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/native.hpp",
+          "size": 1496,
+          "sha256": "aaaf3d643089462633be710c593d61cee22db60a281dbfeb8695e1d9c4d6c811"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/product_atoms.hpp",
+          "size": 2089,
+          "sha256": "c8d51c8a7dbe71f20f9afa713b55ef391eff5ca56415e9bde18361f19617fcff"
+        },
+        {
+          "path": "research/dqi_exact30_product_reuse/run_target.sh",
+          "size": 602,
+          "sha256": "0b625faab80b864757c3dd50d1a620bbf85e401d78e2b8392d51d7d14f11e0e0"
+        }
+      ],
+      "files_api_count": 10,
+      "changed_file_count": 10,
+      "diff_sha256": "c215a6a2f373feabb14945be23591a78d63cbc6abdfa4cc416b4447106b6213a",
+      "lean_files": [
+        "research/dqi_exact30_product_reuse/Proof.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46204894738,
+          "name": "Exact30 product witness compactor",
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204894738",
+          "head_sha": "b7fe865b2a42b38362ed334dc702ca32f6f5944d"
+        },
+        {
+          "id": 46204894621,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46204894621",
+          "head_sha": "b7fe865b2a42b38362ed334dc702ca32f6f5944d"
+        }
+      ],
+      "log_errors": []
+    },
+    {
+      "number": 389,
+      "title": "Exact38: byte-exact #385 recovery and measured full-circuit paid reduction",
+      "url": "https://github.com/corcondor/gvqcc/pull/389",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "faf1408b92412da579b99f3dee4c83f57be32478",
+      "base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "merge_base": "459c9901380610b318d05a24971e3e16a78f0d26",
+      "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+      "changed": [
+        "A\t.github/workflows/dqi-exact38-recovered.yml",
+        "A\tresearch/dqi_sparse24_exact38_recovered/Guard.lean",
+        "A\tresearch/dqi_sparse24_exact38_recovered/RESULTS.md",
+        "A\tresearch/dqi_sparse24_exact38_recovered/comparison_final.json"
+      ],
+      "source_files": [
+        {
+          "path": ".github/workflows/dqi-exact38-recovered.yml",
+          "size": 1148,
+          "sha256": "0334abb0b84368e9a5e5d1fb79b7b77f6b58cc95e2d4a745e6b35f02e4ae3222"
+        },
+        {
+          "path": "research/dqi_sparse24_exact38_recovered/Guard.lean",
+          "size": 723,
+          "sha256": "bc6d9bf4b5493d29a74bb31fa722590e7031c33425c1202006de37a18cd94b31"
+        },
+        {
+          "path": "research/dqi_sparse24_exact38_recovered/RESULTS.md",
+          "size": 4444,
+          "sha256": "9ce6ebef0ccd20d189ab77958ed581620bb774a9abe5c2ac467c8160a93a436e"
+        },
+        {
+          "path": "research/dqi_sparse24_exact38_recovered/comparison_final.json",
+          "size": 854,
+          "sha256": "880152d41f0d0cc4dc4470f38cbe73bcd3f51e33f881560b42949c0923b344e8"
+        }
+      ],
+      "files_api_count": 4,
+      "changed_file_count": 4,
+      "diff_sha256": "119af7ee44c8a574137ec78f87309e0d83837c7cd7de04195666074900b9504b",
+      "lean_files": [
+        "research/dqi_sparse24_exact38_recovered/Guard.lean"
+      ],
+      "workflow_runs": [
+        {
+          "id": 46206736709,
+          "name": "Exact38 guard extension proof",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46206736709",
+          "head_sha": "faf1408b92412da579b99f3dee4c83f57be32478"
+        },
+        {
+          "id": 46206736663,
+          "name": "Validate DQI analysis tools",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/46206736663",
+          "head_sha": "faf1408b92412da579b99f3dee4c83f57be32478"
         }
       ],
       "log_errors": []

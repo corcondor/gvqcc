@@ -1,0 +1,12 @@
+native fixture -1
+native fixture 0
+Traceback (most recent call last):
+  File "C:\Users\81808\.openclaw\gvqcc_wt_interface\research\e8bd03_interface_audit\donor_work\pr388-integration\check_native_padded.py", line 127, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\81808\.openclaw\gvqcc_wt_interface\research\e8bd03_interface_audit\donor_work\pr388-integration\check_native_padded.py", line 125, in main
+    native(a,b)
+  File "C:\Users\81808\.openclaw\gvqcc_wt_interface\research\e8bd03_interface_audit\donor_work\pr388-integration\check_native_padded.py", line 98, in native
+    assert all(np.array_equal(a,b) for a,b in zip(*out)), [int(np.count_nonzero(a!=b)) for a,b in zip(*out)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [97, 154, 53]

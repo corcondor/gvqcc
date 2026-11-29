@@ -1,0 +1,386 @@
+{
+  "source_commit": "2bc58f851a5e74517058f8784d2fd0f0b504ab3e",
+  "original_archive_sha256": "871e072a6fa9ed930656d792ba73d1889b219f0c0945737d6579441192480095",
+  "verified_source_files": [
+    {
+      "path": "REPRODUCE.md",
+      "sha256": "8451ba06f0b8b2c5942ba0d96271e1f79df3f077c3cc13ccb765821f70056991",
+      "bytes": 1968
+    },
+    {
+      "path": "TRANSFER_README.md",
+      "sha256": "bcf43c3019eb38fce7f798f8b2d56f000c725996b81a38e507fcb4d674cd59e3",
+      "bytes": 903
+    },
+    {
+      "path": "chart_check.py",
+      "sha256": "4551fd79988c4d6f4f50c020f3e7d95584d70eff01364e61137996c33531d825",
+      "bytes": 1394
+    },
+    {
+      "path": "coeff.txt",
+      "sha256": "08ab8fed2de76fc7c3ffb6d1ffc1fd5d4a1432d9cf8c30bf15c432470d7d18b5",
+      "bytes": 19036
+    },
+    {
+      "path": "cross_phase.cpp",
+      "sha256": "7d33593fd89f3b6f3f8d195da8a4cf2460f4fd2fb777b8057e38f580769ff923",
+      "bytes": 4764
+    },
+    {
+      "path": "cross_phase_reverse.cpp",
+      "sha256": "84aabec74b108945e72f886dfc1a6c7989b2b993ea69f1b2e04a741e32aba78d",
+      "bytes": 5140
+    },
+    {
+      "path": "extract_c.cpp",
+      "sha256": "5fd87236ae0519241e79d0fccb4fc8286db6dbd8f90c8890492dede32e00d41f",
+      "bytes": 655
+    },
+    {
+      "path": "hybrid_sparse32.cpp",
+      "sha256": "45d7f70eaca648c27e96771eb1b72078aacf8423abc77d9eb4bcb6029cf362f5",
+      "bytes": 7210
+    },
+    {
+      "path": "joint_sdk.py",
+      "sha256": "2e28e907ed3b7a2eee06dfbf00aef53a0172aae4905209bfee56c4a3bf7d6fd8",
+      "bytes": 3474
+    },
+    {
+      "path": "joint_segments.txt",
+      "sha256": "fe0215050cc2a32fb28b3354a42cd34af1c92e069de7d0911ce535de4b68e405",
+      "bytes": 5988
+    },
+    {
+      "path": "native.hpp",
+      "sha256": "1a34af636c41fc32268840b39678c093a057abcab58941a7ba12817838b46ceb",
+      "bytes": 2582
+    },
+    {
+      "path": "orbit_joint.cpp",
+      "sha256": "e5944acaf2944a485a0ef351798b4f8616dd1a94c9b0ad74a3ac7f5be66ce6c5",
+      "bytes": 5194
+    },
+    {
+      "path": "phase_pair.cpp",
+      "sha256": "330fc52dbdbcbac89eb296783c017be9a9911c064514034931e3f91fd837673b",
+      "bytes": 5124
+    },
+    {
+      "path": "pr372/joint/hybrid32.cpp",
+      "sha256": "d9f0302d2f86c7ff32d5e826256664e8cf0d00a2feda56c83abc88d36aa1b930",
+      "bytes": 7044
+    },
+    {
+      "path": "pr372/joint/native.hpp",
+      "sha256": "1a34af636c41fc32268840b39678c093a057abcab58941a7ba12817838b46ceb",
+      "bytes": 2582
+    },
+    {
+      "path": "pr372/joint/segment_index.cpp",
+      "sha256": "eda840161a57104062f82a124a49d6d95198dda499fadef83f8b9432aa32d8cf",
+      "bytes": 982
+    },
+    {
+      "path": "pr372/next/audit_matched.cpp",
+      "sha256": "1b8711dc54518beb1d18e54cd187e6bf5af7214f1993dea3deba7824d483d177",
+      "bytes": 3354
+    },
+    {
+      "path": "pr372/next/native.hpp",
+      "sha256": "1a34af636c41fc32268840b39678c093a057abcab58941a7ba12817838b46ceb",
+      "bytes": 2582
+    },
+    {
+      "path": "pr372/observed/full_native_receipt.json",
+      "sha256": "d9fea9446125b41d8a6a7305ace8af4b2b69200fa9e10679e63c92b0670607f9",
+      "bytes": 541
+    },
+    {
+      "path": "pr372/observed/native.hpp",
+      "sha256": "1a34af636c41fc32268840b39678c093a057abcab58941a7ba12817838b46ceb",
+      "bytes": 2582
+    },
+    {
+      "path": "pr372/observed/patch_2173.txt",
+      "sha256": "6b12400b2966b1b3e404a6a79933f5b871eb6c11f20a01fb9b5e731e1ffbc72b",
+      "bytes": 558776
+    },
+    {
+      "path": "pr372/observed/patch_2234.txt",
+      "sha256": "753bf820755a8700144357eb179f6888d44071c6900c43dd29a20c16aa57ad87",
+      "bytes": 2307501
+    },
+    {
+      "path": "pr372/observed/patch_2235.txt",
+      "sha256": "9efdd64b37974f5e376cdc16d88696afbb5d1bedc35f8ec0ceb5c469f260c38d",
+      "bytes": 3727505
+    },
+    {
+      "path": "pr372/observed/patch_2236.txt",
+      "sha256": "f326506d7a538ed56a50a326b81f1c28f7c576718c7d94c991e8475221879e0e",
+      "bytes": 3654797
+    },
+    {
+      "path": "pr372/observed/patch_mux0.txt",
+      "sha256": "137a4c7fbfa11e6c2b659f11f5dd3a5d53b469b6b73d81869acd8ae8851c4ef2",
+      "bytes": 5882
+    },
+    {
+      "path": "pr372/observed/patch_mux1.txt",
+      "sha256": "7017fad9b553e24097d5bd784605391acca31b1950e13521ec9709f8e5d9a9c8",
+      "bytes": 6219
+    },
+    {
+      "path": "pr372/observed/patch_mux2.txt",
+      "sha256": "1e2b54f4a5b5e760670be39be74d96235ffffb487560332a37006cf78a591432",
+      "bytes": 6047
+    },
+    {
+      "path": "pr372/observed/patch_mux3.txt",
+      "sha256": "56e540645923aae069b26d562baa8bbb2da1bbde60f54130672f2df11d6ed162",
+      "bytes": 5984
+    },
+    {
+      "path": "pr372/observed/patch_mux4.txt",
+      "sha256": "3dd3635da56901db556cd25dbae16920f02e71e7b36efd93fc8cf8a58d80122c",
+      "bytes": 5904
+    },
+    {
+      "path": "pr372/observed/patch_mux5.txt",
+      "sha256": "08c8d5fcabee9d3d0cdef33439440541a10caacefeaeb05e39f60535fddee56b",
+      "bytes": 5845
+    },
+    {
+      "path": "pr372/observed/splice.cpp",
+      "sha256": "9ff0015ecd014d781579a0cfc3f13da4be9937aad8f875e3791817e0798cfee4",
+      "bytes": 2137
+    },
+    {
+      "path": "receipts/batch165_panel.log",
+      "sha256": "38247760dd7af79543812a249e12418f0861e567c355c7ee6b089f9139758794",
+      "bytes": 38
+    },
+    {
+      "path": "receipts/chart_check.json",
+      "sha256": "827fbc025b38330b1eed358873d1b6f97584c81b7e5616964b917e8a6f9fd16c",
+      "bytes": 151
+    },
+    {
+      "path": "receipts/joint8_build.log",
+      "sha256": "aa73077e6e4e2ed2967314ad1326ef75fd0f21f85c7158180f68dc46b5cea387",
+      "bytes": 212
+    },
+    {
+      "path": "receipts/joint_sdk.json",
+      "sha256": "e2340395aecf7763142b5ec974ec08968e5c4b61df40d601d706f2809704550c",
+      "bytes": 541
+    },
+    {
+      "path": "receipts/joint_sdk.log",
+      "sha256": "ddcf4680e3393ea857024d0e3216fa8fe29ffad204702961317a70f09af8439c",
+      "bytes": 514
+    },
+    {
+      "path": "receipts/official256.json",
+      "sha256": "8addd539e8a5674eee67ccb1b32c360b88cd002d0f8ea853ee2865c58f988e14",
+      "bytes": 825
+    },
+    {
+      "path": "receipts/official256.log",
+      "sha256": "7708560b40fa0780ac2853f8f348e733fb67ebcf6fd02a6b4588449a18b82c2b",
+      "bytes": 1166
+    },
+    {
+      "path": "receipts/official372_2048.json",
+      "sha256": "0922d72c97deba3bb1dba0f74e2ee1aa5ba6223c3aa07139f18fbdc17f7934c8",
+      "bytes": 2056
+    },
+    {
+      "path": "receipts/official372_2048.log",
+      "sha256": "54a4e331a67f50f8a77696b53f43b7bae686e70038a1a8f0e8637bd521c1ba39",
+      "bytes": 2327
+    },
+    {
+      "path": "receipts/official_joint_2048.json",
+      "sha256": "a0444928bf3508a921ecf99863bdf446fa5418f637bb456dbb15c05a8890adf6",
+      "bytes": 2052
+    },
+    {
+      "path": "receipts/official_joint_2048.log",
+      "sha256": "6d9de52a636cc23b4efcef35856335c74d2433a4e04bf78548b5892dacc2fc43",
+      "bytes": 2398
+    },
+    {
+      "path": "receipts/orbit8.log",
+      "sha256": "8b007f5b06658267903589426fe54dbededfa5c45bd584bf151ca60506ac901c",
+      "bytes": 284
+    },
+    {
+      "path": "receipts/panel0.log",
+      "sha256": "737453d5ce00ce05278bfef6c920beb428d62d468fc9c7327bce30c8d6bded97",
+      "bytes": 38
+    },
+    {
+      "path": "receipts/panel4.log",
+      "sha256": "7908d8d48bf9e5b547caf7451633185b6179472b4f48819ec0fea44a7fcc7cd6",
+      "bytes": 40
+    },
+    {
+      "path": "receipts/phase_pair.log",
+      "sha256": "0ea5c9b7dade97dcc29d4480d68368026a06cd134d14f881d4018e3839803df6",
+      "bytes": 76
+    },
+    {
+      "path": "receipts/raw_hashes.txt",
+      "sha256": "ad6edc83e717c402d644fe4a5fdc8707db3be211f8abee58803706a086dc3617",
+      "bytes": 243
+    },
+    {
+      "path": "receipts/reproduce372.log",
+      "sha256": "1626a61585f0468dc2f0bc703e86ca9af7aaa424ec2d337208cd454624d0cdd0",
+      "bytes": 205
+    },
+    {
+      "path": "receipts/zero_panel.log",
+      "sha256": "974b570abfb3b204595d27b6ed48224b8b872c99c4edd1f09c58e2fbd3166b3f",
+      "bytes": 37
+    },
+    {
+      "path": "repaired372_segments.txt",
+      "sha256": "d99d20269c30ae170a423c9be168881909af404c338884e9203e1949f6ca6674",
+      "bytes": 5008
+    },
+    {
+      "path": "upstream/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "upstream/NOTICE",
+      "sha256": "f678f0054049e5b3d59fd900a82276ce4b1ad0ec2edbf3758566d1c407a487a4",
+      "bytes": 5148
+    },
+    {
+      "path": "verify_split.py",
+      "sha256": "773a7bfe739aaaf5186ebba0df961a3fbdc6d311f6f64930951f533f48975f85",
+      "bytes": 4341
+    }
+  ],
+  "patches": [
+    {
+      "name": "patch_2173.txt",
+      "start": 433851854,
+      "end": 433859275,
+      "instructions": 26341,
+      "bits": 795721,
+      "static_paid": 42,
+      "hmr": 12,
+      "reset": 0
+    },
+    {
+      "name": "patch_2234.txt",
+      "start": 436920967,
+      "end": 436932562,
+      "instructions": 101647,
+      "bits": 795833,
+      "static_paid": 42,
+      "hmr": 12,
+      "reset": 0
+    },
+    {
+      "name": "patch_2235.txt",
+      "start": 436932617,
+      "end": 436941896,
+      "instructions": 160606,
+      "bits": 796000,
+      "static_paid": 42,
+      "hmr": 12,
+      "reset": 0
+    },
+    {
+      "name": "patch_2236.txt",
+      "start": 436941960,
+      "end": 436951606,
+      "instructions": 157693,
+      "bits": 796000,
+      "static_paid": 42,
+      "hmr": 12,
+      "reset": 0
+    },
+    {
+      "name": "patch_mux0.txt",
+      "start": 398054927,
+      "end": 398055042,
+      "instructions": 260,
+      "bits": 796001,
+      "static_paid": 2,
+      "hmr": 0,
+      "reset": 0
+    },
+    {
+      "name": "patch_mux1.txt",
+      "start": 398217143,
+      "end": 398217258,
+      "instructions": 272,
+      "bits": 796001,
+      "static_paid": 2,
+      "hmr": 0,
+      "reset": 0
+    },
+    {
+      "name": "patch_mux2.txt",
+      "start": 398373670,
+      "end": 398373785,
+      "instructions": 264,
+      "bits": 796001,
+      "static_paid": 2,
+      "hmr": 0,
+      "reset": 0
+    },
+    {
+      "name": "patch_mux3.txt",
+      "start": 398531255,
+      "end": 398531370,
+      "instructions": 264,
+      "bits": 796001,
+      "static_paid": 2,
+      "hmr": 0,
+      "reset": 0
+    },
+    {
+      "name": "patch_mux4.txt",
+      "start": 398692278,
+      "end": 398692393,
+      "instructions": 260,
+      "bits": 796001,
+      "static_paid": 2,
+      "hmr": 0,
+      "reset": 0
+    },
+    {
+      "name": "patch_mux5.txt",
+      "start": 398854664,
+      "end": 398854779,
+      "instructions": 260,
+      "bits": 796001,
+      "static_paid": 2,
+      "hmr": 0,
+      "reset": 0
+    }
+  ],
+  "sparse24_derivation": "donor_work\\pr381-integration\\hybrid_sparse24.cpp",
+  "sparse24_source_sha256": "8fcc91427aa6bae9de856247162c165af70492d54438376920b6a98606b0a4dd",
+  "independent_chart_check": {
+    "basis_inverse": 840,
+    "pure_ghost_basis": 24,
+    "random_inverse": 2048,
+    "guard_gain_cases": 16096,
+    "toeplitz_pivot_positions": 808,
+    "forward_CX": 8228
+  },
+  "full_raw_regeneration_completed": false,
+  "missing_prerequisite": "Adopted base.kmb with SHA256 429a1329a141c1bb65805d35aed4b3a5f1cf77e95e2655d1690d87c0aac675d0",
+  "limitation": "Source checksums, derivation and component checks do not establish the final raw KMB hash."
+}

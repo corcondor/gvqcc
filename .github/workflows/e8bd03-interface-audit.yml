@@ -4,10 +4,12 @@ on:
     branches: ['research/e8bd03-interface-resynthesis-20261129']
     paths:
       - 'research/e8bd03_interface_audit/**'
+      - 'research/pr381_reproduction/**'
       - '.github/workflows/e8bd03-interface-audit.yml'
   pull_request:
     paths:
       - 'research/e8bd03_interface_audit/**'
+      - 'research/pr381_reproduction/**'
       - '.github/workflows/e8bd03-interface-audit.yml'
   workflow_dispatch:
 permissions:
@@ -48,6 +50,9 @@ jobs:
           set -euo pipefail
           python research/e8bd03_interface_audit/verify_sparse_guard.py
           python research/e8bd03_interface_audit/verify_toeplitz_pipeline.py
+          python research/e8bd03_interface_audit/verify_reproduction_sources.py
+          python research/e8bd03_interface_audit/verify_compactor_integration.py
+          python research/e8bd03_interface_audit/verify_physical_patch_integration.py
           python research/e8bd03_interface_audit/verify_prior_native.py
           python - <<'PY'
           import json
@@ -63,6 +68,11 @@ jobs:
           path: |
             research/e8bd03_interface_audit/sparse_guard_receipt.json
             research/e8bd03_interface_audit/toeplitz_pipeline_receipt.json
+            research/e8bd03_interface_audit/reproduction_source_receipt.json
+            research/e8bd03_interface_audit/compactor_integration_receipt.json
+            research/e8bd03_interface_audit/physical_patch_integration_receipt.json
+            research/e8bd03_interface_audit/logs/compactor-*.log
+            research/e8bd03_interface_audit/logs/physical-*.log
             research/e8bd03_interface_audit/donor_native_receipt.json
             research/e8bd03_interface_audit/logs/native-*.log
   audit-original-mathlib:

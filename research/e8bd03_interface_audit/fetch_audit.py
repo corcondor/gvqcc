@@ -53,6 +53,8 @@ def audit(pr):
     if "changed_files" not in pr:
         pr = api(f"{API}/pulls/{n}")
     head, base = pr["head"]["sha"], pr["base"]["sha"]
+    if cached and cached['pr']['head']['sha'] != head:
+        cached = None
     assert run("git", "rev-parse", f"refs/remotes/audit-pr/{n}").decode().strip() == head
     merge_base = run("git", "merge-base", base, head).decode().strip()
     changed = run("git", "diff", "--name-status", merge_base, head).decode().splitlines()
@@ -116,8 +118,9 @@ def audit(pr):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--through',type=int,help='Inclusive snapshot end; excludes this audit PR and later arrivals.')
+    parser.add_argument('--exclude-pr',type=int,nargs='*',default=[],help='Audit bookkeeping PRs to omit from the circuit evidence snapshot.')
     args=parser.parse_args()
-    prs = [p for p in pages(f"{API}/pulls?state=all&sort=created&direction=desc") if p["number"] >= 350 and (args.through is None or p['number']<=args.through)]
+    prs = [p for p in pages(f"{API}/pulls?state=all&sort=created&direction=desc") if p["number"] >= 350 and (args.through is None or p['number']<=args.through) and p['number'] not in args.exclude_pr]
     save(ROOT / "evidence" / "pulls.json.gz", prs)
     rows, errors = [], []
     def cached(pr):
@@ -136,7 +139,7 @@ def main():
                 print(errors[-1],flush=True)
     receipt=dict(captured_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                  baseline=PIN, scope="all PR numbers >=350 at snapshot, all states",
-                 latest_pr=max(p["number"] for p in prs), expected=len(prs),
+                 latest_pr=max(p["number"] for p in prs), excluded_prs=args.exclude_pr, expected=len(prs),
                  fetched=len(rows), rows=sorted(rows,key=lambda r:r["number"]),errors=errors)
     (ROOT/"audit_index.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if errors: raise SystemExit(1)

@@ -1,0 +1,3 @@
+#include "native.hpp"
+int main(int argc,char**argv){Reader r(argv[1]);array<int,4025> c;c.fill(-1);int step=-1,found=0;for(L i=0;i<391392924;i++){auto g=r.read(i);if(i<388000000)continue;if(g.op==64&&g.bit==795527)step=0;if(step<0)continue;if(g.op==194&&g.bit==795527&&g.cond>=795539&&g.cond<795683){int k=(g.cond-795539)/12;if(step>=0&&k==__builtin_ctz((unsigned)(step+1)))step++;else step=1;}
+if(g.op==194&&g.cond==795527&&g.bit>=747179&&g.bit<795479&&(g.bit-747179)%12==0){int j=(g.bit-747179)/12,v=step^(step>>1);assert(c[j]==-1||c[j]==v);if(c[j]<0){c[j]=v;found++;}}}cerr<<"found "<<found<<" step "<<step<<"\n";for(auto a:c)cout<<a<<' ';cout<<endl;}
