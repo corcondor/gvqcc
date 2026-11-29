@@ -1,0 +1,32 @@
+name: Exact38 guard extension proof
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_sparse24_exact38_recovered/**'
+      - '.github/workflows/dqi-exact38-recovered.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_sparse24_exact38_recovered/Guard.lean | tee proof.log
+          python3 - <<'PY'
+          import re
+          s=open('proof.log').read()
+          a=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(a)==2,s
+          for row in a:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact38-guard-proof
+          path: proof.log
