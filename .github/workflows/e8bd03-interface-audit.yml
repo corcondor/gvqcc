@@ -52,6 +52,7 @@ jobs:
           python research/e8bd03_interface_audit/verify_toeplitz_pipeline.py
           python research/e8bd03_interface_audit/verify_reproduction_sources.py
           python research/e8bd03_interface_audit/verify_compactor_integration.py
+          python research/e8bd03_interface_audit/diagnose_compactor_native.py
           python research/e8bd03_interface_audit/verify_physical_patch_integration.py
           python research/e8bd03_interface_audit/verify_prior_native.py
           python - <<'PY'
@@ -70,6 +71,7 @@ jobs:
             research/e8bd03_interface_audit/toeplitz_pipeline_receipt.json
             research/e8bd03_interface_audit/reproduction_source_receipt.json
             research/e8bd03_interface_audit/compactor_integration_receipt.json
+            research/e8bd03_interface_audit/compactor_native_diagnostic.json
             research/e8bd03_interface_audit/physical_patch_integration_receipt.json
             research/e8bd03_interface_audit/logs/compactor-*.log
             research/e8bd03_interface_audit/logs/physical-*.log

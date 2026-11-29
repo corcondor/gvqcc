@@ -53,6 +53,9 @@ def removals(gs):
 def main():
     gs=D.fixture(0,True)
     original=compare(gs);assert any(original)
+    # A clean q4 RESET followed by HMR of arbitrary q2 already reproduces it.
+    simple=[D.gate(18,4),D.gate(80,2,m=2)]
+    if any(compare(simple)):gs=simple
     # Delta reduction removes complete scopes, so every candidate stays balanced.
     changed=True
     while changed:
@@ -70,6 +73,12 @@ def main():
                 fixture=0,seed=991,shots=128,original_differences=original,
                 reduced_differences=errors,before=before,after=after,calls=calls,
                 scope='synthetic native differential diagnostic; no full decoder claim')
+    global EXE
+    original_exe=EXE
+    EXE=WORK/('compact-fixed.exe' if __import__('os').name=='nt' else 'compact-fixed')
+    result['reset_preserved_differences']=compare(gs)
+    EXE=original_exe
+    assert result['reset_preserved_differences']==[0,0,0]
     (ROOT/'compactor_native_diagnostic.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result),flush=True)
 
