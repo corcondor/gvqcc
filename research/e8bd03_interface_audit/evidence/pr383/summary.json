@@ -1,0 +1,79 @@
+{
+  "number": 383,
+  "title": "q548 global-zero counterexamples; sparse Toeplitz28 full diagnostic",
+  "url": "https://github.com/corcondor/gvqcc/pull/383",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "6059d5095afc04fbff2ca8378856044d3c22c564",
+  "base": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2",
+  "merge_base": "cd2aef4eac7f426963cc9fe1a5c9368d38853db2",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-q548-sparse.yml",
+    "A\tresearch/dqi_q548_sparse_guard/RESULTS.md",
+    "A\tresearch/dqi_q548_sparse_guard/SparseGuard.lean"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-q548-sparse.yml",
+      "size": 1203,
+      "sha256": "49a2dd4e971d65055e3ee8d005f6ee6b88ac90d4c103e023b0ee841afb97ffff"
+    },
+    {
+      "path": "research/dqi_q548_sparse_guard/RESULTS.md",
+      "size": 3976,
+      "sha256": "0ac63fdce77b64da9548907c28f25e7723e60d99573183e4c857129ee60b6d6e"
+    },
+    {
+      "path": "research/dqi_q548_sparse_guard/SparseGuard.lean",
+      "size": 1675,
+      "sha256": "909bd1ce2f9df5853f38c587df2c6080c0f325830612f818e5fee3156b803a34"
+    }
+  ],
+  "files_api_count": 3,
+  "changed_file_count": 3,
+  "diff_sha256": "336c1a92f4d242e85d35b243c991ea79a00828e111ecadbc01e72fb7d000b9f9",
+  "lean_files": [
+    "research/dqi_q548_sparse_guard/SparseGuard.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46202597882,
+      "name": "q548 sparse guard strict proof",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202597882",
+      "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+    },
+    {
+      "id": 46202597807,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202597807",
+      "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+    },
+    {
+      "id": 46202593838,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202593838",
+      "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+    },
+    {
+      "id": 46202593249,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202593249",
+      "head_sha": "6059d5095afc04fbff2ca8378856044d3c22c564"
+    }
+  ],
+  "log_errors": []
+}

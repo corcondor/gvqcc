@@ -1,0 +1,97 @@
+{
+  "number": 361,
+  "title": "DQI: fuse Toeplitz56 zero-phase repair, ghost chart and cubic/gauge optimizations",
+  "url": "https://github.com/corcondor/gvqcc/pull/361",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "8f855e263e0566d1ce765f1e20fa164696cba195",
+  "base": "5bc2d942be1f2bc81b1807f706605997a23b63a7",
+  "merge_base": "5bc2d942be1f2bc81b1807f706605997a23b63a7",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-task5-fused56.yml",
+    "A\tresearch/dqi_task5_fused56/ChartFusion.lean",
+    "A\tresearch/dqi_task5_fused56/RESULTS.md"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-task5-fused56.yml",
+      "size": 1185,
+      "sha256": "792cfbf820a6c011c5da80c39535b7628c9d148891652ee8783cb708080eb7ad"
+    },
+    {
+      "path": "research/dqi_task5_fused56/ChartFusion.lean",
+      "size": 1173,
+      "sha256": "138e7e851cb4a4fa11c4b0d3cc6b4e0a58af59163fa5ded3bee6d34a1f4d0b28"
+    },
+    {
+      "path": "research/dqi_task5_fused56/RESULTS.md",
+      "size": 2945,
+      "sha256": "8f6abaa33ee74a4b26364157e243810f356a85de80237cdb79ecff8dcc598ac7"
+    }
+  ],
+  "files_api_count": 3,
+  "changed_file_count": 3,
+  "diff_sha256": "9b04ee74d345954577254dd11152c912f901fc368072b578e57ceba55f02cf22",
+  "lean_files": [
+    "research/dqi_task5_fused56/ChartFusion.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46197384284,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46197384284",
+      "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+    },
+    {
+      "id": 46197383396,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46197383396",
+      "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+    },
+    {
+      "id": 46195263434,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46195263434",
+      "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+    },
+    {
+      "id": 46195263512,
+      "name": "DQI Task5 fused56 chart",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46195263512",
+      "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+    },
+    {
+      "id": 46195248806,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46195248806",
+      "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+    },
+    {
+      "id": 46195248025,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46195248025",
+      "head_sha": "8f855e263e0566d1ce765f1e20fa164696cba195"
+    }
+  ],
+  "log_errors": []
+}

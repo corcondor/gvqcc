@@ -1,0 +1,79 @@
+{
+  "number": 381,
+  "title": "Exact guard admission and sparse GF(4096) recurrence: joint full-circuit repair audit",
+  "url": "https://github.com/corcondor/gvqcc/pull/381",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "a92adb9800f44415b2198afc10fc4037ed33361e",
+  "base": "864555b642ae1879869067d9100a8738c7af721d",
+  "merge_base": "864555b642ae1879869067d9100a8738c7af721d",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-safe-orbit-sparse32.yml",
+    "A\tresearch/dqi_safe_orbit_sparse32/RESULTS.md",
+    "A\tresearch/dqi_safe_orbit_sparse32/SafeOrbit.lean"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-safe-orbit-sparse32.yml",
+      "size": 1209,
+      "sha256": "d4d8b0564855932417fd43efae3aa3ba31757f15bd512ee1af6812673d253bcd"
+    },
+    {
+      "path": "research/dqi_safe_orbit_sparse32/RESULTS.md",
+      "size": 3283,
+      "sha256": "b836467b04faf0f279b7814f3f64d545f1c8f6234b3fc9c14b8c891306eb7f5f"
+    },
+    {
+      "path": "research/dqi_safe_orbit_sparse32/SafeOrbit.lean",
+      "size": 2183,
+      "sha256": "df38aa4792ba9d273dd11ed515e3889c130e7c88377a818527d66bfcfdf81333"
+    }
+  ],
+  "files_api_count": 3,
+  "changed_file_count": 3,
+  "diff_sha256": "d353bcc72be445a437cc8495372f59eaf3adb7a109ae3ab291609efb9b605abb",
+  "lean_files": [
+    "research/dqi_safe_orbit_sparse32/SafeOrbit.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46200856418,
+      "name": "Safe orbit sparse recurrence strict proof",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200856418",
+      "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+    },
+    {
+      "id": 46200856378,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200856378",
+      "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+    },
+    {
+      "id": 46200836359,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200836359",
+      "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+    },
+    {
+      "id": 46200835381,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200835381",
+      "head_sha": "a92adb9800f44415b2198afc10fc4037ed33361e"
+    }
+  ],
+  "log_errors": []
+}

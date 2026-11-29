@@ -1,0 +1,67 @@
+{
+  "number": 359,
+  "title": "DQI D05-D07: GF(4) joint norm tensor certificate and whole-tape audit",
+  "url": "https://github.com/corcondor/gvqcc/pull/359",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "8581a0b4f42478b92ad9cd9582aba7762b375277",
+  "base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "merge_base": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-d05-d07-joint-norm.yml",
+    "A\tresearch/dqi_d05_d07_joint_norm/JointNorm.lean",
+    "A\tresearch/dqi_d05_d07_joint_norm/README.md",
+    "A\tresearch/dqi_d05_d07_joint_norm/verify_norm_kernel.py"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-d05-d07-joint-norm.yml",
+      "size": 1312,
+      "sha256": "73eb3749b44e25921026cc3d30c4944eb95acb2b77f1972532d40b006de85cd2"
+    },
+    {
+      "path": "research/dqi_d05_d07_joint_norm/JointNorm.lean",
+      "size": 2184,
+      "sha256": "3ded07bfef242462a6f3fa0ad5da8906aed40dbfdb580436f4ceb0179c38bdf8"
+    },
+    {
+      "path": "research/dqi_d05_d07_joint_norm/README.md",
+      "size": 2903,
+      "sha256": "8b603e3bd84b749d249845357c8996e64d00290957ddda884f9196db110301b9"
+    },
+    {
+      "path": "research/dqi_d05_d07_joint_norm/verify_norm_kernel.py",
+      "size": 2924,
+      "sha256": "2a2777b472d95ea0a1c4e952e803ed51797322aca8807bf531295e17611aa8ab"
+    }
+  ],
+  "files_api_count": 4,
+  "changed_file_count": 4,
+  "diff_sha256": "c9957b22f4b2168f30dc19f46dc2c4747f5829d4e70fa9baec948e4f2fee9d41",
+  "lean_files": [
+    "research/dqi_d05_d07_joint_norm/JointNorm.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46194225863,
+      "name": "DQI D05-D07 joint norm certificate",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46194225863",
+      "head_sha": "8581a0b4f42478b92ad9cd9582aba7762b375277"
+    },
+    {
+      "id": 46194225780,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46194225780",
+      "head_sha": "8581a0b4f42478b92ad9cd9582aba7762b375277"
+    }
+  ],
+  "log_errors": []
+}

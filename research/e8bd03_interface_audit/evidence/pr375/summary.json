@@ -1,0 +1,85 @@
+{
+  "number": 375,
+  "title": "D16: exact 4026-guard selector and compact pre-loss phase (research)",
+  "url": "https://github.com/corcondor/gvqcc/pull/375",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "6f77ae92d13dea3613039d202f098c8b969ed6f1",
+  "base": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec",
+  "merge_base": "fb0207d8e98a6542fcffef29e6ce5ab683d4b7ec",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-d16-exact4026.yml",
+    "A\tresearch/dqi_d16_exact4026/ExactGuard.lean",
+    "A\tresearch/dqi_d16_exact4026/README.md",
+    "A\tresearch/dqi_d16_exact4026/native_model.py"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-d16-exact4026.yml",
+      "size": 1275,
+      "sha256": "3b97b8c3bfa1e7a536e456e7b3530e2780cdd331108f2316d2b83dd964fa36bc"
+    },
+    {
+      "path": "research/dqi_d16_exact4026/ExactGuard.lean",
+      "size": 1122,
+      "sha256": "77b61e73d0fef0b6b21b1115b7684e0be55e43d041b2f86bda4eafe2d471c1e6"
+    },
+    {
+      "path": "research/dqi_d16_exact4026/README.md",
+      "size": 4420,
+      "sha256": "ed2bcfc0a950e6bc0d4e1f90f10a12298c1eb2abca247aaa89320983acb526d5"
+    },
+    {
+      "path": "research/dqi_d16_exact4026/native_model.py",
+      "size": 3575,
+      "sha256": "72ab784ca6c14a0656d6b8123401ad8637f8bcf52b8ae074520396cc8bb49066"
+    }
+  ],
+  "files_api_count": 4,
+  "changed_file_count": 4,
+  "diff_sha256": "89e001da39f5af8b25d627629f21d9fc26730d626a0066bc8d0ecca94404658b",
+  "lean_files": [
+    "research/dqi_d16_exact4026/ExactGuard.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46200071611,
+      "name": "D16 exact guard and phase model",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200071611",
+      "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+    },
+    {
+      "id": 46200071514,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200071514",
+      "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+    },
+    {
+      "id": 46200059826,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200059826",
+      "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+    },
+    {
+      "id": 46200059165,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200059165",
+      "head_sha": "6f77ae92d13dea3613039d202f098c8b969ed6f1"
+    }
+  ],
+  "log_errors": []
+}

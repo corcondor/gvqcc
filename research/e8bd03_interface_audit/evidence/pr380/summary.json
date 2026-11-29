@@ -1,0 +1,79 @@
+{
+  "number": 380,
+  "title": "DQI CRT48 fusion: reachable pooling, guard-reserve admission, dense factor audit",
+  "url": "https://github.com/corcondor/gvqcc/pull/380",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9",
+  "base": "7f87ae6cc10511a1c653a346d0c6d63d6c964477",
+  "merge_base": "7f87ae6cc10511a1c653a346d0c6d63d6c964477",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-crt48-guard-reserve.yml",
+    "A\tresearch/dqi_crt48_guard_reserve/Proof.lean",
+    "A\tresearch/dqi_crt48_guard_reserve/RESULTS.md"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-crt48-guard-reserve.yml",
+      "size": 1068,
+      "sha256": "3173ef6e7cee37e31bca7d53990b7354bd1fda6d9075cf54fcfc8708f412b8a8"
+    },
+    {
+      "path": "research/dqi_crt48_guard_reserve/Proof.lean",
+      "size": 1749,
+      "sha256": "e18ece4e4ceba2193bd5e1ec03fd3bb620137fad10961a18f31f2bed315e55f2"
+    },
+    {
+      "path": "research/dqi_crt48_guard_reserve/RESULTS.md",
+      "size": 3930,
+      "sha256": "d8df4516a1bab18574d11790e88b128dc64fc6b83c018d02b3ea1b56d48da1b6"
+    }
+  ],
+  "files_api_count": 3,
+  "changed_file_count": 3,
+  "diff_sha256": "d6001b5ed7a4c7360ca0fdf1ce633fe8e621844ef904480a0b962a7c6b5cfd08",
+  "lean_files": [
+    "research/dqi_crt48_guard_reserve/Proof.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46200826771,
+      "name": "DQI CRT48 guard reserve proofs",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200826771",
+      "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+    },
+    {
+      "id": 46200826683,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200826683",
+      "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+    },
+    {
+      "id": 46200821715,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200821715",
+      "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+    },
+    {
+      "id": 46200822456,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46200822456",
+      "head_sha": "6aa0468eb836c7ac0acd6e7e18f4d0911b45bbc9"
+    }
+  ],
+  "log_errors": []
+}

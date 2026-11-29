@@ -1,0 +1,79 @@
+{
+  "number": 354,
+  "title": "Toeplitz56: randomized phase-guard 778→54 paid (research, not submission)",
+  "url": "https://github.com/corcondor/gvqcc/pull/354",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "7538197fbf64a1cb0f6ca5fbe10005a86d796790",
+  "base": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+  "merge_base": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/toeplitz56.yml",
+    "A\tresearch/toeplitz56/RECEIPT.md",
+    "A\tresearch/toeplitz56/ToeplitzGuard.lean"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/toeplitz56.yml",
+      "size": 1013,
+      "sha256": "cc4dae627b8211e127e4bf4ad30e2d39f8e9922065ae136615c59c089598537e"
+    },
+    {
+      "path": "research/toeplitz56/RECEIPT.md",
+      "size": 2451,
+      "sha256": "1d65ffedfc62771a343b99722ea1b43d066fddc2fb2774d96e62a7a8d593c185"
+    },
+    {
+      "path": "research/toeplitz56/ToeplitzGuard.lean",
+      "size": 1983,
+      "sha256": "58a81873021f4b0e7c288729a147ef652a2ff511361d7d072a68701e8e71dc2f"
+    }
+  ],
+  "files_api_count": 3,
+  "changed_file_count": 3,
+  "diff_sha256": "cf65e0ef2292661d4f3041201c28f7e710f47be6b2a85ac74665dbd0a4df377c",
+  "lean_files": [
+    "research/toeplitz56/ToeplitzGuard.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46193107752,
+      "name": "Toeplitz56 strict Lean audit",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46193107752",
+      "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+    },
+    {
+      "id": 46193107730,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46193107730",
+      "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+    },
+    {
+      "id": 46193104427,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46193104427",
+      "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+    },
+    {
+      "id": 46193103674,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46193103674",
+      "head_sha": "7538197fbf64a1cb0f6ca5fbe10005a86d796790"
+    }
+  ],
+  "log_errors": []
+}

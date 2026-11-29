@@ -1,0 +1,142 @@
+{
+  "number": 350,
+  "title": "Gray128: full phase-repair guard 1618 → 778 paid, conditional HMR",
+  "url": "https://github.com/corcondor/gvqcc/pull/350",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "bd5314dfbebc293974277f3d511f9ce0da215b96",
+  "base": "b0b465257833c9a33164959d1a61bf10a9d29a2f",
+  "merge_base": "b0b465257833c9a33164959d1a61bf10a9d29a2f",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-short-zero-guard.yml",
+    "A\tresearch/dqi_cutoff18_strict/ShortZeroGuard.lean",
+    "A\tresearch/dqi_zero_shadow/SHORT_GUARD_RESULTS.md"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-short-zero-guard.yml",
+      "size": 1342,
+      "sha256": "b58b1cf2568c3f4d558da05dc4241420e6afebbf762642a66749b64439a0037d"
+    },
+    {
+      "path": "research/dqi_cutoff18_strict/ShortZeroGuard.lean",
+      "size": 1965,
+      "sha256": "a1426431d209242ac675f89b7d6b1204f646b30c062ec5a2edcfa47cff880803"
+    },
+    {
+      "path": "research/dqi_zero_shadow/SHORT_GUARD_RESULTS.md",
+      "size": 2323,
+      "sha256": "f7e23ce9885d76e75142cfbf5103fc767848386c6c1aed4d7b45ce9cbfe4724f"
+    }
+  ],
+  "files_api_count": 3,
+  "changed_file_count": 3,
+  "diff_sha256": "70a89159b9ddb0a0e1f4c74ca415adade3edff7dd03c6253f667cbde8bcaa212",
+  "lean_files": [
+    "research/dqi_cutoff18_strict/ShortZeroGuard.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46191674223,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46191674223",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46191675062,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46191675062",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46191257217,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46191257217",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46191258167,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46191258167",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46185363380,
+      "name": "Exact zero-input shadow phase audit",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363380",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46185363673,
+      "name": "Adaptive half-GCD unified strict Lean audit",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363673",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46185363412,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363412",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46185363447,
+      "name": "Short zero guard strict proof",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363447",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46185363394,
+      "name": "DQI 316k affine padding strict repair algebra",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46185363394",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46185358902,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46185358902",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    },
+    {
+      "id": 46185357963,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46185357963",
+      "head_sha": "bd5314dfbebc293974277f3d511f9ce0da215b96"
+    }
+  ],
+  "log_errors": []
+}

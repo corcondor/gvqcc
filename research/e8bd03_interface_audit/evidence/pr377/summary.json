@@ -1,0 +1,103 @@
+{
+  "number": 377,
+  "title": "D10/D11: Hybrid12 exact gauge + cubic differential Toeplitz36 fusion",
+  "url": "https://github.com/corcondor/gvqcc/pull/377",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "99adc18b1241d69e581d05402e9889ca4510e11c",
+  "base": "1d0710b59cb89697615619061346331d1e293fff",
+  "merge_base": "1d0710b59cb89697615619061346331d1e293fff",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-d10d11-hybrid.yml",
+    "A\tresearch/dqi_d10d11_hybrid/Proof.lean",
+    "A\tresearch/dqi_d10d11_hybrid/RESULTS.md",
+    "A\tresearch/dqi_d10d11_hybrid/native_ghost36.py"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-d10d11-hybrid.yml",
+      "size": 1842,
+      "sha256": "6bea6c97ece72e1a0c237b83ccbf93d5367d0d0764c09c8cb5fe9e51e08bedd0"
+    },
+    {
+      "path": "research/dqi_d10d11_hybrid/Proof.lean",
+      "size": 1565,
+      "sha256": "4ed79851014889a25b414a56cbb3d7d1fb1be977d6e4a459dcdfe3ecf79296eb"
+    },
+    {
+      "path": "research/dqi_d10d11_hybrid/RESULTS.md",
+      "size": 5291,
+      "sha256": "6a447d44ddb8b975b18f61847338948f79ab13d710ae0a5be84184c77384d6b3"
+    },
+    {
+      "path": "research/dqi_d10d11_hybrid/native_ghost36.py",
+      "size": 6422,
+      "sha256": "c6402e4c4143c41ff7838c26f87dfdf0cd0a7c35f295d5c4794d5c9497476610"
+    }
+  ],
+  "files_api_count": 4,
+  "changed_file_count": 4,
+  "diff_sha256": "6b93a4a8e86552ed8baa532c14ae9e7a180373d03df85d6e94610a7d56bf86e2",
+  "lean_files": [
+    "research/dqi_d10d11_hybrid/Proof.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46202392846,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202392846",
+      "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+    },
+    {
+      "id": 46202392141,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46202392141",
+      "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+    },
+    {
+      "id": 46201651803,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46201651803",
+      "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+    },
+    {
+      "id": 46201651804,
+      "name": "D10D11 Hybrid strict Lean and native guard",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46201651804",
+      "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+    },
+    {
+      "id": 46201646422,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46201646422",
+      "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+    },
+    {
+      "id": 46201645692,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46201645692",
+      "head_sha": "99adc18b1241d69e581d05402e9889ca4510e11c"
+    }
+  ],
+  "log_errors": []
+}

@@ -1,0 +1,85 @@
+{
+  "number": 365,
+  "title": "D16: fixed-invariant orbit and cubic phase fusion on complete Gray128",
+  "url": "https://github.com/corcondor/gvqcc/pull/365",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933",
+  "base": "1d0710b59cb89697615619061346331d1e293fff",
+  "merge_base": "1d0710b59cb89697615619061346331d1e293fff",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-d16-orbit-cubic.yml",
+    "A\tresearch/dqi_d16_orbit_cubic/PhaseObserver.lean",
+    "A\tresearch/dqi_d16_orbit_cubic/RESULTS.md",
+    "A\tresearch/dqi_d16_orbit_cubic/gf4_joint.cpp"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-d16-orbit-cubic.yml",
+      "size": 1140,
+      "sha256": "9d1a3ec12d47c6641fd1e97829b06bac1e458e791285ca02267f05c67c1cf4c6"
+    },
+    {
+      "path": "research/dqi_d16_orbit_cubic/PhaseObserver.lean",
+      "size": 873,
+      "sha256": "221d66e93dfc36c0d4291e0881df62a7941cb43b676d8bd6c82edc9420cffd6c"
+    },
+    {
+      "path": "research/dqi_d16_orbit_cubic/RESULTS.md",
+      "size": 3484,
+      "sha256": "530c1b7ea8912444d51249bfada8ea5d81f5fc0d372643b8e8f87d4371ff5307"
+    },
+    {
+      "path": "research/dqi_d16_orbit_cubic/gf4_joint.cpp",
+      "size": 1716,
+      "sha256": "b56e31d4c278036ca3dfeeae14078a84ad5bdf97aba790c9894c48b6f7ce3407"
+    }
+  ],
+  "files_api_count": 4,
+  "changed_file_count": 4,
+  "diff_sha256": "7096a9f222c75f6895fdacaf263d4809dec92d1a429db6ad409cbaebc9b90277",
+  "lean_files": [
+    "research/dqi_d16_orbit_cubic/PhaseObserver.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46196140323,
+      "name": "D16 local observer identities and GF4 quotient audit",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46196140323",
+      "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+    },
+    {
+      "id": 46196140354,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46196140354",
+      "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+    },
+    {
+      "id": 46196125842,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46196125842",
+      "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+    },
+    {
+      "id": 46196124883,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46196124883",
+      "head_sha": "5e7b6e0e431ac4e0c329523883a7c7d57ed23933"
+    }
+  ],
+  "log_errors": []
+}

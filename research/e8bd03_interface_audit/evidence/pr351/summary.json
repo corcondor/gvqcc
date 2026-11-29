@@ -1,0 +1,133 @@
+{
+  "number": 351,
+  "title": "D08/D09: zero-remainder pivot cache across recursive blocked GCD",
+  "url": "https://github.com/corcondor/gvqcc/pull/351",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "c54ba3090300c695aded879e9429e5acd21f1c86",
+  "base": "04aa81efde58ffff3436c54ece2af8e3a853bc51",
+  "merge_base": "04aa81efde58ffff3436c54ece2af8e3a853bc51",
+  "pinned_baseline": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
+  "changed": [
+    "A\t.github/workflows/dqi-parked-pivot.yml",
+    "A\tresearch/dqi_cutoff18_strict/ParkedPivot.lean",
+    "A\tresearch/dqi_frobenius_packed_return/parked_residue.py"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/dqi-parked-pivot.yml",
+      "size": 2000,
+      "sha256": "391c0de4092cd4cee7988736c7930be305c525acef3e5b574c29a08dcad40f94"
+    },
+    {
+      "path": "research/dqi_cutoff18_strict/ParkedPivot.lean",
+      "size": 743,
+      "sha256": "a9c83c28a947aff6d54f9ee0f30de6b1ed6c84706971af67d29ee4c424426b4f"
+    },
+    {
+      "path": "research/dqi_frobenius_packed_return/parked_residue.py",
+      "size": 8151,
+      "sha256": "dc27a51d08312e35627789c7e7dc783807bb0105f5b61511df0a4528fd370e13"
+    }
+  ],
+  "files_api_count": 3,
+  "changed_file_count": 3,
+  "diff_sha256": "22dc5469ad80edd313265e855dbb9456956d56051414a4e8aae69feccdccb228",
+  "lean_files": [
+    "research/dqi_cutoff18_strict/ParkedPivot.lean"
+  ],
+  "workflow_runs": [
+    {
+      "id": 46193661117,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46193661117",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46193660154,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46193660154",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189617253,
+      "name": "Packed quotient and continuant native strict audit",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617253",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189617275,
+      "name": "Parked pivot residue GCD native and Lean",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617275",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189617147,
+      "name": "Validate DQI analysis tools",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617147",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189617075,
+      "name": "Frobenius packed return native and strict algebra",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617075",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189617142,
+      "name": "Adaptive half-GCD unified strict Lean audit",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617142",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189617184,
+      "name": "DQI 316k affine padding strict repair algebra",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189617184",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189594542,
+      "name": ".github/workflows/dqi316k-joint-crt.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189594542",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    },
+    {
+      "id": 46189595284,
+      "name": ".github/workflows/dqi-kickmix-runtime.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "url": "https://github.com/corcondor/gvqcc/actions/runs/46189595284",
+      "head_sha": "c54ba3090300c695aded879e9429e5acd21f1c86"
+    }
+  ],
+  "log_errors": []
+}

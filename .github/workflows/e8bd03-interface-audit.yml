@@ -1,0 +1,92 @@
+name: Pinned PR audit and 900Q interface components
+on:
+  push:
+    branches: ['research/e8bd03-interface-resynthesis-20261129']
+    paths:
+      - 'research/e8bd03_interface_audit/**'
+      - '.github/workflows/e8bd03-interface-audit.yml'
+  pull_request:
+    paths:
+      - 'research/e8bd03_interface_audit/**'
+      - '.github/workflows/e8bd03-interface-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-interfaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          cd research/e8bd03_interface_audit
+          lean -j1 -DwarningAsError=true Interfaces.lean | tee interfaces.log
+          python3 check_axioms.py interfaces.log 11
+          lean -j1 -DwarningAsError=true repairs/GuardReserve.lean | tee reserve.log
+          python3 check_axioms.py reserve.log 6
+          lean -j1 -DwarningAsError=true repairs/JointSketchAxiomAudit.lean | tee joint-sketch.log
+          python3 check_axioms.py joint-sketch.log 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interface-strict-proofs
+          path: research/e8bd03_interface_audit/*.log
+  native-components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - run: |
+          set -euo pipefail
+          python research/e8bd03_interface_audit/verify_sparse_guard.py
+          python research/e8bd03_interface_audit/verify_prior_native.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('research/e8bd03_interface_audit/donor_native_receipt.json')
+          rows=json.loads(p.read_text())['rows']
+          assert len(rows)==8 and all(r['exit_code']==0 for r in rows),rows
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interface-native-component-receipts
+          path: |
+            research/e8bd03_interface_audit/sparse_guard_receipt.json
+            research/e8bd03_interface_audit/donor_native_receipt.json
+            research/e8bd03_interface_audit/logs/native-*.log
+  audit-original-mathlib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: research/e8bd03_interface_audit/mathlib
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          # Audit reports retain original donor failures; they do not silently
+          # repair source snapshots or label all donors correct.
+          lake env python3 ../verify_lean.py --lean "$(command -v lean)"
+          lake env lean -j1 -DwarningAsError=true ../repairs/PreLoss24.lean | tee ../preloss-repaired.log
+          python3 ../check_axioms.py ../preloss-repaired.log 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-donor-lean-audit
+          path: |
+            research/e8bd03_interface_audit/lean_receipt.json
+            research/e8bd03_interface_audit/logs/lean-*.log
+            research/e8bd03_interface_audit/preloss-repaired.log
+            research/e8bd03_interface_audit/mathlib/lake-manifest.json
