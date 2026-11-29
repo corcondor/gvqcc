@@ -194,7 +194,7 @@ def main():
         with after.open('wb') as f:
             result = subprocess.run([str(exe), str(before), '--emit'], stdout=f,
                                     stderr=subprocess.PIPE, timeout=180)
-        log = result.stderr.decode(errors='replace')
+        log = result.stderr.decode(errors='replace').replace('\r\n', '\n')
         (ROOT/'logs'/f'compactor-{mode}.log').write_text(log, encoding='utf-8')
         assert result.returncode == 0, log
         new = after.read_bytes()
