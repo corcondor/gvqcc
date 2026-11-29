@@ -50,6 +50,11 @@ theorem uniform_coin_expectations :
 
 theorem width : 4*17*12 + 55 + 29 = (900 : Nat) := by decide
 
+theorem projected_paid : 2*(96+96+39+36)+55+13+14 = (616 : Nat) := by decide
+theorem projected_ccx : 2*(96+96+39+36)+54+12+13 = (613 : Nat) := by decide
+theorem projected_expectation : 2*589+13+14 = (1205 : Nat) := by decide
+theorem projected_max_below_parent_min : (616 : Nat) < 617 := by decide
+
 #print axioms routed_form
 #print axioms conditional_root_phase
 #print axioms measured_root_repaid
@@ -61,5 +66,9 @@ theorem width : 4*17*12 + 55 + 29 = (900 : Nat) := by decide
 #print axioms static_counts
 #print axioms uniform_coin_expectations
 #print axioms width
+#print axioms projected_paid
+#print axioms projected_ccx
+#print axioms projected_expectation
+#print axioms projected_max_below_parent_min
 
 end FusedResidual

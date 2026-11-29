@@ -1,0 +1,156 @@
+{
+  "scope": "Independently reconstructed peer quotient residual detector; not a full splice",
+  "diagnostic": {
+    "qubits": 900,
+    "instructions": 388230,
+    "bits": 15314,
+    "static_ccx": 613,
+    "static_ccz": 3,
+    "static_paid": 616,
+    "direct_product_adds": 466,
+    "hmr": 506,
+    "retained_products": [
+      96,
+      96,
+      39,
+      36
+    ],
+    "quotient_width": 63,
+    "hash_width": 57,
+    "bound": {
+      "numerator": 16984713085139339673124554863681381504933824767677,
+      "denominator": 421249166674228746791672110734681729275580381602196445017243910144,
+      "upper": 4.031987343555838e-17,
+      "maximizing_nonbase_roots": 16,
+      "maximizing_base_roots": 16,
+      "hash_bits": 57,
+      "assumptions": [
+        "fixed degree<=32 nonzero residual before all fresh randomness",
+        "independent sampler bits",
+        "four independent nonzero scales"
+      ]
+    },
+    "expected_executed_paid": 602.5,
+    "full_decoder_verified": false,
+    "sha256": "e4de9a548c98aa8db8ff4322c13577558ec96578150c87298b0f1a11f27da96a"
+  },
+  "production": {
+    "qubits": 900,
+    "instructions": 388432,
+    "bits": 15312,
+    "static_ccx": 613,
+    "static_ccz": 3,
+    "static_paid": 616,
+    "direct_product_adds": 466,
+    "hmr": 506,
+    "retained_products": [
+      96,
+      96,
+      39,
+      36
+    ],
+    "quotient_width": 63,
+    "hash_width": 57,
+    "bound": {
+      "numerator": 16984713085139339673124554863681381504933824767677,
+      "denominator": 421249166674228746791672110734681729275580381602196445017243910144,
+      "upper": 4.031987343555838e-17,
+      "maximizing_nonbase_roots": 16,
+      "maximizing_base_roots": 16,
+      "hash_bits": 57,
+      "assumptions": [
+        "fixed degree<=32 nonzero residual before all fresh randomness",
+        "independent sampler bits",
+        "four independent nonzero scales"
+      ]
+    },
+    "expected_executed_paid": 602.5,
+    "full_decoder_verified": false,
+    "sha256": "f1540ccefc5b70ebd6297b21ec1bba950dc16395b0c91655912b50d18722b965"
+  },
+  "shots": 2048,
+  "replays": [
+    {
+      "seed": 17,
+      "shots": 2048,
+      "errors": 0,
+      "paid_total": 1234469,
+      "root_one_counts": [
+        1021,
+        1066
+      ]
+    },
+    {
+      "seed": 391,
+      "shots": 2048,
+      "errors": 0,
+      "paid_total": 1233810,
+      "root_one_counts": [
+        1022,
+        1018
+      ]
+    },
+    {
+      "seed": 20261129,
+      "shots": 2048,
+      "errors": 0,
+      "paid_total": 1233399,
+      "root_one_counts": [
+        1027,
+        984
+      ]
+    }
+  ],
+  "native": [
+    {
+      "seed": 17,
+      "shots": 2048,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "private_errors": 0,
+      "paid_total": 1233767,
+      "paid_mean": 602.42529296875,
+      "root_one_counts": [
+        1009,
+        1027
+      ],
+      "collisions": 0
+    },
+    {
+      "seed": 391,
+      "shots": 2048,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "private_errors": 0,
+      "paid_total": 1233772,
+      "paid_mean": 602.427734375,
+      "root_one_counts": [
+        1032,
+        1006
+      ],
+      "collisions": 0
+    },
+    {
+      "seed": 20261129,
+      "shots": 2048,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "private_errors": 0,
+      "paid_total": 1233711,
+      "paid_mean": 602.39794921875,
+      "root_one_counts": [
+        995,
+        1036
+      ],
+      "collisions": 0
+    }
+  ],
+  "fixture_seed": 20261129,
+  "fixture_sha256": "fa2b662e75ce5e8f79979a7503d2797cb1616ba2d44467c52f5bc832e4e50016",
+  "tensor_basis_checks": 1440,
+  "private_and_quantum_restoration_errors": 0,
+  "probe_checks": 6144,
+  "full_decoder_verified": false,
+  "official_score_claimed": false,
+  "seconds": 13.034633874893188
+}

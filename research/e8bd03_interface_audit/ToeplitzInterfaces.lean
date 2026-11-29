@@ -91,6 +91,17 @@ theorem shared_dirty_frame {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     y+f p+(f p+g p) = y+(f p+f p)+g p := by abel
     _ = y+g p := by rw [h]; simp
 
+/-- After applying the linear quotient, terms with a zero output vector can
+    be removed. The certificate concerns the projected map, not full rank. -/
+theorem discard_kernel_terms {K V : Type*} [Semiring K] [AddCommMonoid V]
+    [Module K V] [DecidableEq V] {n : Nat} (l r : Fin n → K) (z : Fin n → V) :
+    (∑ i, (l i*r i) • z i) =
+      (Finset.univ.filter (fun i => z i ≠ 0)).sum (fun i => (l i*r i) • z i) := by
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : z i = 0 <;> simp [h]
+
 /-- Retaining the coefficient and RHS registers permits an XOR update without
     requiring an inverse of the coefficient-dependent Toeplitz matrix. -/
 theorem retained_xor_update (x y : Bool) : ((y ^^ x) ^^ x) = y := by
@@ -121,6 +132,7 @@ theorem singular_toeplitz_not_injective {K : Type*} [Semiring K] [Nontrivial K]
 #print axioms observer_add
 #print axioms dirty_output_transport
 #print axioms shared_dirty_frame
+#print axioms discard_kernel_terms
 #print axioms retained_xor_update
 #print axioms singular_toeplitz_collision
 #print axioms singular_toeplitz_not_injective

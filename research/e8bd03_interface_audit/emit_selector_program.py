@@ -18,6 +18,7 @@ from sparse_guard import serialize
 
 ROOT=Path(__file__).resolve().parent
 CANONICAL='a7eeda2984c1dc3dedf8707f48ddd8984fcfd7962feda2be8c59f03a316c0cf0'
+CANONICAL_ANCHORS=[3187,3110,1655,599,2741,3191,337,3527,36,409,960,1297]
 
 WRITER=r'''{
  (void)p; ostream&o=cout; o.write(r.data,16);
@@ -53,6 +54,13 @@ def emit(source_path,header_path,coeff_path,output,expected=CANONICAL,anchors=12
     out=Path(output);assert not out.exists();partial=out.with_name(out.name+'.partial');assert not partial.exists()
     work=ROOT/'donor_work/selector-program';work.mkdir(parents=True,exist_ok=True)
     text=replace_writer(raw.decode())
+    if expected==CANONICAL:
+        # std::shuffle is implementation-dependent. Freeze the published Linux
+        # build's exact anchor sequence instead of silently changing candidates
+        # on Windows; see pr392_reproduction/hybrid1024_top8_safe.build.log.
+        start=text.index('vector<int> indices(N);')
+        end=text.index('assert(NA<=12);',start)+len('assert(NA<=12);')
+        text=text[:start]+'vector<int> indices={'+','.join(map(str,CANONICAL_ANCHORS))+'};assert(NA<=12);'+text[end:]
     pattern=r'assert\(r\.Q==900&&r\.B==796001&&r\.counts\[0\]==(\d+)&&r\.counts\[1\]==317958\);'
     matches=re.findall(pattern,text);assert len(matches)==1
     text=re.sub(pattern,'assert(r.Q==900&&r.B==796001&&r.counts[0]==4&&r.counts[1]==0);',text)
@@ -81,7 +89,8 @@ def emit(source_path,header_path,coeff_path,output,expected=CANONICAL,anchors=12
         while block:=proc.stdout.read(4*1024*1024):
             sha.update(block);nbytes+=len(block);head.extend(block[:max(0,104-len(head))]);sink.write(block)
         stderr=proc.stderr.read().decode(errors='replace');code=proc.wait()
-    (ROOT/'logs/selector-program-emitter.log').write_text(stderr,encoding='utf-8')
+    log='selector392-emitter.log' if expected==CANONICAL else 'selector-program-emitter.log'
+    (ROOT/'logs'/log).write_text(stderr,encoding='utf-8')
     assert code==0,stderr
     version,q,b,nregs,*counts=struct.unpack_from('<4I9Q',head,16)
     assert (version,q,nregs)==(2,0,0) and counts[1:4]==[0,0,0]
@@ -92,6 +101,7 @@ def emit(source_path,header_path,coeff_path,output,expected=CANONICAL,anchors=12
         physical_entry=dict(cut=391392924,outer_scope_bit=692730,normal=154959,
                             ell=693595,best_count=693607,slope=693619),
         full_circuit_emitted=False,official_score_claimed=False)
+    if expected==CANONICAL:result['published_anchor_order']=CANONICAL_ANCHORS
     Path(str(out)+'.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     return result
 

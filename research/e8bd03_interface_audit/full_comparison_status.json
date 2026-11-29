@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T06:47:48.211033+00:00",
+  "updated_utc": "2026-11-29T17:28:32.209518+00:00",
   "fixed_commit": "e8bd03bfe1a10ecccb313aa3aa94f0380ead8b43",
   "inputs": {
     "adopted": {
@@ -13,15 +13,18 @@
   },
   "adopted_compressed": {
     "path": "C:\\Users\\81808\\Downloads\\GVQCC_Gray128_Reciprocal_ADOPTED_CANDIDATE.kmb.zst",
-    "available": false
+    "available": true,
+    "compressed_sha256": "261dd433f2ae7f6ee34f9c9e2dba6cb177ce8d27dbcfa802e4a5305d9138847a"
   },
-  "available_saved_fixtures": [],
+  "available_saved_fixtures": [
+    "PR392 source ZIP: ordinary512, dense144, zero144, known512; two simulator seeds"
+  ],
   "free_disk_bytes": 3880792064,
   "completed_full_comparison": false,
   "blockers": [
-    "adopted: no verified raw KMB",
-    "fixed_e8bd03: no verified raw KMB",
-    "new_candidate: no full-circuit candidate emitted"
+    "Fixed e8bd03 raw has not been regenerated locally",
+    "New 616-paid detector has no proven whole-decoder seam",
+    "Full official SDK and required common 2048/102400 replay remain incomplete"
   ],
   "required_panels": [
     "original ordinary512 fixture",
@@ -78,5 +81,10 @@
     "one eligible nonzero query per shot for this union bound",
     "fresh seed independent of the queried nonzero state, conditional on prior history"
   ],
-  "official_score_claimed": false
+  "official_score_claimed": false,
+  "completed_PR392_paired_comparison": {
+    "shots": 2624,
+    "receipt": "full_joint_comparison_receipt.json",
+    "official_SDK": false
+  }
 }

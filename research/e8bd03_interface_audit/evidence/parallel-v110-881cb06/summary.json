@@ -1,0 +1,184 @@
+{
+  "base": "3af04472b5f3ad3791cc39f09e17670198cbbc8c",
+  "head": "881cb0644770f76e58a2b7c6f3d55d6a0c326f88",
+  "changed_files": 44,
+  "sources": [
+    {
+      "path": ".github/workflows/dqi-weight-stratified-guard.yml",
+      "sha256": "aee8078a5a54e3107044fc73e2a4a26c7d5543e90c95f02c5f8d56282f7234a1"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/AffineReadout.lean",
+      "sha256": "ba46182bfbe75e020f293fb6c18018acf62f1a6c9f4d0fb98e9284bbe12dbff4"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/CoinFlip.lean",
+      "sha256": "d97ee1b9b3155ec948a46b2ad756a91ff0cd821c37a74c46357de8b2eac02034"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/GATE_SPAN.md",
+      "sha256": "305ca86d8d0f738bcc98dc617e8a19dbc1a520873e3251579a5a994201374402"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/adopted_hmr_positions.txt",
+      "sha256": "c8ec110f8719272d9827e54ad702e98491c55f20054bfd5103845e99ec11486b"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/adopted_port_rank.json",
+      "sha256": "e50da08d7038892e0faa63fed0cc0dc4ad2c727fecbf55d8577d5de06eeef48c"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/coin_probe.py",
+      "sha256": "7b77136f5d5cfb626961e16e60461b123e8f85c687651ce772a670536bcbb270"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/coin_taint.cpp",
+      "sha256": "625705c5ffa2622d4db003d563f874eb0c7c32022bbba2b6607fb20ed6221bef"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/gate_extract.cpp",
+      "sha256": "91e0f14f8d09869b3cf40aadce74fa02615631fcfd10250aab75c8aba271abea"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/gate_span.json",
+      "sha256": "d9b361db0a3e898db1c20a93164951169e3f3a0061376ab42393e022b873ee53"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/gate_span.py",
+      "sha256": "b92b9ad76668ca567b6aab8ac269b1da9cc804378a58f3d292efb218a5452056"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/hmr_lifetime.cpp",
+      "sha256": "841f3d7091bb3d67dec2f49a0a67324df26852213579dc7ed3924ba8bd44f826"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/hmr_lifetime.json",
+      "sha256": "adc2eebb6888de25035f036ae1b5e75d647394bf530aee98f616387fb51f5d50"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/hmr_splice.cpp",
+      "sha256": "9ff0015ecd014d781579a0cfc3f13da4be9937aad8f875e3791817e0798cfee4"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/README.md",
+      "sha256": "7e3058535e3051ee884c8d16cad0fdbfb78dcd9b6d211e38b244f2b8fde61224"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/coin_consumers.txt",
+      "sha256": "4ee4adf6ff2f714808f186227548e8863c8057cec52486ec9adfea49c5fa088d"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/compare_phase_repair.py",
+      "sha256": "4c7f7dcc4cbca7054e71a27cbabace6d72bbb1156394c31f2190a975b0dd6476"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/inspect_coin_consumers.cpp",
+      "sha256": "d08d813e7b76f178b8f18c7e7c41848832e2236aa88ad88ebc007a0187eab215"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/late_direct.json",
+      "sha256": "40d9061f028bbca44ba2659355caf745c8033f0f6efc9a73e4e5316174f55ff1"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/late_direct.py",
+      "sha256": "8fce53c17449c2c8c77d90f400a2163c4530c745b1f2c9d6c96fc555675e96be"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/late_direct_cond.json",
+      "sha256": "e83bde76a143def4f91345cd91e8c3d85801670eadf8a8109114f7baf2b52167"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/late_direct_cond.py",
+      "sha256": "b25cb0fe267896409525b9b983b874bd60413441832258264f5eed5db4ec41a7"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/no_late_phase.json",
+      "sha256": "05924fb329abedbf971227c951f60bec081ec5595b93949cfc5a4345ad9f04ca"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/omit_dead_coin.cpp",
+      "sha256": "c0b0646226c163c5725d10a42c8078ce7f75afe5fcf2d533c38f0a89d23fe667"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/omit_phase_consumers.py",
+      "sha256": "0a902af3686d903efa767777aa34b505761df58eb18a1ccf0b01990d5aa8bb93"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/repair_archive.json",
+      "sha256": "5bca97550b1da2aa469cdae0662775a9359b1bc71e8f1deae1804ff7ef47cd02"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/repair_epochs.json",
+      "sha256": "cdc736378021e339352d363a1e4944df279fa05c3526898f8e947d736e6b5006"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/repair_normal.json",
+      "sha256": "8f2c2d86989963d1eb2331485342853f42f619ff18fe463406ba9195cb292042"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/repair_parent_archive.json",
+      "sha256": "20bf38dd8e6f22f3c0c24df4fb1a420d32cfa8dbe7a8e493c14755434ac8c64a"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/late_phase/repair_parent_normal.json",
+      "sha256": "8f2c2d86989963d1eb2331485342853f42f619ff18fe463406ba9195cb292042"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/port_selected.cpp",
+      "sha256": "0b39dafa8d6f35d01327802a0df266abb1f68ab78f8d9525c1dc943238597650"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/port_selected.json",
+      "sha256": "b5eba437093ed8182fd043228e6171ab2df22603cfdac71fe3bdcd2716633c99"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/staged_reachability/README.md",
+      "sha256": "6ab2f8c047394821a0c1fcdf012f9ef5493ab52a7af04ce567a2eebc27b1a911"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/staged_reachability/direct_cx.json",
+      "sha256": "a41a73b0ce7cb44b83d84022b96e25954de2738f14c1c9f909eafcf2c2fd5ca6"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/staged_reachability/staged_probe.json",
+      "sha256": "ec35e786404d841b78a2c7419891f6ef944d80bfc7f5499beff75e9c35f3ae8b"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/staged_reachability/staged_probe.py",
+      "sha256": "4f5df4c3197c40ef8258771607c730358e37838d9ef7b4f8d9d47a23328abb46"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/staged_reachability/suffix_receipt.json",
+      "sha256": "7cd5d5b07d9e71665e3ea98f08b3f70201f3069749b0384c11e0257f78a98f7d"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/staged_reachability/suffix_screen.cpp",
+      "sha256": "ffdf888e97bd24634a5a6f786f1beca2bf0d00ea3e02111c1dd29912ad925230"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/transport_compare.json",
+      "sha256": "e07f8eb4dacf1ee2cadeb2d73d0621de22e95b04146684f65857c9ffcddac4f6"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/transport_compare.py",
+      "sha256": "6c14eba7b8772231124d320f007b389f97b15a7200388d4694170bc728064455"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/transport_frame_rank.json",
+      "sha256": "9e65dcdfbfddeabb3c30c687ae4ce91378fe7fccf569f0b51b6c47ede0ac57ea"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/transport_hmr.cpp",
+      "sha256": "dfae037eedb6425cdd24b1a282d1188d8185c7f5ea5a5701290ec2280216fd84"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/window_basis.json",
+      "sha256": "dee75844e9568e4cd56224ee105df9e635136baebde61c29c86d9bbac2a47b97"
+    },
+    {
+      "path": "research/dqi_v110_phase_witness_repair/weight_stratified_guard/window_basis.py",
+      "sha256": "35ef066f5767a3d6f2c3d639065bfd346af72b62533dc459ed34300317ae9393"
+    }
+  ],
+  "source_zip_sha256": "cdc3516a2f34d488ffacec2a5853f2a768137b162075cf379f381b54863b3018"
+}
