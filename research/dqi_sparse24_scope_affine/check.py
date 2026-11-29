@@ -70,7 +70,7 @@ def run(gs,seed):
             r=rng.getrandbits(128);hmr+=1;ph^=k&r&q[a];q[a]&=~k;b[m]=(b[m]&~k)|(r&k)
         else:raise ValueError(t)
     assert stack==[MASK];return (q,b,ph,hmr),paid
-def fixture(seed):
+def fixture(seed, native_abi=False):
     gs=[gate(33,0,4),gate(49,0,4,5),gate(17,4),gate(49,0,4,6),gate(48,0,4,1),gate(17,4),gate(48,0,4,1),gate(80,5,m=3),gate(144,0,k=3),gate(80,4,m=4),gate(144,0,k=4),gate(65,m=5),gate(64,m=5),gate(129,k=0),gate(194,m=0,k=0),gate(129,k=1|(1<<31)),gate(65,m=6),gate(64,m=6),gate(1),gate(1)]
     r=random.Random(seed);depth=0
     for i in range(250):
@@ -78,7 +78,11 @@ def fixture(seed):
         if depth and r.random()<.15:gs.append(gate(1));depth-=1;continue
         t=r.choice([0,16,17,18,32,33,34,48,49,50,64,65,66,80]);a,d,z=r.sample(range(Q),3);m=r.randrange(B);c=r.randrange(B)|(r.randrange(2)<<31)
         gs.append(gate(t|(128 if r.random()<.55 else 0),a,d,z,m,c))
-    gs.extend([gate(1)]*depth);return gs
+    gs.extend([gate(1)]*depth)
+    # KickMix 1.0 rejects tagged classical condition indexes; keep that
+    # extended-format case in the independent interpreter only.
+    if native_abi:gs=[(t,a,b,z,m,k & 0x7fffffff) for t,a,b,z,m,k in gs]
+    return gs
 def native(before,after):
     import numpy as np, kickmix as km
     circuits=[km.Circuit.from_file(str(p)) for p in (before,after)]
@@ -97,7 +101,7 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         a=pathlib.Path(td)/'a.kmb';b=pathlib.Path(td)/'b.kmb'
         for i in range(24):
-            original=fixture(i);write(a,original);original=read(a)
+            original=fixture(i,args.native);write(a,original);original=read(a)
             with b.open('wb') as f:subprocess.run([str(args.compiler.resolve()),str(a),'--emit'],stdout=f,stderr=subprocess.DEVNULL,check=True)
             new=read(b);assert len(new)<=len(original)
             assert sum((g[0]&127)==80 for g in original)==sum((g[0]&127)==80 for g in new)
