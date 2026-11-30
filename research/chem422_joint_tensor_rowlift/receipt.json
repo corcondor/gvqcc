@@ -1,0 +1,93 @@
+{
+  "parent_pr": 422,
+  "parent_commit": "546b749ba891729da856046833fe4a92fae9cd7c",
+  "source_archive_sha256": "66f2810e26158ed0cc99a6efd14526f85c7f6acd4e510c6dc00425a3517ed557",
+  "npz_sha256": "dcc713f35fcbe66ea80225b81363a8801893a9dbbf1ebf52f89b1b6ebfd06988",
+  "archive": {
+    "name": "GVQCC_Chem422_Joint_Tensor_RowLift_RESEARCH.zip",
+    "sha256": "62c01755499b7c79ec4ff50d263a31ffae1087a90f710b7c1952aa54ae651177",
+    "files": 152,
+    "bytes": 5612111
+  },
+  "wired_banks": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+  ],
+  "parent": {
+    "paid": 3262,
+    "ops": 301789,
+    "Q": 128,
+    "model_depth": 76211,
+    "official_reaction_depth": 1441,
+    "archived_official_salts": "PASS"
+  },
+  "plus_search": {
+    "steps": 2100000,
+    "flips": 824662,
+    "plus": 231188,
+    "reductions": 223605,
+    "old_terminal_count": 1281,
+    "best_terminal_count": 1281
+  },
+  "multi_anchor": {
+    "screen_lefts": 6095,
+    "legal_lefts": 4959,
+    "new_directions": 0
+  },
+  "high_chart": {
+    "dimension": 99,
+    "high": 76,
+    "low": 23,
+    "high_closure_failures": 10084,
+    "formal_low_flip_checks": 126,
+    "admitted": 0
+  },
+  "row_lift": {
+    "complete_rows_each_mode": 760,
+    "full_column_rank_each_mode": 760,
+    "partial_rows_each_mode": 10,
+    "legal_delete_tests": 1387,
+    "independent_tag_delete_tests": 1296,
+    "flip_variants_each_mode": 226,
+    "flip_row_systems_each_mode": 606,
+    "admitted": 0
+  },
+  "candidates": [
+    {
+      "name": "physical_equal",
+      "paid": 3262,
+      "ops": 482610,
+      "Q": 128,
+      "transitions": 36570,
+      "phase_address_checks": 3671628,
+      "errors": 0
+    },
+    {
+      "name": "physical_plus",
+      "paid": 3263,
+      "ops": 483023,
+      "Q": 128,
+      "transitions": 36570,
+      "phase_address_checks": 3671628,
+      "errors": 0
+    }
+  ],
+  "exact_relative": {
+    "address_tag_combinations_per_bank": 39008,
+    "free_target_directions": 30,
+    "banks": 10,
+    "parent_and_candidate_relative_value_equal": true,
+    "phase_coefficients_zero": true,
+    "strict_xor_errors_per_bank_parent_and_candidate": 37789
+  },
+  "new_official": "not run",
+  "admitted": false
+}
