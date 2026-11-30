@@ -49,6 +49,21 @@ jobs:
           assert 'sorryAx' not in s
           print('38 strict tensor certificate audits PASS')
           PY
+      - name: Compile concrete chemistry geodesic witness
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true research/strict_toeplitz_phase/Chem3262Geodesic.lean 2>&1 | tee chem3262-geodesic.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('chem3262-geodesic.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==7, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('7 strict chemistry geodesic audits PASS')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,3 +71,4 @@ jobs:
           path: |
             strict-fusion.log
             tensor-certificate.log
+            chem3262-geodesic.log
