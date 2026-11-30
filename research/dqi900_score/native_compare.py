@@ -56,7 +56,7 @@ def registers(path):
 def exact(f,n):
     b=f.read(n);assert len(b)==n,(len(b),n);return b
 
-def run(path,out,label,S,M,P,groups,logical_B=None):
+def run(path,out,label,S,M,P,groups,logical_B=None,on_piece=None):
     Q,B,counts,qids,bids=registers(path);N=len(P);seed=2026113009
     qs=km.array([km.q(i) for i in qids]);bs=km.array([km.b(i) for i in bids]);allq=km.array([km.q(i) for i in range(Q)])
     sim=km.Simulator(batch_size=N,seed=seed,counting_operations=True,debug_print=False)
@@ -70,6 +70,7 @@ def run(path,out,label,S,M,P,groups,logical_B=None):
                 c=km.Circuit.from_file(io.BytesIO(exact(proc.stdout,n)),format='kmb')
                 if pieces==0:sim.use_same_registers_as(c);sim.write_across_shots(qs,S);sim.write_across_shots(bs,M)
                 sim.do(c);del c;gc.collect();pieces+=1
+                if on_piece is not None:on_piece(sim,pieces)
                 if pieces%25==0:print(json.dumps(dict(label=label,pieces=pieces,seconds=time.monotonic()-start)),flush=True)
             assert proc.wait()==0
         except BaseException:proc.kill();raise

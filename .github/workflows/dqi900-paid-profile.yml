@@ -1,0 +1,37 @@
+name: Profile every paid gate in the complete PR392 V3 900Q KMB
+on:
+  push:
+    branches: [research/dqi900-paid-profile-20261130]
+    paths: ['research/dqi900_profile/**', '.github/workflows/dqi900-paid-profile.yml']
+  workflow_dispatch:
+permissions:
+  contents: write # Owner-visible draft input release; no KMB or submission writes.
+jobs:
+  native-profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: |
+            research/dqi900_score
+            research/dqi900_profile
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install kickmix==1.0.0 numpy==2.5.4 zstandard==0.25.0
+      - name: Count static patterns and measure the complete circuit on common 3360 inputs
+        run: python -u research/dqi900_profile/native_profile.py "$RUNNER_TEMP/profile900"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: dqi900-paid-profile
+          path: |
+            ${{ runner.temp }}/profile900/*.json
+            ${{ runner.temp }}/profile900/*.npz
+            ${{ runner.temp }}/profile900/*_emitter.log
+          if-no-files-found: warn
