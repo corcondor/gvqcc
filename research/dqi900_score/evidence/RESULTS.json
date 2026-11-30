@@ -1,0 +1,70 @@
+{
+  "target": {
+    "max_qubits": 900,
+    "max_ordinary_mean_paid": 300000,
+    "max_operations": 499000000,
+    "zero_errors_required": true
+  },
+  "completed_runs": [
+    {
+      "evidence": "span1",
+      "workflow_run": 46350157233,
+      "code_commit": "9b1d7b655c9dd51f4d49ca9ec405b1776255cf1a",
+      "raw_sha256": "03dc45a7a4d78c60d5c60fad2adfbcd2d7ffeed9966b45b13b769198bb89954b",
+      "operations": 495714004,
+      "static_paid": 317958,
+      "ordinary_mean_paid": 316118.5380859375,
+      "ordinary_paid_saved": 0,
+      "all_paid_saved": 0,
+      "comparison_shots": 3360
+    },
+    {
+      "evidence": "product_erase",
+      "workflow_run": 46353324199,
+      "code_commit": "708134ce734bc90dbc485fd5fe9d1c7e6ce25c1d",
+      "raw_sha256": "bb9b9e5409358602d52c125cb55c98ce5cf08f4a75091547637e7432370839de",
+      "operations": 495731448,
+      "static_paid": 317958,
+      "ordinary_mean_paid": 316118.5380859375,
+      "ordinary_paid_saved": 0,
+      "all_paid_saved": 0,
+      "comparison_shots": 3360
+    },
+    {
+      "evidence": "guarded_products",
+      "workflow_run": 46353686597,
+      "code_commit": "e2e41b4d277d8fa88ead3d7b35391ab312b3ba62",
+      "raw_sha256": "859f98ed084490797ee8484bba01f8ebcc96c6bfd8fd5b28142d1836b67ee952",
+      "operations": 495731402,
+      "static_paid": 317958,
+      "ordinary_mean_paid": 316118.5380859375,
+      "ordinary_paid_saved": 0,
+      "all_paid_saved": 0,
+      "comparison_shots": 3360
+    }
+  ],
+  "unique_input_shots": 3360,
+  "ordinary_shots": 2048,
+  "source_raw_sha256": "233ab1f8696576cc77e1d5cf56e1a78ac491cb8250c364c65bf45ef48a1be432",
+  "last_candidate": {
+    "quantum_width": 900,
+    "classical_bits": 897812,
+    "operations": 495731402,
+    "static_paid": 317958,
+    "patches": 14559,
+    "hmr_product_erasures": 0,
+    "coupled_reference": false,
+    "raw_sha256": "859f98ed084490797ee8484bba01f8ebcc96c6bfd8fd5b28142d1836b67ee952",
+    "compressed_sha256": "cefa8dc5b2fe1293aea643ca28923d8178108bd15a4a14b1e756523f4690ae27",
+    "compressed_file": "candidate-46353686597.kmb.zst",
+    "source_commit": "e2e41b4d277d8fa88ead3d7b35391ab312b3ba62",
+    "official_score_updated": false,
+    "adopted": false
+  },
+  "target300k_met": false,
+  "zero_errors_met": false,
+  "official102400_executed": false,
+  "official_score_updated": false,
+  "adopted": false,
+  "main_modified": false
+}

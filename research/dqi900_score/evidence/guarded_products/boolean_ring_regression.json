@@ -1,0 +1,177 @@
+{
+  "scope": "exhaustive synthetic Boolean substitutions, not full DQI",
+  "shots": 10240,
+  "cases": [
+    {
+      "name": "expanded_product",
+      "shots": 1024,
+      "source_operations": 7,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 1,
+      "quantum_width": 900,
+      "max_symbolic_form": 2,
+      "epochs": 0,
+      "span_tests": 1,
+      "span_hits": 1,
+      "product_cache_hits": 1,
+      "rules": {
+        "live_nonlinear_span": 1
+      }
+    },
+    {
+      "name": "clifford_phase",
+      "shots": 1024,
+      "source_operations": 6,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 0,
+      "quantum_width": 900,
+      "max_symbolic_form": 1,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 1,
+      "product_cache_hits": 1,
+      "rules": {
+        "boolean_ring_clifford_phase": 1
+      }
+    },
+    {
+      "name": "complement_product",
+      "shots": 1024,
+      "source_operations": 8,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": -1,
+      "quantum_width": 900,
+      "max_symbolic_form": 2,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 0,
+      "product_cache_hits": 0,
+      "rules": {
+        "zero_ccx": 1
+      }
+    },
+    {
+      "name": "conditional_witness",
+      "shots": 1024,
+      "source_operations": 11,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 0,
+      "quantum_width": 900,
+      "max_symbolic_form": 2,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 0,
+      "product_cache_hits": 0,
+      "rules": {
+        "linear_ccx": 1
+      }
+    },
+    {
+      "name": "classical_complement",
+      "shots": 1024,
+      "source_operations": 10,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 0,
+      "quantum_width": 900,
+      "max_symbolic_form": 1,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 1,
+      "product_cache_hits": 1,
+      "rules": {
+        "boolean_ring_clifford_phase": 1
+      }
+    },
+    {
+      "name": "latched_guard",
+      "shots": 1024,
+      "source_operations": 10,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 1,
+      "quantum_width": 900,
+      "max_symbolic_form": 2,
+      "epochs": 0,
+      "span_tests": 1,
+      "span_hits": 1,
+      "product_cache_hits": 1,
+      "rules": {
+        "live_nonlinear_span": 1
+      }
+    },
+    {
+      "name": "product_uncompute",
+      "shots": 1024,
+      "source_operations": 6,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 2,
+      "quantum_width": 900,
+      "max_symbolic_form": 1,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 0,
+      "product_cache_hits": 1,
+      "rules": {
+        "hmr_product_erasure": 1
+      }
+    },
+    {
+      "name": "conditional_uncompute",
+      "shots": 1024,
+      "source_operations": 9,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 2,
+      "quantum_width": 900,
+      "max_symbolic_form": 2,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 0,
+      "product_cache_hits": 1,
+      "rules": {
+        "hmr_product_erasure": 1
+      }
+    },
+    {
+      "name": "guarded_live_product",
+      "shots": 1024,
+      "source_operations": 6,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 0,
+      "quantum_width": 900,
+      "max_symbolic_form": 1,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 1,
+      "product_cache_hits": 1,
+      "rules": {
+        "live_nonlinear_span": 1
+      }
+    },
+    {
+      "name": "guarded_live_phase",
+      "shots": 1024,
+      "source_operations": 6,
+      "patches": 1,
+      "static_paid_delta": -1,
+      "operations_delta": 0,
+      "quantum_width": 900,
+      "max_symbolic_form": 1,
+      "epochs": 0,
+      "span_tests": 0,
+      "span_hits": 1,
+      "product_cache_hits": 1,
+      "rules": {
+        "boolean_ring_clifford_phase": 1
+      }
+    }
+  ],
+  "errors": 0
+}
