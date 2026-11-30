@@ -10,6 +10,9 @@ import numpy as np
 import kickmix as km
 
 def write(path,gates):
+    # KickMix requires both declared maxima to occur in the instruction stream.
+    # These identity pairs preserve private and public register contents.
+    gates=gates+[(33,899,898,0,0,0)]*2+[(66,0,0,0,1,0)]*2
     arrays={i:[] for i in range(2,10)};ops=[]
     for op,a,b,t,bit,cond in gates:
         ops.append(op);arity=(op&48)>>4
