@@ -4,6 +4,18 @@ namespace TemporalChem
 
 abbrev Wire := Nat → Bool
 
+private theorem chooseTrue {α : Type} {p : Prop} [Decidable p]
+    (h : p) {a b : α} : (if p then a else b) = a := by
+  split
+  · rfl
+  · contradiction
+
+private theorem chooseFalse {α : Type} {p : Prop} [Decidable p]
+    (h : ¬ p) {a b : α} : (if p then a else b) = b := by
+  split
+  · contradiction
+  · rfl
+
 def xorAt (s : Wire) (t : Nat) (v : Bool) : Wire :=
   fun i => if i = t then s i ^^ v else s i
 
@@ -24,11 +36,11 @@ theorem xorAt_commute (s : Wire) (t u : Nat) (p q : Bool) :
     xorAt (xorAt s u q) t p = xorAt (xorAt s t p) u q := by
   funext i
   by_cases ht : i = t <;> by_cases hu : i = u
-  · simp only [xorAt, if_pos ht, if_pos hu]
+  · simp only [xorAt, chooseTrue ht, chooseTrue hu]
     exact xor_swap (s i) q p
-  · simp only [xorAt, if_pos ht, if_neg hu]
-  · simp only [xorAt, if_neg ht, if_pos hu]
-  · simp only [xorAt, if_neg ht, if_neg hu]
+  · simp only [xorAt, chooseTrue ht, chooseFalse hu]
+  · simp only [xorAt, chooseFalse ht, chooseTrue hu]
+  · simp only [xorAt, chooseFalse ht, chooseFalse hu]
 
 /-- Sufficient commutation rule: each control remains invariant under the
     other gate, including the case of a shared XOR-write target. -/
@@ -51,11 +63,11 @@ theorem xorAt_cancel (s : Wire) (t : Nat) (v : Bool) :
     xorAt (xorAt s t v) t v = s := by
   funext i
   by_cases h : i = t
-  · simp only [xorAt, if_pos h]
+  · simp only [xorAt, chooseTrue h]
     have cancel (x y : Bool) : ((x ^^ y) ^^ y) = x := by
       cases x <;> cases y <;> decide
     exact cancel (s i) v
-  · simp only [xorAt, if_neg h]
+  · simp only [xorAt, chooseFalse h]
 
 theorem reset_toggle_commute (s : Wire) (t u : Nat) (v m : Bool)
     (h : t ≠ u) :
@@ -63,10 +75,10 @@ theorem reset_toggle_commute (s : Wire) (t u : Nat) (v m : Bool)
   funext i
   by_cases ht : i = t
   · have hu : i ≠ u := by intro eq; exact h (ht.symm.trans eq)
-    simp only [setAt,xorAt,if_pos ht,if_neg hu]
+    simp only [setAt,xorAt,chooseTrue ht,chooseFalse hu]
   · by_cases hu : i = u
-    · simp only [setAt,xorAt,if_neg ht,if_pos hu]
-    · simp only [setAt,xorAt,if_neg ht,if_neg hu]
+    · simp only [setAt,xorAt,chooseFalse ht,chooseTrue hu]
+    · simp only [setAt,xorAt,chooseFalse ht,chooseFalse hu]
 
 /-- Abstract phase-bearing state. W can include all classical guard registers. -/
 def phaseGate {W : Type} (p : W → Bool) (s : W × Bool) : W × Bool :=
