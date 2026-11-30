@@ -23,12 +23,12 @@ theorem read_other (s : Wire) (t i : Nat) (v : Bool) (h : i ≠ t) :
 theorem xorAt_commute (s : Wire) (t u : Nat) (p q : Bool) :
     xorAt (xorAt s u q) t p = xorAt (xorAt s t p) u q := by
   funext i
-  by_cases ht : i = t
-  · by_cases hu : i = u
-    · simp only [xorAt,ht,hu,if_true]
-      exact xor_swap (s i) q p
-    · simp [xorAt,ht,hu]
-  · by_cases hu : i = u <;> simp [xorAt,ht,hu]
+  by_cases ht : i = t <;> by_cases hu : i = u
+  · simp only [xorAt, if_pos ht, if_pos hu]
+    exact xor_swap (s i) q p
+  · simp only [xorAt, if_pos ht, if_neg hu]
+  · simp only [xorAt, if_neg ht, if_pos hu]
+  · simp only [xorAt, if_neg ht, if_neg hu]
 
 /-- Sufficient commutation rule: each control remains invariant under the
     other gate, including the case of a shared XOR-write target. -/
@@ -51,9 +51,11 @@ theorem xorAt_cancel (s : Wire) (t : Nat) (v : Bool) :
     xorAt (xorAt s t v) t v = s := by
   funext i
   by_cases h : i = t
-  · simp only [xorAt,h,if_true]
-    cases s i <;> cases v <;> decide
-  · simp [xorAt,h]
+  · simp only [xorAt, if_pos h]
+    have cancel (x y : Bool) : ((x ^^ y) ^^ y) = x := by
+      cases x <;> cases y <;> decide
+    exact cancel (s i) v
+  · simp only [xorAt, if_neg h]
 
 theorem reset_toggle_commute (s : Wire) (t u : Nat) (v m : Bool)
     (h : t ≠ u) :
@@ -61,8 +63,10 @@ theorem reset_toggle_commute (s : Wire) (t u : Nat) (v m : Bool)
   funext i
   by_cases ht : i = t
   · have hu : i ≠ u := by intro eq; exact h (ht.symm.trans eq)
-    simp [setAt,xorAt,ht,hu]
-  · by_cases hu : i = u <;> simp [setAt,xorAt,ht,hu]
+    simp only [setAt,xorAt,if_pos ht,if_neg hu]
+  · by_cases hu : i = u
+    · simp only [setAt,xorAt,if_neg ht,if_pos hu]
+    · simp only [setAt,xorAt,if_neg ht,if_neg hu]
 
 /-- Abstract phase-bearing state. W can include all classical guard registers. -/
 def phaseGate {W : Type} (p : W → Bool) (s : W × Bool) : W × Bool :=
