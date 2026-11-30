@@ -43,6 +43,24 @@ void simplify(vector<Term>&ts){
    else if(ts[i].b==ts[j].a){ts[i].a^=ts[j].b;ts[j].w={};}
    else if(ts[i].b==ts[j].b){ts[i].a^=ts[j].a;ts[j].w={};}
   }
+  // Jointly contract three products with dependent output directions:
+  // ab*w + ac*v + bc*(w+v) = b*(a+c)*w + c*(a+b)*v.
+  // This is a vector-valued identity, not separate scalar optimizations.
+  if(ts.size()<=256){map<pair<B,B>,vector<int>>index;
+   for(int k=0;k<(int)ts.size();k++)if(!ts[k].w.zero()){B a=ts[k].a,b=ts[k].b;if(b<a)swap(a,b);index[{a,b}].push_back(k);}
+   for(int i=0;i<(int)ts.size();i++)if(!ts[i].w.zero())for(int j=i+1;j<(int)ts.size();j++)if(!ts[j].w.zero()){
+    B a,b,c;bool shared=true;
+    if(ts[i].a==ts[j].a){a=ts[i].a;b=ts[i].b;c=ts[j].b;}
+    else if(ts[i].a==ts[j].b){a=ts[i].a;b=ts[i].b;c=ts[j].a;}
+    else if(ts[i].b==ts[j].a){a=ts[i].b;b=ts[i].a;c=ts[j].b;}
+    else if(ts[i].b==ts[j].b){a=ts[i].b;b=ts[i].a;c=ts[j].a;}
+    else shared=false;if(!shared)continue;
+    B x=b,y=c;if(y<x)swap(x,y);auto found=index.find({x,y});if(found==index.end())continue;
+    for(int k:found->second)if(k!=i&&k!=j&&!ts[k].w.zero()&&ts[k].w==(ts[i].w^ts[j].w)){
+     ts[i].a=b;ts[i].b=a^c;ts[j].a=c;ts[j].b=a^b;ts[k].w={};break;
+    }
+   }
+  }
  }
  ts.erase(remove_if(ts.begin(),ts.end(),[](auto&t){return t.a.zero()||t.b.zero()||t.w.zero();}),ts.end());
 }
@@ -61,6 +79,32 @@ vector<Gate> emit_terms(const vector<Term>&ts){vector<Gate>g;
   g.insert(g.end(),pre.rbegin(),pre.rend());
  }
  return g;
+}
+// Share the input parity bases and the dirty output basis across all products.
+// Restore their final linear map once, rather than undoing every parity.
+vector<Gate> emit_persistent(const vector<Term>&ts){
+ B allin,allout;for(auto&t:ts){uni(allin,t.a);uni(allin,t.b);uni(allout,t.w);}auto input=allin.bits(),output=allout.bits();assert(!overlap(allin,allout));if(input.size()+output.size()>96)return emit_terms(ts);
+ vector<Gate>g;vector<B>M(900),I(900);for(int i=0;i<900;i++)M[i].set(i),I[i].set(i);
+ auto parity=[](const B&a,const B&b){int v=0;for(int j=0;j<15;j++)v^=__builtin_parityll(a.x[j]&b.x[j]);return v;};
+ auto change=[&](int a,int b){g.push_back(cx(a,b));M[b]^=M[a];I[a]^=I[b];};
+ auto coord=[&](const B&f){B c;for(int i:input)if(parity(f,I[i]))c.set(i);return c;};
+ auto prepare=[&](const B&f,int forbid,const B&next){B c=coord(f),future=coord(next);auto ids=c.bits();int p=-1,score=100000;
+  for(int i:ids)if(i!=forbid){B v=future;if(v.has(i)){v^=c;v.x[i/64]^=1ull<<(i%64);}int s=v.bits().size();if(s<score){score=s;p=i;}}
+  assert(p>=0);for(int i:ids)if(i!=p)change(i,p);return p;
+ };
+ vector<Term>linear;
+ for(size_t index=0;index<ts.size();index++){auto&t=ts[index];if(t.a==t.b){linear.push_back(t);continue;}
+  B next=index+1<ts.size()?ts[index+1].a:B{};int p=prepare(t.a,-1,t.b),q=prepare(t.b,p,next);
+  B v,future;for(int i:output){if(parity(M[i],t.w))v.set(i);if(index+1<ts.size()&&parity(M[i],ts[index+1].w))future.set(i);}
+  auto ids=v.bits();assert(!ids.empty());int z=-1,score=100000;for(int i:ids){B a=future;if(a.has(i)){a^=v;a.x[i/64]^=1ull<<(i%64);}int s=a.bits().size();if(s<score){score=s;z=i;}}
+  for(int i:ids)if(i!=z)change(z,i);g.push_back(ccx(p,q,z));
+ }
+ // Apply the inverse net frame in elimination order. The logical products
+ // remain on arbitrary dirty outputs; this is not a clean-ancilla trick.
+ vector<int>active=input;active.insert(active.end(),output.begin(),output.end());sort(active.begin(),active.end());
+ for(int j:active){int p=-1;for(int i:active)if(i>=j&&M[i].has(j)){p=i;break;}assert(p>=0);if(p!=j){g.push_back(sw(p,j));swap(M[p],M[j]);swap(I[p],I[j]);}for(int i:active)if(i!=j&&M[i].has(j))change(j,i);}
+ for(int i=0;i<900;i++){B b;b.set(i);assert(M[i]==b);}
+ auto extra=emit_terms(linear);g.insert(g.end(),extra.begin(),extra.end());return g;
 }
 // Recover the field-coordinate isomorphism from the actual physical tensor.
 // This accepts permuted / independently transformed bases, then certifies
@@ -93,15 +137,17 @@ void inspect(L lo,const vector<Gate>&g){
    if(overlap(ni,no)){if(k>0&&k<g.size()){inspect(lo,vector<Gate>(g.begin(),g.begin()+k));inspect(lo+k,vector<Gate>(g.begin()+k,g.end()));}return;}
    in=ni;out=no;ts.push_back(t);active.insert(x.t);
   }}
- compatible++;auto original=polynomial(ts);auto reduced=ts;simplify(reduced);assert(polynomial(reduced)==original);
+ compatible++;auto reduced=ts;simplify(reduced);
  auto choices=elliptic(reduced);if(!choices.empty())field_matches++;
  vector<Gate>best=emit_terms(reduced);bool ellipse=false;L bestpaid=count_if(best.begin(),best.end(),[](auto x){return x.op==49;});
- for(auto&choice:choices){auto v=emit_terms(choice);L np=42;if(np<bestpaid||(np==bestpaid&&v.size()<best.size())){best=move(v);bestpaid=np;ellipse=true;}}
+ auto persistent=emit_persistent(reduced);if(persistent.size()<best.size())best=move(persistent);
+ for(auto&choice:choices){auto v=emit_terms(choice);auto v2=emit_persistent(choice);if(v2.size()<v.size())v=move(v2);L np=42;if(np<bestpaid||(np==bestpaid&&v.size()<best.size())){best=move(v);bestpaid=np;ellipse=true;}}
  // Synthesize the net linear map jointly, removing intermediate frame moves.
  auto rows=M;vector<Gate>elim;vector<int>ids(active.begin(),active.end());bool short_enough=true;
  for(int j:ids){int p=-1;for(int i:ids)if(i>=j&&rows[i].has(j)){p=i;break;}assert(p>=0);if(p!=j){swap(rows[p],rows[j]);elim.push_back(sw(p,j));}for(int i:ids)if(i!=j&&rows[i].has(j)){rows[i]^=rows[j];elim.push_back(cx(j,i));}if(elim.size()>linear.size()){short_enough=false;break;}}
  if(short_enough){reverse(elim.begin(),elim.end());linear=move(elim);}best.insert(best.end(),linear.begin(),linear.end());
- if(bestpaid>L(paid)||best.size()>g.size()||(bestpaid==L(paid)&&best.size()==g.size()))return;
+ if(bestpaid>L(paid)||(bestpaid==L(paid)&&best.size()>=g.size())||(bestpaid<L(paid)&&best.size()>g.size()+64))return;
+ auto original=polynomial(ts);assert(polynomial(reduced)==original);
  // Independently interpret the emitted gates as exact degree<=2 polynomials.
  // Compare the complete linear and quadratic maps, including dirty outputs.
  vector<B>NM(900),NI(900);for(int i=0;i<900;i++)NM[i].set(i),NI[i].set(i);vector<Term>nts;B nin,nout;
@@ -116,6 +162,7 @@ void selftest(string path){
   for(int test=0;test<16;test++){array<L,900>a,b;for(auto&v:a)v=rng();b=a;auto run=[](auto&q,const vector<Gate>&v){for(auto x:v)if(x.op==33)q[x.b]^=q[x.a];else if(x.op==34)swap(q[x.a],q[x.b]);else q[x.t]^=q[x.a]&q[x.b];};run(a,g);run(b,p.g);assert(a==b);}
  };
  check({ccx(0,1,20),cx(0,1),ccx(0,1,20),cx(0,1)});assert(patches.size()==1&&patches[0].newpaid==0);
+ check({ccx(0,1,20),ccx(0,2,21),cx(20,21),ccx(1,2,20),cx(20,21)});assert(patches.size()==2&&patches.back().newpaid==2);
  vector<Gate>worst;for(auto&seed:seeds){vector<Term>ts;for(auto e:seed){Term t;for(int i=0;i<12;i++){if(e.a>>i&1)t.a.set(i);if(e.b>>i&1)t.b.set(12+i);if(e.w>>i&1)t.w.set(24+i);}ts.push_back(t);}auto v=emit_terms(ts);if(v.size()>worst.size())worst=move(v);}
  check(worst);assert(field_matches>0&&elliptic_selected>0);cout<<"selftest: exact-map identities, 1024 arbitrary dirty-register lanes per replacement, and elliptic field-isomorphism replacement PASS\n";
 }
