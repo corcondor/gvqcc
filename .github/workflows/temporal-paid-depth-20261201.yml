@@ -1,0 +1,24 @@
+name: Temporal paid depth identities
+on:
+  pull_request:
+    paths:
+      - 'research/temporal_paid_depth_20261201/**'
+      - '.github/workflows/temporal-paid-depth-20261201.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict proof check
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true research/temporal_paid_depth_20261201/TemporalCost.lean | tee /tmp/temporal-lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' /tmp/temporal-lean.log
