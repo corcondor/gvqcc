@@ -1,0 +1,57 @@
+name: Strict Chemistry temporal scheduling
+on:
+  pull_request:
+    paths: ['research/chem3262_temporal/**', '.github/workflows/chem3262-temporal.yml']
+  push:
+    branches: ['research/chem3262-commutation-scheduler-20261201']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 --version
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true research/chem3262_temporal/TemporalChem.lean 2>&1 | tee temporal-lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('temporal-lean.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==15, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('15 strict temporal law audits PASS')
+          PY
+      - name: Compile balanced DQI phase-tree proofs
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true research/chem3262_temporal/BalancedDQI.lean 2>&1 | tee balanced-dqi-lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('balanced-dqi-lean.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==12, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('12 strict balanced tree law audits PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: temporal-lean-log
+          path: |
+            temporal-lean.log
+            balanced-dqi-lean.log
