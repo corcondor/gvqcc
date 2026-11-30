@@ -29,11 +29,19 @@ jobs:
           tar -cf - --null -T "$RUNNER_TEMP/lean-files" | zstd -T2 -3 -o "$RUNNER_TEMP/lean-audit-runtime.tar.zst"
           sha256sum "$RUNNER_TEMP/lean-audit-runtime.tar.zst" | tee "$RUNNER_TEMP/lean-runtime.sha256"
           ls -lh "$RUNNER_TEMP/lean-audit-runtime.tar.zst"
+          split -b 300M -d -a 2 "$RUNNER_TEMP/lean-audit-runtime.tar.zst" "$RUNNER_TEMP/lean-part-"
+          ls -lh "$RUNNER_TEMP"/lean-part-*
       - uses: actions/upload-artifact@v4
         with:
-          name: lean-4.35.0-audit-runtime
+          name: lean-4.35.0-audit-part-00
           path: |
-            ${{ runner.temp }}/lean-audit-runtime.tar.zst
+            ${{ runner.temp }}/lean-part-00
             ${{ runner.temp }}/lean-runtime.sha256
+          compression-level: 0
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-4.35.0-audit-part-01
+          path: ${{ runner.temp }}/lean-part-01
           compression-level: 0
           retention-days: 2
