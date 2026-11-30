@@ -1,0 +1,44 @@
+name: V6 zero-phase implementation laws
+on:
+  push:
+    branches: ['research/v6-zero-phase-repair-20261201']
+    paths:
+      - 'research/v6_zero_phase_repair/**'
+      - '.github/workflows/v6-zero-phase-laws.yml'
+  pull_request:
+    paths:
+      - 'research/v6_zero_phase_repair/**'
+      - '.github/workflows/v6-zero-phase-laws.yml'
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          cd research/v6_zero_phase_repair
+          lean --version
+          lean -j1 -DwarningAsError=true Proof.lean | tee lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log=Path('lean.log').read_text()
+          lines=[x for x in log.splitlines() if 'axioms:' in x or 'does not depend on any axioms' in x]
+          assert len(lines)==9, lines
+          for line in lines:
+              if 'does not depend' not in line:
+                  assert set(x.strip() for x in re.search(r'\[(.*?)\]',line).group(1).split(',')) <= {'propext','Quot.sound','Classical.choice'}, line
+          assert 'sorryAx' not in log
+          print('STRICT AXIOM AUDIT: 9 declarations')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v6-zero-phase-lean-receipt
+          path: research/v6_zero_phase_repair/lean.log
