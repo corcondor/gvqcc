@@ -33,8 +33,25 @@ jobs:
           assert 'sorryAx' not in s
           print('15 strict temporal law audits PASS')
           PY
+      - name: Compile balanced DQI phase-tree proofs
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true research/chem3262_temporal/BalancedDQI.lean 2>&1 | tee balanced-dqi-lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('balanced-dqi-lean.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==12, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('12 strict balanced tree law audits PASS')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: temporal-lean-log
-          path: temporal-lean.log
+          path: |
+            temporal-lean.log
+            balanced-dqi-lean.log
