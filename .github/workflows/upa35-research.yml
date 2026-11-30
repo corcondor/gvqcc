@@ -1,0 +1,41 @@
+name: UPA35 component reproduction and coherent-transform research
+on:
+  push:
+    branches: [research/upa35-coherent-20261130]
+    paths: ['research/upa35/**', '.github/workflows/upa35-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-phase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: research/upa35
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install pinned Native engine
+        run: python -m pip install kickmix==1.0.0 numpy==2.5.4 zstandard==0.25.0
+      - name: Reproduce and hash every upstream artifact
+        run: python research/upa35/reproduce.py "$RUNNER_TEMP/upa35"
+      - name: Native replay of original 576 component shots
+        run: python -u research/upa35/native_check.py "$RUNNER_TEMP/upa35/phase863.kmb" "$RUNNER_TEMP/upa35/original.bin" "$RUNNER_TEMP/upa35/native_original.json"
+      - name: Native replay of 2048 extended component shots
+        run: python -u research/upa35/native_check.py "$RUNNER_TEMP/upa35/phase863.kmb" "$RUNNER_TEMP/upa35/extended.bin" "$RUNNER_TEMP/upa35/native_extended.json"
+      - name: Save receipts and regenerated component
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upa35-component-evidence
+          path: |
+            ${{ runner.temp }}/upa35/*.json
+            research/upa35/upstream/phase863.kmb.zst
+          if-no-files-found: error
+          retention-days: 14
