@@ -1,0 +1,78 @@
+{
+  "schedule_checks": [
+    {
+      "compiler": "Compiler",
+      "terms": 2082,
+      "degree": 5,
+      "ops": 33648,
+      "exact": true
+    },
+    {
+      "compiler": "Grouped",
+      "terms": 2082,
+      "degree": 5,
+      "ops": 8064,
+      "exact": true
+    }
+  ],
+  "nested_model_residual_terms": 45,
+  "nested_model_witness_true_atom_indices": [
+    0,
+    4,
+    14
+  ],
+  "nested_model_input_wires": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+  ],
+  "witness_phase": 1,
+  "original_flag": 0,
+  "scope": "Counterexample only to the relaxed abstract nested-flag model; not a legal input counterexample.",
+  "lean": {
+    "commit": "ceb5010db16c696b46114a778b200f98c9ac2fa1",
+    "run": 46435109898,
+    "job": 141904888312,
+    "version": "4.35.0",
+    "theorems": 9,
+    "axiom_free": 8,
+    "remaining_axioms": [
+      "propext"
+    ],
+    "result": "success"
+  }
+}
