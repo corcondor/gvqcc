@@ -1,0 +1,37 @@
+name: Strict v6 polar SSA portfolio
+on:
+  push:
+    branches: ['research/v6-polar-ssa-pencil-portfolio-20261201']
+  pull_request:
+    paths:
+      - 'research/v6_polar_ssa_portfolio/**'
+      - '.github/workflows/v6-polar-ssa-portfolio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict proof and axiom audit
+        run: |
+          set -euo pipefail
+          lean --version
+          cd research/v6_polar_ssa_portfolio
+          lean -j1 -DwarningAsError=true Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('lean.log').read_text()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          assert s.count('does not depend on any axioms')+s.count('depends on axioms:') == 19, s
+          for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in ax.split(',')) <= {'propext','Quot.sound','Classical.choice'}, ax
+          print('All 19 theorem axiom reports checked')
+          PY
