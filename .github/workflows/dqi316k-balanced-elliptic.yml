@@ -1,0 +1,20 @@
+name: DQI 316k balanced elliptic donor
+on:
+  pull_request:
+    paths:
+      - 'research/dqi316k_balanced_elliptic/**'
+      - '.github/workflows/dqi316k-balanced-elliptic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  donor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/dqi316k_balanced_elliptic/verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balanced-elliptic-donor-receipt
+          path: research/dqi316k_balanced_elliptic/out/receipt.json
