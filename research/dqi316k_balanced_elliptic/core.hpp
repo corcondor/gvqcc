@@ -1,0 +1,34 @@
+// Derived from the V12/V13 research archive, field/tensor and KMB routines.
+// See LICENSE and NOTICE. Research-only diagnostic kernel.
+#include <bits/stdc++.h>
+using namespace std;using U=uint32_t;using L=uint64_t;using P=vector<int>;
+constexpr int F=4096,R=35,W=840,Q=863,M=4095*12,B=M+1;int ex[8190],lg[F],gen;
+int slowmul(int a,int b){int c=0;while(b){if(b&1)c^=a;b>>=1;a<<=1;if(a&4096)a^=0x1053;}return c;}
+void init(){for(gen=2;gen<F;gen++){int x=1,k=0;do{x=slowmul(x,gen);k++;}while(x!=1&&k<4095);if(k==4095&&x==1)break;}assert(gen<F);int x=1;for(int i=0;i<4095;i++){ex[i]=ex[i+4095]=x;lg[x]=i;x=slowmul(x,gen);}assert(x==1);}
+uint64_t mul_count=0,inv_count=0;int mul(int a,int b){++mul_count;return a&&b?ex[lg[a]+lg[b]]:0;}int inv(int a){++inv_count;assert(a);return ex[4095-lg[a]];}
+void trim(P&a){while(!a.empty()&&!a.back())a.pop_back();}
+P prod(const P&a,const P&b){if(a.empty()||b.empty())return {};P c(a.size()+b.size()-1);for(int i=0;i<(int)a.size();i++)for(int j=0;j<(int)b.size();j++)c[i+j]^=mul(a[i],b[j]);trim(c);return c;}
+struct Tape{U width=Q;string regname="PA";vector<uint8_t> ops;array<vector<U>,10>a;void op(int k,U x=0,U y=0,U z=0,U bit=0,U cond=0){ops.push_back(k);int n=(k>>4)&3;if(n==3){a[2].push_back(x);a[3].push_back(y);a[4].push_back(z);}if(n==2){a[5].push_back(x);a[6].push_back(y);}if(n==1)a[7].push_back(x);if(k&64)a[8].push_back(bit);if(k&128)a[9].push_back(cond);}void cx(U a,U b){op(33,a,b);}};
+vector<array<int,3>> linear(int c){int row[12]={};for(int i=0;i<12;i++)for(int j=0;j<12;j++)row[i]|=((mul(c,1<<j)>>i)&1)<<j;vector<array<int,3>>g;for(int j=0;j<12;j++){int i=j;while(i<12&&!(row[i]>>j&1))i++;assert(i<12);if(i!=j){swap(row[i],row[j]);g.push_back({34,i,j});}for(i=0;i<12;i++)if(i!=j&&(row[i]>>j&1)){row[i]^=row[j];g.push_back({33,j,i});}}for(int i=0;i<12;i++)assert(row[i]==1<<i);reverse(g.begin(),g.end());return g;}
+using V=array<L,8>;void setbit(vector<V>&v,int j,int lane){v[j][lane/64]|=1ull<<(lane%64);}
+int parity(int a){return __builtin_parity(a);}
+void setword(vector<V>&q,int off,int val,int lane){for(int i=0;i<12;i++)if(val>>i&1)setbit(q,off+i,lane);}
+constexpr int QF=895, C0=M, C1=M+1; // C0 coin, C1..C1+11 HMR masks
+struct Full: Tape {
+ Full(){width=QF;regname="S";}
+ void writefull(const string&p,bool official=false){for(int i=2;i<=7;i++)for(auto v:a[i])assert(v<width);ofstream f(p,ios::binary);assert(f);const unsigned char magic[]={0xd7,0x50,0xc7,0xd5,0xc3,0x29,0xd3,0x26,0xe3,0xcc,0x9f,0x68,0x34,0xf2,0xb8,0xbf};f.write((char*)magic,16);U h[4]={2,width,M+37,70+4095};f.write((char*)h,16);L c[9]={ops.size(),a[2].size(),a[5].size(),a[7].size(),a[8].size(),a[9].size(),0,0,0};f.write((char*)c,72);auto pkt=[&](L t,const char*p,L n){f.write((char*)&t,8);f.write((char*)&n,8);if(n)f.write(p,n);};auto reg=[&](string name,U start,bool quantum){string s;U len=name.size(),n=12;s.append((char*)&len,4);s.append((char*)&n,4);s+=name;for(U i=0;i<n;i++){U id=(start+i)|(quantum?0x80000000u:0);s.append((char*)&id,4);}pkt(0,s.data(),s.size());};for(int j=0;j<70;j++)reg("S"+to_string(j),12*j,true);for(int j=0;j<4095;j++)reg("E"+to_string(j),12*j,false);pkt(1,(char*)ops.data(),ops.size());for(int i=2;i<=9;i++)pkt(i,(char*)a[i].data(),a[i].size()*4);pkt(10,nullptr,0);L zero=0;pkt(11,(char*)&zero,8);assert(f);map<int,L> counts;for(auto k:ops)counts[k&127]++;cout<<"{\"width\":"<<width<<",\"operations\":"<<ops.size()<<",\"static_paid\":"<<a[2].size()<<",\"CCX\":"<<counts[49]<<",\"CCZ\":"<<counts[48]<<",\"CSWAP\":"<<counts[50]<<",\"HMR\":"<<counts[80]<<"}\n";}
+ void x(int a){op(17,a);} void ccx(int a,int b,int c){assert(a!=b&&a!=c&&b!=c);op(49,a,b,c);}
+};
+struct Term{int l,r,v;};
+void form(Full&t,int a,int dst,int m){for(int i=0;m;i++,m>>=1)if(m&1)t.cx(a+i,dst);}
+void products(Full&t,int a,int b,int dst,const vector<Term>&orig,int s){assert(a!=b&&s==887);int pa=s,pb=s+1,ca=0,cb=0;vector<Term> r=orig;while(!r.empty()){int k=0,bc=100;for(int j=0;j<(int)r.size();j++){int c=__builtin_popcount((r[j].l^ca))+__builtin_popcount(r[j].r^cb);if(c<bc){bc=c;k=j;}}auto v=r[k];r[k]=r.back();r.pop_back();form(t,a,pa,ca^v.l);form(t,b,pb,cb^v.r);ca=v.l;cb=v.r;int val=v.v,p=__builtin_ctz((unsigned)val),z=val^(1<<p);for(int j=0;j<12;j++)if(z>>j&1)t.cx(dst+p,dst+j);t.ccx(pa,pb,dst+p);for(int j=0;j<12;j++)if(z>>j&1)t.cx(dst+p,dst+j);}form(t,a,pa,ca);form(t,b,pb,cb);}
+struct Lagr {vector<P> lag,powers;};map<int,Lagr> lcache;
+Lagr& lagrange(int n){auto it=lcache.find(n);if(it!=lcache.end())return it->second;Lagr a;for(int x=0;x<n;x++){P p{1};int d=1;for(int j=0;j<n;j++)if(j!=x){p=prod(p,P{j,1});d=mul(d,x^j);}for(int&v:p)v=mul(v,inv(d));p.resize(n);a.lag.push_back(p);P z(n);z[0]=1;for(int j=1;j<n;j++)z[j]=mul(z[j-1],x);a.powers.push_back(z);}return lcache.emplace(n,move(a)).first->second;}
+struct AddPlan{vector<pair<int,int>> prefix;array<int,12> masks{};};map<int,AddPlan> addcache;
+AddPlan& addplan(int c){auto it=addcache.find(c);if(it!=addcache.end())return it->second;AddPlan p;for(int i=0;i<12;i++){int v=mul(c,1<<i);for(int j=0;j<12;j++)if(v>>j&1)p.masks[j]|=1<<i;}while(true){int gain=0,bi=-1,bj=-1;for(int i=0;i<12;i++)for(int j=0;j<12;j++)if(i!=j){int g=-2;for(int m:p.masks)if(m>>j&1)g+=(m>>i&1)?1:-1;if(g>gain){gain=g;bi=i;bj=j;}}if(!gain)break;p.prefix.push_back({bi,bj});for(int&m:p.masks)if(m>>bj&1)m^=1<<bi;}for(int k=0;k<12;k++){int v=1<<k;for(auto [i,j]:p.prefix)if(v>>i&1)v^=1<<j;int z=0;for(int j=0;j<12;j++)if(parity(v&p.masks[j]))z|=1<<j;assert(z==mul(c,1<<k));}return addcache.emplace(c,move(p)).first->second;}
+void accumw(Full&t,int a,int b,int c){if(!c)return;assert(a!=b);auto&p=addplan(c);for(auto [i,j]:p.prefix)t.cx(a+i,a+j);for(int j=0;j<12;j++)for(int i=0;i<12;i++)if(p.masks[j]>>i&1)t.cx(a+i,b+j);for(auto it=p.prefix.rbegin();it!=p.prefix.rend();++it)t.cx(a+it->first,a+it->second);}
+struct EvalPlan{int pivot;vector<int>w;P c;vector<array<int,3>> scale;};
+EvalPlan evplan(vector<int>w,P c){assert(w.size()==c.size());int p=-1;for(int j=0;j<(int)c.size();j++)if(c[j]&&(p<0||linear(c[j]).size()<linear(c[p]).size()))p=j;assert(p>=0);return {p,move(w),move(c),{}};}
+int evalmove(Full&t,EvalPlan &p,bool undo=false){int a=p.w[p.pivot];if(!undo){p.scale=linear(p.c[p.pivot]);for(auto g:p.scale)t.op(g[0],a+g[1],a+g[2]);}for(int j=0;j<(int)p.w.size();j++)if(j!=p.pivot)accumw(t,p.w[j],a,p.c[j]);if(undo)for(auto it=p.scale.rbegin();it!=p.scale.rend();++it)t.op((*it)[0],a+(*it)[1],a+(*it)[2]);return a;}
+vector<Term> baseT;
+void bulkcross(Full&t,const vector<int>&A,const vector<int>&B,const vector<int>&out,int s){int n=B.size(),l=A.size(),h=out.size();assert(n==l+h-1);auto &g=lagrange(n);for(int j=0;j<n;j++){auto &p=g.powers[j];auto &c=g.lag[j];auto ap=evplan(A,P(p.begin(),p.begin()+l)),bp=evplan(B,c);int av=evalmove(t,ap),bv=evalmove(t,bp);for(int i=1;i<h;i++)accumw(t,out[0],out[i],p[i]);products(t,av,bv,out[0],baseT,s);for(int i=1;i<h;i++)accumw(t,out[0],out[i],p[i]);evalmove(t,bp,true);evalmove(t,ap,true);}}
