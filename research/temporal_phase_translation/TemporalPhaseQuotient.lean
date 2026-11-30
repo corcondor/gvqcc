@@ -4,11 +4,15 @@ namespace TemporalPhaseQuotient
 def delta {V : Type} (add : V → V → V) (f : V → Bool) (u x : V) : Bool :=
   Bool.xor (f (add x u)) (f x)
 
+private theorem xor_interchange (a b c d : Bool) :
+    Bool.xor (Bool.xor a b) (Bool.xor c d) =
+      Bool.xor (Bool.xor a c) (Bool.xor b d) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
 theorem delta_xor {V : Type} (add : V → V → V) (f g : V → Bool) (u x : V) :
     delta add (fun z => Bool.xor (f z) (g z)) u x =
       Bool.xor (delta add f u x) (delta add g u x) := by
-  unfold delta
-  cases f (add x u) <;> cases g (add x u) <;> cases f x <;> cases g x <;> decide
+  exact xor_interchange (f (add x u)) (g (add x u)) (f x) (g x)
 
 theorem invariant_add {V : Type} (add : V → V → V)
     (ha : ∀ x u v, add (add x u) v = add x (add u v))
