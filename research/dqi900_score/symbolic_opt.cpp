@@ -12,7 +12,7 @@ struct Engine{
  Reader&r;vector<Form>q;vector<int8_t>known;vector<L>version;vector<Guard>stack;
  map<Factors,U>products;map<vector<Lit>,U>guards;U next=1;
  map<Form,size_t>phase;map<Factors,vector<size_t>>pairs;vector<Pending>pending;
- map<L,Patch>patches;map<string,L>reasons;L epochs=0,maxform=0,quantum=0;
+ map<L,Patch>patches;map<string,L>reasons;L epochs=0,maxform=0,quantum=0,span_tests=0,span_hits=0,cache_hits=0;
  Engine(Reader&rr):r(rr),q(r.Q),known(r.B,0),version(r.B,0),stack(1){
   for(auto reg:r.regs){U nl,n;memcpy(&nl,reg.ptr,4);memcpy(&n,reg.ptr+4,4);
    for(U j=0;j<n;j++){U id;memcpy(&id,reg.ptr+8+nl+4*j,4);if(id>>31)q[id&0x7fffffff]={next++};else known[id]=-1;}
@@ -36,6 +36,30 @@ struct Engine{
  Form effective(const Form&f,const Form&g){if(f==g)return {0};if(xo(f,g)==Form{0})return {};return f;}
  void change(L i,Gate old,vector<Gate>nw,string why){patches[i]={i,old,move(nw),why};reasons[why]++;}
  Gate reduced(Gate g,int ar,U a=0,U b=0,U t=0){g.op=(g.op&128)|(ar==0?0:ar==1?16:ar==2?32:48);g.a=a;g.b=b;g.t=t;return g;}
+ vector<U> reuse(const Form&delta,U target){
+  cache_hits++;
+  for(U w=0;w<r.Q;w++)if(w!=target&&q[w]==delta){span_hits++;return {w};}
+  if(span_tests>=25000)return {};
+  bool present=false;for(U atom:delta){bool found=false;for(U w=0;w<r.Q&&!found;w++)if(w!=target&&binary_search(q[w].begin(),q[w].end(),atom))found=true;if(!found)return {};present=true;}
+  if(!present)return {};span_tests++;
+  struct Row{Form f;array<L,15>w{};};map<U,Row>basis;
+  // One constant is available as an X gate; all other witnesses are live wires.
+  Row constant;constant.f={0};constant.w[14]|=1ull<<4;basis.emplace(0,move(constant));
+  for(U w=0;w<r.Q;w++)if(w!=target&&!q[w].empty()){
+   Row row;row.f=q[w];row.w[w/64]|=1ull<<(w%64);
+   while(!row.f.empty()){
+    U pivot=row.f.back();auto it=basis.find(pivot);if(it==basis.end()){basis.emplace(pivot,move(row));break;}
+    row.f=xo(row.f,it->second.f);for(int j=0;j<15;j++)row.w[j]^=it->second.w[j];
+   }
+  }
+  Row answer;answer.f=delta;
+  while(!answer.f.empty()){
+   auto it=basis.find(answer.f.back());if(it==basis.end())return {};
+   answer.f=xo(answer.f,it->second.f);for(int j=0;j<15;j++)answer.w[j]^=it->second.w[j];
+  }
+  vector<U>result;for(U w=0;w<=r.Q;w++)if(answer.w[w/64]>>(w%64)&1)result.push_back(w);
+  if(result.size()>64)return {};span_hits++;return result;
+ }
  void phase_gate(L i,Gate g,Form G){
   int ar=(g.op>>4)&3;vector<U>wires;if(ar>=1)wires.push_back(g.a);if(ar>=2)wires.push_back(g.b);if(ar==3)wires.push_back(g.t);
   map<Form,U>representatives;bool dead=zero(G);
@@ -85,10 +109,19 @@ struct Engine{
    if(op==33)q[g.b]=xo(q[g.b],prod({q[g.a],G}));
    if(op==34){Form d=prod({xo(q[g.a],q[g.b]),G});q[g.a]=xo(q[g.a],d);q[g.b]=xo(q[g.b],d);}
    if(op==49){Form a=effective(q[g.a],G),b=effective(q[g.b],G);
+    U previous_next=next;Form delta=prod({q[g.a],q[g.b],G});
     if(zero(G)||zero(a)||zero(b)||xo(a,b)==Form{0})change(i,g,{},"zero_ccx");
     else if(one(a)&&one(b)){Gate h=g;h.op=17|(g.op&128);h.a=g.t;change(i,g,{h},"constant_ccx");}
     else if(one(a)||one(b)||a==b){Gate h=g;h.op=33|(g.op&128);h.a=one(a)?g.b:g.a;h.b=g.t;change(i,g,{h},"linear_ccx");}
-    q[g.t]=xo(q[g.t],prod({q[g.a],q[g.b],G}));
+    if(!patches.count(i)&&!zero(delta)&&!(delta.size()==1&&delta[0]>=previous_next)){
+     auto witnesses=reuse(delta,g.t);
+     if(!witnesses.empty()){
+      vector<Gate>replacement;
+      for(U w:witnesses){Gate h=g;if(w==r.Q){h.op=17|(g.op&128);h.a=g.t;h.b=h.t=0;}else{h.op=33|(g.op&128);h.a=w;h.b=g.t;h.t=0;}replacement.push_back(h);}
+      change(i,g,replacement,"live_nonlinear_span");
+     }
+    }
+    q[g.t]=xo(q[g.t],delta);
    }
    if(op==50){Form a=effective(q[g.a],G);
     if(zero(G)||zero(a)||q[g.b]==q[g.t])change(i,g,{},"zero_cswap");
@@ -106,6 +139,6 @@ int main(int argc,char**argv){assert(argc==3);Reader r(argv[1]);assert(r.Q==900&
  assert(e.stack.size()==1);ofstream f(string(argv[2])+".bin",ios::binary);f.write("QPT90001",8);L n=e.patches.size();f.write((char*)&n,8);
  L paid_before=0,paid_after=0,ops_delta=0;for(auto&[i,p]:e.patches){f.write((char*)&i,8);U n=p.nw.size();f.write((char*)&n,4);putgate(f,p.old);paid_before+=((p.old.op&48)==48);ops_delta+=int(n)-1;
   for(auto g:p.nw){putgate(f,g);paid_after+=((g.op&48)==48);}}
- ofstream j(string(argv[2])+".json");j<<"{\"source_operations\":"<<r.counts[0]<<",\"patches\":"<<e.patches.size()<<",\"static_paid_delta\":"<<int64_t(paid_after)-int64_t(paid_before)<<",\"operations_delta\":"<<int64_t(ops_delta)<<",\"quantum_width\":900,\"max_symbolic_form\":"<<e.maxform<<",\"epochs\":"<<e.epochs<<",\"rules\":{";bool first=true;
+ ofstream j(string(argv[2])+".json");j<<"{\"source_operations\":"<<r.counts[0]<<",\"patches\":"<<e.patches.size()<<",\"static_paid_delta\":"<<int64_t(paid_after)-int64_t(paid_before)<<",\"operations_delta\":"<<int64_t(ops_delta)<<",\"quantum_width\":900,\"max_symbolic_form\":"<<e.maxform<<",\"epochs\":"<<e.epochs<<",\"span_tests\":"<<e.span_tests<<",\"span_hits\":"<<e.span_hits<<",\"product_cache_hits\":"<<e.cache_hits<<",\"rules\":{";bool first=true;
  for(auto&[k,v]:e.reasons){if(!first)j<<",";first=false;j<<"\""<<k<<"\":"<<v;}j<<"}}\n";assert(f&&j);
 }
