@@ -97,11 +97,11 @@ def basisLedger : List Nat :=
   [3,5,6,7,9,10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,
    96,160,192,224]
 
-def prefix (m i : Nat) : Nat := m % (2^(i+1))
+def maskPrefix (m i : Nat) : Nat := m % (2^(i+1))
 def transient (cs : List Nat) (m : Nat) : Nat :=
   ((List.range 8).filter (fun i =>
-    m.testBit i && (pop (prefix m i) >= 2) &&
-      !(cs.contains (prefix m i)))).length
+    m.testBit i && (pop (maskPrefix m i) >= 2) &&
+      !(cs.contains (maskPrefix m i)))).length
 
 /-- This checks the exact canonical DFS paths of both physical variants. -/
 theorem plain_path_budget :
