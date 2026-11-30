@@ -27,7 +27,7 @@ def representative (x k : Vec) (i : Nat) : Vec :=
   if x i then shift x k else x
 
 theorem representative_zero (x k : Vec) (i : Nat)
-    (h : k i = true) : representative x k i = false := by
+    (h : k i = true) : representative x k i i = false := by
   unfold representative
   split
   · rename_i hx
