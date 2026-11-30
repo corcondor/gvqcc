@@ -1,0 +1,43 @@
+name: Resynthesize actual quadratic operators in complete 900Q PR392 V3
+on:
+  push:
+    branches: [research/dqi900-algebraic-circuit-20261130]
+    paths: ['research/dqi900_algebraic/**', '.github/workflows/dqi900-algebraic.yml']
+  workflow_dispatch:
+permissions:
+  contents: write # Read the pinned owner-visible draft input; no release writes.
+  actions: read
+jobs:
+  real-circuit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: |
+            research/dqi900_score
+            research/dqi900_algebraic
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install kickmix==1.0.0 numpy==2.5.4 zstandard==0.25.0
+      - name: Generate full replacement KMB and compare 3360 common inputs
+        run: python -u research/dqi900_algebraic/run.py "$RUNNER_TEMP/algebraic900"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: dqi900-algebraic-receipts
+          path: |
+            ${{ runner.temp }}/algebraic900/*.json
+            ${{ runner.temp }}/algebraic900/*.npz
+            ${{ runner.temp }}/algebraic900/*.bin
+            ${{ runner.temp }}/algebraic900/*_emitter.log
+            ${{ runner.temp }}/algebraic900/*sha256.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dqi900-algebraic-complete-kmb
+          path: ${{ runner.temp }}/algebraic900/candidate.kmb.zst
