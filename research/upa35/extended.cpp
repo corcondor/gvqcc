@@ -32,7 +32,9 @@ int main(int argc,char**argv) {
    }
    auto [pc,a]=chart(s); assert(pc==p); assert(restore(pc,a)==s); roundtrips++;
    if(group==2&&r) {
-    for(int k=0;k<r-1;k++)assert(s[k]==0); assert(s[r-1]==1); leading++;
+     for(int k=0;k<r-1;k++)assert(s[k]==0);
+     assert(mul(s[r-1],p.back())==1); // P(0)=1, not necessarily monic.
+     leading++;
    }
    for(int j=0;j<r;j++)assert(eval(a,roots[j])==amp[j]);
    for(int j=1;j<(int)p.size();j++)for(int b=0;b<12;b++)if(p[j]>>b&1)setbit(q,12*(j-1)+b,lane);
