@@ -60,17 +60,22 @@ struct Engine{
  }
  void change(L i,Gate old,vector<Gate>nw,string why){patches[i]={i,old,move(nw),why};reasons[why]++;}
  Gate reduced(Gate g,int ar,U a=0,U b=0,U t=0){g.op=(g.op&128)|(ar==0?0:ar==1?16:ar==2?32:48);g.a=a;g.b=b;g.t=t;return g;}
- vector<U> reuse(const Form&delta,U target){
+ vector<U> reuse(const Form&delta,U target,const Form&G){
   cache_hits++;
-  for(U w=0;w<r.Q;w++)if(w!=target&&q[w]==delta){span_hits++;return {w};}
-  if(span_tests>=25000)return {};
-  bool present=false;for(U atom:delta){bool found=atom==0;for(U w=0;w<r.Q&&!found;w++)if(w!=target&&binary_search(q[w].begin(),q[w].end(),atom))found=true;if(!found)return {};present=true;}
+  vector<Form>specialized;const vector<Form>*live=&q;
+  if(!one(G)){specialized.reserve(r.Q);for(auto&f:q)specialized.push_back(effective(f,G));live=&specialized;}
+  const auto&v=*live;
+  for(U w=0;w<r.Q;w++)if(w!=target&&v[w]==delta){span_hits++;return {w};}
+  // Exact single-wire reuse is always attempted above. Bound only the
+  // optional Gaussian search; missed witnesses cannot authorize a rewrite.
+  if(span_tests>=2048||delta.size()>64)return {};
+  bool present=false;for(U atom:delta){bool found=atom==0;for(U w=0;w<r.Q&&!found;w++)if(w!=target&&binary_search(v[w].begin(),v[w].end(),atom))found=true;if(!found)return {};present=true;}
   if(!present)return {};span_tests++;
   struct Row{Form f;array<L,15>w{};};map<U,Row>basis;
   // One constant is available as an X gate; all other witnesses are live wires.
   Row constant;constant.f={0};constant.w[14]|=1ull<<4;basis.emplace(0,move(constant));
-  for(U w=0;w<r.Q;w++)if(w!=target&&!q[w].empty()){
-   Row row;row.f=q[w];row.w[w/64]|=1ull<<(w%64);
+  for(U w=0;w<r.Q;w++)if(w!=target&&!v[w].empty()){
+   Row row;row.f=v[w];row.w[w/64]|=1ull<<(w%64);
    while(!row.f.empty()){
     U pivot=row.f.back();auto it=basis.find(pivot);if(it==basis.end()){basis.emplace(pivot,move(row));break;}
     row.f=xo(row.f,it->second.f);for(int j=0;j<15;j++)row.w[j]^=it->second.w[j];
@@ -96,8 +101,8 @@ struct Engine{
   Factors key=fs;key.push_back(G);Form expression=prod(key);
   if(expression.empty()){change(i,g,{},"boolean_ring_zero_phase");return;}
   if(ar==3&&!patches.count(i)){
-   bool available=true;for(U id:expression)if(id>=next)available=false;
-   if(available){auto witnesses=reuse(expression,r.Q);if(!witnesses.empty()){vector<Gate>replacement;
+   Form under_guard=prod(fs);
+   {auto witnesses=reuse(under_guard,r.Q,G);if(!witnesses.empty()){vector<Gate>replacement;
      for(U w:witnesses){Gate h=g;if(w==r.Q){h.op=(g.op&128);h.a=h.b=h.t=0;}else{h.op=16|(g.op&128);h.a=w;h.b=h.t=0;}replacement.push_back(h);}
      change(i,g,replacement,"boolean_ring_clifford_phase");return;
    }}
@@ -145,9 +150,10 @@ struct Engine{
     if(zero(G)||zero(a)||zero(b)||xo(a,b)==Form{0})change(i,g,{},"zero_ccx");
     else if(one(a)&&one(b)){Gate h=g;h.op=17|(g.op&128);h.a=g.t;change(i,g,{h},"constant_ccx");}
     else if(one(a)||one(b)||a==b){Gate h=g;h.op=33|(g.op&128);h.a=one(a)?g.b:g.a;h.b=g.t;change(i,g,{h},"linear_ccx");}
-    bool seen=all_of(delta.begin(),delta.end(),[&](U id){return id<previous_next;});
+    Form under_guard=prod({a,b});
+    bool seen=all_of(under_guard.begin(),under_guard.end(),[&](U id){return id<previous_next;});
     if(!patches.count(i)&&!zero(delta)&&seen){
-     auto witnesses=reuse(delta,g.t);
+     auto witnesses=reuse(under_guard,g.t,G);
      if(!witnesses.empty()){
       vector<Gate>replacement;
       for(U w:witnesses){Gate h=g;if(w==r.Q){h.op=17|(g.op&128);h.a=g.t;h.b=h.t=0;}else{h.op=33|(g.op&128);h.a=w;h.b=g.t;h.t=0;}replacement.push_back(h);}

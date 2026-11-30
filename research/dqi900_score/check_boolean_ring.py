@@ -41,6 +41,8 @@ cases={
  'latched_guard':[g(129,cond=0),g(66,bit=0),g(49,0,1,840),g(33,1,0),g(49,0,1,841),g(1)],
  'product_uncompute':[g(49,0,1,840),g(49,0,1,840)],
  'conditional_uncompute':[g(49,0,1,840),g(177,0,1,840,cond=0),g(80,840,bit=0),g(160,0,1,cond=0),g(64,bit=0)],
+ 'guarded_live_product':[g(49,0,1,840),g(177,0,1,841,cond=0)],
+ 'guarded_live_phase':[g(49,0,1,840),g(176,0,1,840,cond=0)],
 }
 
 def replay(path):
