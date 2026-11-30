@@ -1,0 +1,33 @@
+{
+  "positive": {
+    "status": "exact",
+    "a": "0xcccc",
+    "b": "0x6666",
+    "rounds": 1,
+    "constraints": 16,
+    "seconds": 0.01499999999987267,
+    "history": [
+      {
+        "round": 1,
+        "constraints": 16,
+        "status": "sat"
+      }
+    ],
+    "backend": "CryptoMiniSat"
+  },
+  "negative": {
+    "status": "unsat",
+    "rounds": 1,
+    "constraints": 16,
+    "seconds": 0.03099999999994907,
+    "history": [
+      {
+        "round": 1,
+        "constraints": 16,
+        "status": "unsat"
+      }
+    ],
+    "backend": "CryptoMiniSat"
+  },
+  "status": "PASS"
+}
