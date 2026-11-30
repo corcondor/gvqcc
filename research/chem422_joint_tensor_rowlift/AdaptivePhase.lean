@@ -58,8 +58,9 @@ theorem permuted_monomial (p : Nat → Nat) (is : List Nat) (x : Nat → Bool) :
     evalMon (is.map p) x = evalMon is (fun i => x (p i)) := by
   induction is with
   | nil => rfl
-  | cons i is ih => simp only [List.map_cons, evalMon, List.all_cons] at *
-                     rw [ih]
+  | cons i is ih =>
+    change (x (p i) && evalMon (is.map p) x) = (x (p i) && evalMon is (fun j => x (p j)))
+    rw [ih]
 
 /-- Two joint cache columns, not two independent cache directions.
     The high-high correction must be retained. -/
