@@ -1,0 +1,43 @@
+name: DQI joint elliptic strict Lean
+on:
+  pull_request:
+    paths:
+      - 'research/dqi316k_balanced_elliptic/**'
+      - '.github/workflows/dqi394-joint-lean.yml'
+  push:
+    branches:
+      - 'research/394-joint-products-lean-20261130'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel verification, reject unexpected axioms
+        run: |
+          set -euo pipefail
+          f=research/dqi316k_balanced_elliptic/JointElliptic.lean
+          lean -DwarningAsError=true "$f" | tee lean394.log
+          python - <<'PY'
+          import re, pathlib
+          p=pathlib.Path('lean394.log').read_text()
+          assert not re.search(r'sorryAx|ofReduceBool|native_decide|bv_decide',p)
+          rows=[x for x in p.splitlines() if "depends on axioms:" in x or "does not depend on any axioms" in x]
+          assert len(rows)==14,rows
+          for r in rows:
+              m=re.search(r'depends on axioms: \[(.*)\]',r)
+              if m: assert set(m.group(1).split(', ')) <= {'propext','Classical.choice','Quot.sound'},r
+          print('STRICT_AXIOM_AUDIT',len(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean394-strict-log
+          path: lean394.log
