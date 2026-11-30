@@ -35,6 +35,17 @@ Poly fullmap(const vector<B>&M,const vector<Term>&ts){
 }
 void simplify(vector<Term>&ts){
  for(int pass=0;pass<4;pass++){
+  // Independent linear forms a,b span exactly three nonzero forms.
+  // Their three pairwise products have the same polar quadratic part;
+  // changing the chosen pair costs only a free linear contribution.
+  vector<Term>normalized;
+  for(auto t:ts){if(t.a.zero()||t.b.zero()||t.w.zero())continue;
+   if(t.a==t.b){normalized.push_back(t);continue;}
+   array<B,3>plane={t.a,t.b,t.a^t.b};sort(plane.begin(),plane.end());B d;
+   for(int i=0;i<15;i++)d.x[i]=(t.a.x[i]&t.b.x[i])^(plane[0].x[i]&plane[1].x[i]);
+   normalized.push_back({plane[0],plane[1],t.w});if(!d.zero())normalized.push_back({d,d,t.w});
+  }
+  ts=move(normalized);
   map<pair<B,B>,B>m;for(auto t:ts){if(t.b<t.a)swap(t.a,t.b);if(!t.a.zero()&&!t.b.zero())m[{t.a,t.b}]^=t.w;}
   ts.clear();for(auto&[ab,w]:m)if(!w.zero())ts.push_back({ab.first,ab.second,w});
   for(int i=0;i<(int)ts.size();i++)if(!ts[i].w.zero())for(int j=i+1;j<(int)ts.size();j++)if(!ts[j].w.zero()&&ts[i].w==ts[j].w){
@@ -163,6 +174,7 @@ void selftest(string path){
  };
  check({ccx(0,1,20),cx(0,1),ccx(0,1,20),cx(0,1)});assert(patches.size()==1&&patches[0].newpaid==0);
  check({ccx(0,1,20),ccx(0,2,21),cx(20,21),ccx(1,2,20),cx(20,21)});assert(patches.size()==2&&patches.back().newpaid==2);
+ check({ccx(0,1,20),cx(0,1),ccx(0,1,21),cx(0,1)});assert(patches.size()==3&&patches.back().newpaid==1);
  vector<Gate>worst;for(auto&seed:seeds){vector<Term>ts;for(auto e:seed){Term t;for(int i=0;i<12;i++){if(e.a>>i&1)t.a.set(i);if(e.b>>i&1)t.b.set(12+i);if(e.w>>i&1)t.w.set(24+i);}ts.push_back(t);}auto v=emit_terms(ts);if(v.size()>worst.size())worst=move(v);}
  check(worst);assert(field_matches>0&&elliptic_selected>0);cout<<"selftest: exact-map identities, 1024 arbitrary dirty-register lanes per replacement, and elliptic field-isomorphism replacement PASS\n";
 }
