@@ -22,8 +22,9 @@ theorem support_coset {X : Type} (a b f g : X → Bool)
 -- A rank-two support kernel has four vectors: 0, 1+a, 1+b, a+b.
 -- The hypothesis is a concrete linear algebra obligation, not assumed true
 -- for arbitrary care sets or checked by a formal KMB interpreter.
-theorem rigid_support_choices {X : Type} (a b f g : X → Bool)
-    (hk : ∀ z : X → Bool,
+theorem rigid_support_choices {X : Type} (C : (X → Bool) → Prop) (a b f g : X → Bool)
+    (hfC : C (fun x => bx (f x) true))
+    (hk : ∀ z : X → Bool, C z →
       (∀ x, (a x && b x) = true → z x = false) →
       z = (fun _ => false) ∨
       z = (fun x => bx (a x) true) ∨
@@ -31,7 +32,7 @@ theorem rigid_support_choices {X : Type} (a b f g : X → Bool)
       z = (fun x => bx (a x) (b x)))
     (heq : ∀ x, (f x && g x) = (a x && b x)) :
     f = (fun _ => true) ∨ f = a ∨ f = b ∨ f = (fun x => third (a x) (b x)) := by
-  have h := hk (fun x => bx (f x) true) (support_coset a b f g heq)
+  have h := hk (fun x => bx (f x) true) hfC (support_coset a b f g heq)
   rcases h with h0 | ha | hb | hab
   · left
     funext x
