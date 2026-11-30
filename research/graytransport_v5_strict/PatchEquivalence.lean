@@ -57,20 +57,20 @@ theorem row_step_sound (n : Nat) (one : Row) (o : AffineOp) (r : Chart) (x : Sta
   cases o with
   | cx a b =>
     by_cases h : j = b
-    · simp only [evalChart, rowStep, bitStep, update, if_pos h, dot_xor]
-    · simp only [evalChart, rowStep, bitStep, update, if_neg h]
+    · simp only [evalChart, rowStep, bitStep, update, ite_eq_left h, dot_xor]
+    · simp only [evalChart, rowStep, bitStep, update, ite_eq_right h]
   | flip a =>
     by_cases h : j = a
-    · simp only [evalChart, rowStep, bitStep, update, if_pos h, dot_xor]
-    · simp only [evalChart, rowStep, bitStep, update, if_neg h]
+    · simp only [evalChart, rowStep, bitStep, update, ite_eq_left h, dot_xor]
+    · simp only [evalChart, rowStep, bitStep, update, ite_eq_right h]
   | swap a b =>
     simp only [evalChart, rowStep, bitStep, exchange]
     by_cases h : j = a
-    · simp only [if_pos h]
-    · simp only [if_neg h]
+    · simp only [ite_eq_left h]
+    · simp only [ite_eq_right h]
       by_cases k : j = b
-      · simp only [if_pos k]
-      · simp only [if_neg k]
+      · simp only [ite_eq_left k]
+      · simp only [ite_eq_right k]
 
 def runRows (one : Row) : List AffineOp → Chart → Chart
   | [], r => r
