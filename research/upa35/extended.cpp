@@ -4,9 +4,9 @@
 #undef main
 
 int main(int argc,char**argv) {
- init(); assert(argc==2);
+ init(); assert(argc==2||argc==3);
  ofstream f(argv[1],ios::binary); assert(f);
- U batches=4,nq=W,nb=B,n=512;
+ U batches=argc==3?stoul(argv[2]):4,nq=W,nb=B,n=512;
  f.write((char*)&batches,4); f.write((char*)&nq,4); f.write((char*)&nb,4);
  mt19937_64 rng(2026113011); int leading=0,roundtrips=0;
  for(U group=0;group<batches;group++) {
@@ -19,7 +19,7 @@ int main(int argc,char**argv) {
    }
    for(int x:roots) {
     int e=1+rng()%4095;
-    if(group==2) {
+    if(group%4==2) {
      P derivative(p.size()-1);
      for(int j=1;j<(int)p.size();j+=2) derivative[j-1]=p[j];
      e=inv(mul(x,eval(derivative,x))); // N=1; first r-1 syndromes zero.
@@ -31,7 +31,7 @@ int main(int argc,char**argv) {
     for(int k=0;k<70;k++){s[k]^=v;v=mul(v,roots[j]);}
    }
    auto [pc,a]=chart(s); assert(pc==p); assert(restore(pc,a)==s); roundtrips++;
-   if(group==2&&r) {
+   if(group%4==2&&r) {
      for(int k=0;k<r-1;k++)assert(s[k]==0);
      assert(mul(s[r-1],p.back())==1); // P(0)=1, not necessarily monic.
      leading++;
@@ -41,7 +41,7 @@ int main(int argc,char**argv) {
    for(int j=0;j<(int)a.size();j++)for(int b=0;b<12;b++)if(a[j]>>b&1)setbit(q,420+12*j+b,lane);
    int parity=0;
    for(int j=0;j<4095;j++) {
-    int mask=group==1?4095:group==3?0:int(rng()%4096);
+    int mask=group%4==1?4095:group%4==3?0:int(rng()%4096);
     for(int b=0;b<12;b++)if(mask>>b&1)setbit(m,12*j+b,lane);
     auto it=find(roots.begin(),roots.end(),ex[j]);
     if(it!=roots.end())parity^=__builtin_parity(amp[it-roots.begin()]&mask);
