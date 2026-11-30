@@ -1,0 +1,38 @@
+name: Strict DQI borrowed ANF phase
+on:
+  pull_request:
+    paths: ['research/dqi_borrowed_anf/**', '.github/workflows/dqi-borrowed-anf.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/dqi_borrowed_anf/BorrowedANF.lean | tee borrowed-lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('borrowed-lean.log').read_text()
+          rows = re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms', s)
+          assert len(rows) == 15, (len(rows), s)
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'}, row
+          print('15 strict borrowed ANF audits PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: borrowed-lean-log
+          path: borrowed-lean.log
