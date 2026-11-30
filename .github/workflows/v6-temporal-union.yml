@@ -1,0 +1,40 @@
+name: Strict v6 temporal union
+on:
+  pull_request:
+    paths: ['research/v6_temporal_union/**', '.github/workflows/v6-temporal-union.yml']
+  push:
+    branches: ['research/v6-balanced-temporal-union-20261201']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 --version
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true research/v6_temporal_union/TemporalUnion.lean 2>&1 | tee lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('lean.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==18,(len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s and 'native_decide' not in s
+          print('18 strict temporal union law audits PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-log
+          path: lean.log

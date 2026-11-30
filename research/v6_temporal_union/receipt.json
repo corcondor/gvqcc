@@ -1,0 +1,141 @@
+{
+  "parent_pr": 414,
+  "parent_commit": "0180960a9eedc7029d0b67b82405cffe0bbc9bea",
+  "parent_sha256": "3013ccfa1ab2ffdccd5493dd3f65afaede3a530225a4112d62435c70f8dfbd37",
+  "candidate_sha256": "79913c5bb182be38179a71deadd7a55874fea936a856da120f4aca56bd247509",
+  "qubits": 900,
+  "classical_bits": 475147,
+  "ops": 498539307,
+  "static_paid": 317958,
+  "ccx": 311032,
+  "ccz": 6818,
+  "cswap": 108,
+  "hmr": 80632,
+  "selector_ops_saved_vs_v5": 226622,
+  "tree_audit": {
+    "blocks": 4025,
+    "all_gate_records": 498539307,
+    "unchanged_outside_blocks": 498414532,
+    "changed_gate_records": 84525,
+    "old_depth": 10,
+    "new_depth": 3,
+    "all_hmr_coin_slots_equal": true,
+    "all_leaf_products_equal": true,
+    "all_cleanup_factors_live": true
+  },
+  "changed_operands": 169805,
+  "clean_certificate": "conservative scoped ternary propagation in balanced.cpp, 4025/4025",
+  "panels": [
+    [
+      "panel0",
+      512,
+      0,
+      0,
+      0,
+      0,
+      0,
+      161837211
+    ],
+    [
+      "panel0.fresh",
+      512,
+      0,
+      0,
+      0,
+      0,
+      0,
+      161845438
+    ],
+    [
+      "batch165_panel",
+      512,
+      0,
+      0,
+      0,
+      0,
+      0,
+      161855871
+    ],
+    [
+      "batch165_panel.fresh",
+      512,
+      0,
+      0,
+      0,
+      0,
+      0,
+      161865840
+    ],
+    [
+      "panel4",
+      144,
+      68,
+      37,
+      0,
+      0,
+      70,
+      45518121
+    ],
+    [
+      "panel4.fresh",
+      144,
+      68,
+      42,
+      0,
+      0,
+      70,
+      45507233
+    ],
+    [
+      "zero_panel",
+      144,
+      0,
+      68,
+      0,
+      0,
+      68,
+      40457659
+    ],
+    [
+      "zero_panel.fresh",
+      144,
+      0,
+      66,
+      0,
+      0,
+      66,
+      40447551
+    ]
+  ],
+  "panel_columns": [
+    "name",
+    "shots",
+    "restore_errors",
+    "phase_errors",
+    "dirty_errors",
+    "mask_errors",
+    "union_errors",
+    "paid"
+  ],
+  "all_panel_outputs_byte_equal_to_v5": true,
+  "official_dqi": "not run",
+  "chemistry_reference": {
+    "pr": 421,
+    "commit": "a0c649638c56af79e4fb3142c730e4af9ee0cb1c",
+    "ops": 301968,
+    "paid_per_pass": 3262,
+    "loader_qubits": 128,
+    "model_depth_sum": 76610,
+    "reaction_depth": 1441,
+    "official_default_fresh": "archived PASS, 78016 shots each; not newly rerun here",
+    "submission_sha256": "a2e27d6d3d7f0ab1cbe73b8a8b39ee0fef51ba95dcb79aa4f5795b36d6618049"
+  },
+  "source_sha256": {
+    "balanced_cpp": "010f6acb5e5713b630b5777c065761cb9041639718b60b15134f57935abf932f",
+    "native_hpp": "1a34af636c41fc32268840b39678c093a057abcab58941a7ba12817838b46ceb",
+    "verify_tree_cpp": "e2bce57efd91bf12afe31a3317a8feef6d0af02d549026d80012fd51756fc8a3",
+    "apply_v6_py": "484289df08a8159a0dc71991d1977bb87bdf4af76baaf708e8b6f55313bd396c",
+    "plan": "2ef018581dfb2bb4ddc040895c133c2dd237fa6750a239d4fcc305ea1801f9dc",
+    "replay_cpp": "9d835ca3d12e7ddfa819ec4274bde8ef91b7f0584723fc942ecaa5b21c850cd0"
+  }
+}
