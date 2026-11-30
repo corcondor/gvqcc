@@ -39,6 +39,8 @@ cases={
  'conditional_witness':[g(145,840,cond=0),g(145,841,cond=1),g(33,840,841),g(145,842,cond=0),g(145,843,cond=1),g(33,842,843),g(49,841,843,844)],
  'classical_complement':[g(66,bit=0),g(145,840,cond=0),g(66,bit=0),g(145,841,cond=1),g(49,840,841,842),g(48,840,841,842)],
  'latched_guard':[g(129,cond=0),g(66,bit=0),g(49,0,1,840),g(33,1,0),g(49,0,1,841),g(1)],
+ 'product_uncompute':[g(49,0,1,840),g(49,0,1,840)],
+ 'conditional_uncompute':[g(49,0,1,840),g(177,0,1,840,cond=0),g(80,840,bit=0),g(160,0,1,cond=0),g(64,bit=0)],
 }
 
 def replay(path):
@@ -46,19 +48,21 @@ def replay(path):
     sim=km.Simulator(batch_size=n,seed=2026113011,counting_operations=True,debug_print=False);sim.use_same_registers_as(c)
     values=((np.arange(n)[None,:]>>np.arange(10)[:,None])&1).astype(bool)
     sim.write_across_shots(km.array([km.q(i) for i in range(8)]),values[:8]);sim.write_across_shots(km.array([km.b(i) for i in range(2)]),values[8:]);sim.do(c)
+    B=struct.unpack_from('<I',path.read_bytes(),24)[0]
+    if B>2:assert not sim.read_across_shots(km.array([km.b(i) for i in range(2,B)])).any()
     return sim.read_across_shots(km.array([km.q(i) for i in range(900)])),sim.read_phase_flipped_across_shots(),sim.read_across_shots(km.array([km.b(i) for i in range(2)]))
 
 def main():
     out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True);rows=[]
     for name,gates in cases.items():
-        src=out/(name+'.kmb');dst=out/(name+'.new.kmb');p=out/(name+'.patches');write(src,gates)
+        src=out/(name+'.kmb');dst=out/(name+'.new.kmb');ref=out/(name+'.reference.kmb');p=out/(name+'.patches');write(src,gates)
         subprocess.run([str(out.parent/'opt'),str(src),str(p),'--fixture'],check=True)
-        subprocess.run([str(out.parent/'apply'),str(src),str(p)+'.bin',str(dst)],check=True)
-        before=replay(src);after=replay(dst)
+        subprocess.run([str(out.parent/'apply'),str(src),str(p)+'.bin',str(dst),str(ref)],check=True)
+        before=replay(ref);after=replay(dst)
         assert all(np.array_equal(a,b) for a,b in zip(before,after)),name
         result=json.loads(p.with_suffix('.patches.json').read_text());rows.append(dict(name=name,shots=1024,**result))
     assert rows[0]['static_paid_delta']<0 and rows[1]['static_paid_delta']<0
-    result=dict(scope='exhaustive synthetic Boolean substitutions, not full DQI',shots=6144,cases=rows,errors=0)
+    result=dict(scope='exhaustive synthetic Boolean substitutions, not full DQI',shots=len(rows)*1024,cases=rows,errors=0)
     (out.parent/'boolean_ring_regression.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 
 if __name__=='__main__':main()

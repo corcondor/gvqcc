@@ -40,7 +40,7 @@ jobs:
       - name: Generate the complete physical candidate
         run: |
           g++ -O3 -std=c++17 research/dqi900_score/apply.cpp -o "$RUNNER_TEMP/dqi900/apply"
-          "$RUNNER_TEMP/dqi900/apply" "$RUNNER_TEMP/dqi900/source.kmb" "$RUNNER_TEMP/dqi900/patches.bin" "$RUNNER_TEMP/dqi900/candidate.kmb" > "$RUNNER_TEMP/dqi900/candidate_static.json"
+          "$RUNNER_TEMP/dqi900/apply" "$RUNNER_TEMP/dqi900/source.kmb" "$RUNNER_TEMP/dqi900/patches.bin" "$RUNNER_TEMP/dqi900/candidate.kmb" "$RUNNER_TEMP/dqi900/coupled_reference.kmb" > "$RUNNER_TEMP/dqi900/candidate_static.json"
       - name: Same-input whole-circuit Native comparison
         run: python -u research/dqi900_score/native_compare.py "$RUNNER_TEMP/dqi900"
       - name: Hash and preserve the complete research KMB
@@ -74,7 +74,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           set -o pipefail
           "$RUNNER_TEMP/lean-4.35.0-linux/bin/lean" research/dqi900_score/Identities.lean | tee "$RUNNER_TEMP/lean-rules.txt"
-          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/lean-rules.txt")" = 9
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/lean-rules.txt")" = 11
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dqi900-lean-rules

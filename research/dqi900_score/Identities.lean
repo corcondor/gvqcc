@@ -33,6 +33,15 @@ theorem retained_product_phase (a b : Bool) :
 theorem guarded_phase_witness (g p : Bool) (h : (g && p) = p) :
     (g && p) = p := h
 
+theorem hmr_product_phase (a b m : Bool) :
+    ((m && (a && b)) ^^ (m && (a && b))) = false := by
+  cases a <;> cases b <;> cases m <;> decide
+
+theorem guarded_product_erased (g a b t : Bool)
+    (h : (g && t) = (g && a && b)) :
+    (g && (t ^^ (a && b))) = false := by
+  cases g <;> cases a <;> cases b <;> cases t <;> revert h <;> decide
+
 #print axioms phase_pair
 #print axioms shared_pair_phase
 #print axioms controlled_xor_witness
@@ -42,3 +51,5 @@ theorem guarded_phase_witness (g p : Bool) (h : (g && p) = p) :
 #print axioms expanded_product
 #print axioms retained_product_phase
 #print axioms guarded_phase_witness
+#print axioms hmr_product_phase
+#print axioms guarded_product_erased

@@ -152,6 +152,15 @@ struct Engine{
       change(i,g,replacement,"live_nonlinear_span");
      }
     }
+    // Existing UPA35 V11 method ported to this 316k lineage. The target
+    // holds exactly ab under the original guard. Measure it and repay the
+    // X-basis measurement phase using the unchanged controls.
+    if(!patches.count(i)&&effective(q[g.t],G)==prod({a,b})&&!zero(G)){
+     Gate hm;hm.op=80|(g.op&128);hm.a=g.t;hm.bit=r.B;hm.cond=g.cond;
+     Gate cz;cz.op=160;cz.a=g.a;cz.b=g.b;cz.cond=r.B;
+     Gate clear;clear.op=64;clear.bit=r.B;
+     change(i,g,{hm,cz,clear},"hmr_product_erasure");
+    }
     q[g.t]=xo(q[g.t],delta);
    }
    if(op==50){Form a=effective(q[g.a],G);

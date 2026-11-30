@@ -76,14 +76,17 @@ def run(path,out,label,S,M,P,groups):
     q=sim.read_across_shots(allq);mask=sim.read_across_shots(bs);phase=sim.read_phase_flipped_across_shots()
     paid=np.array([int(sim.operation_statistics(i).num_toffoli_like) for i in range(N)],dtype=np.int64)
     private=sorted(set(range(Q))-set(qids));value=(q[qids]!=S).any(axis=0);dirty=q[private].any(axis=0);maskerror=(mask!=M).any(axis=0);pe=phase!=P
-    bh=hashlib.sha256()
-    for b0 in range(0,B,8192):bh.update(np.packbits(sim.read_across_shots(km.array([km.b(i) for i in range(b0,min(B,b0+8192))])),axis=1,bitorder='little').tobytes())
+    bh=hashlib.sha256();logical_B=json.loads((ROOT/'inputs.json').read_text())['source']['classical_bits'];assert B>=logical_B
+    for b0 in range(0,logical_B,8192):bh.update(np.packbits(sim.read_across_shots(km.array([km.b(i) for i in range(b0,min(logical_B,b0+8192))])),axis=1,bitorder='little').tobytes())
+    extra_clean=True
+    if B>logical_B:extra_clean=not sim.read_across_shots(km.array([km.b(i) for i in range(logical_B,B)])).any()
+    assert extra_clean
     rows=[]
     for g in groups:
         a=slice(g['start'],g['end']);rows.append(dict(**g,paid_sum=int(paid[a].sum()),mean_paid=float(paid[a].mean()),value_errors=int(value[a].sum()),phase_errors=int(pe[a].sum()),dirty_errors=int(dirty[a].sum()),mask_errors=int(maskerror[a].sum())))
     receipt=dict(label=label,raw_sha256=sha(path),width=Q,operations=counts[0],static_paid=counts[1],seed=seed,shots=N,groups=rows,
         ordinary_paid_sum=int(paid[:2048].sum()),ordinary_mean_paid=float(paid[:2048].mean()),ordinary_value_errors=int(value[:2048].sum()),ordinary_phase_errors=int(pe[:2048].sum()),ordinary_dirty_errors=int(dirty[:2048].sum()),
-        all_original_classical_bits_sha256=bh.hexdigest(),seconds=time.monotonic()-start,pieces=pieces)
+        all_original_classical_bits_sha256=bh.hexdigest(),extra_classical_bits_clean=bool(extra_clean),seconds=time.monotonic()-start,pieces=pieces)
     (out/(label+'.json')).write_text(json.dumps(receipt,indent=2)+'\n')
     np.savez_compressed(out/(label+'.npz'),q=q,phase=phase,paid=paid,value_errors=value,phase_errors=pe,dirty_errors=dirty,mask_errors=maskerror)
     return receipt,q,phase,paid
@@ -91,7 +94,9 @@ def run(path,out,label,S,M,P,groups):
 def main():
     out=Path(sys.argv[1]);S,M,P,groups,v=fixtures(out);h=hashlib.sha256();h.update(S.tobytes());h.update(M.tobytes());h.update(P.tobytes())
     fixture_sha=h.hexdigest();subprocess.run(['g++','-O3','-std=c++17',str(ROOT/'chunk_native.cpp'),'-o',str(out/'chunk_native')],check=True)
-    base=run(out/'source.kmb',out,'source_native',S,M,P,groups)
+    reference=out/'coupled_reference.kmb'
+    coupled=reference.is_file()
+    base=run(reference if coupled else out/'source.kmb',out,'source_native',S,M,P,groups)
     candidate=run(out/'candidate.kmb',out,'candidate_native',S,M,P,groups)
     br,bq,bp,bt=base;cr,cq,cp,ct=candidate
     assert np.array_equal(bq,cq) and np.array_equal(bp,cp)
@@ -99,7 +104,9 @@ def main():
     assert (ct<=bt).all()
     errors=cr['ordinary_value_errors']+cr['ordinary_phase_errors'];eps=v.clopper_pearson_upper_bound(errors,2048)
     overhead=v.repetition_overhead(eps);before=overhead*900**2*br['ordinary_mean_paid'];after=overhead*900**2*cr['ordinary_mean_paid']
-    result=dict(scope='Whole physical source and candidate; common explicitly seeded official-distribution 2048 plus captured1312; not official default102400 or a competition submission',
+    result=dict(scope='Whole physical reference and candidate; common explicitly seeded official-distribution 2048 plus captured1312; not official default102400 or a competition submission',
+        original_source_raw_sha256=sha(out/'source.kmb'),reference_raw_sha256=sha(reference if coupled else out/'source.kmb'),
+        hmr_rng_coupling='For every certified product erasure, the reference keeps the original CCX then measures its provably zero target and clears the extra bit. The candidate measures the product and pays its conditional CZ. Both consume the same extra fair coin. All original HMR draws are aligned.' if coupled else 'No extra measurements; identical original random sequence',
         fixture_sha256=fixture_sha,shots=3360,ordinary_shots=2048,common_input_seed=2026113007,common_measurement_seed=2026113009,
         raw_values_and_phase_equal=True,all_original_classical_bits_equal=True,all_lanes_paid_nonincrease=True,
         ordinary_mean_paid_before=br['ordinary_mean_paid'],ordinary_mean_paid_after=cr['ordinary_mean_paid'],ordinary_paid_saved=int((bt[:2048]-ct[:2048]).sum()),
