@@ -20,6 +20,8 @@ def main():
     assert digest(circuit_path)=='26c4f50566f9c6561b313017c49ddce6b7ea759696a890022f1df545daf7e3cc'
     c=km.Circuit.from_file(circuit_path,format='kmb')
     assert (c.num_qubits,c.num_bits,len(c))==(863,49141,23533965)
+    static_paid=int(c.operation_statistics().num_toffoli_like)
+    assert static_paid==45045
     field=km.GF2Field(12)
     assert field.modulus==0x1053 and field.primitive_element==2
     qrefs=km.array([km.q(i) for i in range(863)])
@@ -51,7 +53,7 @@ def main():
         assert not f.read(1)
     receipt=dict(scope='Native KickMix phase component only; classical PA preparation; not official full DQI',
         shots=sum(r['shots'] for r in results),quantum_width=c.num_qubits,operations=len(c),
-        static_paid=45045,mean_executed_paid=45045,circuit_sha256=digest(circuit_path),
+        static_paid=static_paid,mean_executed_paid=45045,circuit_sha256=digest(circuit_path),
         fixtures_sha256=digest(case_path),kickmix_version=importlib.metadata.version('kickmix'),
         kickmix_binary_sha256=digest(km.__file__),field_modulus=hex(field.modulus),primitive_element=2,
         public_mask_mapping='M[12*j+b] = official E_j bit b; x_j=2^j in GF(4096)',

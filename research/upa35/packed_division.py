@@ -79,6 +79,7 @@ def main():
                 else:builder.ccx(*args)
                 sequence.append((gate[0],args))
     forward=builder.finish_circuit()
+    assert int(forward.operation_statistics().num_toffoli_like)==total_paid
     invbuilder=km.CircuitBuilder()
     invbuilder.create_quantum_register(420,'D');invbuilder.create_quantum_register(420,'B')
     for kind,args in reversed(sequence):
