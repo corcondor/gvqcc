@@ -31,6 +31,8 @@ jobs:
         run: python -u research/upa35/native_check.py "$RUNNER_TEMP/upa35/phase863.kmb" "$RUNNER_TEMP/upa35/extended.bin" "$RUNNER_TEMP/upa35/native_extended.json"
       - name: Coherent quotient-retaining division and inverse
         run: python -u research/upa35/packed_division.py "$RUNNER_TEMP/upa35"
+      - name: Exhaustive coherent scalar inversion with 48 clean work qubits
+        run: python -u research/upa35/field_inverse.py "$RUNNER_TEMP/upa35"
       - name: Native phase replay of 1312 captured syndrome cases after classical conversion
         run: python -u research/upa35/native_check.py "$RUNNER_TEMP/upa35/phase863.kmb" "$RUNNER_TEMP/upa35/captured.bin" "$RUNNER_TEMP/upa35/native_captured.json"
       - name: Extended component validation on 102400 unique legal inputs
@@ -44,6 +46,8 @@ jobs:
           name: upa35-component-evidence
           path: |
             ${{ runner.temp }}/upa35/*.json
+            ${{ runner.temp }}/upa35/packed_division*.kmb
+            ${{ runner.temp }}/upa35/field_inverse888.kmb
             research/upa35/upstream/phase863.kmb.zst
           if-no-files-found: error
           retention-days: 14
