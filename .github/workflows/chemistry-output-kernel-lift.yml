@@ -1,0 +1,34 @@
+name: Chemistry output kernel lift strict Lean
+on:
+  pull_request:
+    paths:
+      - 'research/chemistry_output_kernel_lift/**'
+      - '.github/workflows/chemistry-output-kernel-lift.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict proofs and axiom audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/chemistry_output_kernel_lift/OutputKernelLift.lean | tee lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('lean.log').read_text()
+          assert not re.search(r'sorryAx|native_decide|error:',s), s
+          assert s.count('does not depend on any axioms')+s.count('depends on axioms:') == 11,s
+          for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in ax.split(',')) <= {'propext','Quot.sound','Classical.choice'}, ax
+          print('All 11 theorem axiom reports checked')
+          PY
