@@ -39,10 +39,8 @@ def bilinear(gf,left,right,target,kl,kr,terms):
         result+=prepare+fanout([left+a[0],right+b[0]],target,vector)+list(reversed(prepare))
     return result
 
-def main():
-    out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
-    gf=km.GF2Field(12);terms=json.loads(Path(__file__).with_name('rank42.json').read_text())['terms']
-    x,t1,z,t3,t4=0,840,852,864,876
+def compute_inverse(gf,x,t1,z,t3,t4,terms):
+    """Clean-input out-of-place inverse; leaves only z=inv(x)."""
     q=lambda a,b,k:quadratic(gf,a,b,k)
     mul=lambda a,b,c,k,l:bilinear(gf,a,b,c,k,l,terms)
     # z is temporarily x^15, then cleared before receiving the inverse.
@@ -53,6 +51,13 @@ def main():
     compute+=list(reversed(mul(t3,t1,t4,0,8)))
     compute+=q(t1,t4,2)+list(reversed(q(t4,t3,4)))
     compute+=list(reversed(q(t1,t4,2)))+list(reversed(q(x,t1,1)))
+    return compute
+
+def main():
+    out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
+    gf=km.GF2Field(12);terms=json.loads(Path(__file__).with_name('rank42.json').read_text())['terms']
+    x,t1,z,t3,t4=0,840,852,864,876
+    compute=compute_inverse(gf,x,t1,z,t3,t4,terms)
     swaps=[('SWAP',x+i,z+i) for i in range(12)]
     gates=compute+swaps+list(reversed(compute))
     builder=km.CircuitBuilder();builder.create_quantum_register(840,'DATA');builder.create_quantum_register(48,'WORK')

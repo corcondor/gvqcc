@@ -7,6 +7,48 @@ on:
 permissions:
   contents: read
 jobs:
+  coherent-syndrome:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: research/upa35
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install kickmix==1.0.0 numpy==2.5.4 zstandard==0.25.0
+      - name: Prepare independent syndrome and continued-fraction oracle
+        run: |
+          mkdir -p "$RUNNER_TEMP/upa35-cf/panels"
+          python -m zipfile -e research/upa35/fixtures/captured_panels.zip "$RUNNER_TEMP/upa35-cf/panels"
+          g++ -O3 -std=c++17 research/upa35/syndrome_cf.cpp -o "$RUNNER_TEMP/upa35-cf/oracle"
+          "$RUNNER_TEMP/upa35-cf/oracle" "$RUNNER_TEMP/upa35-cf/panels" "$RUNNER_TEMP/upa35-cf/syndrome_cf.bin" > "$RUNNER_TEMP/upa35-cf/oracle.json"
+      - name: Generate and replay actual coherent 70-word conversion and inverse
+        run: python -u research/upa35/coherent_syndrome_cf.py "$RUNNER_TEMP/upa35-cf"
+      - name: Compress the complete forward and inverse conversion tapes
+        run: |
+          python - <<'PY'
+          import os,pathlib,zstandard as z
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'upa35-cf'
+          for name in ['syndrome_to_cf888','cf_to_syndrome888']:
+              with (root/(name+'.kmb')).open('rb') as src,(root/(name+'.kmb.zst')).open('wb') as dst:
+                  z.ZstdCompressor(level=8).copy_stream(src,dst)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: upa35-coherent-syndrome-evidence
+          path: |
+            ${{ runner.temp }}/upa35-cf/*.json
+            ${{ runner.temp }}/upa35-cf/*.kmb.zst
+            ${{ runner.temp }}/upa35-cf/syndrome_cf.bin
+          if-no-files-found: warn
+          retention-days: 14
   native-phase:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
