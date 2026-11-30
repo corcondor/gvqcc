@@ -14,7 +14,7 @@ struct Engine{
  vector<Form>monovars{Form{}};map<Form,U>monoids{{Form{},0}};
  map<pair<U,L>,U>literal_atoms;vector<pair<U,bool>>assumptions;
  map<Form,size_t>phase;map<Factors,vector<size_t>>pairs;vector<Pending>pending;
- map<L,Patch>patches;map<string,L>reasons;L epochs=0,maxform=0,quantum=0,span_tests=0,span_hits=0,cache_hits=0;
+ map<L,Patch>patches;map<string,L>reasons;L epochs=0,maxform=0,quantum=0,span_tests=0,span_hits=0,cache_hits=0;bool resync=false;
  Engine(Reader&rr):r(rr),q(r.Q),known(r.B,0),version(r.B,0),stack(1){
   for(auto reg:r.regs){U nl,n;memcpy(&nl,reg.ptr,4);memcpy(&n,reg.ptr+4,4);
    for(U j=0;j<n;j++){U id;memcpy(&id,reg.ptr+8+nl+4*j,4);if(id>>31)q[id&0x7fffffff]={atom()};else known[id]=-1;}
@@ -39,10 +39,12 @@ struct Engine{
  Form prod(Factors f){Factors a;for(auto x:f){if(zero(x))return {};if(!one(x))a.push_back(move(x));}
   sort(a.begin(),a.end());a.erase(unique(a.begin(),a.end()),a.end());
   for(size_t i=0;i<a.size();i++)for(size_t j=i+1;j<a.size();j++)if(xo(a[i],a[j])==Form{0})return {};
-  if(a.empty())return {0};if(a.size()==1)return a[0];auto cached=products.find(a);if(cached!=products.end())return cached->second;
+  if(a.empty())return {0};if(a.size()==1)return a[0];
+  if(a.size()==2){Form c=xo(xo(a[0],a[1]),{0});Factors p{a[0],c},q{a[1],c};sort(p.begin(),p.end());sort(q.begin(),q.end());a=min(a,min(p,q));}
+  auto cached=products.find(a);if(cached!=products.end())return cached->second;
   Form result{0};bool fallback=false;
   for(auto&factor:a){
-   if(result.size()*factor.size()>256){fallback=true;break;}
+   if(result.size()*factor.size()>64){fallback=true;break;}
    set<U>parity;
    for(U x:result)for(U y:factor){Form vars;set_union(monovars[x].begin(),monovars[x].end(),monovars[y].begin(),monovars[y].end(),back_inserter(vars));
     if(vars.size()>6){fallback=true;break;}U id=intern(move(vars));auto it=parity.find(id);if(it==parity.end())parity.insert(id);else parity.erase(it);
@@ -120,7 +122,7 @@ struct Engine{
   if(fs.size()==3)for(int omit=0;omit<3;omit++){Factors keypair{G};for(int j=0;j<3;j++)if(j!=omit)keypair.push_back(fs[j]);pairs[keypair].push_back(id);}
  }
  void step(L i,Gate g){
-  if((i&&i%100000==0)||next>100000)epoch();int op=g.op&127;
+  if((i&&i%100000==0)||next>10000||resync){epoch();resync=false;}int op=g.op&127;
   if(g.op==129){stack.push_back(condition(stack.back(),g.cond));return;}
   if(op==1){assert(stack.size()>1);stack.pop_back();return;}
   Guard scope=stack.back();if(g.op&128)scope=condition(move(scope),g.cond);
@@ -168,7 +170,7 @@ struct Engine{
     else if(one(a)){Gate h=g;h.op=34|(g.op&128);h.a=g.b;h.b=g.t;change(i,g,{h},"constant_cswap");}
     Form d=prod({q[g.a],xo(q[g.b],q[g.t]),G});q[g.b]=xo(q[g.b],d);q[g.t]=xo(q[g.t],d);
    }
-   for(U w:{g.a,g.b,g.t})if(w<r.Q)maxform=max<L>(maxform,q[w].size());return;
+   for(U w:{g.a,g.b,g.t})if(w<r.Q){maxform=max<L>(maxform,q[w].size());if(q[w].size()>512)resync=true;}return;
   }
   throw runtime_error("unknown op "+to_string(g.op));
  }

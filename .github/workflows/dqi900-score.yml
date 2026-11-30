@@ -74,7 +74,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           set -o pipefail
           "$RUNNER_TEMP/lean-4.35.0-linux/bin/lean" research/dqi900_score/Identities.lean | tee "$RUNNER_TEMP/lean-rules.txt"
-          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/lean-rules.txt")" = 11
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/lean-rules.txt")" = 12
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dqi900-lean-rules

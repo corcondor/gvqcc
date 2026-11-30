@@ -37,6 +37,10 @@ theorem hmr_product_phase (a b m : Bool) :
     ((m && (a && b)) ^^ (m && (a && b))) = false := by
   cases a <;> cases b <;> cases m <;> decide
 
+theorem product_orbit (a b : Bool) :
+    (a && b) = (a && (a ^^ b ^^ true)) := by
+  cases a <;> cases b <;> decide
+
 theorem guarded_product_erased (g a b t : Bool)
     (h : (g && t) = (g && a && b)) :
     (g && (t ^^ (a && b))) = false := by
@@ -53,3 +57,4 @@ theorem guarded_product_erased (g a b t : Bool)
 #print axioms guarded_phase_witness
 #print axioms hmr_product_phase
 #print axioms guarded_product_erased
+#print axioms product_orbit
