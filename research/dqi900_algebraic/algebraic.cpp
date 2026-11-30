@@ -56,7 +56,7 @@ void simplify(vector<Term>&ts){
     else if(ts[i].b==ts[j].b){a=ts[i].b;b=ts[i].a;c=ts[j].a;}
     else shared=false;if(!shared)continue;
     B x=b,y=c;if(y<x)swap(x,y);auto found=index.find({x,y});if(found==index.end())continue;
-    for(int k:found->second)if(k!=i&&k!=j&&!ts[k].w.zero()&&ts[k].w==(ts[i].w^ts[j].w)){
+    for(int k:found->second)if(k!=i&&k!=j&&!ts[k].w.zero()&&ts[k].w==(ts[i].w^ts[j].w)&&((ts[k].a==x&&ts[k].b==y)||(ts[k].a==y&&ts[k].b==x))){
      ts[i].a=b;ts[i].b=a^c;ts[j].a=c;ts[j].b=a^b;ts[k].w={};break;
     }
    }
@@ -169,6 +169,6 @@ void selftest(string path){
 int main(int argc,char**argv){if(argc==3&&string(argv[1])=="selftest"){selftest(argv[2]);return 0;}assert(argc==5);loadseeds(argv[2]);Reader r(argv[1]);assert(r.Q==900&&r.counts[0]==495745960);vector<Gate>segment;L start=0;
  for(L i=0;i<r.counts[0];i++){Gate g=r.read(i);if(allowed(g)){if(segment.empty())start=i;segment.push_back(g);if(segment.size()>=12000){inspect(start,segment);segment.clear();}}else if(!segment.empty()){inspect(start,segment);segment.clear();}}
  if(!segment.empty())inspect(start,segment);
- ofstream f(argv[3],ios::binary);f.write("QBR90001",8);L n=patches.size();f.write((char*)&n,8);L delta=0,paid_saved=0;for(auto&p:patches){f.write((char*)&p.lo,8);f.write((char*)&p.hi,8);L len=p.g.size();f.write((char*)&len,8);for(auto g:p.g)putgate(f,g);delta+=L(p.hi-p.lo)-len;paid_saved+=p.oldpaid-p.newpaid;}
+ ofstream f(argv[3],ios::binary);f.write("QBR90001",8);L n=patches.size();f.write((char*)&n,8);int64_t delta=0;L paid_saved=0;for(auto&p:patches){f.write((char*)&p.lo,8);f.write((char*)&p.hi,8);L len=p.g.size();f.write((char*)&len,8);for(auto g:p.g)putgate(f,g);delta+=int64_t(p.hi-p.lo)-int64_t(len);paid_saved+=p.oldpaid-p.newpaid;}
  ofstream o(argv[4]);o<<"{\"source_raw_sha256\":\"233ab1f8696576cc77e1d5cf56e1a78ac491cb8250c364c65bf45ef48a1be432\",\"segments\":"<<segments<<",\"compatible\":"<<compatible<<",\"inspected_paid_with_recursive_recounts\":"<<inspected_paid<<",\"field_matches\":"<<field_matches<<",\"elliptic_selected\":"<<elliptic_selected<<",\"patches\":"<<n<<",\"exact_map_proofs\":"<<proofs<<",\"instructions_saved\":"<<delta<<",\"static_paid_saved\":"<<paid_saved<<",\"segment_paid_histogram\":{";bool comma=false;for(auto[k,v]:hist){if(comma)o<<",";comma=true;o<<"\""<<k<<"\":"<<v;}o<<"}}\n";assert(f&&o);
 }
