@@ -1,0 +1,98 @@
+{
+  "status": "REJECTED_PAID",
+  "parent": {
+    "ccx": 3262,
+    "width": 128,
+    "instructions": 302078,
+    "npz_sha256": "dcc713f35fcbe66ea80225b81363a8801893a9dbbf1ebf52f89b1b6ebfd06988"
+  },
+  "quadratic": {
+    "cases": 46,
+    "products_per_case": 4753,
+    "feasible": 40
+  },
+  "cache_shear": {
+    "cases": 10,
+    "left_tests": 5147
+  },
+  "dag_flip": {
+    "bank": 2,
+    "steps": 400,
+    "group_tests": 4188,
+    "full_truth_checks": 4
+  },
+  "odc": {
+    "tests": 1053,
+    "all_care_addresses": 1219,
+    "solved": 0
+  },
+  "row_joint": {
+    "banks": 10,
+    "rows": 20,
+    "systems": 3000,
+    "solved": 0
+  },
+  "row_relaxed": {
+    "banks": 5,
+    "rows": 10,
+    "linear_encodings": 150,
+    "nonlinear_encodings": 160,
+    "feasible": 0
+  },
+  "physical": {
+    "tested_subsets": 180,
+    "banks": [
+      {
+        "bank": 2,
+        "old": 213,
+        "new": 233,
+        "width": 127,
+        "sha256": "479e94bee6b780d44dfb112e92008e668c05dd8ccf423db38fa487abd1bb9ae5"
+      },
+      {
+        "bank": 3,
+        "old": 212,
+        "new": 231,
+        "width": 127,
+        "sha256": "c72b545eb456b7ba8e22fb60acbfcc956a4d863ba98c570b42f045abc80615b9"
+      },
+      {
+        "bank": 4,
+        "old": 213,
+        "new": 231,
+        "width": 127,
+        "sha256": "106274bde6c26899bf3d04150196c77ab8ad2c6c84970c6606b1e86b192df992"
+      },
+      {
+        "bank": 6,
+        "old": 213,
+        "new": 232,
+        "width": 127,
+        "sha256": "0cbd623eb25e4b9e4de9a1ff6584af9a006788c2e196be916aab5f5b9fbf4bb9"
+      },
+      {
+        "bank": 8,
+        "old": 205,
+        "new": 224,
+        "width": 127,
+        "sha256": "5aba3859fe138cb6474694674798b8e88e29c8b18771ad686605ebddf6f30aa8"
+      },
+      {
+        "bank": 12,
+        "old": 209,
+        "new": 229,
+        "width": 124,
+        "sha256": "c383e5ea015973f2c60b539391200ac107a452c5d101666c6fb188e793507ee8"
+      }
+    ],
+    "total_ccx": 3377,
+    "ccz": 0,
+    "max_width": 128,
+    "instructions": 417835,
+    "transitions": 36570,
+    "phase_coefficient_address_checks": 3649686,
+    "errors": 0,
+    "scope": "reachable forward/reverse endpoints only",
+    "official": false
+  }
+}
