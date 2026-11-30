@@ -203,8 +203,11 @@ theorem run_observables (f : Nat → Nat)
     (run (gs.map (renameGate f)) s).phase = (run gs (pull f s)).phase ∧
     (run (gs.map (renameGate f)) s).paid = (run gs (pull f s)).paid ∧
     (run (gs.map (renameGate f)) s).stack = (run gs (pull f s)).stack
-  exact ⟨congrArg State.q h, congrArg State.phase h,
-    congrArg State.paid h, congrArg State.stack h⟩
+  have hq := congrArg State.q h
+  have hp := congrArg State.phase h
+  have hc := congrArg State.paid h
+  have hs := congrArg State.stack h
+  exact ⟨hq, hp, hc, hs⟩
 
 theorem public_read (f : Nat → Nat) (s : State) (i : Nat)
     (h : f i = i) : (pull f s).c i = s.c i := by
@@ -222,10 +225,10 @@ theorem run_append (a b : List Gate) (s : State) :
 -- Physical splicing is sound if the local equivalence is proved on its
 -- reachable boundary state. This does not assume that a seam match alone
 -- proves local equivalence.
-theorem splice_reachable (prefix old new suffix : List Gate) (s : State)
-    (h : run old (run prefix s) = run new (run prefix s)) :
-    run ((prefix ++ old) ++ suffix) s =
-      run ((prefix ++ new) ++ suffix) s := by
+theorem splice_reachable (pre old new suffix : List Gate) (s : State)
+    (h : run old (run pre s) = run new (run pre s)) :
+    run ((pre ++ old) ++ suffix) s =
+      run ((pre ++ new) ++ suffix) s := by
   simp only [run_append]
   rw [h]
 
