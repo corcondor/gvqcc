@@ -8,7 +8,7 @@ theorem packed_pair (l₁ l₂ h₁ h₂ : Bool) :
 theorem masked_involution (a q t : Bool) :
     bx (bx t (a && q)) (a && q) = t := by
   cases a <;> cases q <;> cases t <;> decide
-theorem masked_identity (a q t : Bool) (h : a && q = false) :
+theorem masked_identity (a q t : Bool) (h : (a && q) = false) :
     bx t (a && q) = t := by
   rw [h]
   cases t <;> decide
