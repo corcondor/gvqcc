@@ -34,8 +34,25 @@ jobs:
           assert 'sorryAx' not in s
           print('15 strict axiom audits PASS')
           PY
+      - name: Compile concrete tensor certificates
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true research/strict_toeplitz_phase/TensorCertificate.lean 2>&1 | tee tensor-certificate.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('tensor-certificate.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==38, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('38 strict tensor certificate audits PASS')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: strict-fusion-lean-log
-          path: strict-fusion.log
+          path: |
+            strict-fusion.log
+            tensor-certificate.log
