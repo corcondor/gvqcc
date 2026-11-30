@@ -1,0 +1,39 @@
+name: Pinned Lean audit runtime
+on:
+  push:
+    branches: ['research/graytransport-v5-strict-semantics-20261201']
+    paths:
+      - '.github/workflows/graytransport-audit-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Package official toolchain for offline certificate verification
+        run: |
+          set -euo pipefail
+          lean --version
+          prefix="$(lean --print-prefix)"
+          cd "$prefix"
+          # Retain executable and imported kernel/module files. No sources, C
+          # compilation archives or editor metadata are needed for lean checks.
+          du -sh bin lib
+          { printf '%s\0' bin/lean; find lib -type f \( -name '*.olean' -o -name '*.olean.private' -o -name '*.olean.server' -o -name '*.so' -o -name '*.so.*' \) -print0; find lib -type l -print0; } > "$RUNNER_TEMP/lean-files"
+          tar -cf - --null -T "$RUNNER_TEMP/lean-files" | zstd -T2 -3 -o "$RUNNER_TEMP/lean-audit-runtime.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean-audit-runtime.tar.zst" | tee "$RUNNER_TEMP/lean-runtime.sha256"
+          ls -lh "$RUNNER_TEMP/lean-audit-runtime.tar.zst"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-4.35.0-audit-runtime
+          path: |
+            ${{ runner.temp }}/lean-audit-runtime.tar.zst
+            ${{ runner.temp }}/lean-runtime.sha256
+          compression-level: 0
+          retention-days: 2
