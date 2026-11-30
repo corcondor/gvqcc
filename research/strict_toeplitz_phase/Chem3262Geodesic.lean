@@ -2,6 +2,7 @@ import Std
 set_option warningAsError true
 set_option maxRecDepth 20000
 set_option maxHeartbeats 0
+set_option exponentiation.threshold 3000
 
 namespace Chem3262Geodesic
 
