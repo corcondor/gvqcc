@@ -10,11 +10,11 @@ theorem observability (f : Bool → Bool) (x y : Bool) :
     f x = f y ↔ ((x ^^ y) && (f false ^^ f true)) = false := by
   cases x <;> cases y <;> cases h0 : f false <;> cases h1 : f true <;> decide
 
-theorem support_restrict (l x : Bool) (h : x && !l = false) :
+theorem support_restrict (l x : Bool) (h : (x && !l) = false) :
     x = (l && x) := by
   cases l <;> cases x <;> simp_all
 
-theorem localized_difference (f g l : Bool) (h : (f ^^ g) && !l = false) :
+theorem localized_difference (f g l : Bool) (h : ((f ^^ g) && !l) = false) :
     f = (g ^^ (l && (f ^^ g))) := by
   cases f <;> cases g <;> cases l <;> simp_all
 
