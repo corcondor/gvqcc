@@ -1,0 +1,44 @@
+name: Complete 900Q DQI score research toward 300k
+on:
+  push:
+    branches: [research/dqi900-score-20261130]
+    paths: ['research/dqi900_score/**', '.github/workflows/dqi900-score.yml']
+  workflow_dispatch:
+permissions:
+  contents: write # Read the owner-visible draft input release; no publishing step.
+jobs:
+  full-circuit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: research/dqi900_score
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install kickmix==1.0.0 numpy==2.5.4 zstandard==0.25.0
+      - name: Acquire and hash-pin the exact latest complete 900Q circuit
+        run: python -u research/dqi900_score/acquire.py "$RUNNER_TEMP/dqi900"
+      - name: Scan exact symbolic identities and phase contractions
+        run: |
+          g++ -O3 -std=c++17 research/dqi900_score/symbolic_opt.cpp -o "$RUNNER_TEMP/dqi900/opt"
+          "$RUNNER_TEMP/dqi900/opt" "$RUNNER_TEMP/dqi900/source.kmb" "$RUNNER_TEMP/dqi900/patches"
+          cat "$RUNNER_TEMP/dqi900/patches.json"
+      - name: Generate the complete physical candidate
+        run: |
+          g++ -O3 -std=c++17 research/dqi900_score/apply.cpp -o "$RUNNER_TEMP/dqi900/apply"
+          "$RUNNER_TEMP/dqi900/apply" "$RUNNER_TEMP/dqi900/source.kmb" "$RUNNER_TEMP/dqi900/patches.bin" "$RUNNER_TEMP/dqi900/candidate.kmb" > "$RUNNER_TEMP/dqi900/candidate_static.json"
+      - name: Preserve receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dqi900-score-evidence
+          path: |
+            ${{ runner.temp }}/dqi900/*.json
+            ${{ runner.temp }}/dqi900/patches.bin
+          if-no-files-found: warn
