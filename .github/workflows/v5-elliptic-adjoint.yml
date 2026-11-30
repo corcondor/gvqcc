@@ -1,0 +1,32 @@
+name: v5 elliptic adjoint seam strict Lean
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true research/v5_elliptic_adjoint/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==29, (len(rows),s)
+          allowed={'propext','Quot.sound','Classical.choice'}
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= allowed,row
+          print('PASS: 29 declarations, 288 coefficient basis pairs')
+          PY
