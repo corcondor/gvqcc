@@ -1,0 +1,39 @@
+name: GrayTransport integrated strict Lean
+on:
+  push:
+    branches: ['research/graytransport-integrated-lean-20261201']
+    paths:
+      - 'research/graytransport_integrated_lean/**'
+      - '.github/workflows/graytransport-integrated-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check prior and newly integrated lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          mkdir -p lean-logs
+          check() {
+            lean -j1 -DwarningAsError=true "$1" | tee "lean-logs/$3.log"
+            python3 research/e8bd03_interface_audit/check_axioms.py "lean-logs/$3.log" "$2"
+          }
+          check research/e8bd03_interface_audit/Interfaces.lean 11 interfaces
+          check research/e8bd03_interface_audit/FusedResidual.lean 15 fused-residual
+          check research/graytransport_integrated_lean/Hybrid12Proof.lean 5 hybrid12
+          check research/graytransport_integrated_lean/DistinctPhase.lean 3 distinct-phase
+          check research/graytransport_integrated_lean/IntegratedRenaming.lean 20 integrated
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graytransport-integrated-strict-lean
+          path: lean-logs/
