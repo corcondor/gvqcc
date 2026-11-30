@@ -1,0 +1,57 @@
+name: Strict Chemistry multi-anchor coset laws
+on:
+  pull_request:
+    paths: ['research/chem3262_multi_anchor/**', '.github/workflows/chem3262-multi-anchor.yml']
+  push:
+    branches: ['research/chem3262-multi-anchor-cosets-20261201']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 --version
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true research/chem3262_multi_anchor/MultiAnchor.lean 2>&1 | tee multi-anchor.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('multi-anchor.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==13, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('13 strict multi-anchor audits PASS')
+          PY
+      - name: Compile extracted separator certificates
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true research/chem3262_multi_anchor/ConcreteSeparators.lean 2>&1 | tee separators.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('separators.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==8, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('8 strict separator audits PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: multi-anchor-lean-log
+          path: |
+            multi-anchor.log
+            separators.log
