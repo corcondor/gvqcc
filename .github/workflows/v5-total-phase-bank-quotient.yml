@@ -1,0 +1,37 @@
+name: Strict v5 total phase bank quotient
+on:
+  push:
+    branches: ['research/v5-total-phase-bank-quotient-20261201']
+  pull_request:
+    paths:
+      - 'research/v5_total_phase_bank_quotient/**'
+      - '.github/workflows/v5-total-phase-bank-quotient.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          cd research/v5_total_phase_bank_quotient
+          lean -j1 -DwarningAsError=true TotalPhase.lean | tee lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('lean.log').read_text()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          assert s.count('does not depend on any axioms')+s.count('depends on axioms:') == 15, s
+          for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in ax.split(',')) <= {'propext','Quot.sound','Classical.choice'}, ax
+          print('All 15 theorem axiom reports checked')
+          PY
