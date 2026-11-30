@@ -11,8 +11,28 @@ from pathlib import Path
 import numpy as np
 import kickmix as km
 
-def gates_for_mul(gf):
+def gates_for_mul(gf,method):
     gates=[]
+    if method=='rank42':
+        tensor=json.loads(Path(__file__).with_name('rank42.json').read_text())
+        assert tensor['modulus']==gf.modulus
+        terms=tensor['terms'];assert len(terms)==42
+        for i in range(12):
+            for j in range(12):
+                value=0
+                for mask,z in terms:
+                    if mask>>i&1 and mask>>j&1:value^=z
+                assert value==gf.mul(1<<i,1<<j)
+        for mask,z in terms:
+            left=[i for i in range(12) if mask>>i&1]
+            right=[12+i for i in range(12) if mask>>i&1]
+            targets=[24+i for i in range(12) if z>>i&1]
+            a,b,t=left[0],right[0],targets[0]
+            prepare=[('CX',i,a) for i in left[1:]]+[('CX',i,b) for i in right[1:]]
+            fanout=[('CX',t,i) for i in targets[1:]]
+            gates+=prepare+fanout+[('CCX',a,b,t)]+list(reversed(fanout))+list(reversed(prepare))
+        return gates
+    assert method=='schoolbook144'
     for i in range(12):
         for j in range(12):
             bits=[k for k in range(12) if gf.mul(1<<i,1<<j)>>k&1]
@@ -30,7 +50,10 @@ def simulate_scalar(gates,state):
 
 def main():
     out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
-    gf=km.GF2Field(12);template=gates_for_mul(gf)
+    method=sys.argv[2] if len(sys.argv)>2 else 'rank42'
+    gf=km.GF2Field(12);template=gates_for_mul(gf,method)
+    product_paid=sum(g[0]=='CCX' for g in template)
+    total_paid=306*product_paid
     # Exhaustive bilinear basis check, with all dirty-output basis vectors.
     checked=0
     for i in range(12):
@@ -82,13 +105,14 @@ def main():
     assert np.array_equal(sim.read_across_shots(refs),expected_bits)
     assert not sim.read_phase_flipped_across_shots().any()
     paid=[int(sim.operation_statistics(i).num_toffoli_like) for i in range(n)]
-    assert min(paid)==max(paid)==44064
+    assert min(paid)==max(paid)==total_paid
     sim.do(inverse)
     assert np.array_equal(sim.read_across_shots(refs),original_bits)
     assert not sim.read_phase_flipped_across_shots().any()
     receipt=dict(scope='fixed monic degree-17 packed division; NOT complete Padé conversion',
         quantum_width=forward.num_qubits,ancillas=0,hmr=0,shots=n,
-        operations=len(forward),static_paid=44064,executed_paid_each_direction=44064,
+        operations=len(forward),static_paid=total_paid,executed_paid_each_direction=total_paid,
+        multiplication_method=method,multiplication_paid=product_paid,
         value_errors=0,phase_errors=0,restoration_errors=0,bilinear_basis_checks=checked,
         retained_quotient_words=18,retained_remainder_words=17,retained_divisor_words=17,
         preserved_spectator_words=18,degree_is_quantum_controlled=False,
