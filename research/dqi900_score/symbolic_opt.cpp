@@ -10,16 +10,20 @@ struct Patch{L index;Gate old;vector<Gate>nw;string reason;};
 struct Pending{L index;Gate gate;Form guard;vector<Form>forms;bool live=true;};
 struct Engine{
  Reader&r;vector<Form>q;vector<int8_t>known;vector<L>version;vector<Guard>stack;
- map<Factors,U>products;map<vector<Lit>,U>guards;U next=1;
+ map<Factors,Form>products;map<vector<Lit>,Form>guards;U next=1,nextvar=1;
+ vector<Form>monovars{Form{}};map<Form,U>monoids{{Form{},0}};
+ map<pair<U,L>,U>literal_atoms;vector<pair<U,bool>>assumptions;
  map<Form,size_t>phase;map<Factors,vector<size_t>>pairs;vector<Pending>pending;
  map<L,Patch>patches;map<string,L>reasons;L epochs=0,maxform=0,quantum=0,span_tests=0,span_hits=0,cache_hits=0;
  Engine(Reader&rr):r(rr),q(r.Q),known(r.B,0),version(r.B,0),stack(1){
   for(auto reg:r.regs){U nl,n;memcpy(&nl,reg.ptr,4);memcpy(&n,reg.ptr+4,4);
-   for(U j=0;j<n;j++){U id;memcpy(&id,reg.ptr+8+nl+4*j,4);if(id>>31)q[id&0x7fffffff]={next++};else known[id]=-1;}
+   for(U j=0;j<n;j++){U id;memcpy(&id,reg.ptr+8+nl+4*j,4);if(id>>31)q[id&0x7fffffff]={atom()};else known[id]=-1;}
   }
  }
- void epoch(){map<Form,U>same;products.clear();guards.clear();phase.clear();pairs.clear();pending.clear();next=1;
-  for(auto&f:q)if(!zero(f)&&!one(f)){auto[it,ins]=same.emplace(f,next);if(ins)next++;f={it->second};}epochs++;
+ U intern(Form vars){auto it=monoids.find(vars);if(it!=monoids.end())return it->second;U id=next++;monoids.emplace(vars,id);monovars.push_back(move(vars));assert(monovars.size()==next);return id;}
+ U atom(){return intern({nextvar++});}
+ void epoch(){map<Form,Form>same;products.clear();guards.clear();phase.clear();pairs.clear();pending.clear();literal_atoms.clear();assumptions.clear();next=nextvar=1;monovars={Form{}};monoids={{Form{},0}};
+  for(auto&f:q)if(!zero(f)&&!one(f)){auto it=same.find(f);if(it==same.end())it=same.emplace(f,Form{atom()}).first;f=it->second;}epochs++;
  }
  Guard condition(Guard g,U b){if(g.dead)return g;bool neg=b>>31;b&=0x7fffffff;assert(b<r.B);
   if(known[b]>=0){if(bool(known[b])==neg)g.dead=true;return g;}
@@ -27,20 +31,38 @@ struct Engine{
   for(size_t i=1;i<g.lits.size();i++)if(g.lits[i].bit==g.lits[i-1].bit&&g.lits[i].version==g.lits[i-1].version&&g.lits[i].negative!=g.lits[i-1].negative)g.dead=true;
   return g;
  }
- Form guard(const Guard&g){if(g.dead)return {};if(g.lits.empty())return {0};auto[it,ins]=guards.emplace(g.lits,next);if(ins)next++;return {it->second};}
+ Form guard(const Guard&g){assumptions.clear();if(g.dead)return {};if(g.lits.empty())return {0};Factors factors;
+  for(auto l:g.lits){auto key=make_pair(l.bit,l.version);auto it=literal_atoms.find(key);if(it==literal_atoms.end())it=literal_atoms.emplace(key,atom()).first;
+   U id=it->second;assert(monovars[id].size()==1);assumptions.push_back({monovars[id][0],!l.negative});factors.push_back(l.negative?xo({0},{id}):Form{id});}
+  auto it=guards.find(g.lits);if(it!=guards.end())return it->second;Form result=prod(factors);guards.emplace(g.lits,result);return result;
+ }
  Form prod(Factors f){Factors a;for(auto x:f){if(zero(x))return {};if(!one(x))a.push_back(move(x));}
   sort(a.begin(),a.end());a.erase(unique(a.begin(),a.end()),a.end());
   for(size_t i=0;i<a.size();i++)for(size_t j=i+1;j<a.size();j++)if(xo(a[i],a[j])==Form{0})return {};
-  if(a.empty())return {0};if(a.size()==1)return a[0];auto[it,ins]=products.emplace(a,next);if(ins)next++;return {it->second};
+  if(a.empty())return {0};if(a.size()==1)return a[0];auto cached=products.find(a);if(cached!=products.end())return cached->second;
+  Form result{0};bool fallback=false;
+  for(auto&factor:a){
+   if(result.size()*factor.size()>256){fallback=true;break;}
+   set<U>parity;
+   for(U x:result)for(U y:factor){Form vars;set_union(monovars[x].begin(),monovars[x].end(),monovars[y].begin(),monovars[y].end(),back_inserter(vars));
+    if(vars.size()>6){fallback=true;break;}U id=intern(move(vars));auto it=parity.find(id);if(it==parity.end())parity.insert(id);else parity.erase(it);
+   }
+   if(fallback)break;result.assign(parity.begin(),parity.end());if(result.empty())break;
+  }
+  if(fallback)result={atom()};products.emplace(a,result);return result;
  }
- Form effective(const Form&f,const Form&g){if(f==g)return {0};if(xo(f,g)==Form{0})return {};return f;}
+ Form effective(const Form&f,const Form&g){if(f==g)return {0};if(xo(f,g)==Form{0})return {};if(assumptions.empty())return f;
+  set<U>parity;for(U term:f){Form vars;bool vanish=false;for(U v:monovars[term]){bool fixed=false;for(auto [a,b]:assumptions)if(a==v){fixed=true;if(!b)vanish=true;break;}if(!fixed)vars.push_back(v);}
+   if(vanish)continue;U id=intern(move(vars));auto it=parity.find(id);if(it==parity.end())parity.insert(id);else parity.erase(it);
+  }return Form(parity.begin(),parity.end());
+ }
  void change(L i,Gate old,vector<Gate>nw,string why){patches[i]={i,old,move(nw),why};reasons[why]++;}
  Gate reduced(Gate g,int ar,U a=0,U b=0,U t=0){g.op=(g.op&128)|(ar==0?0:ar==1?16:ar==2?32:48);g.a=a;g.b=b;g.t=t;return g;}
  vector<U> reuse(const Form&delta,U target){
   cache_hits++;
   for(U w=0;w<r.Q;w++)if(w!=target&&q[w]==delta){span_hits++;return {w};}
   if(span_tests>=25000)return {};
-  bool present=false;for(U atom:delta){bool found=false;for(U w=0;w<r.Q&&!found;w++)if(w!=target&&binary_search(q[w].begin(),q[w].end(),atom))found=true;if(!found)return {};present=true;}
+  bool present=false;for(U atom:delta){bool found=atom==0;for(U w=0;w<r.Q&&!found;w++)if(w!=target&&binary_search(q[w].begin(),q[w].end(),atom))found=true;if(!found)return {};present=true;}
   if(!present)return {};span_tests++;
   struct Row{Form f;array<L,15>w{};};map<U,Row>basis;
   // One constant is available as an X gate; all other witnesses are live wires.
@@ -70,6 +92,14 @@ struct Engine{
   Gate ng=reduced(g,fs.size(),ws.size()>0?ws[0]:0,ws.size()>1?ws[1]:0,ws.size()>2?ws[2]:0);
   if(fs.size()!=wires.size())change(i,g,{ng},"phase_degree_reduction");
   Factors key=fs;key.push_back(G);Form expression=prod(key);
+  if(expression.empty()){change(i,g,{},"boolean_ring_zero_phase");return;}
+  if(ar==3&&!patches.count(i)){
+   bool available=true;for(U id:expression)if(id>=next)available=false;
+   if(available){auto witnesses=reuse(expression,r.Q);if(!witnesses.empty()){vector<Gate>replacement;
+     for(U w:witnesses){Gate h=g;if(w==r.Q){h.op=(g.op&128);h.a=h.b=h.t=0;}else{h.op=16|(g.op&128);h.a=w;h.b=h.t=0;}replacement.push_back(h);}
+     change(i,g,replacement,"boolean_ring_clifford_phase");return;
+   }}
+  }
   auto old=phase.find(expression);
   if(old!=phase.end()&&pending[old->second].live){auto&p=pending[old->second];change(p.index,p.gate,{},"phase_pair_cancel");change(i,g,{},"phase_pair_cancel");p.live=false;phase.erase(old);return;}
   if(fs.size()==3){
@@ -90,7 +120,7 @@ struct Engine{
   if(fs.size()==3)for(int omit=0;omit<3;omit++){Factors keypair{G};for(int j=0;j<3;j++)if(j!=omit)keypair.push_back(fs[j]);pairs[keypair].push_back(id);}
  }
  void step(L i,Gate g){
-  if(i&&i%1000000==0)epoch();int op=g.op&127;
+  if((i&&i%100000==0)||next>100000)epoch();int op=g.op&127;
   if(g.op==129){stack.push_back(condition(stack.back(),g.cond));return;}
   if(op==1){assert(stack.size()>1);stack.pop_back();return;}
   Guard scope=stack.back();if(g.op&128)scope=condition(move(scope),g.cond);
@@ -113,7 +143,8 @@ struct Engine{
     if(zero(G)||zero(a)||zero(b)||xo(a,b)==Form{0})change(i,g,{},"zero_ccx");
     else if(one(a)&&one(b)){Gate h=g;h.op=17|(g.op&128);h.a=g.t;change(i,g,{h},"constant_ccx");}
     else if(one(a)||one(b)||a==b){Gate h=g;h.op=33|(g.op&128);h.a=one(a)?g.b:g.a;h.b=g.t;change(i,g,{h},"linear_ccx");}
-    if(!patches.count(i)&&!zero(delta)&&!(delta.size()==1&&delta[0]>=previous_next)){
+    bool seen=all_of(delta.begin(),delta.end(),[&](U id){return id<previous_next;});
+    if(!patches.count(i)&&!zero(delta)&&seen){
      auto witnesses=reuse(delta,g.t);
      if(!witnesses.empty()){
       vector<Gate>replacement;
@@ -134,7 +165,7 @@ struct Engine{
  }
 };
 void putgate(ostream&f,Gate g){f.put(char(g.op));for(U v:{g.a,g.b,g.t,g.bit,g.cond})f.write((char*)&v,4);}
-int main(int argc,char**argv){assert(argc==3);Reader r(argv[1]);assert(r.Q==900&&r.counts[0]==495745960);Engine e(r);
+int main(int argc,char**argv){assert(argc==3||argc==4);Reader r(argv[1]);assert(r.Q==900);if(argc==3)assert(r.counts[0]==495745960);else assert(string(argv[3])=="--fixture");Engine e(r);
  for(L i=0;i<r.counts[0];i++){e.step(i,r.read(i));if(i%10000000==0)cerr<<"scan "<<i<<" patches "<<e.patches.size()<<"\n";}
  assert(e.stack.size()==1);ofstream f(string(argv[2])+".bin",ios::binary);f.write("QPT90001",8);L n=e.patches.size();f.write((char*)&n,8);
  L paid_before=0,paid_after=0,ops_delta=0;for(auto&[i,p]:e.patches){f.write((char*)&i,8);U n=p.nw.size();f.write((char*)&n,4);putgate(f,p.old);paid_before+=((p.old.op&48)==48);ops_delta+=int(n)-1;

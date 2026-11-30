@@ -27,6 +27,8 @@ jobs:
       - name: Scan exact symbolic identities and phase contractions
         run: |
           g++ -O3 -std=c++17 research/dqi900_score/symbolic_opt.cpp -o "$RUNNER_TEMP/dqi900/opt"
+          g++ -O3 -std=c++17 research/dqi900_score/apply.cpp -o "$RUNNER_TEMP/dqi900/apply"
+          python -u research/dqi900_score/check_boolean_ring.py "$RUNNER_TEMP/dqi900/regression"
           "$RUNNER_TEMP/dqi900/opt" "$RUNNER_TEMP/dqi900/source.kmb" "$RUNNER_TEMP/dqi900/patches"
           cat "$RUNNER_TEMP/dqi900/patches.json"
       - name: Generate the complete physical candidate

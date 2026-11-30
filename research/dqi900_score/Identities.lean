@@ -17,8 +17,27 @@ theorem controlled_xor_witness (g a b witness t : Bool)
 theorem equal_control (a : Bool) : (a && a) = a := by cases a <;> decide
 theorem complement_control (a : Bool) : (a && !a) = false := by cases a <;> decide
 
+theorem boolean_distributive (a b c : Bool) :
+    (a && (b ^^ c)) = ((a && b) ^^ (a && c)) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+theorem expanded_product (a b : Bool) :
+    ((a ^^ b) && b) = ((a && b) ^^ b) := by
+  cases a <;> cases b <;> decide
+
+theorem retained_product_phase (a b : Bool) :
+    (a && b && (a && b)) = (a && b) := by
+  cases a <;> cases b <;> decide
+
+theorem guarded_phase_witness (g p : Bool) (h : g && p = p) :
+    (g && p) = p := h
+
 #print axioms phase_pair
 #print axioms shared_pair_phase
 #print axioms controlled_xor_witness
 #print axioms equal_control
 #print axioms complement_control
+#print axioms boolean_distributive
+#print axioms expanded_product
+#print axioms retained_product_phase
+#print axioms guarded_phase_witness
