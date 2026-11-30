@@ -1,0 +1,161 @@
+{
+  "date_JST": "2026-12-01",
+  "status": "UNACHIEVED",
+  "accepted_paid_reduction": 0,
+  "accepted_new_family": false,
+  "baseline_npz_sha256": "dcc713f35fcbe66ea80225b81363a8801893a9dbbf1ebf52f89b1b6ebfd06988",
+  "baseline_expected_paid_per_pass": 3262.5,
+  "baseline_instructions": 299691,
+  "baseline_CCX": 3262,
+  "baseline_conditional_CCZ": 1,
+  "baseline_HMR": 1506,
+  "baseline_source_absolute": "C:\\Users\\81808\\.openclaw\\gvqcc\\w_push25\\cand\\v112",
+  "records": [
+    {
+      "bank": 0,
+      "sha256": "0a0b36e1c0e4801a941882848d921481b9198eb182e3186cb03c14de976f86d6",
+      "qubits": 128,
+      "instructions": 33276,
+      "CCX": 241,
+      "conditional_CCZ": 1,
+      "HMR": 146
+    },
+    {
+      "bank": 1,
+      "sha256": "d2f15b867d12719ab43a0d8488b3fc610df53e549575732eba22217b565ebd41",
+      "qubits": 128,
+      "instructions": 34361,
+      "CCX": 230,
+      "conditional_CCZ": 0,
+      "HMR": 135
+    },
+    {
+      "bank": 2,
+      "sha256": "f729233c598e2f26fab0245f3080ede00462c3d7211ad182278a3a869f0a8b88",
+      "qubits": 128,
+      "instructions": 12887,
+      "CCX": 213,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 3,
+      "sha256": "ce8724080a6c5bf26e90e4db260a4acc5bb6d810c84d18dde2fa6f57cd5f090b",
+      "qubits": 128,
+      "instructions": 13108,
+      "CCX": 212,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 4,
+      "sha256": "8e222ed0cb10b9b27d6c4ce21ff7c6296ec2723a0ebe151a3870f6b7bfa43d15",
+      "qubits": 128,
+      "instructions": 13316,
+      "CCX": 213,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 5,
+      "sha256": "faefa6a60c7797f146010115607cd986322e0d7a11caceade0b3ca9be916ec9b",
+      "qubits": 128,
+      "instructions": 34316,
+      "CCX": 230,
+      "conditional_CCZ": 0,
+      "HMR": 135
+    },
+    {
+      "bank": 6,
+      "sha256": "abb84546c6db697e3d8f53d52dca269058826e96a43ab3f5d7d04bc90fb4ef27",
+      "qubits": 128,
+      "instructions": 12690,
+      "CCX": 213,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 7,
+      "sha256": "14d0a7fbc61a32e5bc292b07330e8f918d6ceb3039defc44ae46330343176239",
+      "qubits": 128,
+      "instructions": 34355,
+      "CCX": 230,
+      "conditional_CCZ": 0,
+      "HMR": 135
+    },
+    {
+      "bank": 8,
+      "sha256": "0e00cf5467eb19821884a7c46c3220b23734fb068f3e8a34f1c5810a38714fd3",
+      "qubits": 128,
+      "instructions": 12517,
+      "CCX": 205,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 9,
+      "sha256": "002cd6dac72018bbb7232385ea9a11362cd97fe99c2d5d5207e1eca62c889a19",
+      "qubits": 128,
+      "instructions": 13057,
+      "CCX": 212,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 10,
+      "sha256": "7880ba7c9ac46b8f5e0395f9d39c367fa30eb4f7ecce22c7bc0d7010ba64609a",
+      "qubits": 128,
+      "instructions": 13447,
+      "CCX": 212,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 11,
+      "sha256": "07753d9550246ab341083ad2fe06dc1f3b7b5d3a9098ae0a81027b51775b003f",
+      "qubits": 128,
+      "instructions": 34219,
+      "CCX": 230,
+      "conditional_CCZ": 0,
+      "HMR": 135
+    },
+    {
+      "bank": 12,
+      "sha256": "377164c85aa0bebfaa7e3e6002213f146156435d67b45550da0fba4ceb27f96f",
+      "qubits": 128,
+      "instructions": 12923,
+      "CCX": 209,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 13,
+      "sha256": "1cf112ce2b097cdb513d4d8d8af09a4465e63e343d5377f4fb688ce552ab0e23",
+      "qubits": 128,
+      "instructions": 12598,
+      "CCX": 206,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    },
+    {
+      "bank": 14,
+      "sha256": "ce8581be466b1483e99b7443555d5c0c7b01d93079aef2e2755e8e3e73994ccf",
+      "qubits": 128,
+      "instructions": 12621,
+      "CCX": 206,
+      "conditional_CCZ": 0,
+      "HMR": 82
+    }
+  ],
+  "official_rejection_scope": "Only naive deletion of V112 sole conditional CCZ; this does NOT test the independently claimed PR401 3262.0 family.",
+  "official_verifier_sha256": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+  "kickmix_version": "1.0.0",
+  "sources": {
+    "causal_reconnect.py": "3cc26e71596f6f2117ede237ec2e27639c37d989915df72839302bfdaecb9212",
+    "delete_repair.py": "6abfa1940bc10351b7a872a8d48ca0c79ab741945ac9ab2e791d8ce20906cf48",
+    "reachable.py": "193b979b1ebb3c44427c4a8dd6c10467e167ed4e06e730c4311a3a64dd7746a3",
+    "tail_rebuild.py": "8f098a544ee35217da3625ee8c401630afd22d1331522796135d72f7607dbe2d"
+  },
+  "original_receipt_is_prior": true,
+  "fresh_salt_on_rejected_candidate": false
+}
