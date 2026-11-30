@@ -1,4 +1,5 @@
 import Init
+set_option warningAsError true
 
 theorem phase_pair (a b c : Bool) :
     ((a && b && c) ^^ (a && b && c)) = false := by
@@ -29,7 +30,7 @@ theorem retained_product_phase (a b : Bool) :
     (a && b && (a && b)) = (a && b) := by
   cases a <;> cases b <;> decide
 
-theorem guarded_phase_witness (g p : Bool) (h : g && p = p) :
+theorem guarded_phase_witness (g p : Bool) (h : (g && p) = p) :
     (g && p) = p := h
 
 #print axioms phase_pair

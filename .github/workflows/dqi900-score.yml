@@ -4,10 +4,16 @@ on:
     branches: [research/dqi900-score-20261130]
     paths: ['research/dqi900_score/**', '.github/workflows/dqi900-score.yml']
   workflow_dispatch:
+    inputs:
+      lean_only:
+        description: Recheck Lean rules without rerunning the full Native replay
+        type: boolean
+        default: false
 permissions:
   contents: write # Read the owner-visible draft input release; no publishing step.
 jobs:
   full-circuit:
+    if: github.event.inputs.lean_only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -68,6 +74,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           set -o pipefail
           "$RUNNER_TEMP/lean-4.35.0-linux/bin/lean" research/dqi900_score/Identities.lean | tee "$RUNNER_TEMP/lean-rules.txt"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/lean-rules.txt")" = 9
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dqi900-lean-rules
