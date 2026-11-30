@@ -1,0 +1,45 @@
+name: Strict concrete ghost ladder and elliptic tensor
+on:
+  push:
+    branches: ['research/graytransport-v5-strict-semantics-20261201']
+    paths:
+      - 'research/graytransport_v5_strict/GhostLadder.lean'
+      - '.github/workflows/graytransport-ghost-ladder.yml'
+  pull_request:
+    paths:
+      - 'research/graytransport_v5_strict/GhostLadder.lean'
+      - '.github/workflows/graytransport-ghost-ladder.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-concrete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile concrete certificates and audit axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          cd research/graytransport_v5_strict
+          lean -j1 -DwarningAsError=true GhostLadder.lean | tee ghost-lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('ghost-lean.log').read_text()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          assert s.count('does not depend on any axioms')+s.count('depends on axioms:') == 34, s
+          for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in ax.split(',')) <= {'propext','Quot.sound','Classical.choice'}, ax
+          print('All 34 theorem axiom reports checked')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ghost-ladder-lean-receipt
+          path: research/graytransport_v5_strict/ghost-lean.log
