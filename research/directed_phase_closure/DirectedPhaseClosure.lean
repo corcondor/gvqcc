@@ -10,7 +10,7 @@ theorem phase_affine_change (m x l : Bool) :
   cases m <;> cases x <;> cases l <;> decide
 
 theorem dirty_carrier_echo (d p l : Bool) :
-    Bool.xor ((Bool.xor d p) && l) (d && l) = p && l := by
+    Bool.xor ((Bool.xor d p) && l) (d && l) = (p && l) := by
   cases d <;> cases p <;> cases l <;> decide
 
 theorem hmr_quadratic_clear (m a b l : Bool) :
@@ -27,12 +27,12 @@ theorem hmr_two_cubic_clear (m a b c d e f l : Bool) :
 
 theorem shared_debt (p a b m n : Bool) :
     Bool.xor (phase m (p && a)) (phase n (p && b)) =
-      p && Bool.xor (m && a) (n && b) := by
+      (p && Bool.xor (m && a) (n && b)) := by
   cases p <;> cases a <;> cases b <;> cases m <;> cases n <;> decide
 
 -- f_i <= f_j <= f_k. Encode the four legal levels by (f_j, f_i xor f_k).
 theorem nested_flag_decode (a b c : Bool)
-    (hab : a && b = a) (hbc : b && c = b) :
+    (hab : (a && b) = a) (hbc : (b && c) = b) :
     c = Bool.xor b (Bool.xor (Bool.xor a c) (b && Bool.xor a c)) := by
   cases a <;> cases b <;> cases c <;> simp_all [Bool.xor]
 
