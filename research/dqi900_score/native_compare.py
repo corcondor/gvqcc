@@ -56,7 +56,7 @@ def registers(path):
 def exact(f,n):
     b=f.read(n);assert len(b)==n,(len(b),n);return b
 
-def run(path,out,label,S,M,P,groups):
+def run(path,out,label,S,M,P,groups,logical_B=None):
     Q,B,counts,qids,bids=registers(path);N=len(P);seed=2026113009
     qs=km.array([km.q(i) for i in qids]);bs=km.array([km.b(i) for i in bids]);allq=km.array([km.q(i) for i in range(Q)])
     sim=km.Simulator(batch_size=N,seed=seed,counting_operations=True,debug_print=False)
@@ -76,7 +76,9 @@ def run(path,out,label,S,M,P,groups):
     q=sim.read_across_shots(allq);mask=sim.read_across_shots(bs);phase=sim.read_phase_flipped_across_shots()
     paid=np.array([int(sim.operation_statistics(i).num_toffoli_like) for i in range(N)],dtype=np.int64)
     private=sorted(set(range(Q))-set(qids));value=(q[qids]!=S).any(axis=0);dirty=q[private].any(axis=0);maskerror=(mask!=M).any(axis=0);pe=phase!=P
-    bh=hashlib.sha256();logical_B=json.loads((ROOT/'inputs.json').read_text())['source']['classical_bits'];assert B>=logical_B
+    bh=hashlib.sha256()
+    if logical_B is None:logical_B=json.loads((ROOT/'inputs.json').read_text())['source']['classical_bits']
+    assert B>=logical_B
     for b0 in range(0,logical_B,8192):bh.update(np.packbits(sim.read_across_shots(km.array([km.b(i) for i in range(b0,min(logical_B,b0+8192))])),axis=1,bitorder='little').tobytes())
     extra_clean=True
     if B>logical_B:extra_clean=not sim.read_across_shots(km.array([km.b(i) for i in range(logical_B,B)])).any()
