@@ -11,15 +11,15 @@ def evalRow : Row → State → Bool
   | i :: r, x => x i ^^ evalRow r x
 
 theorem xor_assoc' (a b c : Bool) :
-    (a ^^ b) ^^ c = a ^^ (b ^^ c) := by
+    ((a ^^ b) ^^ c) = (a ^^ (b ^^ c)) := by
   cases a <;> cases b <;> cases c <;> decide
 
 theorem xor_interchange (a b c d : Bool) :
-    (a ^^ b) ^^ (c ^^ d) = (a ^^ c) ^^ (b ^^ d) := by
+    ((a ^^ b) ^^ (c ^^ d)) = ((a ^^ c) ^^ (b ^^ d)) := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 theorem xor_four (a b c d : Bool) :
-    a ^^ ((b ^^ c) ^^ d) = (a ^^ b) ^^ (c ^^ d) := by
+    (a ^^ ((b ^^ c) ^^ d)) = ((a ^^ b) ^^ (c ^^ d)) := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 theorem xor_false' (a : Bool) : (a ^^ false) = a := by
@@ -37,7 +37,7 @@ theorem xor_self' (a : Bool) : (a ^^ a) = false := by
 theorem evalRow_append (a b : Row) (x : State) :
     evalRow (a ++ b) x = (evalRow a x ^^ evalRow b x) := by
   induction a with
-  | nil => simp [evalRow, false_xor']
+  | nil => simp [evalRow]
   | cons i a ih =>
     simp only [List.cons_append, evalRow, ih]
     exact (xor_assoc' (x i) (evalRow a x) (evalRow b x)).symm
@@ -96,7 +96,7 @@ def back : List Step → Row → Row × Bool
 theorem forward_split (ss : List Step) (x : State) (m : Row) :
     forward ss x m = (trajectoryDebt ss x ^^ evalRow m (runState ss x)) := by
   induction ss generalizing x with
-  | nil => simp [forward, trajectoryDebt, runState, false_xor']
+  | nil => simp [forward, trajectoryDebt, runState]
   | cons s ss ih =>
     simp only [forward, trajectoryDebt, runState, ih]
     exact (xor_assoc' (evalRow s.debt x)
@@ -105,7 +105,7 @@ theorem forward_split (ss : List Step) (x : State) (m : Row) :
 theorem forward_back (ss : List Step) (x : State) (m : Row) :
     forward ss x m = (evalRow (back ss m).1 x ^^ (back ss m).2) := by
   induction ss generalizing x with
-  | nil => simp [forward, back, xor_false']
+  | nil => simp [forward, back]
   | cons s ss ih =>
     simp only [forward, back]
     rw [ih (advance s x), affine_pull, evalRow_append]
@@ -178,15 +178,15 @@ theorem lower_dependency (i p : Nat) (lower : Row) (x y : State)
 
 /-- Arbitrary triangular seed equations: new bit XOR a function of the
     earlier bits. Nonzero residual with a maximal support pivot has this form. -/
-def decode (f : List Bool → Bool) (prefix : List Bool) : List Bool → List Bool
+def decode (f : List Bool → Bool) (pre : List Bool) : List Bool → List Bool
   | [] => []
-  | b :: bs => (f prefix ^^ b) :: decode f (prefix ++ [b]) bs
+  | b :: bs => (f pre ^^ b) :: decode f (pre ++ [b]) bs
 
-def encode (f : List Bool → Bool) (prefix : List Bool) : List Bool → List Bool
+def encode (f : List Bool → Bool) (pre : List Bool) : List Bool → List Bool
   | [] => []
   | y :: ys =>
-    let b := f prefix ^^ y
-    b :: encode f (prefix ++ [b]) ys
+    let b := f pre ^^ y
+    b :: encode f (pre ++ [b]) ys
 
 theorem decode_encode (f : List Bool → Bool) (p ys : List Bool) :
     decode f p (encode f p ys) = ys := by
