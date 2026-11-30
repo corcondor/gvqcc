@@ -162,7 +162,8 @@ theorem parity_xor (m a b : Nat) (is : List Nat) :
   induction is with
   | nil => rfl
   | cons i is ih =>
-    simp only [parityOn, Nat.testBit_xor, ih]
+    simp only [parityOn, ih]
+    rw [show (Nat.xor a b).testBit i = (a.testBit i ^^ b.testBit i) from Nat.testBit_xor a b i]
     cases (Nat.testBit m i) <;> cases (Nat.testBit a i) <;>
       cases (Nat.testBit b i) <;> cases (parityOn m a is) <;>
       cases (parityOn m b is) <;> decide
