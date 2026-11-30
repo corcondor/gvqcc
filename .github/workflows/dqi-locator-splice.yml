@@ -1,0 +1,38 @@
+name: Strict DQI locator splice
+on:
+  pull_request:
+    paths: ['research/dqi_locator_splice/**', '.github/workflows/dqi-locator-splice.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/dqi_locator_splice/LocatorSplice.lean | tee locator-splice.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('locator-splice.log').read_text()
+          rows = re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows) == 15, (len(rows),s)
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          print('15 strict locator-splice audits PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: locator-splice-lean-log
+          path: locator-splice.log
