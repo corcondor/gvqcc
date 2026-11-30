@@ -1,0 +1,41 @@
+{
+  "accepted": false,
+  "full_DQI_generated": false,
+  "canonical_quantum_PA_conversion_complete": false,
+  "phase_kernel_connected_to_quantum_syndrome_conversion": false,
+  "original_syndrome_to_intermediate_quantum_chart": {
+    "width": 888,
+    "data": 840,
+    "workspace": 48,
+    "shots": 1600,
+    "errors": 0,
+    "static_paid": 6849864,
+    "operations": 74073530,
+    "raw_sha256": "25c926914936eb79bbe4ca72a071e15064a30fbe0907726940b750a1642d6d55"
+  },
+  "full_circuit_metrics": null,
+  "targets": {
+    "Q_max": 896,
+    "mean_paid_strictly_below": 316000,
+    "full_static_paid_max": 317958,
+    "instructions_goal": 70000000,
+    "instructions_hard_max": 499000000,
+    "observed_errors": 0
+  },
+  "unmet": [
+    "coherent canonical S <-> (P,A)",
+    "connected complete DQI",
+    "paid budget",
+    "70M goal",
+    "full-circuit error-zero validation",
+    "official verifier 102400",
+    "whole-decoder Lean proof"
+  ],
+  "main_before": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "main_after": "7e4c8d8987e236d70f61e237baea5e59cd252368",
+  "source_commit": "746c2152e44fd8493383403a27b8273768772516",
+  "circuit_ci_commit": "7ffa66e16e59760d8480fc1e3263bfe575d028da",
+  "circuit_ci_run": 46342882073,
+  "math_ci_run": 46344846039,
+  "adopted_original_compressed_sha256": "261dd433f2ae7f6ee34f9c9e2dba6cb177ce8d27dbcfa802e4a5305d9138847a"
+}
