@@ -1,0 +1,37 @@
+name: Strict temporal Toeplitz adjoint
+on:
+  push:
+    branches: ['research/temporal-toeplitz-adjoint-20261201']
+  pull_request:
+    paths:
+      - 'research/temporal_toeplitz_adjoint/**'
+      - '.github/workflows/temporal-toeplitz-adjoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check all declarations and their axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          cd research/temporal_toeplitz_adjoint
+          lean -j1 -DwarningAsError=true TemporalToeplitz.lean | tee lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('lean.log').read_text()
+          assert not re.search(r'sorryAx|native_decide|error:',s)
+          assert s.count('does not depend on any axioms')+s.count('depends on axioms:') == 12, s
+          for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in ax.split(',')) <= {'propext','Quot.sound','Classical.choice'}, ax
+          print('All 12 theorem axiom reports checked')
+          PY
