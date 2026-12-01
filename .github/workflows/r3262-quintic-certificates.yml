@@ -1,0 +1,40 @@
+name: Strict quintic phase certificates
+on:
+  push:
+    branches: ['research/r3262-phase-quintic-certificate-20261201']
+    paths:
+      - 'research/r3262_phase_quintic_certificate/**'
+      - '.github/workflows/r3262-quintic-certificates.yml'
+  pull_request:
+    paths:
+      - 'research/r3262_phase_quintic_certificate/**'
+      - '.github/workflows/r3262-quintic-certificates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact phase certificates and audit axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/r3262_phase_quintic_certificate/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('lean.log').read_text()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==37,(len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          print('37 strict quintic phase declarations PASS')
+          PY
