@@ -89,7 +89,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re,os,json,struct
-          logs=[Path('work/coupled-'+str(seed)+'.log').read_text() for seed in [2026120211,2026120212]]
+          logs=[Path('work/coupled-'+str(seed)+'.log').read_text() for seed in [2026120221,2026120222]]
           savings=[float(re.findall(r' saving ([0-9.]+)',s)[-1]) for s in logs]
           raw=[int(re.findall(r'anydiff (\d+)',s)[-1]) for s in logs]
           hm=int(re.findall(r'SAVED (\d+)',Path('work/hmrmap.log').read_text())[-1])
@@ -116,6 +116,7 @@ jobs:
           path: |
             work/*.log
             work/joint.json
+            work/native.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: steps.joint.outputs.improvement == 'true'
