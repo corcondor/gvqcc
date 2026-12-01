@@ -120,4 +120,34 @@ theorem measured_counts :
 #print axioms nonlinear_delta
 #print axioms hmr_debt
 #print axioms measured_counts
+
+/-- Keep all old candidates; admit a new candidate only if its exact public
+objective is strictly better. This is an objective law, not a theorem that
+the objective equals the complete decoder's paid cost. -/
+def admit (old next : Nat) : Nat := if old < next then next else old
+def admitAll (old : Nat) (xs : List Nat) : Nat :=
+  xs.foldl admit old
+theorem admit_nondecreasing (old next : Nat) : old ≤ admit old next := by
+  unfold admit
+  split <;> omega
+
+theorem portfolio_extension (old : Nat) (xs : List Nat) :
+    old ≤ admitAll old xs := by
+  unfold admitAll
+  induction xs generalizing old with
+  | nil => exact Nat.le_refl old
+  | cons x xs ih =>
+    change old ≤ xs.foldl admit (admit old x)
+    exact Nat.le_trans (admit_nondecreasing old x) (ih (admit old x))
+
+theorem portfolio_measured_counts :
+    500737598 - 304762 - 1469651 - 439130 = (498524055 : Nat) ∧
+    499000000 - 498524055 = 475945 ∧
+    161837200 - 161837189 = 11 ∧
+    161845427 - 161845416 = 11 ∧
+    498903339 - 498524055 = 379284 := by decide
+
+#print axioms admit_nondecreasing
+#print axioms portfolio_extension
+#print axioms portfolio_measured_counts
 end JointAffine
