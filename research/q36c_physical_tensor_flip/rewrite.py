@@ -33,7 +33,6 @@ def extract(tape,lo,hi):
     if not all(D):return
     L=independent(aa);R=independent(ab);O=independent(D)
     if (len(L),len(R),len(O))!=(24,24,24):return
-    if len(basis(L+R))!=48:return
     # Necessary and sufficient for the whole rank-one block to commute,
     # including arbitrary initial data and affine constants.
     if any((a&d).bit_count()&1 for a in L+R for d in O):return
@@ -82,6 +81,10 @@ def term_gates(a,b,d):
     assert d and not ((a&d).bit_count()&1) and not ((b&d).bit_count()&1)
     t=next(inds(d))
     fan=[cx(t,j) for j in inds(d) if j!=t]
+    ah,bh=a&QMASK,b&QMASK
+    if not ah:return linear_gates(b,d) if a&CONST else []
+    if not bh:return linear_gates(a,d) if b&CONST else []
+    if ah==bh:return linear_gates(a,d) if a==b else []
     rows={}
     for x in (a,b):
         rhs=1^int(bool(x&CONST))
@@ -103,6 +106,55 @@ def term_gates(a,b,d):
         if rhs==0:frame.append(gate(17,p))
     u,v=sorted(rows)
     return fan+frame+[gate(49,u,v,t)]+frame[::-1]+fan[::-1]
+def rank_quad_reduce(L,R,O,terms):
+    """Exact square-free quadratic quotient in the shared input space."""
+    U=independent([x&QMASK for x in L+R if x&QMASK]);ub=basis(U);n=len(U)
+    assert n<=48
+    def coord(x):
+        c=express(x&QMASK,ub);assert c is not None
+        return c|((1<<n) if x&CONST else 0)
+    def phys(x):
+        return mv(U,x&((1<<n)-1))^(CONST if x>>n&1 else 0)
+    pairidx={};pairs=[];k=n+1
+    for i in range(n):
+        for j in range(i+1,n):
+            pairidx[i,j]=k;pairs.append((i,j,k));k+=1
+    def prod(a,b):
+        ac=(a>>n)&1;bc=(b>>n)&1;a&=(1<<n)-1;b&=(1<<n)-1
+        v=ac&bc
+        v^=((a&b)^(a if bc else 0)^(b if ac else 0))<<1
+        for i in inds(a):
+            for j in inds(b):
+                if i!=j:v^=1<<pairidx[min(i,j),max(i,j)]
+        return v
+    gs=defaultdict(list)
+    for a,b,d in terms:gs[d].append((coord(mv(L,a)),coord(mv(R,b))))
+    nonlinear=[];linear=[]
+    for d,ab in gs.items():
+        original=xor(prod(a,b) for a,b in ab);res=original;local=[]
+        for i,j,k in pairs:
+            if not (res>>k&1):continue
+            a,b=1<<i,1<<j
+            for z in range(n):
+                if z==i or z==j:continue
+                if res>>pairidx[min(j,z),max(j,z)]&1:a^=1<<z
+                if res>>pairidx[min(i,z),max(i,z)]&1:b^=1<<z
+            res^=prod(a,b);local.append((a,b))
+        assert res>>(n+1)==0
+        linearform=(res>>1)|((res&1)<<n)
+        assert xor(prod(a,b) for a,b in local)^res==original
+        if len(local)>=len(ab):local=ab;linearform=0
+        physical_d=mv(O,d)
+        for a,b in local:nonlinear.append((phys(a),phys(b),physical_d))
+        if linearform:linear.append((phys(linearform),physical_d))
+    return nonlinear,linear
+def linear_gates(a,d):
+    assert d and not ((a&d).bit_count()&1)
+    t=next(inds(d));fan=[cx(t,j) for j in inds(d) if j!=t]
+    a=a&~(1<<t);out=[]
+    if a&CONST:out.append(gate(17,t))
+    for j in inds(a&QMASK):out.append(cx(j,t))
+    return fan+out+fan[::-1]
 def main():
     src,dst,flipper,work=sys.argv[1:];work=Path(work);assert sha(src)==PARENT
     tape=Tape(src);ws=windows(tape);print('WINDOWS',len(ws),flush=True)
@@ -134,18 +186,24 @@ def main():
     patches=[];saving=0;certificate=[]
     for i,(key,vals) in enumerate(selected):
         p=plans[i]
-        if len(p)>=99:continue
         for lo,hi,L,R,O,old in vals:
             rr=tape.read(lo,hi)
             affine=[r for r in rr if r[0]!=49]
             new=affine.copy()
             for a,b,d in p:new+=term_gates(mv(L,a),mv(R,b),mv(O,d))
-            assert sum(r[0]==49 for r in new)==len(p)
-            if len(new)>150000:continue
+            npaid=sum(r[0]==49 for r in new)
+            if len(basis([x&QMASK for x in L+R]))<48:
+                nonlinear,linear=rank_quad_reduce(L,R,O,p)
+                alt=affine.copy()
+                for a,b,d in nonlinear:alt+=term_gates(a,b,d)
+                for a,d in linear:alt+=linear_gates(a,d)
+                altpaid=sum(r[0]==49 for r in alt)
+                if (altpaid,len(alt))<(npaid,len(new)):new,npaid=alt,altpaid
+            if npaid>=99 or len(new)>150000:continue
             patches.append((lo,hi,new))
-            certificate.append({'start':lo,'end':hi,'shape':i,'paid_before':99,'paid_after':len(p),'old_ops':hi-lo,'new_ops':len(new)})
-            saving+=99-len(p)
-            print('EXACT_REWRITE',lo,hi,99,'->',len(p),'ops',hi-lo,'->',len(new),flush=True)
+            certificate.append({'start':lo,'end':hi,'shape':i,'paid_before':99,'paid_after':npaid,'old_ops':hi-lo,'new_ops':len(new)})
+            saving+=99-npaid
+            print('EXACT_REWRITE',lo,hi,99,'->',npaid,'ops',hi-lo,'->',len(new),flush=True)
     patches.sort()
     assert all(a[1]<=b[0] for a,b in zip(patches,patches[1:]))
     newops=len(tape.ops)+sum(len(rr)-(hi-lo) for lo,hi,rr in patches)
