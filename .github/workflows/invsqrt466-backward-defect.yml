@@ -1,0 +1,56 @@
+name: InvSqrt 466 backward defect transport
+on:
+  pull_request:
+    paths:
+      - 'research/invsqrt466_backward_defect/**'
+      - '.github/workflows/invsqrt466-backward-defect.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit ten pointwise laws
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/invsqrt466_backward_defect/Transport.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s),s
+          lines=[l for l in s.splitlines() if 'axiom' in l]
+          assert len(lines)==10,lines
+          for l in lines:
+              m=re.search(r'\[(.*?)\]',l)
+              if m: assert set(a.strip() for a in m.group(1).split(',') if a.strip()) <= {'propext','Quot.sound','Classical.choice'},l
+          PY
+  full-tape-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - name: Reconstruct exact owner-selected #466
+        run: |
+          python research/mizero_joint_phase_functional_rank/reproduce.py --limit 1 --output base466.kmb
+          echo '4c97f7f7121b736490ac4e1b33ccdb175e55665e7d0b9f65fe033aec07f9b7bd  base466.kmb' | sha256sum --check -
+      - name: Two independent full-tape transport panels
+        run: |
+          python research/invsqrt466_backward_defect/scan.py base466.kmb --lanes 8192 --seed 673 --receipt transport1.json
+          python research/invsqrt466_backward_defect/scan.py base466.kmb --lanes 16384 --seed 1843 --modes affine conditional --receipt transport2.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: invsqrt466-backward-defect-research
+          path: |
+            transport1.json
+            transport2.json
