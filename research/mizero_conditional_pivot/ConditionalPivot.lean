@@ -2,7 +2,7 @@ import Std
 namespace ConditionalPivot
 theorem recover (a b c : Bool) (h : (a && c) = false) :
     (a && b) = (a && Bool.xor b c) := by
-  cases a <;> cases b <;> cases c <;> simp_all
+  cases a <;> cases b <;> cases c <;> first | rfl | cases h
 theorem invariant_pair (b c t : Bool) :
     Bool.xor (Bool.xor b t) (Bool.xor c t) = Bool.xor b c := by
   cases b <;> cases c <;> cases t <;> rfl
