@@ -31,3 +31,8 @@ jobs:
           assert len(set(names))==381, (len(names),len(set(names)))
           print('381/381 compiled; no axioms')
           PY
+      - name: Compile local selector and block-transfer identities
+        run: |
+          set -euo pipefail
+          lean research/dag70_certificate_replay/BlockTransferSelector.lean | tee selector.log
+          ! grep -E 'sorryAx|error:' selector.log
