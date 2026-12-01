@@ -265,8 +265,7 @@ theorem recover_pivot (p acc : Bool) (h : (p ^^ acc) = false) :
 theorem relation_append (a b : Row) (x : State)
     (ha : evalRow a x = false) (hb : evalRow b x = false) :
     evalRow (a ++ b) x = false := by
-  rw [evalRow_append, ha, hb]
-  rfl
+  simp only [evalRow_append, ha, hb, Bool.xor_self]
 
 theorem adaptive_relation (r s : Row) (x : State) (choose : Bool)
     (hr : evalRow r x = false) (hs : evalRow s x = false) :
