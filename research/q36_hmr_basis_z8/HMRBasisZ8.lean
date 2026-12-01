@@ -34,7 +34,7 @@ theorem guarded_bridge (a b c d g : Bool)
     b8 (g && a) + b8 (g && b) - b8 (g && bx a b) -
       2 * b8 (g && c) - 2 * b8 (g && d) = 4 * b8 (g && c && d) := by
   cases g with
-  | false => rfl
+  | false => cases a <;> cases b <;> cases c <;> cases d <;> decide
   | true => simpa using temporal_product_bridge a b c d h
 
 theorem three_t_cost (n : Nat) (h : 0 < n) :
