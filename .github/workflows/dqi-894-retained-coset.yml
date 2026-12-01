@@ -1,0 +1,24 @@
+name: 894Q retained inverse cache Lean
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_894_retained_coset/**'
+      - '.github/workflows/dqi-894-retained-coset.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check repayment and paid identities
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/dqi_894_retained_coset/RetainedCache.lean | tee lean.log
+          ! grep -E 'sorryAx|uses .sorry.' lean.log
