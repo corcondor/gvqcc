@@ -1,0 +1,33 @@
+name: Adaptive affine pivot strict Lean
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_adaptive_affine_pivot/**'
+      - '.github/workflows/dqi-adaptive-affine-pivot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/dqi_adaptive_affine_pivot/Pivot.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s),s
+          lines=[l for l in s.splitlines() if 'axiom' in l]
+          assert len(lines)==9,lines
+          for line in lines:
+              m=re.search(r'\[(.*?)\]',line)
+              if m: assert set(a.strip() for a in m.group(1).split(',') if a.strip()) <= {'propext','Quot.sound','Classical.choice'},line
+          print('9 theorem axiom audits passed')
+          PY
