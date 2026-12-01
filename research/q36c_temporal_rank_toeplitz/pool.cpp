@@ -206,7 +206,7 @@ struct Pool{
    }
   }
   assert(depth==0);assert(pending.empty());
-  cout<<"POOL_SCAN ops "<<k.nops<<" ccx "<<ccx<<" blocks "<<blocks<<" tested_terms "<<tested<<" max_pending "<<maxPending<<" accepted_groups "<<groups<<" multi_term_groups "<<large<<" max_group "<<maxsize<<" static_saved "<<saving<<" emitted_ops "<<added<<"\n"<<flush;
+  cout<<"POOL_SCAN ops "<<k.nops<<" ccx "<<ccx<<" blocks "<<blocks<<" tested_terms "<<tested<<" max_pending "<<maxPending<<" accepted_groups "<<groups<<" multi_term_groups "<<large<<" max_group "<<maxsize<<" static_saved "<<saving<<" emitted_ops "<<added<<"\n"<<std::flush;
  }
  void save(const char*path){
   KDec d(k);KOp o;while(d.next(o)){
