@@ -1,0 +1,39 @@
+name: Degree-independent triangular Lean and KickMix
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_degree_independent_triangular/**'
+      - '.github/workflows/dqi-degree-independent-triangular.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict partition and resource certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" research/dqi_degree_independent_triangular/Triangular.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'kickmix==1.0.0' numpy
+      - run: python research/dqi_degree_independent_triangular/native_triangular.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: degree-independent-triangular-native
+          path: |
+            native_receipt.json
+            schoolbook_forward.kmb
+            schoolbook_reverse.kmb
+            blocked_forward.kmb
+            blocked_reverse.kmb
