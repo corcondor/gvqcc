@@ -1,0 +1,70 @@
+{
+  "status": "research_only_not_adopted",
+  "original_sha256": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
+  "parent_sha256": "3fbe3d7de59f58e648f0cb0a7e4f81e0369e79338380d0609f071725a84976a2",
+  "child_sha256": "dc6ca13ec276303323fab11c00d2c8988e1834155157a35cf20127a618ab4693",
+  "width": 889,
+  "ops": 58413219,
+  "static": {
+    "CCX": 324830,
+    "CCZ": 8003,
+    "CSWAP": 840,
+    "HMR": 65291,
+    "paid": 333673
+  },
+  "audit": {
+    "unconditional_private_HMR": 23692,
+    "eligible": 15836,
+    "paid_phase_candidates": 8,
+    "affine": 14,
+    "removed": 8,
+    "paid_saved": 0
+  },
+  "native_original_comparison": {
+    "shots_each": 2048,
+    "base_mean": 333236.43408203125,
+    "candidate_mean": 333226.5185546875,
+    "raw_output_mismatches": 0,
+    "ordinary_value_errors_both": 0,
+    "ordinary_phase_errors_both": 0,
+    "mask_errors_both": 0
+  },
+  "native_parent_comparison": {
+    "shots_each": 2048,
+    "base_mean": 333226.55712890625,
+    "candidate_mean": 333226.5185546875,
+    "raw_output_mismatches": 0
+  },
+  "coupled_parent": {
+    "shots_each": 2048,
+    "parent_paid": 682452550,
+    "candidate_paid": 682452550,
+    "value_differences": 0,
+    "phase_differences": 0,
+    "mask_differences": 0
+  },
+  "independent_experiment": {
+    "parent_548_sha256": "3d5cb90ba3abbc48b40c5ee3e2a320798971588d18dae3eeefccf8a8d47bd98b",
+    "child_sha256": "8942122e61a20afbf3fd1d4e9010903ea34857b729c59e1c39cf2f3bce19cc90",
+    "coupled_2048_exact_delta_per_shot": 1,
+    "hmr_added": 1,
+    "overlap_with_PR550": true,
+    "adopted": false
+  },
+  "failed_searches": {
+    "terminal_measurement_absorption": 0,
+    "affine_span_immediate": 0,
+    "scope_cache": 0,
+    "coordinate_liberation": {
+      "cuts": 1929,
+      "witnesses": 17735,
+      "eligible_hosts": 0
+    },
+    "expanded_chart": 0,
+    "rank_deficient_CCZ": 0,
+    "shared_control_phase_union": 0,
+    "bounded_ANF": "timed out, no claim"
+  },
+  "official_102400": false,
+  "official_score": false
+}
