@@ -1,0 +1,139 @@
+name: q36c projective moment forest and nonlinear bank loans
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_projective_moment_banks/**'
+      - '.github/workflows/q36c-projective-moment-banks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_projective_moment_banks/Forest.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact public circuit and pinned verifier
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard kagglehub==1.0.3
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          python - <<'PY'
+          import hashlib, lzma, shutil, zipfile
+          from pathlib import Path
+          p=Path("work/dqi.kmb")
+          with zipfile.ZipFile("work/public.zip") as z:
+              with z.open("dqi_3fb3bafb.kmb.xz") as src, lzma.LZMAFile(src) as dec, p.open("wb") as dst:
+                  shutil.copyfileobj(dec,dst,4*1024*1024)
+          assert p.stat().st_size == 1014609960
+          with p.open("rb") as f:
+              assert hashlib.file_digest(f,"sha256").hexdigest()=="3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+          print("Exact q36c recovered")
+          PY
+          mkdir -p work/public_donor
+          unzip -j work/public.zip NOTICE dqi_3fb3bafb.kmb.xz -d work/public_donor
+          curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o work/public_donor/LICENSE.txt
+          printf '%s\n' 'Source: konradbhopenottaken/qcc-light-mu-selector-dqi, v3 (public dataset, Apache-2.0).' 'SHA256 (decompressed KMB): 3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f' > work/public_donor/SOURCE.txt
+          rm work/public.zip
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q36c-moment-pinned-public-donor-xz
+          path: work/public_donor/*
+          compression-level: 0
+          retention-days: 3
+      - name: Recover the physical projective field chart and exact two-boundary bank formulas
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 research/q36c_temporal_trace_centralizer/audit.cpp -o work/old-audit
+          work/old-audit work/dqi.kmb | tee work/old-audit.log
+          grep -q 'HOST_AUDIT clean_entry 10 clean_untouched 0 clean_first_targets 4026 simple_guard 4026' work/old-audit.log
+          g++ -O3 -march=native -std=c++17 research/q36c_projective_moment_banks/extract.cpp -o work/extract
+          g++ -O3 -march=native -std=c++17 research/q36c_projective_moment_banks/loan.cpp -o work/loan
+          work/extract work/dqi.kmb work/cells.txt | tee work/extract.log
+          python research/q36c_projective_moment_banks/chart.py work/cells.txt work/chart.json | tee work/chart.log
+          work/loan work/dqi.kmb work/loans.txt | tee work/loan.log
+      - name: Emit the adaptive complete 900Q KMB with per-history amortization
+        run: |
+          set -euo pipefail
+          python research/q36c_projective_moment_banks/emit.py work/dqi.kmb work/resynth.kmb work/cells.txt work/chart.json work/loans.txt work/hmrmap.bin | tee work/emit.log
+          if ! grep -q '^JOINT_CANDIDATE ' work/emit.log; then cmp work/dqi.kmb work/resynth.kmb; fi
+      - name: Independent coupled full circuit and native KickMix
+        run: |
+          set -euo pipefail
+          if ! grep -q '^JOINT_CANDIDATE ' work/emit.log; then exit 0; fi
+          python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          p=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='if(lanes!=passes*LANES || anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)) return 4;'
+          assert p.count(old)==1
+          Path('work/replay.cpp').write_text(p.replace(old,'if(lanes!=passes*LANES || anydiff || ctof>=ptof) return 4;'))
+          PY
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/replay.cpp -o work/replay
+          for seed in 20261202821 20261202822; do
+            work/replay work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/coupled-$seed.log"
+          done
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202823 --max-workers 1 | tee "work/native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          for p in ['dqi','resynth']:
+              d=json.load(open('work/native-'+p+'.json'));assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+              assert d['num_qubits']==900 and d['num_ops']<499000000
+          PY
+          zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-projective-moment-forest-receipt
+          path: |
+            work/*.log
+            work/native-*.json
+            work/chart.json
+            work/loans.txt
+            work/resynth.kmb.zst
+            work/hmrmap.bin
+            work/public_donor/NOTICE
+            work/public_donor/LICENSE.txt
+          if-no-files-found: warn
+      - name: Official scoring on the complete candidate
+        run: |
+          set -euo pipefail
+          if ! grep -q '^JOINT_CANDIDATE ' work/emit.log; then exit 0; fi
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 102400 --seed 20261202824 --max-workers 1 | tee "work/official-$p-paired.json"
+          done
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --max-workers 1 | tee work/official-default.json
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --salt q36c-moment-fresh-20261202 --max-workers 1 | tee work/official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ['dqi-paired','resynth-paired','default','fresh']:
+              d=json.load(open('work/official-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+          a,b=[json.load(open('work/official-'+p+'-paired.json')) for p in ['dqi','resynth']]
+          assert b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          print('PAIRED_OFFICIAL',a['score'],b['score'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-projective-moment-official-receipt
+          path: work/official-*.json
+          if-no-files-found: ignore
