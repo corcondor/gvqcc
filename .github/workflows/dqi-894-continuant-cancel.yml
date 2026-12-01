@@ -1,0 +1,23 @@
+name: 894Q continuant cancellation certificates
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_894_continuant_cancel/**'
+      - '.github/workflows/dqi-894-continuant-cancel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict proof
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/dqi_894_continuant_cancel/ContinuantCancel.lean | tee axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axioms.log
