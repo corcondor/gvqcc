@@ -1,0 +1,43 @@
+name: QV2 full subcode Lean and verifier runtime
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_full_subcode/**'
+      - '.github/workflows/qv2-889-full-subcode.yml'
+  workflow_dispatch:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fixed Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check local proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/qv2_889_full_subcode/Core.lean | tee lean.log
+          if grep -E 'sorryAx|declaration uses.sorry|error:|warning:' lean.log; then exit 1; fi
+  verifier-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Acquire public alternate KickMix and hash-pinned official verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir public-runtime
+          python -m pip download --index-url https://pypi.org/simple --only-binary=:all: --no-deps -d public-runtime kickmix==1.0.0
+          curl --fail --location --retry 2 'https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py' -o public-runtime/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  public-runtime/verify_submission_dqi.py' | sha256sum -c -
+          (cd public-runtime && sha256sum *.whl verify_submission_dqi.py > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qv2-public-verifier-runtime
+          path: public-runtime/
+          retention-days: 2
