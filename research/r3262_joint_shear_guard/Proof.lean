@@ -34,7 +34,7 @@ theorem refine_guard (g h p q : Bool) (H : (g && p && !h) = false) :
 -- An identically zero phase branch contributes neither a sign nor paid executions.
 theorem zero_execution (g : Bool) (h : g = false) :
     (if g then (1 : Nat) else 0) = 0 := by
-  rw [h]
+  simp [h]
 
 #print axioms dead_guard
 #print axioms dead_phase
