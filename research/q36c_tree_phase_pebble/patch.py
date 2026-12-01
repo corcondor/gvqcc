@@ -2,7 +2,7 @@
 # Exact q36c donor, no probabilistic predicate replacement.
 from pathlib import Path
 from fractions import Fraction
-import sys
+import sys,struct
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'q36c_temporal_field_projection'))
 from build import Tape, sha, verify_phase, PARENT
@@ -49,7 +49,7 @@ def phase(W,C,p,best):
     t=free.pop(0);emit(49,u,v,t);live[j]=t
    elif a<0:
     j=-a-1;w=live.pop(j);free.append(w);free.sort()
-    coin=691890+depth;assert coin<691922
+    coin=691866+depth;assert coin<691922
     emit(80,w,bit=coin);emit(129,c=coin)
     rec(cover(j),free.copy(),depth+1);emit(1)
    else:
@@ -88,6 +88,9 @@ def main():
  print('LOCAL_AGGREGATE',str(saving),hm,static,flush=True)
  if saving<=0:print('NO_POSITIVE_EXPECTED_LOCAL_GAIN');return
  t.write(dst,patches)
+ # Exact KMB header: new IDs are contiguous from the parent bit count.
+ maxid=max([691865]+[b for _,_,rs in patches for op,a,c,t,b,g in rs if op==80]+[g for _,_,rs in patches for op,a,c,t,b,g in rs if op==129])
+ with open(dst,'r+b') as f:f.seek(24);f.write(struct.pack('<I',maxid+1))
  orig=np.flatnonzero((t.ops&127)==80).astype('<u8');keys=[];cur=0;nextkey=1<<60
  for lo,hi,rows in patches:
   a=np.searchsorted(orig,lo);b=np.searchsorted(orig,hi)
