@@ -38,10 +38,12 @@ jobs:
       - name: Test source overlay and compile syntax (not native decoder build)
         run: |
           set -euo pipefail
-          mkdir -p /tmp/trace-stage/parent
+          mkdir -p /tmp/trace-stage/{parent,qv2_889_batched_norm,qv2_889_restricted19}
           cp research/qv2_889_trace_lifetime/*.py /tmp/trace-stage/
           cp research/qv2_889_score_frontier/{frontier_native,patch_qv2_frontier}.py /tmp/trace-stage/parent/
           cp research/qv2_889_batched_norm/{retained_core,patch_qv2}.py /tmp/trace-stage/parent/
           cp research/qv2_889_restricted19/gf64_restricted.py /tmp/trace-stage/parent/
+          cp research/qv2_889_batched_norm/retained_core.py /tmp/trace-stage/qv2_889_batched_norm/
+          cp research/qv2_889_restricted19/gf64_restricted.py /tmp/trace-stage/qv2_889_restricted19/
           python /tmp/trace-stage/patch_qv2_trace.py upstream-qv2/src/dqi/qv2_m4/kit /tmp/trace-patched
           python -m py_compile /tmp/trace-patched/repo/tools/dqi_pair_v12/{npclose,native_trace,phase}.py
