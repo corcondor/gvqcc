@@ -22,7 +22,7 @@ theorem threshold_mask (on lt d : Bool) :
 -- Forward triangular cross updates have disjoint left read and right write ranges.
 theorem split_read_write (i j mid : Nat) (hi : i < mid) (hj : mid ≤ j) :
     i < j := by omega
-theorem triangular_partition (i j mid : Nat) (h : i < j) :
+theorem triangular_partition (i j mid : Nat) (_h : i < j) :
     (j < mid) ∨ (i < mid ∧ mid ≤ j) ∨ (mid ≤ i) := by omega
 
 -- XOR shears are inverted by applying the same update, keeping the read side unchanged.
