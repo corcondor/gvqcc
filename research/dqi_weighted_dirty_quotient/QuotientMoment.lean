@@ -174,4 +174,42 @@ theorem measured_component_budget :
 #print axioms dirty_echo
 #print axioms dirty_restore
 #print axioms measured_component_budget
+
+/-- Product interchange needed to move from positive to reciprocal powers. -/
+theorem mul_shuffle (a b c d : F) :
+    A.mul (A.mul a b) (A.mul c d) = A.mul (A.mul a c) (A.mul b d) := by
+  calc
+    _ = A.mul a (A.mul b (A.mul c d)) := A.mul_assoc a b _
+    _ = A.mul a (A.mul (A.mul b c) d) := by rw [A.mul_assoc b c d]
+    _ = A.mul a (A.mul (A.mul c b) d) := by rw [A.mul_comm b c]
+    _ = A.mul a (A.mul c (A.mul b d)) := by rw [A.mul_assoc c b d]
+    _ = _ := (A.mul_assoc a c _).symm
+
+theorem reciprocal_power_add (x y : F)
+    (hxy : A.mul x y = A.one) (h1 : ∀ a, A.mul a A.one = a)
+    (n j : Nat) :
+    A.mul (pow A x (n+j)) (pow A y j) = pow A x n := by
+  induction j with
+  | zero =>
+    simpa only [Nat.add_zero, pow] using h1 (pow A x n)
+  | succ j ih =>
+    change A.mul (A.mul (pow A x (n+j)) x)
+      (A.mul (pow A y j) y) = pow A x n
+    rw [mul_shuffle A, hxy, h1, ih]
+
+/-- For reciprocal roots y=x^{-1}, weights e*x^d have moments S_{d-j}.
+    Use n=d-j, n+j=d. This permits a constant-one locator chart without
+    dividing by its leading coefficient. -/
+theorem reciprocal_moment (rows : List (F × F × F))
+    (hxy : ∀ r, r ∈ rows → A.mul r.1 r.2.1 = A.one)
+    (h1 : ∀ a, A.mul a A.one = a) (n j : Nat) :
+    sumMap A rows (fun r => A.mul (A.mul r.2.2 (pow A r.1 (n+j))) (pow A r.2.1 j)) =
+      sumMap A rows (fun r => A.mul r.2.2 (pow A r.1 n)) := by
+  apply sum_congr A
+  intro r hr
+  rw [A.mul_assoc, reciprocal_power_add A r.1 r.2.1 (hxy r hr) h1 n j]
+
+#print axioms mul_shuffle
+#print axioms reciprocal_power_add
+#print axioms reciprocal_moment
 end QuotientMoment
