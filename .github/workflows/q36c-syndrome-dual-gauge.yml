@@ -19,7 +19,7 @@ jobs:
           ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
   native:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,8 +61,91 @@ jobs:
           set -euo pipefail
           g++ -O3 -march=native -std=c++17 research/q36c_syndrome_dual_gauge/guard.cpp -o work/guard
           work/guard work/dqi.kmb | tee work/guard.log
+          g++ -O3 -march=native -std=c++17 research/q36c_syndrome_dual_gauge/blocks.cpp -o work/blocks
+          work/blocks work/dqi.kmb | tee work/blocks.log
+      - name: Generate complete deterministic dual-gauge circuit
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          PY
+          python research/q36c_syndrome_dual_gauge/precondition.py work/dqi.kmb work/resynth.kmb work/antilog.txt work/hmrmap.bin | tee work/precondition.log
+      - name: Measure paired complete circuits (raw and reference correctness)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='if(lanes!=passes*LANES || anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)) return 4;'
+          assert p.count(old)==1
+          p=p.replace(old,'if(lanes!=passes*LANES) return 4;')
+          p=p.replace('u64 tof = 0; };','u64 tof = 0, ccx = 0, hmr = 0; };')
+          p=p.replace('size_t hmr = 0; u64 tof = 0;', 'size_t hmr = 0; u64 tof = 0, ccx_count=0, hmr_count=0;')
+          p=p.replace('case OP_CCX: for', 'case OP_CCX: for(int k=0;k<W;k++)ccx_count+=__builtin_popcountll(cm[k]); for')
+          p=p.replace('case OP_HMR: {','case OP_HMR: { for(int k=0;k<W;k++)hmr_count+=__builtin_popcountll(cm[k]);')
+          p=p.replace('R.tof = tof;', 'R.tof = tof; R.ccx=ccx_count; R.hmr=hmr_count;')
+          p=p.replace('run(P, rp, nullptr); run(C, rc, &map);','run(P, rp, nullptr); run(C, rc, &map); printf("MEASURED_CCX_HMR %llu %llu %llu %llu\\n",(unsigned long long)rp.ccx,(unsigned long long)rc.ccx,(unsigned long long)rp.hmr,(unsigned long long)rc.hmr);')
+          Path('work/replay.cpp').write_text(p)
+          PY
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/replay.cpp -o work/replay
+          for seed in 20261202831 20261202832; do
+            work/replay work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/coupled-$seed.log"
+          done
+          python - <<'PY'
+          import re,json
+          from pathlib import Path
+          receipts=[]
+          for p in sorted(Path('work').glob('coupled-*.log')):
+              s=p.read_text()
+              r=re.search(r'FINAL shots (\d+) parent fail (\d+) child fail (\d+) child-only (\d+) parent-only (\d+) mean paid parent ([\d.]+) child ([\d.]+) saving (-?[\d.]+)',s)
+              d=re.search(r'raw_quantum_diff (\d+) raw_phase_diff (\d+) external_classical_diff (\d+) anydiff (\d+)',s)
+              cc=[list(map(int,m)) for m in re.findall(r'MEASURED_CCX_HMR (\d+) (\d+) (\d+) (\d+)',s)]
+              receipts.append(dict(shots=int(r[1]),parent_errors=int(r[2]),child_errors=int(r[3]),child_only=int(r[4]),mean_parent=float(r[6]),mean_child=float(r[7]),saving=float(r[8]),raw_diff=list(map(int,d.groups())),mean_ccx_hmr=[sum(x[i] for x in cc)/int(r[1]) for i in range(4)]))
+          print(json.dumps(receipts,indent=2))
+          Path('work/paired.json').write_text(json.dumps(receipts,indent=2))
+          PY
+      - name: Native KickMix ordinary paired diagnostic
+        run: |
+          set -euo pipefail
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202833 --max-workers 1 | tee "work/native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          a,b=[json.load(open('work/native-'+p+'.json')) for p in ['dqi','resynth']]
+          print('NATIVE_PAIRED',a['toffoli_count'],b['toffoli_count'],a['score'],b['score'],a['value_errors'],b['value_errors'],a['phase_errors'],b['phase_errors'])
+          p=json.load(open('work/paired.json'))
+          good=all(d['saving']>0 and d['raw_diff']==[0,0,0,0] for d in p) and b['value_errors']==b['phase_errors']==0
+          if good:
+              open('work/eligible','w').write('candidate')
+          PY
+          if test -f work/eligible; then zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst; fi
+      - name: Official two-salt scoring on qualified candidate
+        run: |
+          set -euo pipefail
+          if ! test -f work/eligible; then echo NO_QUALIFIED_GAIN; exit 0; fi
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 102400 --seed 20261202834 --max-workers 1 | tee "work/official-$p-paired.json"
+          done
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --max-workers 1 | tee work/official-default.json
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --salt q36c-dual-forest-fresh-20261202 --max-workers 1 | tee work/official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ['dqi-paired','resynth-paired','default','fresh']:
+              d=json.load(open('work/official-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+          a,b=[json.load(open('work/official-'+p+'-paired.json')) for p in ['dqi','resynth']]
+          assert b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: q36c-gauge-receipt
-          path: work/*.log
+          path: |
+            work/*.log
+            work/*.json
+            work/resynth.kmb.zst
+            work/public_donor/NOTICE
+            work/public_donor/LICENSE.txt
