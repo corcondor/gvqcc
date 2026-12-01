@@ -1,0 +1,36 @@
+name: QV2 batched norm retirement
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_batched_norm/**'
+      - '.github/workflows/qv2-batched-norm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_batched_norm/BatchedNorm.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python research/qv2_889_batched_norm/test_adapter.py
+      - uses: actions/checkout@v4
+        with:
+          repository: Acceleratorer/quantum-circuit-compilation-clean
+          ref: 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          path: upstream-qv2
+          sparse-checkout: src/dqi/qv2_m4
+          persist-credentials: false
+      - run: |
+          for mode in partial hybrid full; do
+            python research/qv2_889_batched_norm/patch_qv2.py upstream-qv2/src/dqi/qv2_m4/kit "/tmp/qv2-$mode" --mode "$mode"
+            python -m py_compile "/tmp/qv2-$mode/repo/tools/dqi_pair_v12/npclose.py" "/tmp/qv2-$mode/repo/tools/dqi_pair_v12/retained_core.py"
+          done
