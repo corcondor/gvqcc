@@ -1,0 +1,40 @@
+name: General895 root tower Lean and pinned verifier
+on:
+  pull_request:
+    paths:
+      - 'research/general895_root_tower/**'
+      - '.github/workflows/general895-root-tower.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check local algebra and resource certificates
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/general895_root_tower/RootTower.lean | tee lean.log
+          ! grep -E 'sorryAx|uses .sorry.' lean.log
+  official-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover public exact verifier source (no competition data)
+        run: |
+          mkdir public-verifier
+          cd public-verifier
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o verify_submission_dqi.py
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/LICENSE.txt -o LICENSE.txt
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  verify_submission_dqi.py' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-public-dqi-verifier
+          path: public-verifier

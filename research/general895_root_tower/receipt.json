@@ -1,0 +1,49 @@
+{
+  "scope": "Full general raw-S DQI, all weights 0..35 tested, not official-verified or competitive; not q36c",
+  "source_pr": 519,
+  "source_sha256": "ea7b818025509962907bd23c8ef4d3b7f4969eb815f88299d0c2abf4bcf4bc36",
+  "candidate_sha256": "6ca1996167f6fdd87343d22f670989d666637bde7761caafb474621da5bfa5c4",
+  "width": 895,
+  "old_ops": 168333733,
+  "new_ops": 166376323,
+  "old_paid": 3057811,
+  "new_paid": 2963626,
+  "paid_saved": 94185,
+  "phase_start_op": 67281008,
+  "old_phase_sha256": "86d4f244d3328794d54a97c3238fe8ec1b4351b9800d2c35602e0335321253c0",
+  "new_phase_sha256": "4074ef3fffb5c1f56fbae9d4a491e1c0ece06180bc3424e0bd5eb9dd6fe28567",
+  "operand_streams_checked": 9,
+  "all_other_streams_unchanged": true,
+  "leaf": {
+    "inputs": 8192,
+    "phase_coefficients": 270336,
+    "ccx": 69,
+    "hmr": 33,
+    "errors": 0
+  },
+  "independent_full": {
+    "shots": 3672,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "work_errors": 0,
+    "classical_errors": 0,
+    "executed_paid_total": 10882434672
+  },
+  "native_full": {
+    "kickmix": "1.0.0",
+    "numpy": "2.3.5",
+    "shots": 256,
+    "errors": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_paid": 2963626,
+    "seconds": 4.0397568089993
+  },
+  "official": "not run yet",
+  "submission": false,
+  "admission": "reject for cost relative to 33.47371 reference"
+}
