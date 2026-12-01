@@ -1,0 +1,34 @@
+name: R3262 projective mask shortening Lean
+on:
+  push:
+    branches: ['research/r3262-projective-mask-shortening-*']
+  pull_request:
+    paths:
+      - 'research/r3262_projective_mask_shortening/**'
+      - '.github/workflows/r3262-projective-mask-shortening.yml'
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify and audit axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/r3262_projective_mask_shortening/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          lines=[l for l in s.splitlines() if 'axiom' in l]
+          assert len(lines)==6,lines
+          for line in lines:
+              m=re.search(r'\[(.*?)\]',line)
+              if m: assert set(a.strip() for a in m.group(1).split(',') if a.strip()) <= {'propext','Quot.sound','Classical.choice'}, line
+          print("6 theorem axiom audits passed")
+          PY
