@@ -1,0 +1,83 @@
+name: q36c exact public donor strict replay
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_strict_relocation/**'
+      - '.github/workflows/q36c-strict-relocation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 conditional phase and state law
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_strict_relocation/DelayedRepayment.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  strict-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile exact relocation and strict independent replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          python -m pip install numpy==2.3.5 zstandard kagglehub==1.0.3
+          python - <<'PY'
+          from pathlib import Path
+          d=Path('research/claude_dqi_debt_relocation_20261202')
+          s=(d/'patch.cpp').read_text()
+          old='if (o.base != OP_HMR || delScope)'
+          assert s.count(old)==1
+          s=s.replace(old,'if (o.base != OP_HMR || !st.empty() || o.hascond || o.q[0] != 78 || o.bit != 49183)')
+          (Path('work')/'patch_hardened.cpp').write_text(s)
+          PY
+          g++ -O3 -march=native -std=c++17 -I research/claude_dqi_debt_relocation_20261202 work/patch_hardened.cpp -o work/patch
+          g++ -O3 -march=native -std=c++17 -pthread research/q36c_strict_relocation/pairsim_strict.cpp -o work/replay
+      - name: Recover exact public 3fb3bafb donor (no account credentials)
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3'
+          if curl --fail --location --retry 1 --max-time 300 "$url" -o work/public.zip && python research/q36c_strict_relocation/prepare.py work/public.zip work; then
+            echo "exact donor recovered from public dataset"
+          else
+            python -c 'import kagglehub; print(kagglehub.notebook_output_download("konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051/versions/6",output_dir="work/notebook-v6"))'
+            python research/q36c_strict_relocation/prepare.py work/notebook-v6 work
+          fi
+          sha256sum work/dqi.kmb | tee work/donor.log
+      - name: Serialize full 900Q candidate and record exact HMR map
+        shell: bash
+        run: |
+          set -euo pipefail
+          work/patch work/dqi.kmb work/child.kmb work/hmrmap.bin "123179212 123234472 1 4 418 479 509 661" | tee work/patch.log
+          grep -q '421 static toffolis' work/patch.log
+          sha256sum work/dqi.kmb work/child.kmb work/hmrmap.bin | tee work/hashes.log
+      - name: Independent full-tape panels (random histories and forced target coin)
+        shell: bash
+        run: |
+          set -uo pipefail
+          fail=0
+          for mode in -1 0 1; do
+            for seed in 932761 1180379; do
+              work/replay work/dqi.kmb work/child.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" "$mode" 123179212 | tee "work/replay-$mode-$seed.log" || fail=1
+            done
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-strict-replay-logs-only
+          path: work/*.log
+          if-no-files-found: ignore
