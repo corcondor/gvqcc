@@ -1,0 +1,30 @@
+name: Portable Python 3.12 for pinned native verifier
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/native-python312.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Package only public Python interpreter and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'numpy==2.3.5' 'scipy==1.16.3'
+          python -V
+          python -c 'import numpy, scipy, sys; print(sys.prefix, numpy.__version__, scipy.__version__)'
+          P="$(python -c 'import sys;print(sys.prefix)')"
+          tar --exclude='__pycache__' --exclude='*.pyc' --exclude='*/test' --exclude='*/tests' -czf "${RUNNER_TEMP}/python312-public.tar.gz" -C "$P" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python312-public
+          path: ${{ runner.temp }}/python312-public.tar.gz
+          compression-level: 0
