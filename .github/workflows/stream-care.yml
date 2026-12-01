@@ -1,0 +1,38 @@
+name: Stream causal observability certificates
+on:
+  pull_request:
+    paths:
+      - 'research/r3262_maoxin36/stream_care*'
+      - '.github/workflows/stream-care.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 kernel and axiom checks
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/r3262_maoxin36/stream_care.lean | tee axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axioms.log
+        shell: bash
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reconstruct exact c04 and repeat observable scan
+        run: |
+          python -m pip install numpy
+          python research/r3262_maoxin36/merge.py --extract-donor original.kmb
+          python research/r3262_maoxin36/build_deferred.py original.kmb invsqrt.kmb
+          python research/r3262_maoxin36/stream_care.py --invsqrt invsqrt.kmb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stream-care-receipt
+          path: |
+            stream_care_receipt.json
+            axioms.log
