@@ -1,0 +1,58 @@
+name: DQI split ANF root phase strict Lean
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_split_anf_root_phase/**'
+      - '.github/workflows/dqi-split-anf-root-phase.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check all 8 local laws and audit axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/dqi_split_anf_root_phase/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s),s
+          lines=[l for l in s.splitlines() if 'axiom' in l]
+          assert len(lines)==8, lines
+          for l in lines:
+              m=re.search(r'\[(.*?)\]',l)
+              if m: assert set(a.strip() for a in m.group(1).split(',') if a.strip()) <= {'propext','Quot.sound','Classical.choice'},l
+          print('8 axiom audits passed')
+          PY
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build exact 896Q phase stage and independent replay
+        run: |
+          python research/dqi_split_anf_root_phase/phase.py --clean-slots 49 --lanes 4096 --out phase896.kmb
+          echo '25b689cdd10dcff5ae2baa06df30d00eb8b18f477538fe169ef5b42128b29613  phase896.kmb' | sha256sum --check -
+      - name: Classical raw-syndrome trace splitting reference
+        run: |
+          g++ -O3 -std=c++17 research/dqi_split_anf_root_phase/trace_split.cpp -o trace_split
+          ./trace_split | tee trace_split.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: split-anf-896q-research-not-submission
+          path: |
+            phase896.kmb
+            phase896.json
+            trace_split.json
