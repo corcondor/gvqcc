@@ -39,10 +39,12 @@ theorem derivative_transport (u v p k : Bool)
     (h : p = true -> x u v = k)
     (h0 : p = false -> u = v) :
     x u v = (p && k) := by
-  cases hp : p
-  · have he := h0 hp
-    cases u <;> cases v <;> simp_all [x]
-  · simpa [hp] using h hp
+  cases p with
+  | false =>
+    have he : u = v := h0 rfl
+    subst v
+    cases u <;> decide
+  | true => exact h rfl
 #print axioms hmr_difference
 #print axioms derivative_transport
 #print axioms cx_transport
