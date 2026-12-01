@@ -1,0 +1,65 @@
+{
+  "status": "RESEARCH_ONLY_NOT_ADOPTED",
+  "input_sha256": "1695ebfff38d27ad5962b0009e8225c4991379296a0ada24616e7e06f78e3c22",
+  "previous568_sha256": "685dd2b373fe270a58b0f12763ff47cdf5f0ce17e25c04b23de6ad832e13af2e",
+  "candidate_sha256": "5041e86f1471a8d79a6e2af67e64afcf89836cfd4f4cfd69da309cfd9c33bf2a",
+  "qubits": 889,
+  "ops": 58904734,
+  "static": {
+    "CCX": 324564,
+    "CCZ": 8003,
+    "CSWAP": 840,
+    "HMR": 65049,
+    "paid": 333407
+  },
+  "code": {
+    "field_modulus": "0x1053",
+    "hermitian": "Tr(z^3)",
+    "chart": [
+      844,
+      440,
+      2622,
+      1336,
+      2626,
+      1048,
+      3584,
+      696,
+      1568,
+      2048,
+      1,
+      2
+    ],
+    "fourier_rank": 631,
+    "kernel_dim": 3395,
+    "selected_relations": 241,
+    "bank_width": 14,
+    "minimum_span": 127,
+    "selected_cell_count": 4024,
+    "physical_matrix_row_updates": 13043101,
+    "field_chart_truth_table": 4096
+  },
+  "coupled_vs_564": {
+    "shots": 2048,
+    "parent_paid": 682401091,
+    "child_paid": 681946513,
+    "mismatches": 0
+  },
+  "coupled_vs_568": {
+    "shots": 2048,
+    "parent_paid": 682379262,
+    "child_paid": 681946513,
+    "mean_saved": 211.30322265625,
+    "mismatches": 0
+  },
+  "native_vs_564": {
+    "shots": 2048,
+    "mean_parent": 333202.11083984375,
+    "mean_child": 332980.43798828125,
+    "ordinary_value_phase_mask_errors": 0,
+    "stress_value_errors_each": 229,
+    "raw_output_mismatch": 103
+  },
+  "official_score": null,
+  "probabilistic_toeplitz_spliced": false,
+  "source_archive": "GVQCC_QV2_889_Hermitian_Temporal_RESEARCH.zip"
+}
