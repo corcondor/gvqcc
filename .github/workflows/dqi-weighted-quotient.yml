@@ -27,11 +27,11 @@ jobs:
           from pathlib import Path
           s=Path('quotient.log').read_text()
           rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
-          assert len(rows)==14, (len(rows),s)
+          assert len(rows)==17, (len(rows),s)
           for row in rows:
               assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
           assert 'sorryAx' not in s
-          print('14 strict quotient moment audits PASS')
+          print('17 strict quotient moment audits PASS')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
