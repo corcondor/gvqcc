@@ -1,0 +1,90 @@
+name: q36c 900Q affine measurement frontier
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_phase_coin_lifetime/**'
+      - '.github/workflows/q36c-phase-coin-lifetime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_phase_coin_lifetime/Frontier.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover pinned q36c public donor
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          unzip -j work/public.zip dqi_3fb3bafb.kmb.xz NOTICE -d work
+          xz -dc work/dqi_3fb3bafb.kmb.xz > work/dqi.kmb
+          echo '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f  work/dqi.kmb' | sha256sum -c -
+      - name: Compile and apply measurement frontier to the complete tape
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -march=native research/q36c_phase_coin_lifetime/frontier.cpp -o work/frontier
+          work/frontier work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/coinmap.txt | tee work/frontier.log
+          sha256sum work/resynth.kmb | tee work/hash.log
+      - name: Independent coupled measurement relabel replay
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard
+          python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          PY
+          g++ -O3 -march=native -std=c++17 -pthread research/q36c_phase_coin_lifetime/replay.cpp -o work/replay
+          for seed in 20261202801 20261202802; do
+            work/replay work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 work/coinmap.txt | tee "work/coupled-$seed.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-frontier-receipt
+          path: |
+            work/*.log
+            work/coinmap.txt
+      - name: Native validation and score gate
+        run: |
+          set -euo pipefail
+          if ! grep -qE 'FRONTIER_EMIT CCX_removed [1-9][0-9]*' work/frontier.log; then exit 0; fi
+          mkdir -p work/verifier
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202803 --max-workers 1 | tee "work/native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          a,b=[json.load(open('work/native-'+p+'.json')) for p in ['dqi','resynth']]
+          assert a['status']==b['status']=='PASS'
+          assert a['value_errors']==a['phase_errors']==b['value_errors']==b['phase_errors']==0
+          assert b['num_qubits']==900 and b['num_ops']<499000000
+          print('NATIVE_DIAGNOSTIC',a['toffoli_count'],b['toffoli_count'],a['score'],b['score'])
+          PY
+          zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-frontier-native-receipt
+          path: |
+            work/native-*.json
+            work/resynth.kmb.zst
+            work/NOTICE
+            work/hmrmap.bin
+            work/coinmap.txt
