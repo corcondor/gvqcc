@@ -3,7 +3,7 @@ set_option warningAsError true
 namespace PhaseCone
 -- Measurement-dependent correction of an erased product in a dirty target.
 theorem hmr_product_cancel (t a b m g : Bool) :
-    (m && (t != (g && a && b))) != (m && g && a && b) = (m && t) := by
+    ((m && (t != (g && a && b))) != (m && g && a && b)) = (m && t) := by
   cases t <;> cases a <;> cases b <;> cases m <;> cases g <;> decide
 def row (a : Bool) (v : BitVec 8) : BitVec 8 := if a then v else 0
 def six (a b c d e f : Bool) : BitVec 8 :=
