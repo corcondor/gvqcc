@@ -1,0 +1,40 @@
+name: Strict DQI guarded cubic phases
+on:
+  pull_request:
+    paths: ['research/dqi_guarded_cubic/**', '.github/workflows/dqi-guarded-cubic.yml']
+  push:
+    branches: ['research/dqi-guarded-cubic-phase-20261201']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.35.0 --version
+          lean +leanprover/lean4:v4.35.0 -DwarningAsError=true research/dqi_guarded_cubic/GuardedCubic.lean 2>&1 | tee cubic.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('cubic.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==17, (len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert 'sorryAx' not in s
+          print('17 strict guarded cubic audits PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guarded-cubic-lean
+          path: cubic.log
