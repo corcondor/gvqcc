@@ -1,0 +1,54 @@
+{
+  "parent_pr": 556,
+  "parent_sha256": "56098debbd019238f933c75b7c475a962fbcc77cd39428510a2f0f2e2ae896ef",
+  "candidate_sha256": "1695ebfff38d27ad5962b0009e8225c4991379296a0ada24616e7e06f78e3c22",
+  "qubits": 889,
+  "static_paid": 333648,
+  "ccx": 324805,
+  "ccz": 8003,
+  "cswap": 840,
+  "hmr": 65290,
+  "ops": 58413455,
+  "ordinary": {
+    "paired_shots": 4096,
+    "parent_paid": 333227.3166503906,
+    "candidate_paid": 333203.3166503906,
+    "value_errors": [
+      0,
+      0
+    ],
+    "output_mismatches": 0
+  },
+  "mixed": {
+    "paired_shots": 4096,
+    "parent_paid": 333226.1911621094,
+    "candidate_paid": 333202.1911621094,
+    "value_errors": [
+      416,
+      416
+    ],
+    "output_mismatches": 0
+  },
+  "independent_coupled": {
+    "paired_shots": 2048,
+    "parent_total_paid": 682450518,
+    "candidate_total_paid": 682401366,
+    "value_diff": 0,
+    "phase_diff": 0,
+    "mask_diff": 0
+  },
+  "verified_regions": [
+    {
+      "wires": 37,
+      "old_paid": 24,
+      "new_paid": 12
+    },
+    {
+      "wires": 37,
+      "old_paid": 24,
+      "new_paid": 12
+    }
+  ],
+  "official_score": false,
+  "adopted": false
+}
