@@ -1,0 +1,9 @@
+# Joint conditional coherent erasure (research; not score improvement)
+
+Owner-reported Kaggle public LB: 33.47371. Exact submitted InvSqrt c04bf1d0 and #478/#479/#481 integrated 6faafb19 are different binaries. Exact #488 4400707e65260205c82a7cdc66df32ce21bdbcf8e223c92d8b28c33726b3f98e independently reconstructed from integrated binary; 36Q, 1751 static paid, 1690 CCX, 1584 HMR, 35340 operations. Exact guard expectation 1435.
+
+New method: account for two coherent measurement erasures jointly instead of adding marginal savings. Across 234 pairs co-occurring in paid-guard support, two joint budgets exceed one paid erasure per target. For sites 23852/23925 fixing both outcomes to 0 yields gross 29/8 expected paid, individual marginals 5/8 and 19/8, interaction 5/8. For sites 23924/23925 the gross budget is 25/8, marginals 3/8 and 19/8. These are budgets ONLY: the physical erasures are not established. Two-paid or three-paid implementation would be required to obtain net reduction.
+
+Local independent 16384-lane whole-tape bit-parallel replay: each of the four target/cut cases under the preceding forced outcome has no affine or quadratic expression in the other live coordinates. At site 23925, on 8192 and 16384 lanes without preceding forced outcome, target is also outside cubic span (ranks 5216 and 5309). Earlier-cut target-only suffix scan on integrated 6faafb19: 60 targets, 72 candidate cuts, zero fit. The forced-history simulator is a search diagnostic, not a physical circuit or postselection protocol. These tests do not prove global optimality.
+
+No new accepted paid reduction, official full-circuit score or Kaggle submission. q36c exact 18-member archive and official runtime unavailable in this execution environment. Do not replace with old DQI or NPZ. Lean checks local identities and arithmetic; no all-history quantum equivalence proof. Inherited Apache-2.0 attribution/NOTICE.
