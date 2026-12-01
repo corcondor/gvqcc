@@ -15,9 +15,7 @@ theorem four_triples (a b c d e f g h i j k l w : Bool) :
     (((((a && b) && c) && ((d && e) && f)) &&
       (((g && h) && i) && ((j && k) && l))) && w) =
       (a && b && c && d && e && f && g && h && i && j && k && l && w) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
-    cases g <;> cases h <;> cases i <;> cases j <;> cases k <;> cases l <;>
-    cases w <;> decide
+  simp only [Bool.and_assoc]
 
 theorem affine_pivot (a b s t : Bool) :
     (if s then b ^^ (a && t) else a ^^ (b && t)) =
