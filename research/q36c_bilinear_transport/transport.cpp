@@ -213,7 +213,67 @@ struct Search{
   cout<<"TRANSPORT_SCAN ops "<<k.nops<<" CCX "<<ccx<<" CCZ "<<ccz<<" HMR "<<hmr<<" probes "<<probes<<" data_plane "<<hits[0]<<" data_common_line "<<hits[1]<<" data_phase "<<hits[2]<<" phase_phase "<<hits[3]<<" phase_data "<<hits[4]<<" static_saved "<<saved<<" unconditional_saved "<<guardless<<"\n"<<flush;
  }
 };
+
+#include <random>
+struct Tiny{unsigned q;bool phase=false;};
+void tiny(Tiny &s,const KOp&o,unsigned guards){
+ if(o.hascond){bool g=(guards>>(o.cond&0x7fffffff))&1;if(g==bool(o.cond>>31))return;}
+ auto bit=[&](u32 i){assert(i<6);return bool(s.q>>i&1);};
+ auto flip=[&](u32 i,bool b){assert(i<6);if(b)s.q^=1u<<i;};
+ u32 a=o.q[0],b=o.q[1],t=o.q[2];
+ switch(o.base){
+ case OP_X:flip(a,true);break;
+ case OP_CX:flip(b,bit(a));break;
+ case OP_CCX:flip(t,bit(a)&&bit(b));break;
+ case OP_SWAP:{bool x=bit(a)^bit(b);flip(a,x);flip(b,x);break;}
+ case OP_CSWAP:{bool x=bit(a)&&(bit(b)^bit(t));flip(b,x);flip(t,x);break;}
+ case OP_NEG:s.phase=!s.phase;break;
+ case OP_Z:s.phase^=bit(a);break;
+ case OP_CZ:s.phase^=bit(a)&&bit(b);break;
+ case OP_CCZ:s.phase^=bit(a)&&bit(b)&&bit(t);break;
+ default:abort();
+ }
+}
+int testPair(KOp first,const vector<KOp>&mid,KOp last,int expected=-1){
+ Debt d=makeDebt(0,first);
+ for(auto o:mid)if(!transport(d,o)){assert(expected<0);return -1;}
+ int kind=-1;auto r=merge(d,last,kind);
+ if(expected>=0){assert(r&&kind==expected);}if(!r)return -1;
+ for(unsigned g=0;g<4;g++)for(unsigned x=0;x<64;x++){
+  Tiny a{x},b{x};tiny(a,first,g);
+  for(auto o:mid){tiny(a,o,g);tiny(b,o,g);}
+  tiny(a,last,g);for(auto o:*r)tiny(b,o,g);
+  if(a.q!=b.q||a.phase!=b.phase){cerr<<"FAIL synthetic kind "<<kind<<" input "<<x<<" guards "<<g<<"\n";abort();}
+ }return kind;
+}
+void selftest(){
+ for(int mode=0;mode<3;mode++){
+  auto k=[&](int op,u32 a=0,u32 b=0,u32 t=0){auto g=plain(op,a,b,t);return mode?withcond(g,mode==1?0:0x80000000u):g;};
+  testPair(k(OP_CCX,0,1,2),{k(OP_CX,2,3)},k(OP_CCX,0,1,4),0);
+  testPair(k(OP_CCX,0,1,2),{k(OP_CX,3,1)},k(OP_CCX,0,3,2),1);
+  testPair(k(OP_CCX,0,1,2),{k(OP_CX,2,3)},k(OP_CCZ,0,1,4),2);
+  testPair(k(OP_CCZ,0,1,2),{k(OP_CX,0,1),k(OP_X,2)},k(OP_CCZ,0,1,2),3);
+  testPair(k(OP_CCZ,0,1,2),{k(OP_CX,0,1),k(OP_X,2)},k(OP_CCX,0,1,3),4);
+ }
+ mt19937 rng(260202);u64 count[5]={};
+ auto randomGate=[&](int op,int g){
+  u32 a=rng()%6,b=rng()%6,t=rng()%6;while(b==a)b=rng()%6;while(t==a||t==b)t=rng()%6;
+  auto o=plain(op,a,b,t);if(g)o=withcond(o,g==1?0:g==2?0x80000000u:1);return o;
+ };
+ int alphabet[]={OP_X,OP_CX,OP_SWAP,OP_CCX,OP_CSWAP,OP_Z,OP_CZ,OP_CCZ};
+ for(int i=0;i<20000;i++){
+  int guard=rng()%3;auto a=randomGate(rng()%2?OP_CCX:OP_CCZ,guard);Debt d=makeDebt(0,a);vector<KOp> mid;
+  int length=rng()%9;
+  for(int j=0;j<length;j++){auto o=randomGate(alphabet[rng()%8],rng()%4);auto c=d;if(transport(c,o)){d=c;mid.push_back(o);}}
+  for(int j=0;j<8;j++){auto b=randomGate(rng()%2?OP_CCX:OP_CCZ,guard);int k=testPair(a,mid,b);if(k>=0)count[k]++;}
+ }
+ cout<<"EXHAUSTIVE_SYNTHETIC_CASES fixed 15 randomized accepted";
+ for(auto c:count){cout<<" "<<c;assert(c>0);}
+ cout<<"\n"<<flush;
+}
+
 int main(int ac,char**av){
+ if(ac==2&&string(av[1])=="--selftest"){selftest();return 0;}
  assert(ac==5);Kmb k;k.load(av[1]);assert(k.nq==900);u64 w=stoull(av[3]);size_t cap=stoul(av[4]);assert(cap>0);
  Search s(k,w,cap);s.scan();s.writer.write(av[2]);
 }
