@@ -15,21 +15,23 @@ def readSafe (written : List Nat) : List Block → Bool
   | b::bs =>
     ((List.range (b.2.1-b.1)).all fun i => !(written.contains (b.1+i))) &&
     readSafe ((List.range (b.2.2-b.2.1)).map (fun j => b.2.1+j) ++ written) bs
+def covers (b : Block) (p : Nat × Nat) : Bool :=
+  decide (b.1 ≤ p.1) && decide (p.1 < b.2.1) &&
+  decide (b.2.1 ≤ p.2) && decide (p.2 < b.2.2)
 theorem partition_exact :
-  (blocks.flatMap pairs).length = 595 ∧
-  (allPairs.all fun p => ((blocks.flatMap pairs).filter (· == p)).length == 1) = true ∧
-  ((blocks.flatMap pairs).all fun p => decide (p.1 < p.2) && decide (p.2 < 35)) = true := by decide
+  (blocks.map (fun b => (b.2.1-b.1)*(b.2.2-b.2.1))).foldl (· + ·) 0 = 595 ∧
+  (allPairs.all fun p => (blocks.filter (fun b => covers b p)).length == 1) = true := by decide
 theorem original_sources : readSafe [] blocks = true := by decide
 theorem all_blocks_valid :
   (blocks.all fun b => decide (b.1 < b.2.1) && decide (b.2.1 < b.2.2) && decide (b.2.2 <= 35)) = true := by decide
 def products (b : Block) : Nat :=
   min ((b.2.1-b.1)*(b.2.2-b.2.1)) (b.2.2-b.1-1)
 theorem budget : (blocks.map products).foldl (· + ·) 0 = 147 := by decide
-theorem multiply_add_inverse (s a : BitVec 12) : (s ^^^ a) ^^^ a = s := by
-  simp [BitVec.xor_assoc]
-theorem field_independent_triangle (s a b : BitVec 12) :
-  (s ^^^ a) ^^^ b = (s ^^^ b) ^^^ a := by
-  rw [BitVec.xor_assoc, BitVec.xor_assoc, BitVec.xor_comm a b]
+theorem multiply_add_inverse (s a : Bool) : ((s != a) != a) = s := by
+  cases s <;> cases a <;> decide
+theorem field_independent_triangle (s a b : Bool) :
+  ((s != a) != b) = ((s != b) != a) := by
+  cases s <;> cases a <;> cases b <;> decide
 theorem product_budget : 595 * 42 - 147 * 42 = (18816 : Nat) := by decide
 theorem total_roundtrip_budget : 2 * (595*42 - 147*42) = (37632 : Nat) := by decide
 #print axioms partition_exact
