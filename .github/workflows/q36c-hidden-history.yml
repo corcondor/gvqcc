@@ -36,7 +36,7 @@ jobs:
           s = s.replace(old, 'if (o.base != OP_HMR || !st.empty() || o.hascond || o.q[0] != 78 || o.bit != 49183)')
           old = 'if (r.cst) emit'
           assert s.count(old) == 1
-          s = s.replace(old, 'printf("CHILD_CUT %llu\n", (unsigned long long)s1.size());\n      if (r.cst) emit')
+          s = s.replace(old, r'printf("CHILD_CUT %llu\n", (unsigned long long)s1.size());' + '\n      ' + old)
           Path('work/patch.cpp').write_text(s)
           PY
           g++ -O3 -march=native -std=c++17 -I research/claude_dqi_debt_relocation_20261202 work/patch.cpp -o work/patch
