@@ -1,0 +1,35 @@
+name: Rootless rolling phase strict Lean
+on:
+  pull_request:
+    paths:
+      - 'research/rootless_rolling_phase/**'
+      - '.github/workflows/rootless-rolling-phase.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check and audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/rootless_rolling_phase/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s),s
+          lines=[l for l in s.splitlines() if 'axiom' in l]
+          assert len(lines)==10, lines
+          for line in lines:
+              m=re.search(r'\[(.*?)\]',line)
+              if m: assert set(a.strip() for a in m.group(1).split(',') if a.strip()) <= {'propext','Quot.sound','Classical.choice'}, line
+          print("10 theorem axiom audits passed")
+          PY
