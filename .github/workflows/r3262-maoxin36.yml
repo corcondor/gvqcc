@@ -1,0 +1,29 @@
+name: Verify exact recovered 36Q donor
+on:
+  pull_request:
+    paths:
+      - 'research/r3262_maoxin36/**'
+      - '.github/workflows/r3262-maoxin36.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  donor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Compile transplant and verify exact decoded bytes
+        run: |
+          python -m py_compile research/r3262_maoxin36/merge.py
+          python research/r3262_maoxin36/merge.py --extract-donor invsqrt.kmb
+          echo 'c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc  invsqrt.kmb' | sha256sum --check -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maoxin36-invsqrt-original
+          path: |
+            invsqrt.kmb
+            research/r3262_maoxin36/merge.py
+            research/r3262_maoxin36/LICENSE.txt
