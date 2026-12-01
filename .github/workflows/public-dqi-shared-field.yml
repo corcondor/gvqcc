@@ -1,0 +1,37 @@
+name: Public DQI shared-factor search
+on:
+  pull_request:
+    paths:
+      - 'research/public_dqi_shared_field/**'
+      - '.github/workflows/public-dqi-shared-field.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  algebra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check local identities
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/public_dqi_shared_field/SharedField.lean | tee lean.log
+          ! grep -E 'sorryAx|uses .sorry.' lean.log
+  experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd research/public_dqi_shared_field
+          g++ -O3 -std=c++17 flip.cpp -o flip
+          ./flip 2 10000000 33001 > result2.json
+          ./flip 3 10000000 33002 > result3.json
+          ./flip 4 10000000 33003 > result4.json
+          cat result*.json
+          python -c 'import json; a=[json.load(open(f"result{m}.json")) for m in (2,3,4)]; assert [x["rank_best"] for x in a]==[12,18,24]; assert [x["flips"] for x in a]==[277180,371171,416555]'
