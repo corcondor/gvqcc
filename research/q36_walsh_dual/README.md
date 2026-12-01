@@ -1,0 +1,9 @@
+# Exact #488: Walsh-dual rotation synthesis (research only)
+
+Pinned source SHA256 4400707e65260205c82a7cdc66df32ce21bdbcf8e223c92d8b28c33726b3f98e; exact #488, 36Q, static paid 1751, CCX 1690, HMR 1584. Official Kaggle source c04bf1d0, latest owner-reported 33.47371. No authenticated q36c full package available, no new official score.
+
+Executed locally on the actual source: full domain 3,133,452 x, one independent HMR draw per x; no restoration or tolerance errors; minimum phase margin 58,803,256 units of 2^-64 turns; measured mean paid 1434.9917072289602. Exact BDD expected paid 1435 inherited from #488. 
+
+Dual-pricing architecture: solve the phase-angle Chebyshev LP on 36,436 selected x. Walsh transform of the signed LP dual weights prices every nonzero input parity (4,194,303). A rank-two affine coset indicator is priced using four Walsh coefficients. Screen 4,512 such indicators and refit 52 selected additional single rotation predicates. Best parity mask 1418447 gives optimistic panel margin 69,208,769.9 units, but estimated cost 60,383.650 > 60,159.269 exact-expectation reference estimate. Required margin to break even for 34 general rotations with no added paid is about 171,527,784 units. Additional 10 pairs of removed low-order angles, each repriced over the 4,194,303 masks, 80 joint two-for-one LP trials, all negative panel margins; best upper margin about -279,325,933 units. Negative margin means rejected, not a valid cost. LP bounds are numerical and only cover evaluated candidates. No candidate was admitted, serialized or passed off as a score gain.
+
+Lean local character/coset/weighted parity identities; these are not a proof of global optimality or official verification. The script reconstructs #488 and independently reproduces the local audit. Do not merge, submit, change DQI or Chemistry, or overwrite the user's highest submitted ZIP. Preserve inherited license and attribution.
