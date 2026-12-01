@@ -1,0 +1,22 @@
+name: QV2 889 lex3 local certificate
+on:
+  push:
+    branches: [research/qv2-889-mixed-crt-lex3-20261202]
+  pull_request:
+    paths:
+      - 'research/qv2_889_mixed_crt_lex3/**'
+      - '.github/workflows/qv2-889-lex3-lean.yml'
+  workflow_dispatch:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fixed Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact local certificates
+        run: |
+          lean --version
+          lean research/qv2_889_mixed_crt_lex3/Lex3.lean
