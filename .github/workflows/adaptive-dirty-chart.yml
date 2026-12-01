@@ -1,0 +1,38 @@
+name: Adaptive dirty chart exact reconstruction and Lean
+on:
+  pull_request:
+    paths:
+      - 'research/joint_phase_adaptive_dirty_chart/**'
+      - '.github/workflows/adaptive-dirty-chart.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 local identities and axiom audit
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/joint_phase_adaptive_dirty_chart/AdaptiveDirty.lean | tee axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axioms.log
+  full-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - run: python research/joint_phase_adaptive_dirty_chart/reproduce.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-dirty-chart-full-domain
+          path: |
+            adaptive_dirty36.kmb
+            adaptive_dirty36_receipt.json
