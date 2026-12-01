@@ -30,7 +30,18 @@ jobs:
           mkdir -p work/verifier
           python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard kagglehub==1.0.3
           curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
-          python research/q36c_strict_relocation/prepare.py work/public.zip work
+          python - <<'PY'
+          import hashlib, lzma, shutil, zipfile
+          from pathlib import Path
+          p=Path("work/dqi.kmb")
+          with zipfile.ZipFile("work/public.zip") as z:
+              with z.open("dqi_3fb3bafb.kmb.xz") as src, lzma.LZMAFile(src) as dec, p.open("wb") as dst:
+                  shutil.copyfileobj(dec,dst,4*1024*1024)
+          assert p.stat().st_size == 1014609960
+          with p.open("rb") as f:
+              assert hashlib.file_digest(f,"sha256").hexdigest()=="3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+          print("Exact q36c recovered")
+          PY
           rm work/public.zip
           curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
           echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
