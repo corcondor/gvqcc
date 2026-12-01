@@ -1,0 +1,33 @@
+name: QV2 restricted GF64 inverse
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_restricted19/**'
+      - '.github/workflows/qv2-restricted19.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python research/qv2_889_restricted19/gf64_restricted.py
+      - uses: actions/checkout@v4
+        with:
+          repository: Acceleratorer/quantum-circuit-compilation-clean
+          ref: 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          path: upstream-qv2
+          sparse-checkout: src/dqi/qv2_m4
+          persist-credentials: false
+      - run: python research/qv2_889_restricted19/patch_qv2.py upstream-qv2/src/dqi/qv2_m4/kit /tmp/qv2-restricted19
+      - run: python -m py_compile /tmp/qv2-restricted19/repo/tools/dqi_pair_v12/{gf64_restricted,npclose}.py
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_restricted19/Restricted19.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
