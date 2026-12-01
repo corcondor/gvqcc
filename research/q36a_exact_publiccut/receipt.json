@@ -1,0 +1,53 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "official": false,
+  "submitted": false,
+  "adopted": false,
+  "base": {
+    "sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+    "width": 900,
+    "operations": 69782188,
+    "static_paid": 318972,
+    "mean_paid": 316139.4548339844,
+    "paid_total": 1294907207,
+    "value_errors": 1,
+    "phase_errors": 0
+  },
+  "candidate": {
+    "sha256": "6f78ecdd636051d4d2dd8f24aaece1d454eb220aaf0df2c1d64c3d96fe22081d",
+    "width": 900,
+    "operations": 69782187,
+    "static_paid": 318962,
+    "mean_paid": 316130.4587402344,
+    "paid_total": 1294870359,
+    "value_errors": 1,
+    "phase_errors": 0
+  },
+  "paired_shots": 4096,
+  "mean_saving": 8.99609375,
+  "seed_convention": "same base file SHA, same salt; no candidate official seed; reaction depth omitted",
+  "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+  "native_distribution": "kickmix 1.0.0; numpy 2.3.5",
+  "mixed_panel": {
+    "shots": 2048,
+    "base_paid": 316113.556640625,
+    "candidate_paid": 316104.56396484375,
+    "base_value_errors": 232,
+    "candidate_value_errors": 232,
+    "base_phase_errors": 6,
+    "candidate_phase_errors": 6,
+    "output_mismatches": 0
+  },
+  "screens": {
+    "stable_scope_pair": 300245,
+    "common_target_pair": 300245,
+    "three_to_five_switch": 848697,
+    "long_shear": 3621239,
+    "phase_echo": 3625401,
+    "ccz_literal": 9984,
+    "ccz_wedge": 9984,
+    "ccz_cross_scope": 9940,
+    "accepted": 0
+  },
+  "preconditions_proved_on_full_circuit": false
+}
