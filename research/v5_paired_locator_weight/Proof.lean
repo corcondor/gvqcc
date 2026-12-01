@@ -13,7 +13,7 @@ def phaseSum {F : Type} (f : F → Bool) : List F → Bool
 theorem phaseSum_append {F : Type} (f : F → Bool) (xs ys : List F) :
     phaseSum f (xs ++ ys) = (phaseSum f xs ^^ phaseSum f ys) := by
   induction xs with
-  | nil => rfl
+  | nil => simp [phaseSum]
   | cons x xs ih =>
     simp only [List.cons_append, phaseSum, ih]
     cases f x <;> cases phaseSum f xs <;> cases phaseSum f ys <;> decide
