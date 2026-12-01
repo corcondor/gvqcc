@@ -36,7 +36,8 @@ int main(int argc, char** argv) {
     tape.load(argv[1]);
     assert(tape.nq == 889 && tape.nops == 58413215 && tape.nb == 155314);
     const string mode = argv[4];
-    assert(mode == "hmr" || mode == "integrated");
+    const bool retireCached = mode == "retired" || mode == "coupled";
+    assert(mode == "hmr" || mode == "integrated" || retireCached);
     const auto sites = readRetirements(argv[3]);
     Opt writer(tape, false, 32);
     map<u64, KOp> selected;
@@ -70,7 +71,7 @@ int main(int argc, char** argv) {
         writer.patches[s.index + 1] = {};
     }
 
-    if (mode == "integrated") {
+    if (mode != "hmr") {
         // #546 pairs use clean, untouched hosts. Both targets follow a reset.
         const array<u32, 9> hosts{868, 881, 877, 879, 884, 885, 870, 878, 886};
         for (size_t j = 0; j < hosts.size(); ++j) {
@@ -97,7 +98,56 @@ int main(int argc, char** argv) {
             }
             writer.patches[first] = {plain(OP_CCX, left.q[0], left.q[1], host), plain(OP_CX, host, left.q[2])};
             writer.patches[last] = {plain(OP_CX, host, right.q[2]), plain(OP_CX, right.q[2], host)};
+            if (retireCached) {
+                const auto cut = 45407263 - 2 * j;
+                const auto h = selected.at(cut);
+                const auto z = selected.at(cut + 1);
+                assert(h.base == OP_HMR && !h.hascond && h.q[0] == left.q[2] && h.bit == 50280);
+                assert(z.base == OP_CZ && z.hascond && z.cond == h.bit);
+                assert(z.q[0] == left.q[0] && z.q[1] == left.q[1]);
+                assert(!writer.patches.count(cut) && !writer.patches.count(cut + 1));
+                writer.patches[cut] = {plain(OP_CX, host, h.q[0])};
+                writer.patches[cut + 1] = {};
+                if (mode == "coupled") {
+                    // Draw the original simulator coin on a proven-zero wire.
+                    writer.patches[cut].push_back(h);
+                }
+            }
         }
+    }
+    // A removed measurement may only change an internal bit that is dead before
+    // its next unconditional write. Check this on the complete rewritten tape.
+    if (retireCached) {
+    map<u32, vector<u32>> deadCoins;
+    vector<u32> scopes;
+    KDec replay(tape);
+    while (replay.next(op)) {
+        const auto i = replay.i - 1;
+        const auto patch = writer.patches.find(i);
+        if (patch != writer.patches.end() && op.base == OP_HMR) deadCoins.emplace(op.bit, scopes);
+        auto check = [&](const KOp& gate) {
+            assert(!gate.hascond || !deadCoins.count(gate.cond & 0x7fffffffu));
+            if (gate.base == OP_POP) {
+                if (gate.hascond) scopes.push_back(gate.cond);
+                else {
+                    assert(!scopes.empty());
+                    scopes.pop_back();
+                }
+            }
+            if (!gate.hasbit) return;
+            const auto dead = deadCoins.find(gate.bit);
+            if (dead == deadCoins.end()) return;
+            assert(gate.base != OP_BINV);
+            if (!gate.hascond && (gate.base == OP_HMR || gate.base == OP_BS0 || gate.base == OP_BS1)
+                && scopes.size() <= dead->second.size()
+                && equal(scopes.begin(), scopes.end(), dead->second.begin())) {
+                deadCoins.erase(dead);
+            }
+        };
+        if (patch == writer.patches.end()) check(op);
+        else for (const auto& replacement : patch->second) check(replacement);
+    }
     }
     writer.write(argv[2]);
 }
+
