@@ -40,3 +40,11 @@ assert len(builds)==1 and syed and license_files,'unexpected or incomplete upstr
 out={'dataset':'rithvikredrouthu/qcc-milestone-generators','target_kmb_sha256':'175a61e31f5ac33e2869c2d945caf194c12e1011a50588855e71546b16042099','source_archive_sha256':hashlib.file_digest(p.open('rb'),'sha256').hexdigest() if p.is_file() else None,'builds':builds,'license_files':license_files,'source_files':manifests,'functions':records,'exact_target_built':False,'official_score_claim':False}
 Path(sys.argv[2]).write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps({'source_files':len(manifests),'function_files':len(records),'builds':builds,'exact_target_built':False}))
+
+print("=== BUILD RECIPE AND GENERATOR MANIFESTS ===")
+for n,b in entries(p):
+ if n.endswith("dqi/build.sh") or ("dqi/" in n and Path(n).name in ("MANIFEST.json","README.md","README","NOTICE") and n.count("/")<=3):
+  print("FILE",n,"SHA256",digest(b));print(b.decode("utf-8",errors="replace")[:20000])
+print("=== GENERATOR SOURCE INDEX ===")
+for n in manifests:
+ if re.search(r'/src/gen/[^/]+\.(py|cpp|sh)$|/src/gen/(?:snap/gapb-simple-middle|syed)/[^/]+\.(py|cpp|sh)$|/src/[^/]+\.(py|cpp|sh)$',n):print(n)
