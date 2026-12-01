@@ -1,0 +1,31 @@
+name: General895 V20 joint local certificate
+on:
+  pull_request:
+    paths:
+      - 'research/general895_v20/**'
+      - '.github/workflows/general895-v20.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Strict local algebra, comparator and retention certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          LEAN="$HOME/.elan/bin/lean"
+          "$LEAN" --version
+          for f in research/general895_v19/PrefixComparator.lean research/general895_v20/PartialRetain.lean research/general895_v20/Joint.lean; do
+            "$LEAN" -DwarningAsError=true "$f" | tee -a lean.log
+          done
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v20-lean-local
+          path: lean.log
