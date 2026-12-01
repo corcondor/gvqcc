@@ -1,0 +1,40 @@
+name: Temporal Z4 deferral local proofs and actual tape
+on:
+  pull_request:
+    paths:
+      - 'research/temporal_z4_deferral/**'
+      - '.github/workflows/temporal-z4-deferral.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict kernel check
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/temporal_z4_deferral/TemporalZ4.lean | tee axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axioms.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-z4-axioms
+          path: axioms.log
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - run: python research/temporal_z4_deferral/z4_screen.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-z4-rejected-candidate-receipt
+          path: z4_reproduction.json
