@@ -12,6 +12,8 @@ def covers (i j : Nat) : Nat :=
   (blocks.filter fun (l,m,h,_) => l ≤ i && i < m && m ≤ j && j < h).length
 def grid : List (Nat × Nat) :=
   (List.range 18).flatMap fun i => (List.range 18).map fun j => (i,j)
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
 theorem exact_pair_partition :
     grid.all (fun (i,j) => covers i j == (if i < j then 1 else 0)) = true := by decide
 theorem ranks : (blocks.map fun (_,_,_,r) => r).sum = 59 := by decide
