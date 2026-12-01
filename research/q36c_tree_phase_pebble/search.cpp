@@ -17,7 +17,7 @@ constexpr U UNIT=1ULL<<24,INF=1ULL<<60;
 struct Score{U cost=INF;W hm=0,paid=0;};
 static bool lesss(Score a,Score b){return tie(a.cost,a.hm,a.paid)<tie(b.cost,b.hm,b.paid);}
 static bool eq(Score a,Score b){return tie(a.cost,a.hm,a.paid)==tie(b.cost,b.hm,b.paid);}
-static Score plus(Score a,Score b){if(a.cost==INF||b.cost==INF)return {};return {a.cost+b.cost,a.hm+b.hm,a.paid+b.paid};}
+static Score score_add(Score a,Score b){if(a.cost==INF||b.cost==INF)return {};return {a.cost+b.cost,a.hm+b.hm,a.paid+b.paid};}
 struct Node{int a,b,n;};
 struct Tree{vector<Node> nodes;vector<int> roots;};
 struct Plan{Score s;Tree tree;vector<int> actions;};
@@ -49,7 +49,7 @@ static Plan solve(Tree t,int n,int width,bool prefix){
  int M=t.nodes.size();assert(M<=23);
  W F=1u<<M,L=F-1;vector<Score>d(size_t(F)*2);vector<W> prev(size_t(F)*2,~0u);vector<int8_t> act(size_t(F)*2);
  priority_queue<Q,vector<Q>,Cmp> pq;d[0]={0,0,0};pq.push({d[0],0});
- auto relax=[&](W v,W to,int action,Score edge){Score s=plus(d[v],edge);if(lesss(s,d[to])){d[to]=s;prev[to]=v;act[to]=action;pq.push({s,to});}};
+ auto relax=[&](W v,W to,int action,Score edge){Score s=score_add(d[v],edge);if(lesss(s,d[to])){d[to]=s;prev[to]=v;act[to]=action;pq.push({s,to});}};
  while(!pq.empty()){
   Q q=pq.top();pq.pop();W state=q.state,m=state&L;int pop=__builtin_popcount(m);
   if(!eq(q.s,d[state]))continue;
