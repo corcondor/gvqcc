@@ -1,0 +1,102 @@
+{
+  "status": "RESEARCH_ONLY_NOT_ADOPTED",
+  "input_sha256": "1695ebfff38d27ad5962b0009e8225c4991379296a0ada24616e7e06f78e3c22",
+  "previous568_sha256": "685dd2b373fe270a58b0f12763ff47cdf5f0ce17e25c04b23de6ad832e13af2e",
+  "candidate_sha256": "5041e86f1471a8d79a6e2af67e64afcf89836cfd4f4cfd69da309cfd9c33bf2a",
+  "qubits": 889,
+  "ops": 58904734,
+  "static": {
+    "CCX": 324564,
+    "CCZ": 8003,
+    "CSWAP": 840,
+    "HMR": 65049,
+    "paid": 333407
+  },
+  "code": {
+    "field_modulus": "0x1053",
+    "hermitian": "Tr(z^3)",
+    "chart": [
+      844,
+      440,
+      2622,
+      1336,
+      2626,
+      1048,
+      3584,
+      696,
+      1568,
+      2048,
+      1,
+      2
+    ],
+    "fourier_rank": 631,
+    "kernel_dim": 3395,
+    "selected_relations": 241,
+    "bank_width": 14,
+    "minimum_span": 127,
+    "selected_cell_count": 4024,
+    "physical_matrix_row_updates": 13043101,
+    "field_chart_truth_table": 4096
+  },
+  "coupled_vs_564": {
+    "shots": 2048,
+    "parent_paid": 682401091,
+    "child_paid": 681946513,
+    "mismatches": 0
+  },
+  "coupled_vs_568": {
+    "shots": 2048,
+    "parent_paid": 682379262,
+    "child_paid": 681946513,
+    "mean_saved": 211.30322265625,
+    "mismatches": 0
+  },
+  "native_vs_564": {
+    "shots": 2048,
+    "mean_parent": 333202.11083984375,
+    "mean_child": 332980.43798828125,
+    "ordinary_value_phase_mask_errors": 0,
+    "stress_value_errors_each": 229,
+    "raw_output_mismatch": 103
+  },
+  "official_score": null,
+  "probabilistic_toeplitz_spliced": false,
+  "source_archive": "GVQCC_QV2_889_Hermitian_Temporal_RESEARCH.zip",
+  "fresh_native_vs_568": {
+    "shots": 4096,
+    "parent_mean_paid": 333191.3076171875,
+    "child_mean_paid": 332981.2966308594,
+    "mean_saving": 210.010986328125,
+    "parent_mean_CCX": 324394.8020019531,
+    "child_mean_CCX": 324184.7946777344,
+    "parent_mean_HMR": 65045.976318359375,
+    "child_mean_HMR": 64821.975830078125,
+    "ordinary_shots": 2048,
+    "ordinary_errors": 0,
+    "inherited_value_errors_each": 426,
+    "raw_value_diff": 0,
+    "raw_mask_diff": 0,
+    "raw_phase_diff": 213,
+    "raw_diff_outside_shared_value_errors": 0
+  },
+  "lean": {
+    "version": "4.35.0",
+    "run": 46747934568,
+    "core_job": 143002766828,
+    "chart_job": 143002767461,
+    "conclusion": "success",
+    "local_and_schedule_declarations": 10,
+    "chart_declarations": 65,
+    "scope": "Boolean laws, concrete 241 interval plan, finite 4096 chart checks and trace basis; not whole-circuit proof"
+  },
+  "source_hashes": {
+    "hermitian_plan_py": "b0d33da4fea135c41fec2d69f8282028e5dd1bcb0e78c3f5a0842c3cedb6f989",
+    "hermitian_cpp": "064a9c33095a91f52ad8f8f52b029a4ff9d50464188f9fa92d8ae26bc9457476",
+    "hermitian_plan_txt": "d4b2faf4ec35459a6b985354edcb8cec592a20eac41aa35487781580cc3080ac",
+    "hermitian_design_json": "70b5497a90d93a10650b8600eecf841d88139df073c737cef0b744528567a9e6",
+    "native_hpp": "1a34af636c41fc32268840b39678c093a057abcab58941a7ba12817838b46ceb",
+    "coupled_cpp": "4dae803374b020e24b721c7a700e9529936033877be8f16981f6811b2007f4bf",
+    "paired_fresh_py": "b78ebcb9c94d4af6067733f3234e2249d94f1bf88e1fdf609b832703f71f75c2",
+    "cellscan_cpp": "ca56794175aa58ca31e2b3123a70981c332cc061ab8fc827c73dad4dbb935938"
+  }
+}
