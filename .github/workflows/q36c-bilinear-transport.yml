@@ -60,6 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           g++ -O3 -march=native -std=c++17 research/q36c_bilinear_transport/transport.cpp -o work/transport
+          work/transport --selftest | tee work/selftest.log
           work/transport work/dqi.kmb work/first.kmb 8192 24 | tee work/first.log
           work/transport work/first.kmb work/resynth.kmb 32768 64 | tee work/second.log
           rm work/first.kmb
@@ -69,6 +70,7 @@ jobs:
           set -euo pipefail
           python research/q36c_exact_resynthesis/native.py | tee work/native.log
       - name: Pinned official full-size scoring and correctness
+        id: official
         run: |
           set -euo pipefail
           if ! grep -qE 'static_saved [1-9][0-9]*' work/first.log work/second.log; then
@@ -96,8 +98,9 @@ jobs:
               assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
           PY
           zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst
+          echo 'verified=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: steps.official.outputs.verified == 'true'
         with:
           name: q36c-transport-verified-full-kmb
           path: |
