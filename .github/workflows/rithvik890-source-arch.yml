@@ -1,0 +1,28 @@
+name: Rithvik exact source architecture inspection
+on:
+  pull_request:
+    paths: ['research/rithvik890_source_arch/**', '.github/workflows/rithvik890-source-arch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Public source excerpts and direct-output discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl -fL --max-time 120 'https://www.kaggle.com/api/v1/datasets/download/rithvikredrouthu/qcc-milestone-generators' -o work/source.zip
+          python research/rithvik890_source_arch/inspect.py work/source.zip
+          python - <<'PY'
+          import json,urllib.request
+          for url in ['https://www.kaggle.com/api/v1/datasets/list?user=rithvikredrouthu&search=qcc','https://www.kaggle.com/api/v1/kernels/list?user=rithvikredrouthu&search=qcc','https://www.kaggle.com/api/v1/datasets/list?search=qcc%20rithvik','https://www.kaggle.com/api/v1/datasets/list?search=175a61e31f5a']:
+           try:
+            with urllib.request.urlopen(url,timeout=20) as f: data=json.load(f)
+            print("PUBLIC SEARCH",url,json.dumps(data)[:12000])
+           except Exception as e: print("search failed",url,type(e).__name__,str(e))
+          PY
