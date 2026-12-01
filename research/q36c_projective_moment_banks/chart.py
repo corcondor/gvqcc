@@ -258,7 +258,7 @@ def plan(c,result,path):
     print('INTERVAL_CAPACITY',[(k,len(pack(k))) for k in [1,2,4,8,14,20]],flush=True)
     # This is a physical chart and scheduling certificate, not an emitted
     # replacement KMB. No bank is treated as clean merely from this plan.
-    Path(path).write_text(json.dumps(dict(modulus=mod,degree=deg,rank=len(rows),relations=len(rels),charts=plans,selected=selected,capacity=[(k,len(pack(k))) for k in [1,2,4,8,14,20]])))
+    Path(path).write_text(json.dumps(dict(modulus=mod,degree=deg,rank=len(rows),relations=len(rels),all_relations=rels,charts=plans,selected=selected,capacity=[(k,len(pack(k))) for k in [1,2,4,8,14,20]])))
 def main():
     c=read(sys.argv[1]);best=None
     for first,last in [(1,len(c)),(1,len(c)-1),(2,len(c)),(0,len(c))]:
