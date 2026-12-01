@@ -207,11 +207,12 @@ struct Elim{
  struct Row{F f;Expr e;};
  unordered_map<u32,Row> rows;
  bool reduce(F&f,Expr&e,size_t cap=256)const{
+  F rem;
   while(!f.empty()){
-   auto it=rows.find(f.back());if(it==rows.end())break;
+   auto it=rows.find(f.back());if(it==rows.end()){rem.push_back(f.back());f.pop_back();continue;}
    f=xo(f,it->second.f);e=xo(e,it->second.e);
-   if(e.size()>cap||f.size()>4096)return false;
-  }return true;
+   if(e.size()>cap||f.size()+rem.size()>4096)return false;
+  }reverse(rem.begin(),rem.end());f=move(rem);return true;
  }
  bool insert(F f,Expr e,size_t cap=256){
   if(!reduce(f,e,cap)||f.empty())return false;
