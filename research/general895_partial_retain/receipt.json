@@ -1,0 +1,72 @@
+{
+  "scope": "general raw-S DQI, weights 0..35 on tested inputs; not full-domain theorem or official score",
+  "parents": [
+    520,
+    525,
+    526,
+    527
+  ],
+  "parent_sha256": "0661cac1e3b0f20d7f7b3dd6419f87884ec6924d64c02672fead2391de2e2d84",
+  "candidate_sha256": "af0c6c7f6a3536be0b412c7098923d7dcf004ba7c96743af4318daab9e885a6e",
+  "phase_sha256": "4074ef3fffb5c1f56fbae9d4a491e1c0ece06180bc3424e0bd5eb9dd6fe28567",
+  "width": 895,
+  "operations": 167470339,
+  "phase_operand_streams_unchanged": 9,
+  "static_paid": 2901282,
+  "old_static_paid": 2911222,
+  "expected": {
+    "parent_unconditional": 2709390,
+    "candidate_unconditional": 2699450,
+    "half_paid_both": 201832,
+    "parent": 2810306,
+    "candidate": 2800366,
+    "delta": 9940
+  },
+  "cache": {
+    "open": 64,
+    "close": 10,
+    "retained": 12,
+    "retired": 6,
+    "scalar_inputs": 4096,
+    "scalar_phase_coefficients": 147456,
+    "payload_basis_cases": 106470,
+    "scale_phase_coefficients": 1277640,
+    "errors": 0
+  },
+  "cpp": {
+    "shots": 3672,
+    "paid_total": 10282926661,
+    "mean_paid": 2800361.2911220044,
+    "errors": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "native": {
+    "version": "1.0.0",
+    "shots": 3672,
+    "mean_paid": 2800363.8020152505,
+    "errors": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "official_distribution_diagnostic": {
+    "shots": 2048,
+    "paid_total": 5735130174,
+    "mean_paid": 2800356.5302734375,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "reaction_depth_evaluated": false,
+    "canonical_serialization_verified": false
+  },
+  "official": false,
+  "competitive": false,
+  "submission": false
+}
