@@ -1,5 +1,7 @@
 import Lean
 set_option autoImplicit false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
 namespace BlockedLaurent
 def blocks : List (Nat × Nat × Nat × Nat) :=
   [(0,1,2,1),(0,2,4,3),(2,3,4,1),(0,4,8,7),(4,5,6,1),
