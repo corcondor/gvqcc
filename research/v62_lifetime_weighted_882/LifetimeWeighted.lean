@@ -80,7 +80,7 @@ theorem root_counts : rootPaid 47 = 811 ∧ rootPaid 59 = 799 ∧
 
 theorem root_count_monotone (n : Nat) (hlo : 26 ≤ n) (hhi : n < 251) :
     rootPaid n = rootPaid (n+1) + 1 := by
-  unfold rootPaid
+  simp only [rootPaid]
   omega
 
 theorem measured_widths :
