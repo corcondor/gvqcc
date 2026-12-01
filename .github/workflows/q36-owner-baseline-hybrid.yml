@@ -1,0 +1,25 @@
+name: Q36 owner baseline hybrid guard Lean
+on:
+  pull_request:
+    paths:
+      - 'research/q36_submitted_base/OWNER_RESEARCH_BASELINE.json'
+      - 'research/q36_submitted_base/HybridGuard.lean'
+      - '.github/workflows/q36-owner-baseline-hybrid.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check local conditional identities
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/q36_submitted_base/HybridGuard.lean | tee lean.log
+          ! grep -E 'sorryAx|uses .sorry.' lean.log
