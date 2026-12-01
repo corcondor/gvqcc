@@ -1,0 +1,9 @@
+# Exact 889Q tensor batching on PR556
+
+Research only; not a submission. On the SHA-pinned full QV2 parent (#556), commuting rank-one updates are transported through affine frames, factored jointly, and re-emitted without extra qubits. Two unconditional 24-product regions become 12 products each. All 37 local input wires are independent formal variables; the entire output ANF agrees exactly in each region, and all other operations are unchanged. Therefore the additional 24 paid saving is independent of input and HMR history. No general-decoder error repair is claimed.
+
+Run `python reproduce.py --emit-lean` for the concrete symbolic certificates. With NumPy and the exact parent KMB, `python reproduce.py --parent PARENT.kmb --output FINAL.kmb` reconstructs the entire candidate and checks its SHA256.
+
+Native KickMix 1.0.0 diagnostics: 4096 ordinary paired shots, 4096 independently seeded mixed paired shots, zero raw parent-child output differences; inherited 416 value errors in the mixed panel. An additional independent coupled-history 2048-shot full-circuit comparison has zero value/phase/mask differences and exactly 49152 fewer paid operations. This is not an official 102400-shot Kaggle evaluation. QV2 public historical official record: 333238.013 paid, 889Q, 3 value errors. The original submitted best q36c remains unchanged.
+
+Full KMB, C++ discovery passes, independent ANF and native receipts are supplied separately in the reproduction archive. Original QV2 Matt Liston, Syed Asad Ali, Balram Srinivasan, Areeb Ali and contributors; preserve upstream Apache-2.0 LICENSE/NOTICE. Literature: Amy & Lunderville, DOI 10.1145/3704873; Ruiz et al., DOI 10.1038/s42256-025-01001-1. Local ANF certificates are not a proof of the original decoder's full correctness. No main merge or Kaggle submission.
