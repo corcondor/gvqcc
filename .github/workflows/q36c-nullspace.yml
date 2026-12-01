@@ -1,0 +1,218 @@
+name: q36c 900Q dense degree-variation nullspace
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_degree_nullspace/**'
+      - '.github/workflows/q36c-nullspace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check dirty-ancilla phase, affine equations and retirement laws
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin ff220ccdc8e1e1065879c7259cf5f8c71e3be030
+          git archive FETCH_HEAD research/q36c_affine_hmr_retirement/Retire.lean | tar -x
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_degree_nullspace/DegreeNullspace.lean | tee cofactor-lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_affine_hmr_retirement/Retire.lean | tee retire-lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' *-lean.log
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover pinned 900Q donor and official native verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier work/public_donor
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          unzip -j work/public.zip NOTICE dqi_3fb3bafb.kmb.xz -d work/public_donor
+          xz -dc work/public_donor/dqi_3fb3bafb.kmb.xz > work/dqi.kmb
+          echo '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f  work/dqi.kmb' | sha256sum -c -
+          curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o work/public_donor/LICENSE.txt
+          printf '%s\n' 'Source: konradbhopenottaken/qcc-light-mu-selector-dqi v3, Apache-2.0. SHA256 3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f.' > work/public_donor/SOURCE.txt
+          rm work/public.zip
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          PY
+      - name: Compile all full-tape tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin ff220ccdc8e1e1065879c7259cf5f8c71e3be030
+          git archive FETCH_HEAD research/q36c_affine_hmr_retirement research/q36c_exterior_quotient | tar -x
+          python - <<'PY'
+          from pathlib import Path
+          d=Path('research/claude_dqi_debt_relocation_20261202')
+          s=(d/'patch.cpp').read_text()
+          old='if (o.base != OP_HMR || delScope)'
+          assert s.count(old)==1
+          s=s.replace(old,'if (o.base != OP_HMR || !st.empty() || o.hascond || o.q[0] != 78 || o.bit != 49183)')
+          old='if (r.cst) emit'
+          assert s.count(old)==1
+          s=s.replace(old,'printf("CHILD_CUT %llu\\n", (unsigned long long)s1.size());\n      if (r.cst) emit')
+          Path('work/patch.cpp').write_text(s)
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='|| anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)'
+          assert s.count(old)==1
+          s=s.replace(old,'|| anydiff || ctof>ptof')
+          Path('work/equiv.cpp').write_text(s)
+          s=s.replace('W = 16, LANES = 64 * W','W = 36, LANES = 64 * W')
+          start=s.index('int k;\n        if (pass % 4 == 1)')
+          end=s.index('const int w = s >> 6;',start)
+          s=s[:start]+'int k=s/64;\n        '+s[end:]
+          Path('work/degree_verify.cpp').write_text(s)
+          PY
+          g++ -O3 -march=native -std=c++17 -I research/claude_dqi_debt_relocation_20261202 work/patch.cpp -o work/patch
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/equiv.cpp -o work/equiv
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/degree_verify.cpp -o work/degree_verify
+          g++ -O3 -march=native -std=c++17 -pthread research/q36c_degree_nullspace/scan.cpp -o work/search
+          g++ -O3 -march=native -std=c++17 research/q36c_degree_nullspace/insert.cpp -o work/insert
+          g++ -O3 -march=native -std=c++17 research/q36c_affine_hmr_retirement/retire.cpp -o work/retire
+      - name: Extract hidden degree parities at dense time cuts and synthesize bounded phase cover
+        shell: bash
+        run: |
+          set -euo pipefail
+          work/patch work/dqi.kmb work/child.kmb work/hmrmap.bin "123179212 123234472 1 4 418 479 509 661" | tee work/patch.log
+          grep -q '421 static toffolis' work/patch.log
+          cut=$(awk '/^CHILD_CUT /{print $2}' work/patch.log)
+          test -n "$cut"
+          stdbuf -oL work/search work/dqi.kmb work/child.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 1 20261202591 1 123179212 work/plan.txt | tee work/search.log
+          test -s work/plan.txt
+      - name: Serialize and strictly replay full repaired KMB
+        shell: bash
+        run: |
+          set -euo pipefail
+          work/insert work/child.kmb work/plan.txt 691866 work/repaired.kmb | tee work/insert.log
+          sha256sum work/dqi.kmb work/child.kmb work/repaired.kmb | tee work/repair-hashes.log
+          rm work/child.kmb
+          for seed in 20261202592 20261202593; do
+            work/degree_verify work/dqi.kmb work/repaired.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 2 "$seed" 1 123179212 | tee "work/degree-verify-$seed.log"
+          done
+          for mode in -1 0 1; do
+            for seed in 20261202572 20261202573; do
+              work/equiv work/dqi.kmb work/repaired.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" "$mode" 123179212 | tee "work/repaired-$mode-$seed.log"
+            done
+          done
+      - name: Integrate exact HMR retirement on the same full candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          work/retire work/repaired.kmb work/joint.kmb work/retire-map.bin 64 | tee work/retire.log
+          python - <<'PY'
+          import numpy as np, struct
+          def hmrs(path):
+              with open(path,'rb') as f:
+                  h=struct.unpack('<16s4I9Q',f.read(104))
+                  assert h[2]==900 and h[5]<499000000
+                  while True:
+                      b=f.read(16)
+                      assert b
+                      i,n=struct.unpack('<QQ',b)
+                      if i==1:
+                          assert n==h[5]
+                          x=np.memmap(path,dtype=np.uint8,mode='r',offset=f.tell(),shape=(n,))
+                          return np.flatnonzero((x&127)==80).astype('<u8')
+                      f.seek(n,1)
+          old=hmrs('work/repaired.kmb');base=hmrs('work/dqi.kmb')
+          orig=np.fromfile('work/hmrmap.bin',dtype='<u8')
+          kept=np.fromfile('work/retire-map.bin',dtype='<u8')
+          assert len(old)==len(orig) and np.all(np.isin(orig,base)) and len(set(orig))==len(orig)
+          ix=np.searchsorted(old,kept)
+          assert np.all(ix<len(old)) and np.array_equal(old[ix],kept) and len(set(ix))==len(ix)
+          result=orig[ix]
+          assert len(result)==len(hmrs('work/joint.kmb'))
+          result.tofile('work/joint-map.bin')
+          print('HMR_COUNT',len(base),len(result))
+          assert len(result)<len(base)
+          PY
+          for seed in 20261202574 20261202575; do
+            work/equiv work/dqi.kmb work/joint.kmb work/joint-map.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/joint-$seed.log"
+          done
+          sha256sum work/dqi.kmb work/joint.kmb work/joint-map.bin | tee work/joint-hashes.log
+          python - <<'PY'
+          import pathlib,re
+          logs=list(pathlib.Path('work').glob('joint-2026*.log'))
+          assert len(logs)==2
+          for p in logs:
+              s=p.read_text()
+              assert int(re.findall(r'anydiff (\d+)',s)[-1])==0
+              assert float(re.findall(r' saving ([0-9.]+)',s)[-1])>0
+          PY
+      - name: Native KickMix 1.0.0 paired diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in dqi joint; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202576 --max-workers 1 | tee "work/native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          a,b=[json.load(open('work/native-'+p+'.json')) for p in ['dqi','joint']]
+          for d in [a,b]:
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+              assert d['num_qubits']==900 and d['num_ops']<499000000
+          print('NATIVE_PAIRED',a['toffoli_count'],b['toffoli_count'],a['score'],b['score'])
+          assert b['toffoli_count']<a['toffoli_count'] and b['score']<a['score']
+          PY
+      - name: Official 102400-shot paired seed and two salts
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c work/joint-hashes.log
+          for p in dqi joint; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 102400 --seed 20261202577 --max-workers 1 | tee "work/official-$p-paired.json"
+          done
+          python work/verifier/verify_submission_dqi.py work/joint.kmb --format kmb --num-shots 102400 --max-workers 1 | tee work/official-default.json
+          python work/verifier/verify_submission_dqi.py work/joint.kmb --format kmb --num-shots 102400 --salt q36c-nullspace-fresh-20261202 --max-workers 1 | tee work/official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ['dqi-paired','joint-paired','default','fresh']:
+              d=json.load(open('work/official-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+              assert d['num_qubits']==900 and d['num_ops']<499000000
+          a=json.load(open('work/official-dqi-paired.json'));b=json.load(open('work/official-joint-paired.json'))
+          print('PAIRED_OFFICIAL_COST',a['score'],b['score'])
+          print('PAIRED_OFFICIAL_PAID',a['toffoli_count'],b['toffoli_count'])
+          assert b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          PY
+          zstd -T1 -3 work/joint.kmb -o work/joint.kmb.zst
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-nullspace-receipt
+          path: |
+            work/*.log
+            work/plan.txt
+            work/native-*.json
+            work/official-*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: q36c-nullspace-verified-complete-kmb
+          path: |
+            work/joint.kmb.zst
+            work/joint-map.bin
+            work/joint-hashes.log
+            work/official-*.json
+            work/public_donor/LICENSE.txt
+            work/public_donor/NOTICE
+            work/public_donor/SOURCE.txt
+          compression-level: 0
