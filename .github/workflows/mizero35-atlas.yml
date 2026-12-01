@@ -1,0 +1,33 @@
+name: Transported quadratic atlas diagnostic
+on:
+  pull_request:
+    paths:
+      - 'research/mizero35_atlas/**'
+      - '.github/workflows/mizero35-atlas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
+      - name: Rebuild and independently replay complete tape
+        run: python research/mizero35_atlas/reproduce.py
+      - name: Lean 4.35.0 local algebra
+        run: |
+          set -o pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/mizero35_atlas/Atlas.lean | tee atlas_lean.log
+          ! grep -E 'sorryAx|uses .sorry.|error:' atlas_lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mizero35-diagnostic
+          path: |
+            atlas36_RESEARCH.kmb
+            atlas_replay.json
+            atlas_lean.log
