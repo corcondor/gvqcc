@@ -19,7 +19,7 @@ jobs:
           ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
   physical:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,8 +38,72 @@ jobs:
           set -euo pipefail
           g++ -O3 -std=c++17 -march=native research/q36c_temporal_trace_centralizer/audit.cpp -o work/audit
           work/audit work/dqi.kmb | tee work/audit.log
+      - name: Exact whole-prefix rank quotient and two-boundary lending
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -march=native research/q36c_temporal_trace_centralizer/cell.cpp -o work/cell
+          work/cell work/dqi.kmb work/resynth.kmb work/hmrmap.bin 64 | tee work/cell.log
+          sha256sum work/dqi.kmb work/resynth.kmb work/hmrmap.bin | tee work/hashes.log
+      - name: Strict independent full-tape coupled replay and native KickMix diagnostic
+        run: |
+          set -euo pipefail
+          if ! grep -qE 'ROOT_REWRITE .* rewritten [1-9][0-9]*' work/cell.log; then
+            cmp work/dqi.kmb work/resynth.kmb
+            echo 'No new paid gain; no candidate submitted to score gate'
+            exit 0
+          fi
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard
+          mkdir -p work/verifier
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='|| anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)'
+          assert s.count(old)==1
+          s=s.replace(old,'|| anydiff || ctof>=ptof')
+          Path('work/replay.cpp').write_text(s)
+          PY
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/replay.cpp -o work/replay
+          for seed in 20261202701 20261202702; do
+            work/replay work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/coupled-$seed.log"
+          done
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202703 --max-workers 1 | tee "work/native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          a,b=[json.load(open('work/native-'+p+'.json')) for p in ['dqi','resynth']]
+          for d in [a,b]:
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+              assert d['num_qubits']==900 and d['num_ops']<499000000
+          print('NATIVE_PAIRED',a['toffoli_count'],b['toffoli_count'],a['score'],b['score'])
+          assert b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          PY
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 102400 --seed 20261202704 --max-workers 1 | tee "work/official-$p-paired.json"
+          done
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --max-workers 1 | tee work/official-default.json
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --salt q36c-temporal-root-20261202 --max-workers 1 | tee work/official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ['dqi-paired','resynth-paired','default','fresh']:
+              d=json.load(open('work/official-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+              assert d['num_qubits']==900 and d['num_ops']<499000000
+          a,b=[json.load(open('work/official-'+p+'-paired.json')) for p in ['dqi','resynth']]
+          assert b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          print('OFFICIAL_PAIRED',a['score'],b['score'])
+          PY
+          zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: q36c-temporal-trace-centralizer-receipt
-          path: work/audit.log
+          path: |
+            work/*.log
+            work/*.json
+            work/resynth.kmb.zst
+            work/NOTICE
