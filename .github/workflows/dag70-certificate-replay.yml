@@ -1,0 +1,38 @@
+name: DAG70 exact 381 certificate replay
+on:
+  pull_request:
+    paths:
+      - 'research/dag70_certificate_replay/**'
+      - '.github/workflows/dag70-certificate-replay.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct SHA-pinned certificate
+        run: python3 research/dag70_certificate_replay/rebuild_cert.py
+      - name: Install Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile all 381 certificates and audit axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/dag70_certificate_replay/BlockedDAG70.lean | tee lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('lean.log').read_text()
+          assert 'sorryAx' not in s and 'error:' not in s
+          names=re.findall(r"'BlockedDAG70\.([^']+)' does not depend on any axioms",s)
+          assert len(set(names))==381, (len(names),len(set(names)))
+          print('381/381 compiled; no axioms')
+          PY
+      - name: Compile local selector and block-transfer identities
+        run: |
+          set -euo pipefail
+          lean research/dag70_certificate_replay/BlockTransferSelector.lean | tee selector.log
+          ! grep -E 'sorryAx|error:' selector.log
