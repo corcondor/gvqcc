@@ -1,0 +1,36 @@
+name: c04 tensor guard quotient certificates
+on:
+  pull_request:
+    paths:
+      - 'research/r3262_maoxin36/tensor_guard*'
+      - '.github/workflows/c04-tensor-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 kernel certificate
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/r3262_maoxin36/tensor_guard.lean | tee axiom.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axiom.log
+        shell: bash
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact full tape symbolic screen
+        run: |
+          python research/r3262_maoxin36/merge.py --extract-donor original.kmb
+          python research/r3262_maoxin36/build_deferred.py original.kmb invsqrt.kmb
+          python research/r3262_maoxin36/tensor_guard.py invsqrt.kmb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c04-tensor-guard-audit
+          path: |
+            tensor_guard_receipt.json
+            axiom.log
