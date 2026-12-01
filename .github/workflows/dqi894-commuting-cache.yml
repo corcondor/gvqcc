@@ -1,0 +1,28 @@
+name: 894Q commuting cache certificates
+on:
+  pull_request:
+    paths:
+      - 'research/dqi894_commuting_cache/**'
+      - '.github/workflows/dqi894-commuting-cache.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict algebra
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/dqi894_commuting_cache/CommuteCache.lean | tee axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axioms.log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent macro graph, exact hash and cache cost audit
+        run: python research/dqi894_commuting_cache/audit.py

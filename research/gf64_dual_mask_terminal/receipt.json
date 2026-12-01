@@ -1,0 +1,96 @@
+{
+  "reference_pr": 500,
+  "baseline_source_pr": 499,
+  "owner_reported_lb": 33.47371,
+  "scope": "fixed-profile raw syndrome; NOT all legal decoder",
+  "width": 894,
+  "profiles": [
+    {
+      "profile": 34,
+      "source": "1630068683d20f7d23095231515fd851cec791ed068bc85267993eb9978893c2",
+      "target": "e75ab5ecb5500839dbc246c76a3370497fb9c40ad0fe21c0824363228c2eb6aa",
+      "ops": 19850052,
+      "static_paid": 248613,
+      "dense": [
+        248613,
+        247913
+      ],
+      "uniform": [
+        248607.386719,
+        247906.519531
+      ],
+      "mixed": [
+        242467.558594,
+        241234.273438
+      ]
+    },
+    {
+      "profile": 33,
+      "source": "ed03db58d6e32efd77070e28afe1069145e936fc3573a5e6057afef43a3e4962",
+      "target": "e0a8e6a5b55d66eb688a6a11d2bef186ad3ee9e09813f3d5ea879798d24f6087",
+      "ops": 19942450,
+      "static_paid": 252993,
+      "dense": [
+        252993,
+        252293
+      ],
+      "uniform": [
+        252987.292969,
+        252286.027344
+      ],
+      "mixed": [
+        246847.59375,
+        245614.4375
+      ]
+    },
+    {
+      "profile": 30,
+      "source": "ecae50bbe7c45ca39be84349e538db457d1a33a01877b423c1e6f2ab69e44ca7",
+      "target": "770483ddcfc63193a515ce599efc57dd68f10c5edb9d5ec93a81005c9ab7f42b",
+      "ops": 20366946,
+      "static_paid": 268221,
+      "dense": [
+        268221,
+        267521
+      ],
+      "uniform": [
+        268215.292969,
+        267514.027344
+      ],
+      "mixed": [
+        262075.570312,
+        260842.421875
+      ]
+    },
+    {
+      "profile": 26,
+      "source": "c6b17e9ce6744f1f10c16f6638e1a46af14fda8715c14257081bb3c15f85356c",
+      "target": "294a90b12ea3f5ab99283be6165ef22605714edde7ac7081439175830c2fc9bf",
+      "ops": 21390910,
+      "static_paid": 299265,
+      "dense": [
+        299265,
+        298565
+      ],
+      "uniform": [
+        299259.292969,
+        298558.027344
+      ],
+      "mixed": [
+        293119.582031,
+        291886.21875
+      ]
+    }
+  ],
+  "checks_per_mask_profile": 1024,
+  "candidate_replays": 12288,
+  "all_five_errors_zero": true,
+  "physical_gauge_independent_reference": {
+    "checks": 2048,
+    "weights": "0..35",
+    "enabled": 1536,
+    "errors": 0,
+    "scope": "prefix/postfix gauge, residual phase calculated by independent oracle; not full DQI"
+  },
+  "official": false
+}
