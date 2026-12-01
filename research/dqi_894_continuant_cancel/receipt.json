@@ -1,0 +1,132 @@
+{
+  "scope": "fixed weight-35 raw-S Padé/unit-gap profiles only; not general DQI or official score",
+  "source_pr": 508,
+  "converter": {
+    "old_paid": 80648,
+    "new_paid": 78800,
+    "old_sha256": [
+      "3566a147cf1f99abf347feeb48960ce248608140f72a34387389e048f1516460",
+      "bad089f967137af6e3128da94c48c9d7da3c389674b947be1e2aceeba79756b9"
+    ],
+    "new_sha256": [
+      "d59728d1e15c9b9364f8c878d75df1cc71f51aa514581380951f5bb6f4b433dc",
+      "a6138d78d39ad1784c4790b3d541cf5ea608d0d02215f883dbfdfdb43356244e"
+    ],
+    "old_ops": [
+      3520447,
+      3523975
+    ],
+    "new_ops": [
+      3360695,
+      3363815
+    ],
+    "old_hmr": 5658,
+    "new_hmr": 5562,
+    "cache_lifetimes": 71,
+    "removed_pairs": [
+      [
+        431,
+        473
+      ],
+      [
+        456,
+        474
+      ],
+      [
+        844,
+        845
+      ],
+      [
+        843,
+        846
+      ],
+      [
+        842,
+        847
+      ],
+      [
+        841,
+        848
+      ]
+    ]
+  },
+  "profiles": [
+    {
+      "profile": 34,
+      "sha256": "dd82f9c789da96b9825fcea17f57c805f63bf1c4e0b35c06419595558b2d5ba4",
+      "old_dense": 227537,
+      "new_dense": 223841,
+      "static_paid": 224541,
+      "ccx": 220446,
+      "ccz": 4095,
+      "ops": 19749190
+    },
+    {
+      "profile": 33,
+      "sha256": "ab17c509f687db8974eb3eb0ae9ab710426b1ee3d505fbfbecc038e29664dbbf",
+      "old_dense": 231921,
+      "new_dense": 228225,
+      "static_paid": 228925,
+      "ccx": 224830,
+      "ccz": 4095,
+      "ops": 19840814
+    },
+    {
+      "profile": 30,
+      "sha256": "c2c18b84483bc9fb9868f0fb5f059c77e1f9842e649ada8da9f4bca77eb02a68",
+      "old_dense": 247149,
+      "new_dense": 243453,
+      "static_paid": 244153,
+      "ccx": 240058,
+      "ccz": 4095,
+      "ops": 20265310
+    },
+    {
+      "profile": 26,
+      "sha256": "369274ef00aa6acbf1f4484b5a6aaa115d9f3eba950a97054dcefd4f91ba0659",
+      "old_dense": 278193,
+      "new_dense": 274497,
+      "static_paid": 275197,
+      "ccx": 271102,
+      "ccz": 4095,
+      "ops": 21289274
+    }
+  ],
+  "width": 894,
+  "unconditional_paid_saved_each": 3696,
+  "word_checks": 384,
+  "dense_checks_each": 1024,
+  "uniform34": {
+    "checks": 2048,
+    "mean_paid": 223834.376953,
+    "errors": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "mixed34": {
+    "checks": 2048,
+    "mean_paid": 217162.453125,
+    "errors": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "whole_tape_checks": 8192,
+  "errors": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "checked_operand_streams_each": 18,
+  "reported_kaggle_best": 33.47371,
+  "official_score": null
+}
