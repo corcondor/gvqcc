@@ -1,0 +1,58 @@
+{
+  "scope": "all-weight raw syndrome general895; not exact q36c or competitive; not official verifier",
+  "parent": {
+    "pr": 519,
+    "sha256": "ea7b818025509962907bd23c8ef4d3b7f4969eb815f88299d0c2abf4bcf4bc36",
+    "ops": 168333733,
+    "static_paid": 3057811
+  },
+  "candidate": {
+    "sha256": "67d07f530d71276472dbfe869f39f4a8371ddf7436602a0237213706bba146c2",
+    "ops": 168351857,
+    "static_paid": 3039383,
+    "width": 895,
+    "ccx": 2633567,
+    "cswap": 405816,
+    "hmr": 2564549
+  },
+  "cpp": {
+    "shots": 3672,
+    "parent_paid_total": 11228281992,
+    "candidate_paid_total": 10891645233,
+    "all_errors_zero": true
+  },
+  "native": {
+    "kickmix": "1.0.0",
+    "numpy": "2.2.6",
+    "shots_per_tape": 71,
+    "weights": "0..35, forced valuation extremes",
+    "seed": 7812268698,
+    "parent_paid_total": 217104581,
+    "candidate_paid_total": 210595635,
+    "parent_mean": 3057811,
+    "candidate_mean": 2966135.704225352,
+    "all_five_errors_zero": true
+  },
+  "extra_native_candidate": {
+    "completed_shots": 2048,
+    "all_errors_zero": true,
+    "paid_sums": [
+      1518663519,
+      1518675253,
+      1518660927,
+      1518666233
+    ],
+    "remaining": "run timed out; not counted"
+  },
+  "new_schedule": {
+    "field_products": 6302,
+    "stream_crosses": 806,
+    "small_retained_crosses": 384,
+    "large_crosses": 0
+  },
+  "official_score": null,
+  "source_archive_sha256": "41dcd3a58bf1b7d0f2fc0cbbb7e8bb762403a893c08da4d49b7adb0fb93fd0de",
+  "source_sha256": "fcd299a9e9de170d76b8b8530d0f6e82c8b43bb9adebcc6be6236ff5d5041989",
+  "patch_sha256": "5993cb6ee1b2f0844d14192a6819abfbe20ad7152b646325a6eddc31ab1cdbf8",
+  "emitter_sha256": "d487c9ecf2cffddab52aa55b646dfd3f04bb69f8efcb172c5cc0252a0360e61e"
+}
