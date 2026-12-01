@@ -1,0 +1,78 @@
+"""Recover only the exact public q36c DQI bytes; no Kaggle submission.
+Donor: konradbhopenottaken/qcc-light-mu-selector-dqi v3, and
+konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051 v6.
+Preserve original Syed Asad Ali, Atakan Aldemir, Team ThemBones,
+Tony Li, Konrad and upstream credits / Apache-2.0 notices.
+"""
+import argparse, hashlib, shutil, struct, zipfile
+from pathlib import Path
+
+SHA = "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+SIZE = 1014609960
+MAGIC = bytes.fromhex("d750c7d5c329d326e3cc9f6834f2b8bf")
+
+def sha(p):
+    with p.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+def validate(p):
+    if p.stat().st_size != SIZE or sha(p) != SHA:
+        return False
+    with p.open("rb") as f:
+        h = struct.unpack("<16s4I9Q", f.read(104))
+    assert h[0] == MAGIC and h[1] == 2 and h[2] == 900 and h[5] == 132046043
+    return True
+
+def acquire(source, target):
+    if target.exists():
+        if validate(target):
+            return
+        raise ValueError("existing target has wrong SHA")
+    if source.is_file() and validate(source):
+        shutil.copyfile(source, target)
+        assert validate(target)
+        return
+    if not zipfile.is_zipfile(source):
+        raise ValueError("not the pinned KMB or a donor archive")
+    with zipfile.ZipFile(source) as z:
+        for info in z.infolist():
+            if info.file_size != SIZE:
+                continue
+            tmp = target.with_suffix(".tmp")
+            with z.open(info) as f, tmp.open("wb") as g:
+                shutil.copyfileobj(f, g, 4*1024*1024)
+            if validate(tmp):
+                tmp.replace(target)
+                return
+            tmp.unlink()
+    raise ValueError("exact 3fb3bafb circuit absent; no substitute")
+
+def tables(out):
+    import numpy as np
+    a = [1]
+    for _ in range(4094):
+        x = a[-1] << 1
+        a.append(x ^ 0x1053 if x & 4096 else x)
+    assert len(set(a)) == 4095 and (a[-1] << 1) ^ 0x1053 == 1
+    # Independent GF(4096) model from PR182, not native KickMix.
+    # Exact field representation must also be checked against native runtime in official verification.
+    np.savetxt(out/"antilog.txt", a, fmt="%d")
+    k = np.arange(36,dtype=float)
+    off = np.sqrt(k[1:]*(4095-k[1:]+1))
+    d = (4096-2*2016)/np.sqrt(2016*(4096-2016))
+    _, eig = np.linalg.eigh(np.diag(k*d)+np.diag(off,1)+np.diag(off,-1))
+    p = eig[:,-1]**2
+    np.savetxt(out/"weights.txt", p/p.sum(), fmt="%.18g")
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("source",type=Path)
+    p.add_argument("out",type=Path)
+    a=p.parse_args()
+    a.out.mkdir(parents=True,exist_ok=True)
+    target=a.out/"dqi.kmb"
+    acquire(a.source,target)
+    tables(a.out)
+    print("EXACT_Q36C",sha(target),target.stat().st_size,flush=True)
+if __name__=="__main__":
+    main()
