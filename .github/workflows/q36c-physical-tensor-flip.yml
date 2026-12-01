@@ -1,0 +1,128 @@
+name: q36c 900Q physical rank flip and joint quadratic quotient
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_physical_tensor_flip/**'
+      - '.github/workflows/q36c-physical-tensor-flip.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local strict tensor identities
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_physical_tensor_flip/Physical.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact public 900Q donor and pinned verifier
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          unzip -j work/public.zip NOTICE dqi_3fb3bafb.kmb.xz -d work
+          xz -dc work/dqi_3fb3bafb.kmb.xz > work/dqi.kmb
+          echo '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f  work/dqi.kmb' | sha256sum -c -
+          curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o work/LICENSE.txt
+          printf '%s\n' 'Pinned public q36c donor: konradbhopenottaken/qcc-light-mu-selector-dqi v3, Apache-2.0.' > work/SOURCE.txt
+          rm work/public.zip work/dqi_3fb3bafb.kmb.xz
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+      - name: Extract all affine tensor windows and run rank search
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 research/q36c_physical_tensor_flip/flip.cpp -o work/flip
+          g++ -O3 -march=native -std=c++17 research/q36c_physical_tensor_flip/scan.cpp -o work/scan
+          work/scan work/dqi.kmb work/windows.txt | tee work/scan.log
+          python research/q36c_physical_tensor_flip/joint.py work/dqi.kmb work/resynth.kmb work/flip work | tee work/rewrite.log
+          if test -f work/resynth.kmb; then sha256sum work/dqi.kmb work/resynth.kmb | tee work/hashes.log; fi
+      - name: Coupled independent whole-tape replay and native diagnostic
+        run: |
+          set -euo pipefail
+          if ! test -f work/resynth.kmb; then echo 'No paid improvement; no official candidate'; exit 0; fi
+          python - <<'PY'
+          import sys,numpy as np
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          sys.path.insert(0,'research/q36c_temporal_field_projection')
+          from build import Tape
+          t=Tape('work/dqi.kmb')
+          np.flatnonzero((t.ops&127)==80).astype('<u8').tofile('work/hmrmap.bin')
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='|| anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)'
+          assert s.count(old)==1
+          s=s.replace(old,'|| anydiff || ctof>=ptof')
+          Path('work/replay.cpp').write_text(s)
+          PY
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/replay.cpp -o work/replay
+          for seed in 20261202801 20261202802; do
+            work/replay work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/coupled-$seed.log"
+          done
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202803 --max-workers 1 | tee "work/native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          a,b=[json.load(open('work/native-'+p+'.json')) for p in ['dqi','resynth']]
+          for d in [a,b]:
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0 and d['num_qubits']==900 and d['num_ops']<499000000
+          print('NATIVE_PAIRED',a['toffoli_count'],b['toffoli_count'],a['score'],b['score'])
+          assert b['toffoli_count']<a['toffoli_count'] and b['score']<a['score']
+          PY
+          zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst
+      - name: Official-source 102400 matched and two salts
+        run: |
+          set -euo pipefail
+          if ! test -f work/resynth.kmb.zst; then exit 0; fi
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 102400 --seed 20261202804 --max-workers 1 | tee "work/official-$p-paired.json"
+          done
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --max-workers 1 | tee work/official-default.json
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --salt q36c-physical-tensor-fresh-20261202 --max-workers 1 | tee work/official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ['dqi-paired','resynth-paired','default','fresh']:
+              d=json.load(open('work/official-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0 and d['num_qubits']==900 and d['num_ops']<499000000
+          a,b=[json.load(open('work/official-'+p+'-paired.json')) for p in ['dqi','resynth']]
+          assert b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          print('OFFICIAL_PAIRED',a['score'],b['score'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-physical-tensor-receipt
+          path: |
+            work/*.log
+            work/*.json
+            work/tensors.txt
+            work/flips.txt
+            work/LICENSE.txt
+            work/NOTICE
+            work/SOURCE.txt
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: success() && hashFiles('work/resynth.kmb.zst') != ''
+        with:
+          name: q36c-physical-tensor-official-gated-kmb
+          path: |
+            work/resynth.kmb.zst
+            work/hashes.log
+            work/official-*.json
+            work/LICENSE.txt
+            work/NOTICE
+            work/SOURCE.txt
+          compression-level: 0
