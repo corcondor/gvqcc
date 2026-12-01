@@ -31,7 +31,9 @@ def independentDeltas (f g : V → V) : Prop :=
 theorem three_branch_deltas :
     independentDeltas id cycleF ∧
     independentDeltas id cycleB ∧
-    independentDeltas cycleF cycleB := by decide
+    independentDeltas cycleF cycleB := by
+  unfold independentDeltas add e1 e2 zero cycleF cycleB id
+  decide
 theorem single_product_obstruction (d1 d2 v : V)
     (h1 : d1 = zero ∨ d1 = v) (h2 : d2 = zero ∨ d2 = v)
     (n1 : d1 ≠ zero) (n2 : d2 ≠ zero) : d1 = d2 := by
