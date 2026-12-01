@@ -1,0 +1,29 @@
+name: General895 guarded triangular local certificates
+on:
+  pull_request:
+    paths:
+      - 'research/general895_guarded_triangle/**'
+      - '.github/workflows/general895-guarded-triangle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" research/general895_guarded_triangle/GuardedTriangle.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - name: Independent schedule and threshold enumeration
+        run: python research/general895_guarded_triangle/schedule_audit.py > schedule_receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guarded-triangle-local-certificates
+          path: |
+            lean.log
+            schedule_receipt.json
