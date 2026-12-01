@@ -11,7 +11,7 @@ theorem guarded_derivative (g a b d : Bool) :
   cases g <;> cases a <;> cases b <;> cases d <;> decide
 
 theorem parity_uncompute (t a b : Bool) :
-    (((t != a) != b) != b) != a = t := by
+    ((((t != a) != b) != b) != a) = t := by
   cases t <;> cases a <;> cases b <;> decide
 
 theorem complement_rotation (p : Bool) (a : Int) :
