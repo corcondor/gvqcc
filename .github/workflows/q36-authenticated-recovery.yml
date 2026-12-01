@@ -1,0 +1,43 @@
+name: Authorized exact q36 private recovery
+on:
+  pull_request:
+    paths:
+      - 'research/q36_authenticated_recovery/**'
+      - '.github/workflows/q36-authenticated-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/q36-authenticated-recovery-run-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check existing Kaggle authorization (no credential output)
+        shell: bash
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          if [[ -z "$KAGGLE_API_TOKEN" && ( -z "$KAGGLE_USERNAME" || -z "$KAGGLE_KEY" ) ]]; then
+            echo "NO_EXISTING_KAGGLE_AUTH"
+            exit 1
+          fi
+          echo "EXISTING_KAGGLE_AUTH_CONFIGURED"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare official client and donors without credentials
+        run: |
+          python -m pip install -q --upgrade kaggle numpy
+          python research/q36_authenticated_recovery/build_donors.py
+      - name: Recover exact submitted archive and launch PRIVATE comparison
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          DONOR_DIR: ${{ runner.temp }}/q36-donors
+        run: python research/q36_authenticated_recovery/launch_private.py
