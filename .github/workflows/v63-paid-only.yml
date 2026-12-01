@@ -1,0 +1,33 @@
+name: Strict v6.3 paid-only laws
+on:
+  push:
+    branches: ['research/v62-joint-classical-quantum-affine-20261201']
+    paths: ['research/v62_joint_affine/PaidOnly.lean', '.github/workflows/v63-paid-only.yml']
+  pull_request:
+    paths: ['research/v62_joint_affine/PaidOnly.lean', '.github/workflows/v63-paid-only.yml']
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict compile and audit
+        run: |
+          set -o pipefail
+          lean -j1 -DwarningAsError=true research/v62_joint_affine/PaidOnly.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          rows=[l for l in s.splitlines() if 'depends on axioms:' in l or 'does not depend on any axioms' in l]
+          assert len(rows)==8, rows
+          assert 'sorryAx' not in s and 'error:' not in s and 'warning:' not in s
+          for row in rows:
+              if 'depends on axioms:' in row:
+                  assert set(re.search(r'\[(.*?)\]',row).group(1).replace(' ','').split(',')) <= {'propext','Classical.choice','Quot.sound'}
+          print('8 Boolean/count declarations audited')
+          PY
