@@ -1,0 +1,38 @@
+name: Branch rank and exact stacked 36Q replay
+on:
+  pull_request:
+    paths:
+      - 'research/mizero_branch_rank/**'
+      - '.github/workflows/mizero-branch-rank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
+      - name: Lean 4.35.0 strict axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" research/mizero_branch_rank/BranchRank.lean | tee lean.log
+          test "$(grep -c 'does not depend on any axioms' lean.log)" -eq 6
+          ! grep -E 'sorryAx|error:' lean.log
+      - name: Reconstruct exact #466 and verify all 3133452 inputs twice
+        run: python research/mizero_branch_rank/reproduce.py | tee replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-pruned-36q-research
+          path: |
+            joint_pruned.kmb
+            replay.json
+            lean.log
+            research/r3262_maoxin36/LICENSE.txt
