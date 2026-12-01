@@ -1,0 +1,25 @@
+name: qv2-889-quadratic-rank
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_quadratic_rank/**'
+      - '.github/workflows/qv2-889-quadratic-rank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check certificate
+        run: |
+          lean --version
+          set -o pipefail
+          lean -DwarningAsError=true research/qv2_889_quadratic_rank/Certificates.lean | tee proof.log
+          if grep -E 'sorryAx|Lean.ofReduceBool' proof.log; then exit 1; fi
