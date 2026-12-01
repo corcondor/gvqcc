@@ -1,0 +1,92 @@
+{
+  "latest_source": "1dea9641abd86406957e345a9d5dfe98355262d5c3425989d2fd56409ccb8a29",
+  "latest_source_pr": 469,
+  "official_reference_pr": 461,
+  "training": 8192,
+  "full_tape": {
+    "source_ops": 35301,
+    "source_static_paid": 1751,
+    "candidate_sha256": "27a98b98e1a5b0d92e8d993ed6b9cc50fac869ac7545b11e26e772fc363ed7e0",
+    "candidate_ops": 35312,
+    "static_paid": 1751,
+    "physical_width": 36,
+    "chart_switches": 912,
+    "fallback_source_ops": 7546,
+    "local_35_coordinate_ops": 27755,
+    "full35_first_blocked_cut": 350,
+    "skipped_paid": 0,
+    "panels": [
+      {
+        "shots": 3133452,
+        "old_paid": 4496486310,
+        "new_paid": 4496486310,
+        "phase": 0,
+        "state": 0,
+        "rotation": 0,
+        "tol": 0,
+        "margin": 58803256
+      },
+      {
+        "shots": 3133452,
+        "old_paid": 4496515114,
+        "new_paid": 4496515114,
+        "phase": 0,
+        "state": 0,
+        "rotation": 0,
+        "tol": 0,
+        "margin": 58803256
+      }
+    ]
+  },
+  "classical_lift": {
+    "recent_classical_bits": 64,
+    "identical_candidate_sha256": "27a98b98e1a5b0d92e8d993ed6b9cc50fac869ac7545b11e26e772fc363ed7e0",
+    "additional_saving": 0
+  },
+  "c04_earlier_experiment": {
+    "source": "c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87",
+    "nonlinear_training_cuts": 2899,
+    "nonlinear_edges_validated": 7859,
+    "edges_cuts": 523,
+    "independent_validation_lanes": 32768,
+    "first_blocked_cut_affine": 350,
+    "first_blocked_cut_quadratic": 439,
+    "global_fallback_ops": 7597,
+    "selected_nonlinear_edges": 0
+  },
+  "patch_dag_on_464": {
+    "diagnostic_source": "591733a37ade9d87d79682b14a8d2c6ab773e5202663ca9409a84cb4228520e0",
+    "choices": [
+      {
+        "selected": 2,
+        "additional_paid": 0,
+        "fallback_ops": 7530
+      },
+      {
+        "selected": 3,
+        "additional_paid": 1,
+        "fallback_ops": 7421
+      },
+      {
+        "selected": 26,
+        "additional_paid": 24,
+        "fallback_ops": 6864
+      },
+      {
+        "selected": 41,
+        "additional_paid": 39,
+        "fallback_ops": 6706
+      }
+    ],
+    "scope": "sampled path costs; alternative diagnostic tapes are not official or adopted"
+  },
+  "causal_measurement_guard": {
+    "affine_paid": 276,
+    "groups": 81,
+    "causal_pivots": 59,
+    "quadratic_fits": 0,
+    "accepted": 0
+  },
+  "accepted_new_score_gain": false,
+  "official_full_verification": false
+}

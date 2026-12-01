@@ -1,0 +1,57 @@
+name: Global coordinate DAG strict Lean and exact full tape
+on:
+  pull_request:
+    paths:
+      - 'research/mizero_global_coordinate_dag/**'
+      - '.github/workflows/mizero-global-coordinate-dag.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0 local laws
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/mizero_global_coordinate_dag/GlobalAtlas.lean | tee lean.log
+          ! grep -E 'sorryAx|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-atlas-lean
+          path: lean.log
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
+      - name: Build exact latest #469 and chart path
+        run: |
+          python research/mizero_branch_rank/reproduce.py --limit 65536
+          python research/mizero_global_coordinate_dag/global_atlas.py --source joint_pruned.kmb --out atlas
+      - name: Independently replay 3133452 inputs twice
+        run: |
+          PYTHONPATH=research/mizero_joint_phase_functional_rank python - <<'PY'
+          import json
+          from pathlib import Path
+          from reproduce import test
+          result=test(Path('joint_pruned.kmb').read_bytes(),Path('atlas/paid.kmb').read_bytes(),3133452)
+          Path('atlas/replay.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-chart-full-tape-research
+          path: |
+            atlas/paid.kmb
+            atlas/receipt.json
+            atlas/replay.json
+            research/r3262_maoxin36/LICENSE.txt
