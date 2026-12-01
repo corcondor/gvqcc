@@ -1,0 +1,20 @@
+name: QV2 derivative anchor local algebra
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_derivative_anchor_dag/**'
+      - '.github/workflows/qv2-derivative-anchor-dag.yml'
+  workflow_dispatch:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean --version
+          lean research/qv2_derivative_anchor_dag/Local.lean | tee lean.log
+          if grep -E 'sorryAx|declaration uses.sorry|error:|warning:' lean.log; then exit 1; fi
