@@ -14,6 +14,7 @@
 #include <fstream>
 #include <numeric>
 #include <limits>
+#include <set>
 
 static const int W = 16, LANES = 64 * W;
 static u64 forced_op=123179212; static int forced_coin=-1;
@@ -94,7 +95,22 @@ static bool fit(u64 passes,const char* plan){
   return true;
 }
 
-static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector<u64>* map) {
+struct HistoryProbe {
+  int source_lane;
+  const std::vector<u64>& omitted;
+};
+
+struct RepaymentTrace {
+  std::vector<u64> target_value, legacy_parity, before, after;
+};
+
+static u64 measurement_word(u64 base, int word) {
+  return mix(base + (u64)word * 0x9E3779B97F4A7C15ULL);
+}
+
+static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector<u64>* map,
+                     bool collect_features, const HistoryProbe* probe = nullptr,
+                     RepaymentTrace* trace = nullptr) {
   std::vector<u64>& q = R.q; std::vector<u64>& bits = R.b; std::vector<u64>& ph = R.ph;
   u64 top[W], cm[W]; for (int k = 0; k < W; k++) top[k] = ~0ULL;
   std::vector<std::vector<u64>> stk; std::vector<std::vector<u64>> pool;
@@ -102,7 +118,16 @@ static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector
   auto bp = [&](u32 b) { return &bits[(size_t)b * W]; };
   while (d.next(o)) {
     const u64 i = d.i - 1;
-    if(map && stk.empty())while(cut<cuts.size() && i>=cuts[cut]){snapshot(cut,i,R,recent,pass);cut++;}
+    if (trace && map && i == cuts[4]) {
+      trace->before = ph;
+      trace->legacy_parity.assign(W, ~0ULL);
+      for (u32 wire : special)
+        for (int k = 0; k < W; ++k)
+          trace->legacy_parity[k] ^= q[(size_t)wire * W + k];
+    }
+    if (trace && map && i == cuts[4] + 5)
+      trace->after = ph;
+    if(collect_features && stk.empty())while(cut<cuts.size() && i>=cuts[cut]){snapshot(cut,i,R,recent,pass);cut++;}
     if (o.base == OP_POP) {
       if (o.op & 128) { stk.emplace_back(top, top + W); const u64* b = bp(o.cond & 0x7fffffffu); const u64 inv = (o.cond >> 31) ? ~0ULL : 0; for (int k = 0; k < W; k++) top[k] &= b[k] ^ inv; }
       else if (!stk.empty()) { memcpy(top, stk.back().data(), 8 * W); stk.pop_back(); }
@@ -130,20 +155,159 @@ static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector
       case OP_HMR: {
         if (map && hmr >= map->size()) throw std::runtime_error("short HMR map");
         const u64 key = map ? (*map)[hmr] : i; hmr++;
-        if(map){auto it=std::find(recent.begin(),recent.end(),o.bit);if(it!=recent.end())recent.erase(it);recent.push_back(o.bit);if(recent.size()>64)recent.pop_front();}
+        if(collect_features){auto it=std::find(recent.begin(),recent.end(),o.bit);if(it!=recent.end())recent.erase(it);recent.push_back(o.bit);if(recent.size()>64)recent.pop_front();}
         const u64 base = mix(seed ^ (pass * 0x2545F4914F6CDD1DULL)) + key * 0xD1B54A32D192ED03ULL;
+        const bool is_target = key == forced_op && forced_coin >= 0;
+        if (trace && is_target) trace->target_value.assign(a, a + W);
+        u64 coins[W];
+        const size_t all_zero = probe ? 3 + probe->omitted.size() : 0;
+        if (probe && !is_target) {
+          const u64 source = measurement_word(base, probe->source_lane / 64);
+          const u64 original = 0ULL - ((source >> (probe->source_lane % 64)) & 1ULL);
+          std::fill_n(coins, W, original);
+          const auto omitted = std::lower_bound(probe->omitted.begin(), probe->omitted.end(), key);
+          if (omitted != probe->omitted.end() && *omitted == key) {
+            const size_t flip = 1 + (omitted - probe->omitted.begin());
+            const size_t zero = 1 + probe->omitted.size(), one = zero + 1;
+            coins[flip / 64] ^= 1ULL << (flip % 64);
+            coins[zero / 64] &= ~(1ULL << (zero % 64));
+            coins[one / 64] |= 1ULL << (one % 64);
+          }
+          // Also test all other outcomes zero, while leaving the target forced to one.
+          coins[all_zero / 64] &= ~(1ULL << (all_zero % 64));
+        } else {
+          for (int k = 0; k < W; k++)
+            coins[k] = is_target ? (forced_coin ? ~0ULL : 0ULL) : measurement_word(base, k);
+          if (probe && is_target) {
+            const size_t zero_target = all_zero + 1;
+            coins[zero_target / 64] &= ~(1ULL << (zero_target % 64));
+          }
+        }
+        if (probe && !is_target) {
+          const size_t zero_target = all_zero + 1;
+          coins[zero_target / 64] &= ~(1ULL << (zero_target % 64));
+        }
         u64* b = bp(o.bit);
-        for (int k = 0; k < W; k++) { const u64 r = (key==forced_op && forced_coin>=0) ? (forced_coin ? ~0ULL : 0ULL) : mix(base + (u64)k * 0x9E3779B97F4A7C15ULL); ph[k] ^= a[k] & r & cm[k]; a[k] &= ~cm[k]; b[k] = (b[k] & ~cm[k]) | (r & cm[k]); }
+        for (int k = 0; k < W; k++) { const u64 r = coins[k]; ph[k] ^= a[k] & r & cm[k]; a[k] &= ~cm[k]; b[k] = (b[k] & ~cm[k]) | (r & cm[k]); }
       } break;
       default: fprintf(stderr, "unknown op %u\n", o.base); exit(3);
     }
   }
-  if (!stk.empty() || (map && (hmr!=map->size() || cut!=cuts.size()))) throw std::runtime_error("unbalanced scope or HMR map mismatch");
+  if (!stk.empty() || (map && hmr != map->size()) || (collect_features && cut != cuts.size()))
+    throw std::runtime_error("unbalanced scope, HMR map mismatch, or missing cuts");
   R.tof = tof;
 }
 
+static std::vector<u64> omitted_history(const Kmb& parent, const std::vector<u64>& child_map) {
+  std::set<u64> surviving(child_map.begin(), child_map.end());
+  if (surviving.size() != child_map.size() || !surviving.count(forced_op))
+    throw std::runtime_error("invalid or missing target HMR key");
+  std::vector<u64> omitted;
+  KDec decoder(parent);
+  KOp op;
+  while (decoder.next(op)) {
+    if (op.base == OP_HMR && !surviving.erase(decoder.i - 1))
+      omitted.push_back(decoder.i - 1);
+  }
+  if (!surviving.empty() || omitted.size() != 103)
+    throw std::runtime_error("unexpected omitted history size or key");
+  return omitted;
+}
+
+static bool lane_bit(const std::vector<u64>& words, int lane, size_t item = 0) {
+  return (words[item * W + lane / 64] >> (lane % 64)) & 1;
+}
+
+static void history_witness(const Kmb& parent, const Kmb& child, const Run& original_parent,
+                            const Run& original_child, const std::vector<u64>& child_map,
+                            const std::vector<u64>& omitted, const std::vector<u32>& sq,
+                            const std::vector<u32>& eb, const std::vector<u64>& syn,
+                            const std::vector<u64>& masks, u64 seed, u64 pass, int lane) {
+  const HistoryProbe probe{lane, omitted};
+  const size_t zero = omitted.size() + 1, one = zero + 1, all_zero = one + 1;
+  RepaymentTrace parent_trace, child_trace;
+  auto replay = [&](const Kmb& circuit, const std::vector<u64>* map, RepaymentTrace& trace) {
+    Run run;
+    run.q.resize((size_t)circuit.nq * W);
+    run.b.resize((size_t)(circuit.nb + 16) * W);
+    run.ph.resize(W);
+    for (size_t i = 0; i < sq.size(); ++i)
+      std::fill_n(&run.q[(size_t)sq[i] * W], W, 0ULL - (u64)lane_bit(syn, lane, i));
+    for (size_t i = 0; i < eb.size(); ++i)
+      std::fill_n(&run.b[(size_t)eb[i] * W], W, 0ULL - (u64)lane_bit(masks, lane, i));
+    simulate(circuit, run, seed ^ 0xC0FFEE, pass, map, false, &probe, &trace);
+    return run;
+  };
+  const Run a = replay(parent, nullptr, parent_trace);
+  const Run b = replay(child, &child_map, child_trace);
+  auto check_baseline = [&](const Run& run, const Run& original) {
+    if (lane_bit(run.ph, 0) != lane_bit(original.ph, lane))
+      throw std::runtime_error("witness replay phase differs");
+    for (u32 q = 0; q < parent.nq; ++q)
+      if (lane_bit(run.q, 0, q) != lane_bit(original.q, lane, q))
+        throw std::runtime_error("witness replay quantum value differs");
+    for (u32 bit : eb)
+      if (lane_bit(run.b, 0, bit) != lane_bit(original.b, lane, bit))
+        throw std::runtime_error("witness replay external classical value differs");
+  };
+  check_baseline(a, original_parent);
+  check_baseline(b, original_child);
+  // Every child instruction sees identical inputs and coins in lanes 0..one.
+  for (size_t i = 1; i <= one; ++i)
+    if (lane_bit(b.ph, i) != lane_bit(b.ph, 0))
+      throw std::runtime_error("hidden parent key affected child phase");
+  printf("WITNESS seed %" PRIu64 " batch %" PRIu64 " lane %d parent_phase %d child_phase %d omitted %zu\n",
+         seed, pass, lane, lane_bit(a.ph, 0), lane_bit(b.ph, 0), omitted.size());
+  auto equal_values = [&](size_t variant) {
+    return std::all_of(sq.begin(), sq.end(), [&](u32 q) {
+             return lane_bit(a.q, variant, q) == lane_bit(a.q, 0, q);
+           }) &&
+           std::all_of(workq.begin(), workq.end(), [&](u32 q) {
+             return lane_bit(a.q, variant, q) == lane_bit(a.q, 0, q);
+           }) &&
+           std::all_of(eb.begin(), eb.end(), [&](u32 bit) {
+             return lane_bit(a.b, variant, bit) == lane_bit(a.b, 0, bit);
+           });
+  };
+  size_t single = 0;
+  const u64 coin_seed = mix((seed ^ 0xC0FFEE) ^ (pass * 0x2545F4914F6CDD1DULL));
+  for (size_t i = 0; i < omitted.size(); ++i) {
+    if (lane_bit(a.ph, i + 1) == lane_bit(a.ph, 0)) continue;
+    const u64 base = coin_seed + omitted[i] * 0xD1B54A32D192ED03ULL;
+    const bool from = (measurement_word(base, lane / 64) >> (lane % 64)) & 1ULL;
+    ++single;
+    printf("HIDDEN_SINGLE parent_op %" PRIu64 " from %d to %d parent_phase %d child_phase %d parent_values_match %d\n",
+           omitted[i], from, !from, lane_bit(a.ph, i + 1), lane_bit(b.ph, i + 1),
+           equal_values(i + 1));
+  }
+  printf("HIDDEN_GROUP parent_all_omitted_zero %d parent_all_omitted_one %d "
+         "all_other_zero_parent %d all_other_zero_child %d sensitive_single %zu obstructed %d\n",
+         lane_bit(a.ph, zero), lane_bit(a.ph, one), lane_bit(a.ph, all_zero), lane_bit(b.ph, all_zero),
+         single, single != 0 || lane_bit(a.ph, zero) != lane_bit(a.ph, 0) ||
+                              lane_bit(a.ph, one) != lane_bit(a.ph, 0));
+  if (parent_trace.target_value.size() != W || child_trace.target_value.size() != W ||
+      child_trace.legacy_parity.size() != W || child_trace.before.size() != W ||
+      child_trace.after.size() != W)
+    throw std::runtime_error("repayment trace is missing");
+  const size_t variants[] = {0, all_zero, all_zero + 1};
+  const char* const labels[] = {"recorded", "others_zero", "all_zero"};
+  for (size_t j = 0; j < 3; ++j) {
+    const size_t v = variants[j];
+    const bool measured = lane_bit(parent_trace.target_value, v);
+    const bool parity = lane_bit(child_trace.legacy_parity, v);
+    const bool emitted = lane_bit(child_trace.before, v) ^ lane_bit(child_trace.after, v);
+    const bool raw_diff = lane_bit(a.ph, v) ^ lane_bit(b.ph, v);
+    if (lane_bit(child_trace.target_value, v) != measured || emitted != (j < 2 && parity))
+      throw std::runtime_error("target measurement or correction window changed");
+    printf("REPAYMENT batch %" PRIu64 " history %s target_coin %d measured_wire %d "
+           "legacy_parity %d applied_phase %d required_phase %d raw_diff %d\n",
+           pass, labels[j], j < 2, measured, parity, emitted, raw_diff ^ emitted, raw_diff);
+  }
+}
+
 int main(int argc, char** argv) {
-  if (argc != 12) { fprintf(stderr, "usage: parent child hmrmap alog weights passes seed forced_coin(-1|0|1) target_hmr\n"); return 1; }
+  if (argc != 12) { fprintf(stderr, "usage: parent child hmrmap alog weights passes seed forced_coin target_hmr child_cut plan_or_--hidden-history\n"); return 1; }
+  const bool hidden_history = std::string(argv[11]) == "--hidden-history";
   const double t0 = now();
   Kmb P, C; P.load(argv[1]); C.load(argv[2]);
   std::vector<u64> map; { FILE* f = fopen(argv[3], "rb"); u64 v; while (fread(&v, 8, 1, f) == 1) map.push_back(v); fclose(f); }
@@ -156,8 +320,9 @@ int main(int argc, char** argv) {
   forced_op=strtoull(argv[9],nullptr,10);
   const u64 oldcut=strtoull(argv[10],nullptr,10);
   cuts={forced_op+1,forced_op+256,forced_op+2048,forced_op+8192,oldcut,oldcut+4096,oldcut+16384,oldcut+65536};
-  if(!std::is_sorted(cuts.begin(),cuts.end())||forced_coin!=1||passes<24)return 3;
+  if(!std::is_sorted(cuts.begin(),cuts.end())||forced_coin!=1||passes<(hidden_history?1:24))return 3;
   fs.resize(cuts.size());
+  const auto omitted = hidden_history ? omitted_history(P, map) : std::vector<u64>{};
   const int NT=1; if(passes<1 || forced_coin < -1 || forced_coin > 1 || P.nq!=900 || C.nq!=900 || P.regs!=C.regs || cdf.size()!=36) return 3;
   std::vector<u32> sq, eb;
   for (int i = 0; P.regs.count("S" + std::to_string(i)); i++) for (u32 id : P.regs["S" + std::to_string(i)]) sq.push_back(id & 0x7fffffffu);
@@ -200,10 +365,21 @@ int main(int argc, char** argv) {
         R.q.assign((size_t)K.nq * W, 0); R.b.assign((size_t)(K.nb + 16) * W, 0); R.ph.assign(W, 0);
         for (size_t k = 0; k < sq.size(); k++) memcpy(&R.q[(size_t)sq[k] * W], &syn[k * W], 8 * W);
         for (size_t k = 0; k < eb.size(); k++) memcpy(&R.b[(size_t)eb[k] * W], &mk[k * W], 8 * W);
-        simulate(K, R, seed ^ 0xC0FFEE, pass, m);
+        simulate(K, R, seed ^ 0xC0FFEE, pass, m, m && !hidden_history);
       };
       run(P, rp, nullptr); run(C, rc, &map);
-      for(int w=0;w<W;w++)residual.push_back(rp.ph[w]^rc.ph[w]);
+      if (hidden_history) {
+        if (pass == 1 || pass == 7) {
+          int lane = -1;
+          for (int w = 0; w < W && lane < 0; ++w)
+            if (const u64 mismatches = rp.ph[w] ^ rc.ph[w])
+              lane = w * 64 + __builtin_ctzll(mismatches);
+          if (lane < 0) throw std::runtime_error("expected pinned phase witness missing");
+          history_witness(P, C, rp, rc, map, omitted, sq, eb, syn, mk, seed, pass, lane);
+        }
+      } else {
+        for(int w=0;w<W;w++)residual.push_back(rp.ph[w]^rc.ph[w]);
+      }
       // Compare raw output even when both parent and child are already wrong.
       auto val = [&](const Run& R, int w) {
         u64 f=0;
@@ -245,6 +421,6 @@ int main(int argc, char** argv) {
          lanes, pf, cf, conly, ponly, (double)ptof / lanes, (double)ctof / lanes, ((double)ptof - (double)ctof) / lanes);
   printf("STRICT parent_value %" PRIu64 " child_value %" PRIu64 " parent_phase %" PRIu64 " child_phase %" PRIu64 " raw_quantum_diff %" PRIu64 " raw_phase_diff %" PRIu64 " external_classical_diff %" PRIu64 " anydiff %" PRIu64 "\n",pv,cv,pp,cp,qdiff,phdiff,ediff,anydiff);
   if(lanes!=passes*LANES||qdiff||ediff||ctof>=ptof)return 4;
-  if(!fit(passes,argv[11]))return 5;
+  if(!hidden_history && !fit(passes,argv[11]))return 5;
   return 0;
 }
