@@ -1,0 +1,104 @@
+{
+  "score_reference": {
+    "reported_kaggle": 33.47371,
+    "authenticated_here": false,
+    "q36c_zip_sha256": "4e52c443cce48cecc1bed6555948f5da28be315fb3ad8713a7f92fc1412019b1",
+    "dqi_sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+  },
+  "base_inv": "c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87",
+  "panels": [
+    {
+      "source": "#478/#479-short/#481",
+      "sha256": "6faafb19122cb444d5b7b8699ae5505ee175c9e8b6904cb558794b90b25fa2f4",
+      "ops": 35308,
+      "width": 36,
+      "static_paid": 1751,
+      "ccx": 1690,
+      "hmr": 1597,
+      "inputs": 3133452,
+      "base_paid_sum": 4496511328,
+      "new_paid_sum": 4496511328,
+      "restoration_errors": 0,
+      "sign_errors": 0,
+      "rotation_predicate_errors": 0
+    },
+    {
+      "source": "#479 affine",
+      "sha256": "3a7b54a3ecff8b8df8b109de31f2de0d4ac55eab68f3ff28027bdb6fad461f6e",
+      "ops": 35319,
+      "width": 36,
+      "static_paid": 1751,
+      "ccx": 1690,
+      "hmr": 1597,
+      "inputs": 3133452,
+      "base_paid_sum": 4496511328,
+      "new_paid_sum": 4496511328,
+      "restoration_errors": 0,
+      "sign_errors": 0,
+      "rotation_predicate_errors": 0
+    },
+    {
+      "source": "#479 nonlinear",
+      "sha256": "fca3bfacfa2b1034d63fd56840b3d71e90b84a4ef440dd621473bf5a3250ee61",
+      "ops": 35753,
+      "width": 36,
+      "static_paid": 1751,
+      "ccx": 1690,
+      "hmr": 1597,
+      "inputs": 3133452,
+      "base_paid_sum": 4496511328,
+      "new_paid_sum": 4496511328,
+      "restoration_errors": 0,
+      "sign_errors": 0,
+      "rotation_predicate_errors": 0
+    }
+  ],
+  "new_experiments": {
+    "dual_parity": {
+      "cuts": 1096,
+      "tests": 32880,
+      "unique": [
+        1904,
+        1701,
+        1722,
+        1731,
+        1685
+      ],
+      "screened_upper_margin_added": 0.07125234586178371,
+      "screened_upper_margin_replaced": -0.026779454877037562,
+      "units": "1e9 fixed point 2^-64 turn units",
+      "candidate_accepted": false
+    },
+    "T_absorption": {
+      "inputs": 3133452,
+      "T_predicate_ones": 3133398,
+      "remove_rotation_cases": 12,
+      "best_upper_margin": -0.03898748181586147
+    },
+    "causal_quadratic_derivative": {
+      "target": 10759,
+      "training": 8192,
+      "rank": 1468,
+      "features": 3037,
+      "fit_terms": 254,
+      "rejected_sha256": "d484252f4bbb8c482b1be852a3b82fdadfe4b337bd09d74d9c373fe8377f9765",
+      "held_out": [
+        {
+          "n": 65536,
+          "phase_errors": 6481
+        },
+        {
+          "n": 65536,
+          "phase_errors": 6516
+        }
+      ]
+    },
+    "polarity": {
+      "completed": false,
+      "reason": "local timeout; observed upper margins equal within numerical noise; no global conclusion"
+    }
+  },
+  "synthetic_splice_test": "PASS (synthetic archive only; exact target copied, 17 other members unchanged)",
+  "official_run": false,
+  "accepted_score_improvement": false
+}
