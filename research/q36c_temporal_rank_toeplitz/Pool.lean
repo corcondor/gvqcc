@@ -80,7 +80,7 @@ def pull (m : Nat → RowMask) : RowMask → RowMask
 theorem row_append (a b : RowMask) (s : State) :
     rowEval (a ++ b) s = bx (rowEval a s) (rowEval b s) := by
   induction a with
-  | nil => rfl
+  | nil => simp [rowEval, bx]
   | cons i a ih =>
     simp only [List.cons_append, rowEval, ih]
     generalize h1 : rowEval a s = x
