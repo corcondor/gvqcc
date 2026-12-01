@@ -2,6 +2,7 @@
 // Recover classical guards and their actual physical write locations.
 #include "../claude_dqi_debt_relocation_20261202/kmbm.h"
 #include <deque>
+#include <cassert>
 #include <array>
 #include <set>
 #include <iostream>
