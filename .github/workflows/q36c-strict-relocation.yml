@@ -53,11 +53,7 @@ jobs:
           if curl --fail --location --retry 1 --max-time 300 "$url" -o work/public.zip && python research/q36c_strict_relocation/prepare.py work/public.zip work; then
             echo "exact donor recovered from public dataset"
           else
-            python - <<'PY'
-            import kagglehub
-            p=kagglehub.notebook_output_download("konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051/versions/6",output_dir="work/notebook-v6")
-            print("Public notebook output:",p)
-            PY
+            python -c 'import kagglehub; print(kagglehub.notebook_output_download("konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051/versions/6",output_dir="work/notebook-v6"))'
             python research/q36c_strict_relocation/prepare.py work/notebook-v6 work
           fi
           sha256sum work/dqi.kmb | tee work/donor.log
