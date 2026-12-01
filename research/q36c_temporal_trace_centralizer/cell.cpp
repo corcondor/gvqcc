@@ -45,6 +45,7 @@ static vector<pair<u32,bool>> independent(const vector<pair<u32,bool>>&lit,const
  map<u32,Eq> row;
  vector<pair<u32,bool>> keep;zero=false;
  for(auto [w,rhs]:lit){
+  bool original=rhs;
   F f=q[w];if(!f.empty()&&f.front()==0){rhs=!rhs;f.erase(f.begin());}
   while(!f.empty()){
    auto it=row.find(f.back());
@@ -52,7 +53,7 @@ static vector<pair<u32,bool>> independent(const vector<pair<u32,bool>>&lit,const
    f=xorforms(f,it->second.a);rhs^=it->second.rhs;
   }
   if(f.empty()){if(rhs){zero=true;return {};}}
-  else {u32 p=f.back();row.emplace(p,Eq{move(f),rhs});keep.push_back({w,lit[keep.size()].second});keep.back()={w,find_if(lit.begin(),lit.end(),[&](auto x){return x.first==w;})->second};}
+  else {u32 p=f.back();row.emplace(p,Eq{move(f),rhs});keep.push_back({w,original});}
  }
  return keep;
 }
@@ -64,7 +65,6 @@ struct Writer{
  void patch(const Cell&c,const vector<pair<u32,bool>>&lit,bool zero){
   size_t n=lit.size();vector<KOp> v;vector<u64> keys;
   auto emit=[&](KOp o){v.push_back(o);};
-  auto pushhm=[&](u32 q){emit(bitgate(plain(OP_HMR,q),OP_HMR,c.coin));keys.push_back(hmkey++);};
   // bitgate normally accepts no quantum operands; construct HMR manually.
   auto measure=[&](u32 q){KOp o=plain(OP_HMR,q);o.hasbit=true;o.bit=c.coin;emit(o);keys.push_back(hmkey++);};
   vector<u32> a,work(scratch0.begin(),scratch0.end());
@@ -158,7 +158,7 @@ struct Scan{
  static vector<u32> solve(const vector<F>&q,u32 excluded,const F&want,bool&ok){
   using B=bitset<901>;map<u32,pair<F,B>> rows;
   auto reduce=[&](F&f,B&c){while(!f.empty()){auto it=rows.find(f.back());if(it==rows.end())break;f=xo(f,it->second.first);c^=it->second.second;if(f.size()>20000)return false;}return true;};
-  for(u32 j=0;j<=900;j++)if(j!=excluded){F f=j==900?one:q[j];if(f.empty())continue;B c;c.set(j);if(reduce(f,c)&&!f.empty())rows.emplace(f.back(),make_pair(move(f),c));}
+  for(u32 j=0;j<=900;j++)if(j!=excluded){F f=j==900?one:q[j];if(f.empty())continue;B c;c.set(j);if(reduce(f,c)&&!f.empty()){u32 p=f.back();rows.emplace(p,make_pair(move(f),c));}}
   F f=want;B c;ok=reduce(f,c)&&f.empty();vector<u32> v;
   if(ok){F proof;for(u32 j=0;j<=900;j++)if(c[j]){v.push_back(j);proof=xo(proof,j==900?one:q[j]);}assert(proof==want);}
   return v;
