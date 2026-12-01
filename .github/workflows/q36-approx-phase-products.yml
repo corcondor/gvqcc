@@ -1,0 +1,36 @@
+name: Q36 numerical phase-only product audit
+on:
+  pull_request:
+    paths:
+      - 'research/q36_approx_phase_products/**'
+      - 'research/q36_score_gated_transplant/ParityPhase.lean'
+      - '.github/workflows/q36-approx-phase-products.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36_approx_phase_products/ApproxPhaseProducts.lean | tee lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36_score_gated_transplant/ParityPhase.lean | tee parity.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log parity.log
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - run: python research/q36_approx_phase_products/audit_approx.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: numerical-phase-only-audit
+          path: approx_phase_receipt.json
