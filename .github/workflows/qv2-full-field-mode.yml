@@ -1,0 +1,21 @@
+name: Lean full-field gauge local laws
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_full_field_mode/**'
+      - '.github/workflows/qv2-full-field-mode.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict verification
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_full_field_mode/FullGauge.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
