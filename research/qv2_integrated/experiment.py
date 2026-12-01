@@ -11,7 +11,6 @@ WORK = Path("work")
 PINS = {
     "qv2": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
     "q36c": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
-    "hmr": "fcdab64dfa0dae2d1d32dfa94daee82827aa7feb4ba0b6cce88593efd0049192",
 }
 
 def digest(path):
