@@ -1,0 +1,62 @@
+{
+  "scope": "Executed locally on exact full donor KMBs, independent evaluator, not Kickmix official verifier. Cost includes one T gate correction checked against the angle encoding after the replay.",
+  "source_sha256": "c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc",
+  "target_sha256": "c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87",
+  "limit": 3133452,
+  "passes": 2,
+  "shots": 6266904,
+  "old_mean_paid": 1446.3097682683506,
+  "new_mean_paid": 1434.9970904293411,
+  "saving_mean": 11.3126778390095,
+  "static_paid": [
+    1789,
+    1764
+  ],
+  "ops": [
+    35560,
+    35471
+  ],
+  "diff_counts": {
+    "phase_diff": 0,
+    "state_diff": 0,
+    "rotation_diff": 0,
+    "input_errors": 0,
+    "ancilla_errors": 0,
+    "tolerance_errors": 0
+  },
+  "min_remaining_units": 58803256,
+  "worst_error_over_tolerance": 0.9988234118645649,
+  "worst_x": 484,
+  "rotation_classes": {
+    "general": 33,
+    "t": 1,
+    "clifford": 3
+  },
+  "rotation_t_count_estimate": 944.363177663356,
+  "cost_estimate": 60159.163854426486,
+  "source_official_cost": 60159.250841,
+  "projected_combined_score_from_source_official_cost": 33.47349522658,
+  "baseline_447_cost": 60865.133,
+  "baseline_447_score": 33.343589,
+  "seconds": 23.16657075799992,
+  "panels": [
+    {
+      "pass": 0,
+      "shots": 3133452,
+      "old_paid": 4531935619,
+      "new_paid": 4496498934
+    },
+    {
+      "pass": 1,
+      "shots": 3133452,
+      "old_paid": 4531948853,
+      "new_paid": 4496490072
+    }
+  ],
+  "wrong_library_archive_rejected": {
+    "invsqrt": "a545e8cf34f95cfbdaf0db475409e3a56dc4edefe3010cc5fa6cf4af89797e1a",
+    "dqi": "2545a84896ba44152eab0db6856a056d23f60869c60fac8e7d1a8788c51e88dd"
+  },
+  "r3262_archive_recovered_in_this_session": false,
+  "official_full_package_verified_in_this_session": false
+}

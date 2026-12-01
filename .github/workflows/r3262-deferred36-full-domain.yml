@@ -1,0 +1,38 @@
+name: Independent full-domain deferred 36Q replay
+on:
+  pull_request:
+    paths:
+      - 'research/r3262_maoxin36/**'
+      - '.github/workflows/r3262-deferred36-full-domain.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-domain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - name: Recover and reconstruct exact binary
+        run: |
+          python research/r3262_maoxin36/merge.py --extract-donor original.kmb
+          python research/r3262_maoxin36/build_deferred.py original.kmb invsqrt.kmb
+          echo 'c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87  invsqrt.kmb' | sha256sum --check -
+      - name: All 3133452 input values twice
+        run: python research/r3262_maoxin36/full_domain.py original.kmb invsqrt.kmb --passes 2 --receipt domain.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-deferred36-and-full-domain-receipt
+          path: |
+            invsqrt.kmb
+            domain.json
+            research/r3262_maoxin36/LICENSE.txt
+            research/r3262_maoxin36/merge.py
+            research/r3262_maoxin36/build_deferred.py
+            research/r3262_maoxin36/deferred_patches.json
+            research/r3262_maoxin36/full_domain.py
+            research/r3262_maoxin36/assemble_deferred.py
