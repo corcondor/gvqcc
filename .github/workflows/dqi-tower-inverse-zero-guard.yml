@@ -1,0 +1,49 @@
+name: DQI tower inverse zero flag
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_tower_inverse_zero_guard/**'
+      - '.github/workflows/dqi-tower-inverse-zero-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict local Lean 4.35.0 checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_tower_inverse_zero_guard/TowerInverseZero.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  gate-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python research/dqi_tower_inverse_zero_guard/reproduce.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-local-tower-circuits
+          path: |
+            research/dqi_tower_inverse_zero_guard/*.kmx
+            research/dqi_tower_inverse_zero_guard/replay.json
+  mathematical-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Classical raw-syndrome and norm replay
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 research/dqi_tower_inverse_zero_guard/projective_bm.cpp -o /tmp/bm
+          /tmp/bm 4096 | tee bm_receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classical-reference
+          path: bm_receipt.json
