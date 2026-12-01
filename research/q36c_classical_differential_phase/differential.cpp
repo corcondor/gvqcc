@@ -75,7 +75,7 @@ struct Differential{
   // For the constant-coefficient case, replay the exact direction with no
   // shadow bits. Every nonconstant intermediate direction selects the
   // dynamic implementation instead.
-  set<u32> D;D.insert(d.start.q[2]);
+  std::set<u32> D;D.insert(d.start.q[2]);
   u32 a=d.start.q[0],b0=d.start.q[1];
   for(auto &s:d.log){
    KOp o=s.o;int op=o.base;u32 x=o.q[0],y=o.q[1];vector<KOp> body{strip(o)},r;
