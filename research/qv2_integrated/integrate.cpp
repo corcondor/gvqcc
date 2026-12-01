@@ -118,36 +118,35 @@ int main(int argc, char** argv) {
     // A removed measurement may only change an internal bit that is dead before
     // its next unconditional write. Check this on the complete rewritten tape.
     if (retireCached) {
-    map<u32, vector<u32>> deadCoins;
-    vector<u32> scopes;
-    KDec replay(tape);
-    while (replay.next(op)) {
-        const auto i = replay.i - 1;
-        const auto patch = writer.patches.find(i);
-        if (patch != writer.patches.end() && op.base == OP_HMR) deadCoins.emplace(op.bit, scopes);
-        auto check = [&](const KOp& gate) {
-            assert(!gate.hascond || !deadCoins.count(gate.cond & 0x7fffffffu));
-            if (gate.base == OP_POP) {
-                if (gate.hascond) scopes.push_back(gate.cond);
-                else {
-                    assert(!scopes.empty());
-                    scopes.pop_back();
+        map<u32, vector<u32>> deadCoins;
+        vector<u32> scopes;
+        KDec replay(tape);
+        while (replay.next(op)) {
+            const auto i = replay.i - 1;
+            const auto patch = writer.patches.find(i);
+            if (patch != writer.patches.end() && op.base == OP_HMR) deadCoins.emplace(op.bit, scopes);
+            auto check = [&](const KOp& gate) {
+                assert(!gate.hascond || !deadCoins.count(gate.cond & 0x7fffffffu));
+                if (gate.base == OP_POP) {
+                    if (gate.hascond) scopes.push_back(gate.cond);
+                    else {
+                        assert(!scopes.empty());
+                        scopes.pop_back();
+                    }
                 }
-            }
-            if (!gate.hasbit) return;
-            const auto dead = deadCoins.find(gate.bit);
-            if (dead == deadCoins.end()) return;
-            assert(gate.base != OP_BINV);
-            if (!gate.hascond && (gate.base == OP_HMR || gate.base == OP_BS0 || gate.base == OP_BS1)
-                && scopes.size() <= dead->second.size()
-                && equal(scopes.begin(), scopes.end(), dead->second.begin())) {
-                deadCoins.erase(dead);
-            }
-        };
-        if (patch == writer.patches.end()) check(op);
-        else for (const auto& replacement : patch->second) check(replacement);
-    }
+                if (!gate.hasbit) return;
+                const auto dead = deadCoins.find(gate.bit);
+                if (dead == deadCoins.end()) return;
+                assert(gate.base != OP_BINV);
+                if (!gate.hascond && (gate.base == OP_HMR || gate.base == OP_BS0 || gate.base == OP_BS1)
+                    && scopes.size() <= dead->second.size()
+                    && equal(scopes.begin(), scopes.end(), dead->second.begin())) {
+                    deadCoins.erase(dead);
+                }
+            };
+            if (patch == writer.patches.end()) check(op);
+            else for (const auto& replacement : patch->second) check(replacement);
+        }
     }
     writer.write(argv[2]);
 }
-

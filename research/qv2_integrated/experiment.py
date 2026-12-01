@@ -24,6 +24,10 @@ def recover():
             with lzma.LZMAFile(src) if member.endswith(".xz") else src as stream:
                 shutil.copyfileobj(stream, dst, 4 * 1024 * 1024)
         assert digest(path) == PINS[name], name
+        if name == "qv2":
+            with zipfile.ZipFile(WORK / "qv2.zip") as z:
+                for license_file in ("LICENSE", "NOTICE"):
+                    (WORK / license_file).write_bytes(z.read(license_file))
         print(name, PINS[name])
 
 def measure():
@@ -49,8 +53,10 @@ def measure():
         panels.append((label, int(sim_seed), verifier.to_bits(syndrome, spec.degree), verifier.to_bits(mask, spec.degree), phase))
     report = {"runtime": version("kickmix"), "official_score_measured": False, "circuits": {}}
     parent_outputs = []
-    for name in ("q36c", "qv2", "hmr", "integrated", "transported"):
+    for name in ("q36c", "qv2", "hmr", "integrated", "transported", "wide", "coupled", "retired"):
         path = WORK / (name + ".kmb")
+        if name in ("wide", "coupled", "retired") and not path.is_file():
+            continue
         sha = digest(path)
         if name in PINS:
             assert sha == PINS[name], name
@@ -70,7 +76,7 @@ def measure():
             mismatches = None
             if name == "hmr":
                 parent_outputs.append(tuple(array.copy() for array in output))
-            elif name in ("integrated", "transported"):
+            elif name not in ("q36c", "qv2"):
                 different = [(a ^ b).reshape(-1, 256).any(axis=0) for a, b in zip(output, parent_outputs[index])]
                 mismatches = int(np.logical_or.reduce(different).sum())
             row = dict(panel=label, shots=256, paid=int(sim.operation_statistics().num_toffoli_like),
@@ -84,5 +90,24 @@ def measure():
         del circuit
         gc.collect()
 
+def choose():
+    report = json.loads((WORK / "native.json").read_text())
+    circuits = report["circuits"]
+    baseline = circuits["hmr"]["batches"]
+    eligible = []
+    for name in ("integrated", "transported", "wide", "retired"):
+        if name not in circuits:
+            continue
+        rows = circuits[name]["batches"]
+        if all(r["raw_differences_from_547"] == 0 and r["paid"] < b["paid"]
+               for r, b in zip(rows, baseline, strict=True)):
+            eligible.append((sum(r["paid"] for r in rows if r["panel"] == "ordinary"), name))
+    assert eligible
+    _, name = min(eligible)
+    print("Selected", name, circuits[name]["sha256"])
+    (WORK / "winner.json").write_text(json.dumps({"circuit": name, **circuits[name]}, indent=2) + "\n")
+    print(f"winner={name}")
+
+
 if __name__ == "__main__":
-    {"recover": recover, "native": measure}[sys.argv[1]]()
+    {"recover": recover, "native": measure, "choose": choose}[sys.argv[1]]()

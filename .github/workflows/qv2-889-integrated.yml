@@ -50,8 +50,34 @@ jobs:
           done
           sha256sum work/{qv2,hmr,integrated}.kmb
           work/transport work/integrated.kmb work/transported.kmb 8192 24 | tee work/transport.log
+      - name: Test broader affine search and coherent retirement
+        run: |
+          set -euo pipefail
+          work/transport work/transported.kmb work/wide.kmb 32768 64 | tee work/wide.log
+          if ! grep -qE 'static_saved [1-9][0-9]*' work/wide.log; then
+            rm work/wide.kmb
+          fi
+          for panel in coupled retired; do
+            if ! work/integrate work/qv2.kmb "work/$panel.kmb" "research/qv2_affine_hmr/sites.csv" "$panel" >"work/$panel.log" 2>&1; then
+              cat "work/$panel.log"
+              rm -f "work/$panel.kmb"
+            fi
+          done
       - name: Paired KickMix 1.0.0 ordinary and mixed panels
         run: python -u research/qv2_integrated/experiment.py native
+      - name: Package the measured winner and upstream attribution
+        run: |
+          set -euo pipefail
+          python research/qv2_integrated/experiment.py choose | tee work/choice.log
+          winner=$(sed -n 's/^winner=//p' work/choice.log)
+          mkdir output
+          zstd -T2 -3 "work/$winner.kmb" -o output/dqi-889q.kmb.zst
+          cp work/{LICENSE,NOTICE,winner.json} output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qv2-889q-measured-research-circuit
+          path: output/
+          compression-level: 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
