@@ -18,18 +18,33 @@ theorem dirty_fanout (t u p : Bool) :
   x (x u t) (x t p) = x u p := by
   cases t <;> cases u <;> cases p <;> decide
 theorem common_line (a b c : Bool) :
-  x (a && b) (a && c) = a && x b c := by
+  x (a && b) (a && c) = (a && x b c) := by
   cases a <;> cases b <;> cases c <;> decide
 theorem change_chart (a b : Bool) :
   (b && x a b) = x (a && b) b := by
   cases a <;> cases b <;> decide
 theorem phase_echo (p t z : Bool) :
-  x (t && z) (x t p && z) = p && z := by
+  x (t && z) (x t p && z) = (p && z) := by
   cases p <;> cases t <;> cases z <;> decide
 theorem guarded_data_phase (g t a b z : Bool) :
   x (g && t && z) (g && x t (g && a && b) && z) =
     (g && a && b && z) := by
   cases g <;> cases t <;> cases a <;> cases b <;> cases z <;> decide
+-- HMR on a differing coordinate resets the difference and contributes m*p.
+theorem hmr_difference (v p m : Bool) :
+    x (m && v) (m && x v p) = (m && p) := by
+  cases v <;> cases p <;> cases m <;> decide
+-- A constant Boolean derivative restricted to p=1 transports a nonlinear update.
+theorem derivative_transport (u v p k : Bool)
+    (h : p = true -> x u v = k)
+    (h0 : p = false -> u = v) :
+    x u v = (p && k) := by
+  cases hp : p
+  · have he := h0 hp
+    cases u <;> cases v <;> simp_all [x]
+  · simpa [hp] using h hp
+#print axioms hmr_difference
+#print axioms derivative_transport
 #print axioms cx_transport
 #print axioms vector_share
 #print axioms dirty_fanout
