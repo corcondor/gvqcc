@@ -62,13 +62,15 @@ theorem quad_diff (ts : List Atom) (x d : State) :
   | nil => rfl
   | cons t ts ih =>
     simp only [quad, polar, constant]
-    rw [xor_interchange, atom_diff, ih, xor_interchange]
+    calc
+      _ = ((atom t (add x d) ^^ atom t x) ^^ (quad ts (add x d) ^^ quad ts x)) := xor_interchange _ _ _ _
+      _ = ((polarAtom t x d ^^ constAtom t d) ^^ (polar ts x d ^^ constant ts d)) := by rw [atom_diff, ih]
+      _ = _ := xor_interchange _ _ _ _
 
 theorem radical_constant (ts : List Atom) (d : State)
     (h : ∀ x, polar ts x d = false) (x : State) :
     (quad ts (add x d) ^^ quad ts x) = constant ts d := by
-  rw [quad_diff, h x]
-  cases constant ts d <;> rfl
+  rw [quad_diff, h x] <;> cases constant ts d <;> rfl
 
 theorem recoded_measure (x k p : Bool) (h : (x ^^ k) = p) :
     x = (p ^^ k) := by
