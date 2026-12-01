@@ -1,0 +1,74 @@
+name: q36c exact 23-literal phase pebbling
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_phase23_pebbling/**'
+      - '.github/workflows/q36c-phase23-pebbling.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_phase23_pebbling/Phase.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact public circuit and pinned verifier
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard kagglehub==1.0.3
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          python - <<'PY'
+          import hashlib, lzma, shutil, zipfile
+          from pathlib import Path
+          p=Path("work/dqi.kmb")
+          with zipfile.ZipFile("work/public.zip") as z:
+              with z.open("dqi_3fb3bafb.kmb.xz") as src, lzma.LZMAFile(src) as dec, p.open("wb") as dst:
+                  shutil.copyfileobj(dec,dst,4*1024*1024)
+          assert p.stat().st_size == 1014609960
+          with p.open("rb") as f:
+              assert hashlib.file_digest(f,"sha256").hexdigest()=="3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+          print("Exact q36c recovered")
+          PY
+          mkdir -p work/public_donor
+          unzip -j work/public.zip NOTICE dqi_3fb3bafb.kmb.xz -d work/public_donor
+          curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o work/public_donor/LICENSE.txt
+          printf '%s\n' 'Source: konradbhopenottaken/qcc-light-mu-selector-dqi, v3 (public dataset, Apache-2.0).' 'SHA256 (decompressed KMB): 3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f' > work/public_donor/SOURCE.txt
+          rm work/public.zip
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q36c-pinned-public-donor-xz
+          path: work/public_donor/*
+          compression-level: 0
+          retention-days: 3
+      - name: Exact phase polynomial certificate and full KMB splice
+        run: |
+          set -euo pipefail
+          python research/q36c_phase23_pebbling/patch.py work/dqi.kmb work/resynth.kmb | tee work/patch.log
+      - name: Native KickMix 1.0.0 paired diagnostic
+        run: |
+          set -euo pipefail
+          sed 's/;assert not sum(d)/;assert not sum(d[:4])/' research/q36c_exact_resynthesis/native.py > work/diagnostic.py
+          python work/diagnostic.py | tee work/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-phase23-pebbling-receipt
+          path: |
+            work/*.log
+            work/native.json
