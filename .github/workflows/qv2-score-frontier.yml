@@ -1,0 +1,35 @@
+name: QV2 score-aware retention frontier
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_score_frontier/**'
+      - '.github/workflows/qv2-score-frontier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_score_frontier/ScoreFrontier.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python research/qv2_889_score_frontier/test_frontier.py
+      - run: python research/qv2_889_score_frontier/score_gate.py
+      - uses: actions/checkout@v4
+        with:
+          repository: Acceleratorer/quantum-circuit-compilation-clean
+          ref: 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          path: upstream-qv2
+          sparse-checkout: src/dqi/qv2_m4
+          persist-credentials: false
+      - run: |
+          python research/qv2_889_score_frontier/patch_qv2_frontier.py upstream-qv2/src/dqi/qv2_m4/kit /tmp/qv2-frontier --cap 889
+          python -m py_compile /tmp/qv2-frontier/repo/tools/dqi_pair_v12/{npclose,frontier_native,retained_core,gf64_restricted}.py
