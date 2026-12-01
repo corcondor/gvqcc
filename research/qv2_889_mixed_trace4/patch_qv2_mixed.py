@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,sys,shutil
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/'qv2_889_trace_lifetime'))
+sys.path[:0]=[str(HERE.parent/x) for x in ('qv2_889_trace_lifetime','qv2_889_score_frontier','qv2_889_batched_norm','qv2_889_restricted19')]
 from patch_qv2_trace import patch as old_patch
 def patch(src,dst,cap=889):
     old_patch(src,dst,cap)
