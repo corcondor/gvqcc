@@ -1,0 +1,72 @@
+{
+  "baseline": {
+    "sha256": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
+    "Q": 889,
+    "static_paid": 333684,
+    "CCX": 324840,
+    "CCZ": 8004,
+    "CSWAP": 840,
+    "HMR": 65337,
+    "ops": 58413215
+  },
+  "debt": {
+    "sha256": "2bf7ae2908012d92bb0be51689dad7e824a4b54d37f9be9d47669c4432e5ddb8",
+    "Q": 889,
+    "static_paid": 333683,
+    "CCX": 324840,
+    "CCZ": 8003,
+    "HMR": 65337,
+    "ops": 58413217,
+    "ordinary": {
+      "shots": 4096,
+      "base_paid": 333238.9345703125,
+      "new_paid": 333238.42431640625,
+      "mismatch": 0,
+      "errors_base": 0,
+      "errors_new": 0
+    }
+  },
+  "joint": {
+    "sha256": "9194a428e367ef8d0eb28a8446b5e16eb63ab534bbb8b24a4a20c19b93b1cdc2",
+    "Q": 889,
+    "static_paid": 333683,
+    "CCX": 324840,
+    "CCZ": 8003,
+    "CSWAP": 840,
+    "HMR": 65312,
+    "ops": 58413192,
+    "ordinary": {
+      "shots": 4096,
+      "base_paid": 333238.2238769531,
+      "new_paid": 333237.0234375,
+      "value_errors_base": 0,
+      "value_errors_new": 0,
+      "phase_errors_base": 0,
+      "phase_errors_new": 0,
+      "mask_errors_base": 0,
+      "mask_errors_new": 0,
+      "mismatches": 0
+    },
+    "mixed": {
+      "shots": 2048,
+      "base_paid": 333238.68994140625,
+      "new_paid": 333237.68798828125,
+      "value_errors_base": 223,
+      "value_errors_new": 223,
+      "phase_errors_base": 0,
+      "phase_errors_new": 0,
+      "mask_errors_base": 0,
+      "mask_errors_new": 0,
+      "raw_output_mismatches": 118
+    },
+    "adopted": false
+  },
+  "runtime": {
+    "official_expected": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "actual": "3f505732bb3a6427079ef8e2ba9f51bc22a986d3bf02a364f6c033eefd3c37d2",
+    "version": "1.0.0",
+    "official_provenance": false,
+    "historical_component_checks_revalidated": false
+  },
+  "official_score": false
+}
