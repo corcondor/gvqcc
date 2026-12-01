@@ -1,0 +1,44 @@
+name: QV2 889Q frozen-source audit
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_rank62_norm/**'
+      - '.github/workflows/qv2-889-rank62-norm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_rank62_norm/QV2Norm.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Acceleratorer/quantum-circuit-compilation-clean
+          ref: 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          path: upstream-qv2
+          sparse-checkout: src/dqi/qv2_m4
+          persist-credentials: false
+      - name: Exact source and local phase/paid comparison
+        run: |
+          set -euo pipefail
+          python research/qv2_889_rank62_norm/audit.py upstream-qv2/src/dqi/qv2_m4/kit --prepare /tmp/qv2-xor --mode xor | tee qv2-audit.json
+          python research/qv2_889_rank62_norm/audit.py upstream-qv2/src/dqi/qv2_m4/kit --prepare /tmp/qv2-shared --mode shared
+          g++ -O3 -std=c++17 research/qv2_889_rank62_norm/flip.cpp -o /tmp/qv2-flip
+          for p in 0 1 2 3; do /tmp/qv2-flip rank62.txt 2000000 "$((88900+p))" "$p" > "qv2-rank$p.json"; done
+          python -c 'import json; assert [json.load(open(f"qv2-rank{p}.json"))["rank"] for p in range(4)]==[62]*4'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qv2-source-local-audit
+          path: |
+            qv2-audit.json
+            qv2-rank*.json
