@@ -1,0 +1,38 @@
+name: Joint phase functional rank
+on:
+  pull_request:
+    paths:
+      - 'research/mizero_joint_phase_functional_rank/**'
+      - '.github/workflows/mizero-joint-phase-functional-rank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-and-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Check local laws and axiom report
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/mizero_joint_phase_functional_rank/JointPhase.lean | tee lean.log
+          ! grep -E 'sorryAx|uses .sorry.|error:' lean.log
+      - name: Exact KMB reconstruction and full-domain paired replay
+        run: |
+          python -m pip install numpy
+          python research/mizero_joint_phase_functional_rank/reproduce.py | tee replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-phase-research-only
+          path: |
+            lean.log
+            replay.json
+            joint_phase_fused.kmb
+            research/r3262_maoxin36/LICENSE.txt
+            research/mizero_joint_phase_functional_rank/README.md

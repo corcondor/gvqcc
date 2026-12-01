@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "updated_jst": "2026-12-01",
+  "baseline_id": "invsqrt36-joint-phase-functional-rank-466",
+  "status": "selected_research_baseline",
+  "scope": "complete InvSqrt circuit; not a new official submission",
+  "circuit": {
+    "sha256": "4c97f7f7121b736490ac4e1b33ccdb175e55665e7d0b9f65fe033aec07f9b7bd",
+    "parent_sha256": "c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87",
+    "qubits": 36,
+    "static_paid": 1753,
+    "ccx": 1692,
+    "hmr": 1598,
+    "ops": 35306,
+    "metrics_scope": "static counts from PR #466; full-domain replay below"
+  },
+  "reproduction": {
+    "command": "python research/mizero_joint_phase_functional_rank/reproduce.py",
+    "verified_commit": "c0741d55154d516c528a693d36288e5ce3c69789",
+    "artifact_url": "https://github.com/corcondor/gvqcc/actions/runs/46607616571/artifacts/15467001484",
+    "artifact_member": "joint_phase_fused.kmb"
+  },
+  "verification": {
+    "ci_run": "https://github.com/corcondor/gvqcc/actions/runs/46607616571",
+    "job": 142504305829,
+    "lean_version": "4.35.0",
+    "lean_local_theorems": 7,
+    "lean_conclusion": "success",
+    "axioms": [
+      "propext"
+    ],
+    "sorryAx": false,
+    "independent_replay": "success",
+    "input_domain": [
+      1,
+      3133452
+    ],
+    "shots": 6266904,
+    "panels": [
+      {
+        "seed": 89421,
+        "shots": 3133452,
+        "baseline_paid": 4496491469,
+        "candidate_paid": 4496491469
+      },
+      {
+        "seed": 672311,
+        "shots": 3133452,
+        "baseline_paid": 4496488246,
+        "candidate_paid": 4496488246
+      }
+    ],
+    "mean_paid": 1434.9956078791058,
+    "mean_paid_delta": 0,
+    "restoration_errors": 0,
+    "sign_differences": 0,
+    "rotation_predicate_differences": 0,
+    "full_history_proof": false,
+    "official_candidate_verified": false
+  },
+  "official_reference": {
+    "invsqrt_sha256": "c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87",
+    "invsqrt_cost_default": 60159.250841,
+    "reference_pr": 461,
+    "unchanged": true,
+    "notes": "Keep the previously verified official circuit until candidate passes unchanged official verifier. No claim of new official score."
+  },
+  "optimization_policy": {
+    "primary": "reduce official InvSqrt cost below 60000 and increase combined score",
+    "secondary": [
+      "reduce executed paid and CCX",
+      "reduce static paid and instruction count",
+      "explore 35Q without compromising correctness"
+    ],
+    "requirements": [
+      "start from exact pinned research candidate, not older donor",
+      "verify whole circuit with independent full-domain replay and Lean local proofs",
+      "run unchanged official verifier on both salts before official adoption",
+      "preserve verified Chemistry and DQI files unless explicitly improving and revalidating them; no silent substitutions",
+      "no score improvement claimed from static paid alone"
+    ],
+    "merge_or_submit": false
+  }
+}
