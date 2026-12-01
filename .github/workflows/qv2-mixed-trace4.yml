@@ -1,0 +1,53 @@
+name: QV2 mixed trace4 native KickMix
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_mixed_trace4/**'
+      - '.github/workflows/qv2-mixed-trace4.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_mixed_trace4/MixedTrace4.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'kickmix==1.0.0' numpy
+      - name: Native KMB roundtrip and source/payload basis replay
+        run: python research/qv2_889_mixed_trace4/native_compare.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qv2-mixed-trace4-native-local
+          path: |
+            trace6.kmb
+            trace4.kmb
+            closing6.kmb
+            closing4.kmb
+            native_receipt.json
+  overlay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Acceleratorer/quantum-circuit-compilation-clean
+          ref: 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          path: upstream-qv2
+          sparse-checkout: src/dqi/qv2_m4
+          persist-credentials: false
+      - run: |
+          python research/qv2_889_mixed_trace4/mixed_phase_core.py
+          python research/qv2_889_mixed_trace4/patch_qv2_mixed.py upstream-qv2/src/dqi/qv2_m4/kit /tmp/qv2-mixed4
+          python -m py_compile /tmp/qv2-mixed4/repo/tools/dqi_pair_v12/{npclose,mixed_phase_core,mixed_trace_adapter}.py
