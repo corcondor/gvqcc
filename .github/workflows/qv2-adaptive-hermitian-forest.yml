@@ -1,0 +1,23 @@
+name: QV2 adaptive Hermitian forest
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_adaptive_hermitian_forest/**'
+      - '.github/workflows/qv2-adaptive-hermitian-forest.yml'
+  workflow_dispatch:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify local laws
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/qv2_adaptive_hermitian_forest/Forest.lean | tee lean.log
+          if grep -E 'sorryAx|declaration uses.sorry|error:|warning:' lean.log; then exit 1; fi
