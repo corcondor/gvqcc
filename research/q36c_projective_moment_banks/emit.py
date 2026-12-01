@@ -149,11 +149,11 @@ def read_cells(path):
         while h:=f.readline():
             h=h.split();assert h[0]=='CELL'
             idx,lo,hi,g,coin,pos=map(int,h[1:])
-            w=[]
+            w=[];forms=[]
             for _ in range(12):
-                a,n,*v=map(int,f.readline().split());assert n==len(v);w.append(a)
+                a,n,*v=map(int,f.readline().split());assert n==len(v);w.append(a);forms.append(v)
             assert idx==len(cells)
-            cells.append(dict(idx=idx,lo=lo,hi=hi,g=g,coin=coin,pos=pos,w=w))
+            cells.append(dict(idx=idx,lo=lo,hi=hi,g=g,coin=coin,pos=pos,w=w,forms=forms))
     return cells
 def read_loans(path):
     with open(path) as f:
@@ -275,6 +275,35 @@ def controls(cells,hosts,plans,alloc,tmp):
             r.append(gate(192,bit=p['enable'],g=tmp))
             for a in p['choice']:r.append(gate(192,bit=a,g=tmp))
     return r
+def verify_schedule(cells,charts,plans):
+    atoms=sorted({0}|{a for c in cells for v in c['forms'] for a in v})
+    ids={a:i for i,a in enumerate(atoms)};assert ids[0]==0
+    N=len(ids);need={i for p in plans for r in p['alts'] for i in r}
+    mask=(1<<N)-1
+    def product(a,b):
+        # Canonical square-free ANF packed in the upper triangle.
+        # The distinguished constant coordinate 0 is treated separately.
+        z=(a&b&1)
+        if a&1:
+            for j in inds(b&~1):z^=1<<(j*N+j)
+        if b&1:
+            for j in inds(a&~1):z^=1<<(j*N+j)
+        a&=~1;b&=~1
+        for i in inds(a):z^=(b&~((1<<i)-1))<<(i*N)
+        for i in inds(b):z^=(a&~((1<<(i+1))-1))<<(i*N)
+        return z
+    anf={}
+    for i in need:
+        raw=[sum(1<<ids[a] for a in v) for v in cells[i]['forms']]
+        f=[xor(raw[j] for j in inds(row))^1 for row in charts[i][:10]]
+        anf[i]=xor(product(f[2*j],f[2*j+1]) for j in range(5))
+    checks=0
+    for p in plans:
+        for r in p['alts']:
+            assert xor(anf[i] for i in r)==0
+            checks+=1
+    print('PHYSICAL_ANF_ALTERNATIVES',checks,'atoms',N,'cells',len(need),flush=True)
+
 def phase_identity():
     for a in range(1<<13):
         l=[(a>>j)&1 for j in range(13)]
@@ -343,6 +372,7 @@ def main():
     plans=schedule(cells,plan['all_relations'],hosts,written)
     if not plans:unchanged('no_profitable_stable_guard_intervals');return
     phase_identity()
+    verify_schedule(cells,charts,plans)
     alloc=Bits();tmp=alloc.alloc();scratch=[alloc.alloc() for _ in range(3)]
     pre=controls(cells,hosts,plans,alloc,tmp);post=[]
     for h in hosts:
