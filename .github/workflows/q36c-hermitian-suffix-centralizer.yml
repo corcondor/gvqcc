@@ -1,0 +1,95 @@
+name: q36c Hermitian minimal-span and affine measurement pullback
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_hermitian_suffix_centralizer/**'
+      - '.github/workflows/q36c-hermitian-suffix-centralizer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local exact transport and phase laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_hermitian_suffix_centralizer/Pullback.lean | tee lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_temporal_trace_centralizer/Bank.lean | tee bank.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log bank.log
+  experiments:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [hermitian, pullback]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact pinned 900Q donor
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          unzip -j work/public.zip dqi_3fb3bafb.kmb.xz NOTICE -d work
+          xz -dc work/dqi_3fb3bafb.kmb.xz > work/dqi.kmb
+          echo '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f  work/dqi.kmb' | sha256sum -c -
+          rm work/public.zip
+      - name: Run pinned real-circuit experiment
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -march=native "research/q36c_hermitian_suffix_centralizer/$MODE.cpp" -o work/run
+          if [[ "$MODE" == hermitian ]]; then
+            work/run work/dqi.kmb work/relations.txt | tee work/hermitian.log
+          else
+            work/run work/dqi.kmb work/resynth.kmb work/hmrmap.bin | tee work/pullback.log
+            sha256sum work/dqi.kmb work/resynth.kmb work/hmrmap.bin | tee work/hashes.log
+            if ! grep -q '^PULLBACK_RELEASED 1' work/pullback.log; then
+              cmp work/dqi.kmb work/resynth.kmb
+              exit 0
+            fi
+            python -m pip install numpy==2.3.5 scipy kickmix==1.0.0
+            python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='|| anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)'
+          assert s.count(old)==1
+          s=s.replace(old,'|| anydiff || ctof!=ptof')
+          Path('work/replay.cpp').write_text(s)
+          PY
+            g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/replay.cpp -o work/replay
+            for seed in 20261202721 20261202722; do
+              work/replay work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/coupled-$seed.log"
+            done
+            mkdir -p work/verifier
+            curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+            echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+            for p in dqi resynth; do
+              python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202723 --max-workers 1 | tee "work/native-$p.json"
+            done
+            python - <<'PY'
+          import json
+          for p in ['dqi','resynth']:
+              d=json.load(open('work/native-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0 and d['num_qubits']==900
+          PY
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-${{ matrix.mode }}-receipts
+          path: |
+            work/*.log
+            work/*.json
+            work/relations.txt
+            work/NOTICE
+          if-no-files-found: warn

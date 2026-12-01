@@ -1,0 +1,57 @@
+name: q36c exact projective Hermitian transport
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_projective_hermitian/**'
+      - '.github/workflows/q36c-projective-hermitian.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact q36c public donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          unzip -j work/public.zip dqi_3fb3bafb.kmb.xz NOTICE -d work
+          xz -dc work/dqi_3fb3bafb.kmb.xz > work/dqi.kmb
+          echo '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f  work/dqi.kmb' | sha256sum -c -
+      - name: Capture exact affine cell chart and reconstruct field matrices
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -march=native research/q36c_projective_hermitian/capture.cpp -o work/capture
+          work/capture work/dqi.kmb work/cells.txt | tee work/capture.log
+          python research/q36c_projective_hermitian/projective.py work/cells.txt work/chart.json | tee work/projective.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-projective-chart-receipts
+          path: |
+            work/capture.log
+            work/projective.log
+            work/chart.json
+            work/cells.txt
+            work/NOTICE
+          if-no-files-found: warn
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_projective_hermitian/Local.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
