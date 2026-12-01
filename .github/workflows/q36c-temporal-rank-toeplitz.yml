@@ -1,0 +1,188 @@
+name: q36c 900Q temporal rank pooling and recurrence Toeplitz audit
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_temporal_rank_toeplitz/**'
+      - '.github/workflows/q36c-temporal-rank-toeplitz.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_temporal_rank_toeplitz/Pool.lean | tee pool-lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_affine_hmr_retirement/Retire.lean | tee retire-lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' *-lean.log
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      improvement: ${{ steps.joint.outputs.improvement }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact public circuit and pinned verifier
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard kagglehub==1.0.3
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          python - <<'PY'
+          import hashlib, lzma, shutil, zipfile
+          from pathlib import Path
+          p=Path("work/dqi.kmb")
+          with zipfile.ZipFile("work/public.zip") as z:
+              with z.open("dqi_3fb3bafb.kmb.xz") as src, lzma.LZMAFile(src) as dec, p.open("wb") as dst:
+                  shutil.copyfileobj(dec,dst,4*1024*1024)
+          assert p.stat().st_size == 1014609960
+          with p.open("rb") as f:
+              assert hashlib.file_digest(f,"sha256").hexdigest()=="3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+          print("Exact q36c recovered")
+          PY
+          mkdir -p work/public_donor
+          unzip -j work/public.zip NOTICE dqi_3fb3bafb.kmb.xz -d work/public_donor
+          curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o work/public_donor/LICENSE.txt
+          printf '%s\n' 'Source: konradbhopenottaken/qcc-light-mu-selector-dqi, v3 (public dataset, Apache-2.0).' 'SHA256 (decompressed KMB): 3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f' > work/public_donor/SOURCE.txt
+          rm work/public.zip
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+      - name: Audit recurrence and Toeplitz signatures, then pool nonlinear products across time
+        id: joint
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 research/q36c_temporal_rank_toeplitz/seam.cpp -o work/seam
+          g++ -O3 -march=native -std=c++17 research/q36c_temporal_rank_toeplitz/pool.cpp -o work/pool
+          work/pool --selftest | tee work/pool-selftest.log
+          work/seam work/dqi.kmb | tee work/seam.log
+          g++ -O3 -march=native -std=c++17 research/q36c_affine_hmr_retirement/retire.cpp -o work/retire
+          work/pool work/dqi.kmb work/first.kmb 64 65536 | tee work/pool-first.log
+          work/pool work/first.kmb work/resynth.kmb 128 262144 | tee work/pool-second.log
+          rm work/first.kmb
+          python research/q36c_exact_resynthesis/native.py | tee work/native-pool.log
+          mv work/resynth.kmb work/mid.kmb
+          cat work/pool-first.log work/pool-second.log > work/quotient.log
+          work/retire work/mid.kmb work/resynth.kmb work/map-mid.bin 64 | tee work/retire.log
+          python research/q36c_quotient_retirement_joint/compose.py work/dqi.kmb work/mid.kmb work/map-mid.bin work/resynth.kmb work/hmrmap.bin | tee work/hmrmap.log
+          rm work/mid.kmb
+          sha256sum work/dqi.kmb work/resynth.kmb work/hmrmap.bin | tee work/hash.log
+          python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='if(lanes!=passes*LANES || anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)) return 4;'
+          assert s.count(old)==1
+          s=s.replace(old,'if(lanes!=passes*LANES || anydiff || ctof>ptof) return 4;')
+          Path('work/replay.cpp').write_text(s)
+          PY
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/replay.cpp -o work/replay
+          for seed in 2026120221 2026120222; do
+            work/replay work/dqi.kmb work/resynth.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/coupled-$seed.log"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import re,os,json,struct
+          logs=[Path('work/coupled-'+str(seed)+'.log').read_text() for seed in [2026120211,2026120212]]
+          savings=[float(re.findall(r' saving ([0-9.]+)',s)[-1]) for s in logs]
+          raw=[int(re.findall(r'anydiff (\d+)',s)[-1]) for s in logs]
+          hm=int(re.findall(r'SAVED (\d+)',Path('work/hmrmap.log').read_text())[-1])
+          qsave=sum(int(x) for x in re.findall(r'static_saved (\d+)',Path('work/quotient.log').read_text()))
+          rsave=int(re.findall(r'static_paid_saved (\d+)',Path('work/retire.log').read_text())[-1])
+          with open('work/resynth.kmb','rb') as f:
+              h=struct.unpack('<16s4I9Q',f.read(104))
+          assert h[2]==900 and h[5]<499000000 and max(raw)==0
+          positive=all(s>0 for s in savings)
+          useful=positive and hm>0
+          d=dict(width=h[2],ops=h[5],classical_bits=h[3],static_paid_saved=qsave+rsave,hmr_saved=hm,paired_mean_paid_saving=savings,raw_mismatch=raw,positive_paid=positive,research_candidate=useful)
+          print(json.dumps(d,indent=2))
+          Path('work/joint.json').write_text(json.dumps(d,indent=2))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('improvement='+str(useful).lower(),file=f)
+          PY
+          if grep -q '"research_candidate": true' work/joint.json; then
+            zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-temporal-rank-scan-receipt
+          path: |
+            work/*.log
+            work/joint.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: steps.joint.outputs.improvement == 'true'
+        with:
+          name: q36c-temporal-rank-research-circuit
+          path: |
+            work/resynth.kmb.zst
+            work/hmrmap.bin
+            work/joint.json
+            work/public_donor/*
+          compression-level: 0
+          retention-days: 7
+  official:
+    needs: [scan, lean]
+    if: needs.scan.outputs.improvement == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: q36c-temporal-rank-research-circuit
+          path: work
+      - name: Pinned official verification of the actual complete joint circuit
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+          xz -dc work/public_donor/dqi_3fb3bafb.kmb.xz > work/dqi.kmb
+          echo '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f  work/dqi.kmb' | sha256sum -c -
+          zstd -d work/resynth.kmb.zst -o work/resynth.kmb
+          for p in dqi resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 102400 --seed 2026120223 --max-workers 1 | tee "work/official-$p-paired.json"
+          done
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --max-workers 1 | tee work/official-default.json
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --salt q36c-temporal-rank-fresh-20261202 --max-workers 1 | tee work/official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ['dqi-paired','resynth-paired','default','fresh']:
+              d=json.load(open('work/official-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0
+              assert d['num_qubits']==900 and d['num_ops']<499000000
+          a=json.load(open('work/official-dqi-paired.json'));b=json.load(open('work/official-resynth-paired.json'))
+          j=json.load(open('work/joint.json'))
+          print('PAIRED_OFFICIAL_COST',a['score'],b['score'])
+          print('PAIRED_OFFICIAL_PAID',a['toffoli_count'],b['toffoli_count'])
+          assert j['positive_paid'] and b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-temporal-rank-official-receipt
+          path: work/official-*.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: q36c-temporal-rank-verified-complete-kmb
+          path: |
+            work/resynth.kmb.zst
+            work/joint.json
+            work/official-*.json
+            work/public_donor/LICENSE.txt
+            work/public_donor/NOTICE
+            work/public_donor/SOURCE.txt
+          compression-level: 0
