@@ -1,0 +1,10 @@
+# Nonlinear coordinate atlas for InvSqrt (#469)
+Base SHA256 1dea9641abd86406957e345a9d5dfe98355262d5c3425989d2fd56409ccb8a29, 36Q, 1751 static paid, 1691 CCX.
+
+Search relations of the form q_j XOR q_k = L XOR ab XOR cd, including affine-nullspace augmentation and pair-product quotient collisions. For an omitted wire, search time-indexed charts globally. HMR transitions measure the replacement coordinate and repay the Boolean phase debt with classically conditioned Z/CZ. Data substitutions use polar elimination of quadratic ANF; require the target not occur in the substituted controls.
+
+256 stratified discovery lanes; 132193 relation instances; 32768 independent lanes rejected 13845; 118348 retained. Further 65536 validation lanes rejected none. Earlier apparent -47 average paid failed independent restoration/phase/rotation validation; not a result.
+
+Final paid-first whole circuit SHA256 b4c6a4ae23e864efc33be715f0966a3f1c4995c5591d925f0a374e27c5d5d6c7: 36Q, 35746 instructions, 1691 CCX, 1751 static paid, 1598 HMR. 6549 source instructions require full-width chart (prior #473: 7546). 1000 switches, 259 nonlinear; 260 source paid gates skipped but exactly replaced in cost. 1 HMR, 12 phase, 1 data substitution. Independent 65536-lane paired run: no restoration/phase/rotation discrepancy, paid unchanged. Coverage-first 36Q tape SHA256 0451484406f10e39bbf6c335763061fe1a35edb19b442c0f8b7a1460c2bc4a0b: 5764 full-width source instructions, 1909 static paid; rejected. Strict 35Q route stops at cut 1689, no complete solution. The intermediate paid-first tape bd423161989b25cbaf7e19a969b0756a6bba0f3f56e8afd29de7391a549393ab passed all 3133452 inputs with two histories, paid unchanged. These checks are independent local paired simulations, not the official verifier.
+
+No official score improvement and no adoption requested. Lean proves local graph/fiber/phase identities, not full tape equivalence. C++ quotient search is included here; Python full-circuit search, serialized candidates, and detailed receipts are in the local reproducibility bundle.
