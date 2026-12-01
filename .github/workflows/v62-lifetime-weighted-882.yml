@@ -1,0 +1,40 @@
+name: Strict v6.2 lifetime weighted 882Q
+on:
+  pull_request:
+    paths: ['research/v62_lifetime_weighted_882/**', '.github/workflows/v62-lifetime-weighted-882.yml']
+  push:
+    branches: ['research/v62-lifetime-weighted-882q-20261201']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/v62_lifetime_weighted_882/LifetimeWeighted.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('lean.log').read_text()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]|does not depend on any axioms',s)
+          assert len(rows)==16,(len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Quot.sound','Classical.choice'},row
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s)
+          print('16 strict lifetime-weighted audits PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lifetime-weighted-lean-log
+          path: lean.log

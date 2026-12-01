@@ -1,0 +1,101 @@
+{
+  "scope": "research only; no new valid full decoder",
+  "full_parent": {
+    "pr": 428,
+    "raw_sha256": "8fee4d46e66eff350209c9f47d9189ef16cc6fe757ea0b54132be27387755fa7",
+    "width": 900,
+    "ops": 498903339,
+    "static_paid": 317958
+  },
+  "full_replay": {
+    "interval": [
+      468126080,
+      472769731
+    ],
+    "static_paid_inclusive": 44275,
+    "panels": [
+      {
+        "name": "panel0",
+        "n": 512,
+        "total": 161837200,
+        "seam_paid": 22619124,
+        "errors": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bytes_equal": true
+      },
+      {
+        "name": "panel0.fresh",
+        "n": 512,
+        "total": 161845427,
+        "seam_paid": 22619124,
+        "errors": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bytes_equal": true
+      }
+    ]
+  },
+  "components": [
+    {
+      "pr": 435,
+      "width": 895,
+      "paid": 37913,
+      "ops": 5515294
+    },
+    {
+      "width": 882,
+      "paid": 35564,
+      "ops": 5176615,
+      "ccz": 0,
+      "hmr": 16157,
+      "sha256": "7200f8be169a6871c5dd1e23775d2800d8bffad48c994846ec481764941bce18",
+      "checks": 18432,
+      "errors": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 895,
+      "paid": 35109,
+      "ops": 5089710,
+      "ccz": 0,
+      "hmr": 16612,
+      "sha256": "b157f4b9b0fde03571300f2add2abfefece0f56193822ecc1d1073f724182856",
+      "checks": 18432,
+      "errors": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "ties #438; not new best"
+    }
+  ],
+  "full_search": {
+    "queries": 310665,
+    "repeat_hash_candidates": 3619,
+    "idle_candidates": 2653,
+    "zero_routes": 0,
+    "backward_transport_without_phase": 0,
+    "erase_blocker_cuts": 530,
+    "individual_live_span_hits": 0,
+    "phase_relaxed_transport_hits": 0,
+    "constant_paid_hits": 0,
+    "global_span_scan": "timed out; no result claimed",
+    "admitted": 0
+  }
+}
