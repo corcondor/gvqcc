@@ -1,0 +1,64 @@
+{
+  "scope": "whole 889Q DQI diagnostics; not official or adopted",
+  "base": {
+    "sha256": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
+    "Q": 889,
+    "ops": 58413215,
+    "paid": 333684,
+    "CCX": 324840,
+    "CCZ": 8004,
+    "HMR": 65337
+  },
+  "candidate": {
+    "sha256": "fcdab64dfa0dae2d1d32dfa94daee82827aa7feb4ba0b6cce88593efd0049192",
+    "Q": 889,
+    "ops": 58413192,
+    "paid": 333683,
+    "CCX": 324840,
+    "CCZ": 8003,
+    "HMR": 65308
+  },
+  "native": {
+    "kickmix": "1.0.0",
+    "shots": 4096,
+    "base_paid": 333238.2238769531,
+    "candidate_paid": 333237.4816894531,
+    "base_value_errors": 0,
+    "candidate_value_errors": 0,
+    "base_phase_errors": 0,
+    "candidate_phase_errors": 0,
+    "mask_errors": 0,
+    "output_mismatches": 0,
+    "warning": "changed HMR sequence; mean difference not a structural cost estimate"
+  },
+  "coupled": {
+    "shots": 2048,
+    "parent": "debt-only #536",
+    "parent_hmr": 65337,
+    "candidate_hmr": 65308,
+    "parent_paid_total": 682474803,
+    "candidate_paid_total": 682474803,
+    "value_diff": 0,
+    "mask_diff": 0,
+    "phase_diff": 0
+  },
+  "novel_four_sites": [
+    45080564,
+    45080577,
+    45511327,
+    45511340
+  ],
+  "phase_search": {
+    "CCZ": 8004,
+    "windows": 4142,
+    "new_matches_beyond_536": 0
+  },
+  "norm_retain_admission": {
+    "calls": 33,
+    "live": 877,
+    "spare": 12,
+    "needed": 18,
+    "admitted": 0
+  },
+  "official": false
+}
