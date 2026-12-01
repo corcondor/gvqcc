@@ -44,7 +44,9 @@ jobs:
         run: |
           set -euo pipefail
           g++ -O3 -march=native -std=c++17 research/q36c_physical_tensor_flip/flip.cpp -o work/flip
-          python research/q36c_physical_tensor_flip/rewrite.py work/dqi.kmb work/resynth.kmb work/flip work | tee work/rewrite.log
+          g++ -O3 -march=native -std=c++17 research/q36c_physical_tensor_flip/scan.cpp -o work/scan
+          work/scan work/dqi.kmb work/windows.txt | tee work/scan.log
+          python research/q36c_physical_tensor_flip/joint.py work/dqi.kmb work/resynth.kmb work/flip work | tee work/rewrite.log
           if test -f work/resynth.kmb; then sha256sum work/dqi.kmb work/resynth.kmb | tee work/hashes.log; fi
       - name: Coupled independent whole-tape replay and native diagnostic
         run: |
