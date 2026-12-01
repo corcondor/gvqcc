@@ -63,6 +63,11 @@ jobs:
               rm -f "work/$panel.kmb"
             fi
           done
+          for panel in coupled retired; do
+            if [ -f "work/$panel.kmb" ]; then
+              work/transport "work/$panel.kmb" "work/$panel-transport.kmb" 8192 24 | tee "work/$panel-transport.log"
+            fi
+          done
       - name: Paired KickMix 1.0.0 ordinary and mixed panels
         run: python -u research/qv2_integrated/experiment.py native
       - name: Package the measured winner and upstream attribution

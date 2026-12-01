@@ -53,9 +53,10 @@ def measure():
         panels.append((label, int(sim_seed), verifier.to_bits(syndrome, spec.degree), verifier.to_bits(mask, spec.degree), phase))
     report = {"runtime": version("kickmix"), "official_score_measured": False, "circuits": {}}
     parent_outputs = []
-    for name in ("q36c", "qv2", "hmr", "integrated", "transported", "wide", "coupled", "retired"):
+    variants = ("q36c", "qv2", "hmr", "integrated", "transported", "wide", "coupled", "retired", "coupled-transport", "retired-transport")
+    for name in variants:
         path = WORK / (name + ".kmb")
-        if name in ("wide", "coupled", "retired") and not path.is_file():
+        if name in ("wide", "coupled", "retired", "coupled-transport", "retired-transport") and not path.is_file():
             continue
         sha = digest(path)
         if name in PINS:
@@ -95,7 +96,7 @@ def choose():
     circuits = report["circuits"]
     baseline = circuits["hmr"]["batches"]
     eligible = []
-    for name in ("integrated", "transported", "wide", "retired"):
+    for name in ("integrated", "transported", "wide", "retired", "retired-transport"):
         if name not in circuits:
             continue
         rows = circuits[name]["batches"]
