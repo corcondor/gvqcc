@@ -1,0 +1,16 @@
+import Std
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+namespace QV2Restricted19
+def fs : List Nat := [6149008514797120170,18374966859414961920,4340559386448706620,18446744069414584320,3732582714024604620,17298062221247451120,14986922983260002902,16265801055494607284,6050240437732898476,4324512221388762602,10542643738210854584,17418088764116989212]
+def dot : List Nat → Nat → Nat
+  | [], _ => 0
+  | x::xs, m => (if m % 2 == 1 then x else 0) ^^^ dot xs (m/2)
+def pairs : List (Nat × Nat) := [(8,625),(2336,3504),(1198,2367),(2882,3506),(42,1738),(2037,2749),(717,4013),(1303,2155),(13,2047),(3398,4023)]
+def cols : List Nat := 18446744073709551615 :: fs ++ pairs.map (fun (a,b) => dot fs a &&& dot fs b)
+def coeffs : List Nat := [3355844,5712594,5774894,911210,5870988,27970]
+theorem support_identity : coeffs.map (dot cols) = [6080030666214179702,6637517258702606440,1271839227244142280,1058877205571025384,4388798369109626200,11350626120055601084] := by decide
+theorem cost : 6+3+pairs.length = 19 ∧ 19 < 21 := by decide
+#print axioms support_identity
+#print axioms cost
+end QV2Restricted19
