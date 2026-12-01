@@ -1,0 +1,32 @@
+name: Causal HMR parity code
+on:
+  pull_request:
+    paths:
+      - 'research/q36_hmr_parity_code/**'
+      - '.github/workflows/q36-hmr-parity-code.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36_hmr_parity_code/ParityCode.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
+      - run: python research/q36_hmr_parity_code/audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-code-receipt
+          path: parity_code_receipt.json
