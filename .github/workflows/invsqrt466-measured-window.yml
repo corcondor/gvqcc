@@ -1,0 +1,30 @@
+name: Measured window quotient
+on:
+  pull_request:
+    paths:
+      - 'research/invsqrt466_measured_window/**'
+      - '.github/workflows/invsqrt466-measured-window.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Strict local theorem audit
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/invsqrt466_measured_window/MeasuredWindow.lean | tee lean.log
+          ! grep -E 'sorryAx|uses .sorry.|error:' lean.log
+  exact-rank-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - run: python research/invsqrt466_measured_window/rank_screen.py
