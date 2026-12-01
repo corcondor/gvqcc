@@ -1,0 +1,65 @@
+{
+  "scope": "Actual upstream npclose steps 4-6 only. No complete DQI score.",
+  "runtime_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80",
+  "upstream": {
+    "width": 48,
+    "static_paid": 115,
+    "ops": 4315,
+    "sha256": "dc7e3c01d0f1f8ab5de2e3e8e2053e0bf19ad96cbe583ccb7d4ab04e68b2811b",
+    "paid_sums": [
+      15536068,
+      15535972
+    ]
+  },
+  "mode0": {
+    "width": 54,
+    "static_paid": 98,
+    "ops": 3475,
+    "sha256": "dd3608296ce783bdfa3d530cc591b3641f3e6e8425e8bfa63d60f4e989ac267a",
+    "paid_sums": [
+      13238048,
+      13238108
+    ]
+  },
+  "mode1": {
+    "width": 55,
+    "static_paid": 98,
+    "ops": 3497,
+    "sha256": "85e46b3fb6b576bd4f4ae23e9133d2c55276ef35eafb355ac62895a5ca595721",
+    "paid_sums": [
+      13238004,
+      13238104
+    ]
+  },
+  "mode2": {
+    "width": 56,
+    "static_paid": 98,
+    "ops": 3479,
+    "sha256": "f66d8620e6b756048ed262e8598ce23cf73218a1670fc3bd752fa7c93952701e",
+    "paid_sums": [
+      13238152,
+      13238384
+    ]
+  },
+  "checks_per_seed": 135168,
+  "seeds": [
+    521,
+    527
+  ],
+  "all_4_variants_errors": 0,
+  "lean": {
+    "run": 46678034029,
+    "job": 142751253293,
+    "conclusion": "success",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sorryAx": false
+  },
+  "patched_npclose_sha256": "da18c1438337dc02f682a200735db12900b0061a4747a6051e2ed7bf34bda276",
+  "full_decoder_rebuild": false,
+  "blocker": "inner frozen verifier rejects alternate cp313 KickMix SHA",
+  "official_score": false,
+  "submitted": false
+}

@@ -1,0 +1,24 @@
+name: Norm retention finite-field certificate
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_real_norm_retention/**'
+      - '.github/workflows/qv2-real-norm-retention.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict finite certificate
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_real_norm_retention/NormRetain.lean | tee lean.log
+          ! grep -E 'sorryAx|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: norm-retention-lean
+          path: lean.log
