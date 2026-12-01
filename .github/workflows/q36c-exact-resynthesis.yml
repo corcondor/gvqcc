@@ -1,0 +1,53 @@
+name: q36c exact full-tape phase resynthesis
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_exact_resynthesis/**'
+      - '.github/workflows/q36c-exact-resynthesis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_exact_resynthesis/Echo.lean
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact public circuit and pinned verifier
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard kagglehub==1.0.3
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          python research/q36c_strict_relocation/prepare.py work/public.zip work
+          rm work/public.zip
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+      - name: Run exact symbolic echo search and resynthesize entire circuit
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 research/q36c_exact_resynthesis/resynth.cpp -o work/resynth
+          work/resynth work/dqi.kmb work/resynth.kmb work/hmrmap.bin 32 | tee work/search.log
+          sha256sum work/resynth.kmb | tee work/hash.log
+      - name: Native KickMix 1.0.0 paired diagnostic
+        run: |
+          set -euo pipefail
+          python research/q36c_exact_resynthesis/native.py | tee work/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-exact-resynthesis-receipt
+          path: |
+            work/*.log
+            work/native.json
