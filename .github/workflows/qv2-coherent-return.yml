@@ -1,0 +1,26 @@
+name: QV2 coherent return local Lean proof
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_coherent_return/**'
+      - '.github/workflows/qv2-coherent-return.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check local identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true research/qv2_coherent_return/CoherentReturn.lean | tee proof.log
+          ! grep -E 'sorryAx|error:' proof.log
