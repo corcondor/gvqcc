@@ -1,0 +1,25 @@
+name: Nonlinear HMR coordinate atlas (Lean)
+on:
+  pull_request:
+    paths:
+      - 'research/mizero_hmr_nonlinear_atlas/**'
+      - '.github/workflows/mizero-hmr-nonlinear-atlas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify local algebra and audit axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/mizero_hmr_nonlinear_atlas/Atlas.lean | tee lean.log
+          if grep -Eq 'sorryAx|declaration uses .sorry.' lean.log; then exit 1; fi
