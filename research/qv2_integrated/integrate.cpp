@@ -45,7 +45,7 @@ int main(int argc, char** argv) {
     KOp op;
     while (decoder.next(op)) {
         const auto i = decoder.i - 1;
-        if ((45071619 <= i && i <= 45516650)) selected.emplace(i, op);
+        if ((11202972 <= i && i <= 11318586) || (45071619 <= i && i <= 45516650)) selected.emplace(i, op);
     }
 
     // Reuse the published #536 guarded CCZ parity rewrite. The fresh bit starts zero.
@@ -72,6 +72,25 @@ int main(int argc, char** argv) {
     }
 
     if (mode != "hmr") {
+        // #550's one non-overlapping product pair. A duplicate of the old
+        // terminal target clears the borrowed host without any new HMR.
+        const u64 firstDuplicate = 11202972, lastDuplicate = 11318586;
+        const u32 hostDuplicate = 888, oldTarget = 877, target = 882;
+        for (auto i : {firstDuplicate, lastDuplicate}) {
+            const auto gate = selected.at(i);
+            assert(gate.base == OP_CCX && !gate.hascond);
+            assert(gate.q[0] == 52 && gate.q[1] == 28 && gate.q[2] == target);
+        }
+        for (auto i = firstDuplicate; i <= lastDuplicate; ++i) {
+            const auto gate = selected.at(i);
+            assert(find(gate.q, gate.q + gate.nq, hostDuplicate) == gate.q + gate.nq);
+        }
+        writer.patches[firstDuplicate] = {plain(OP_CCX, 52, 28, hostDuplicate),
+                                          plain(OP_CX, hostDuplicate, target)};
+        writer.patches[lastDuplicate] = {plain(OP_CX, hostDuplicate, target),
+                                         plain(OP_CX, target, hostDuplicate),
+                                         plain(OP_CX, oldTarget, hostDuplicate)};
+
         // #546 pairs use clean, untouched hosts. Both targets follow a reset.
         const array<u32, 9> hosts{868, 881, 877, 879, 884, 885, 870, 878, 886};
         for (size_t j = 0; j < hosts.size(); ++j) {

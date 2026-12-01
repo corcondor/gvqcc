@@ -14,7 +14,7 @@ jobs:
           set -euo pipefail
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           "$HOME/.elan/bin/lean" --version
-          for proof in qv2_exact_889/LocalLaws qv2_affine_hmr/AffineHMR qv2_coherent_return/CoherentReturn q36c_bilinear_transport/Transport; do
+          for proof in qv2_exact_889/LocalLaws qv2_affine_hmr/AffineHMR qv2_coherent_return/CoherentReturn q36c_bilinear_transport/Transport qv2_889_coherent_affine_joint/Joint qv2_duplicate_release/DuplicateRelease; do
             "$HOME/.elan/bin/lean" -DwarningAsError=true "research/$proof.lean"
           done | tee lean.log
           ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
