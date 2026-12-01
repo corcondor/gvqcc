@@ -1,3 +1,5 @@
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
 /-! Five sequential nonlinear features and a quadratic phase over GF(64).
 Finite certificate for all source words and classical masks. Local identities only.
 -/
