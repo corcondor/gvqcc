@@ -1,6 +1,8 @@
 /- Local truth-table certificate for the 225 three-wire islands of QV2 #556.
    All operations in these islands are phase-free permutations.
    This does not certify the decoder, integration, or mixed-CRT kernel. -/
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2000000
 namespace QV2Lex3
 
 abbrev Gate := Nat × Nat × Nat × Nat
