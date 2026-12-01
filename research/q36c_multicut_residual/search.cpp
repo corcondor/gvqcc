@@ -100,12 +100,17 @@ struct HistoryProbe {
   const std::vector<u64>& omitted;
 };
 
+struct RepaymentTrace {
+  std::vector<u64> target_value, legacy_parity, before, after;
+};
+
 static u64 measurement_word(u64 base, int word) {
   return mix(base + (u64)word * 0x9E3779B97F4A7C15ULL);
 }
 
 static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector<u64>* map,
-                     bool collect_features, const HistoryProbe* probe = nullptr) {
+                     bool collect_features, const HistoryProbe* probe = nullptr,
+                     RepaymentTrace* trace = nullptr) {
   std::vector<u64>& q = R.q; std::vector<u64>& bits = R.b; std::vector<u64>& ph = R.ph;
   u64 top[W], cm[W]; for (int k = 0; k < W; k++) top[k] = ~0ULL;
   std::vector<std::vector<u64>> stk; std::vector<std::vector<u64>> pool;
@@ -113,6 +118,15 @@ static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector
   auto bp = [&](u32 b) { return &bits[(size_t)b * W]; };
   while (d.next(o)) {
     const u64 i = d.i - 1;
+    if (trace && map && i == cuts[4]) {
+      trace->before = ph;
+      trace->legacy_parity.assign(W, ~0ULL);
+      for (u32 wire : special)
+        for (int k = 0; k < W; ++k)
+          trace->legacy_parity[k] ^= q[(size_t)wire * W + k];
+    }
+    if (trace && map && i == cuts[4] + 5)
+      trace->after = ph;
     if(collect_features && stk.empty())while(cut<cuts.size() && i>=cuts[cut]){snapshot(cut,i,R,recent,pass);cut++;}
     if (o.base == OP_POP) {
       if (o.op & 128) { stk.emplace_back(top, top + W); const u64* b = bp(o.cond & 0x7fffffffu); const u64 inv = (o.cond >> 31) ? ~0ULL : 0; for (int k = 0; k < W; k++) top[k] &= b[k] ^ inv; }
@@ -144,7 +158,9 @@ static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector
         if(collect_features){auto it=std::find(recent.begin(),recent.end(),o.bit);if(it!=recent.end())recent.erase(it);recent.push_back(o.bit);if(recent.size()>64)recent.pop_front();}
         const u64 base = mix(seed ^ (pass * 0x2545F4914F6CDD1DULL)) + key * 0xD1B54A32D192ED03ULL;
         const bool is_target = key == forced_op && forced_coin >= 0;
+        if (trace && is_target) trace->target_value.assign(a, a + W);
         u64 coins[W];
+        const size_t all_zero = probe ? 3 + probe->omitted.size() : 0;
         if (probe && !is_target) {
           const u64 source = measurement_word(base, probe->source_lane / 64);
           const u64 original = 0ULL - ((source >> (probe->source_lane % 64)) & 1ULL);
@@ -158,11 +174,18 @@ static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector
             coins[one / 64] |= 1ULL << (one % 64);
           }
           // Also test all other outcomes zero, while leaving the target forced to one.
-          const size_t all_zero = 3 + probe->omitted.size();
           coins[all_zero / 64] &= ~(1ULL << (all_zero % 64));
         } else {
           for (int k = 0; k < W; k++)
             coins[k] = is_target ? (forced_coin ? ~0ULL : 0ULL) : measurement_word(base, k);
+          if (probe && is_target) {
+            const size_t zero_target = all_zero + 1;
+            coins[zero_target / 64] &= ~(1ULL << (zero_target % 64));
+          }
+        }
+        if (probe && !is_target) {
+          const size_t zero_target = all_zero + 1;
+          coins[zero_target / 64] &= ~(1ULL << (zero_target % 64));
         }
         u64* b = bp(o.bit);
         for (int k = 0; k < W; k++) { const u64 r = coins[k]; ph[k] ^= a[k] & r & cm[k]; a[k] &= ~cm[k]; b[k] = (b[k] & ~cm[k]) | (r & cm[k]); }
@@ -202,7 +225,8 @@ static void history_witness(const Kmb& parent, const Kmb& child, const Run& orig
                             const std::vector<u64>& masks, u64 seed, u64 pass, int lane) {
   const HistoryProbe probe{lane, omitted};
   const size_t zero = omitted.size() + 1, one = zero + 1, all_zero = one + 1;
-  auto replay = [&](const Kmb& circuit, const std::vector<u64>* map) {
+  RepaymentTrace parent_trace, child_trace;
+  auto replay = [&](const Kmb& circuit, const std::vector<u64>* map, RepaymentTrace& trace) {
     Run run;
     run.q.resize((size_t)circuit.nq * W);
     run.b.resize((size_t)(circuit.nb + 16) * W);
@@ -211,11 +235,11 @@ static void history_witness(const Kmb& parent, const Kmb& child, const Run& orig
       std::fill_n(&run.q[(size_t)sq[i] * W], W, 0ULL - (u64)lane_bit(syn, lane, i));
     for (size_t i = 0; i < eb.size(); ++i)
       std::fill_n(&run.b[(size_t)eb[i] * W], W, 0ULL - (u64)lane_bit(masks, lane, i));
-    simulate(circuit, run, seed ^ 0xC0FFEE, pass, map, false, &probe);
+    simulate(circuit, run, seed ^ 0xC0FFEE, pass, map, false, &probe, &trace);
     return run;
   };
-  const Run a = replay(parent, nullptr);
-  const Run b = replay(child, &child_map);
+  const Run a = replay(parent, nullptr, parent_trace);
+  const Run b = replay(child, &child_map, child_trace);
   auto check_baseline = [&](const Run& run, const Run& original) {
     if (lane_bit(run.ph, 0) != lane_bit(original.ph, lane))
       throw std::runtime_error("witness replay phase differs");
@@ -261,6 +285,24 @@ static void history_witness(const Kmb& parent, const Kmb& child, const Run& orig
          lane_bit(a.ph, zero), lane_bit(a.ph, one), lane_bit(a.ph, all_zero), lane_bit(b.ph, all_zero),
          single, single != 0 || lane_bit(a.ph, zero) != lane_bit(a.ph, 0) ||
                               lane_bit(a.ph, one) != lane_bit(a.ph, 0));
+  if (parent_trace.target_value.size() != W || child_trace.target_value.size() != W ||
+      child_trace.legacy_parity.size() != W || child_trace.before.size() != W ||
+      child_trace.after.size() != W)
+    throw std::runtime_error("repayment trace is missing");
+  const size_t variants[] = {0, all_zero, all_zero + 1};
+  const char* const labels[] = {"recorded", "others_zero", "all_zero"};
+  for (size_t j = 0; j < 3; ++j) {
+    const size_t v = variants[j];
+    const bool measured = lane_bit(parent_trace.target_value, v);
+    const bool parity = lane_bit(child_trace.legacy_parity, v);
+    const bool emitted = lane_bit(child_trace.before, v) ^ lane_bit(child_trace.after, v);
+    const bool raw_diff = lane_bit(a.ph, v) ^ lane_bit(b.ph, v);
+    if (lane_bit(child_trace.target_value, v) != measured || emitted != (j < 2 && parity))
+      throw std::runtime_error("target measurement or correction window changed");
+    printf("REPAYMENT batch %" PRIu64 " history %s target_coin %d measured_wire %d "
+           "legacy_parity %d applied_phase %d required_phase %d raw_diff %d\n",
+           pass, labels[j], j < 2, measured, parity, emitted, raw_diff ^ emitted, raw_diff);
+  }
 }
 
 int main(int argc, char** argv) {
