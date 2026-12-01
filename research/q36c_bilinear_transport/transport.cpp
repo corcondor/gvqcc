@@ -8,8 +8,9 @@
 #include <optional>
 using B=bitset<900>;
 struct Aff {B v;bool c=false;};
+struct Repay {u64 i;vector<KOp> ops;};
 struct Debt {
- u64 i;KOp op;B d;array<Aff,3> f;int n;
+ u64 i;KOp op;B d;array<Aff,3> f;int n;vector<Repay> repayments;
 };
 B unit(u32 i){B x;x.set(i);return x;}
 u32 pivot(const B&b){for(u32 i=0;i<b.size();i++)if(b[i])return i;abort();}
@@ -20,10 +21,56 @@ int relation(const KOp&a,const KOp&b){
  if(a.hascond&&(a.cond^b.cond)==0x80000000u)return -1;
  return 0;
 }
+
+// Exact derivative on the affine support p=1, p=f[0]*f[1].
+// At p=0 the deferred data difference is identically zero.
+int derivative(const Debt&s,const vector<u32>&w,bool swapProduct=false){
+ if(s.d.none())return 0;
+ assert(s.n==2);
+ int n=w.size(),delta=0,full=(1<<n)-1;B m;
+ for(int j=0;j<n;j++){m.set(w[j]);if(s.d[w[j]])delta|=1<<j;}
+ if(delta==0)return 0;
+ B a=s.f[0].v&~m,b=s.f[1].v&~m;
+ auto fn=[&](int x){return swapProduct?bool((x&1)&&(((x>>1)^(x>>2))&1)):x==full;};
+ int ans=-1;
+ for(int x=0;x<=full;x++){
+  bool ra=!s.f[0].c,rb=!s.f[1].c;
+  for(int j=0;j<n;j++)if(x>>j&1){ra^=s.f[0].v[w[j]];rb^=s.f[1].v[w[j]];}
+  if((a.none()&&ra)||(b.none()&&rb)||(a==b&&ra!=rb))continue;
+  int value=fn(x)^fn(x^delta);
+  if(ans<0)ans=value;else if(ans!=value)return -1;
+ }
+ assert(ans>=0);return ans;
+}
+// Compute two independent affine controls in-place, apply CZ, undo the chart.
+// No paid gates or ancillas; the old and new states agree on both controls.
+vector<KOp> phaseProduct(const Debt&s,const KOp&extra){
+ assert(s.n==2);
+ Aff a=s.f[0],b=s.f[1];assert(a.v.any()&&b.v.any()&&a.v!=b.v);
+ if((a.v&~b.v).none())swap(a,b);
+ u32 i=pivot(a.v&~b.v),j=pivot(b.v);
+ KOp g=plain(OP_CZ);
+ bool nested=s.op.hascond&&extra.hascond&&s.op.cond!=extra.cond;
+ if(extra.hascond)g=withcond(g,extra.cond);else if(s.op.hascond)g=withcond(g,s.op.cond);
+ vector<KOp> r,lin;
+ if(nested)r.push_back(withcond(plain(OP_POP),s.op.cond));
+ for(u32 k=0;k<900;k++)if(a.v[k]&&k!=i)lin.push_back(gate(g,OP_CX,k,i));
+ if(a.c)lin.push_back(gate(g,OP_X,i));
+ for(u32 k=0;k<900;k++)if(b.v[k]&&k!=j)lin.push_back(gate(g,OP_CX,k,j));
+ if(b.c)lin.push_back(gate(g,OP_X,j));
+ r.insert(r.end(),lin.begin(),lin.end());r.push_back(gate(g,OP_CZ,i,j));r.insert(r.end(),lin.rbegin(),lin.rend());
+ if(nested)r.push_back(plain(OP_POP));
+ return r;
+}
+void repayAt(Debt&s,u64 i,KOp o,const KOp&extra){
+ vector<KOp> v{o};auto z=phaseProduct(s,extra);v.insert(v.end(),z.begin(),z.end());
+ s.repayments.push_back({i,move(v)});
+}
+
 // If an exact affine covector can be transported through a gate, update it by
 // the inverse gate. For a deferred data update, transport its difference vector
 // forward. Unknown classical branches and unsafe nonlinear interactions are barriers.
-bool transport(Debt&s,const KOp&o){
+bool transport(Debt&s,const KOp&o,u64 at=0){
  if(writes_bit(o)&&s.op.hascond&&o.bit==(s.op.cond&0x7fffffff))return false;
  int rel=relation(s.op,o);if(rel<0)return true;
  u32 a=o.q[0],b=o.q[1],t=o.q[2];
@@ -31,9 +78,11 @@ bool transport(Debt&s,const KOp&o){
  auto differs=[&](u32 i,u32 j){for(int k=0;k<s.n;k++)if(s.f[k].v[i]!=s.f[k].v[j])return true;return false;};
  switch(o.base){
  case OP_NEG:case OP_BS0:case OP_BS1:case OP_BINV:return true;
- case OP_Z:return !s.d[a];
- case OP_CZ:return !s.d[a]&&!s.d[b];
- case OP_CCZ:return !s.d[a]&&!s.d[b]&&!s.d[t];
+ case OP_Z:case OP_CZ:case OP_CCZ:{
+  if(s.d.none())return true;
+  vector<u32> w{a};if(o.base!=OP_Z)w.push_back(b);if(o.base==OP_CCZ)w.push_back(t);
+  int v=derivative(s,w);if(v<0)return false;if(v)repayAt(s,at,o,o);return true;
+ }
  case OP_X:
   if(!reads(a))return true;if(!rel)return false;
   for(int k=0;k<s.n;k++)if(s.f[k].v[a])s.f[k].c=!s.f[k].c;
@@ -46,12 +95,25 @@ bool transport(Debt&s,const KOp&o){
   if(!differs(a,b)&&s.d[a]==s.d[b])return true;if(!rel)return false;
   for(int k=0;k<s.n;k++)if(s.f[k].v[a]!=s.f[k].v[b]){s.f[k].v.flip(a);s.f[k].v.flip(b);}
   if(s.d[a]!=s.d[b]){s.d.flip(a);s.d.flip(b);}return true;
- case OP_CCX:
-  return !s.d[a]&&!s.d[b]&&!reads(t);
- case OP_CSWAP:
-  return !s.d[a]&&s.d[b]==s.d[t]&&!differs(b,t);
- case OP_HMR:case OP_R:
-  return !reads(a)&&!s.d[a];
+ case OP_CCX:{
+  if(reads(t))return false;
+  if(!s.d[a]&&!s.d[b])return true;
+  int v=derivative(s,{a,b});if(v<0||(v&&!rel))return false;
+  if(v)s.d.flip(t);return true;
+ }
+ case OP_CSWAP:{
+  if(differs(b,t))return false;
+  if(s.d.none())return true;
+  int v=derivative(s,{a,b,t},true);if(v<0||(v&&!rel))return false;
+  if(v){s.d.flip(b);s.d.flip(t);}return true;
+ }
+ case OP_HMR:case OP_R:{
+  if(reads(a))return false;
+  if(!s.d[a])return true;
+  if(!rel)return false;
+  if(o.base==OP_HMR)repayAt(s,at,o,withcond(plain(OP_CZ),o.bit));
+  s.d.reset(a);return true;
+ }
  default:abort();
  }
 }
@@ -180,8 +242,11 @@ optional<vector<KOp>> merge(const Debt&s,KOp o,int&kind){
 }
 struct Search{
  Kmb&k;Opt writer;vector<Debt> debts;vector<u32> scopes;u64 window;size_t cap;
- u64 hits[5]={0,0,0,0,0},saved=0,probes=0,ccx=0,ccz=0,hmr=0,guardless=0;
+ u64 hits[5]={0,0,0,0,0},saved=0,probes=0,ccx=0,ccz=0,hmr=0,guardless=0,erased=0,repaid=0;
  Search(Kmb&kk,u64 w,size_t c):k(kk),writer(kk,false,32),window(w),cap(c){debts.reserve(c);}
+ void commitRepay(const Debt&s){
+  for(auto &x:s.repayments){assert(!writer.patches.count(x.i));writer.patches[x.i]=x.ops;repaid++;}
+ }
  void scan(){
   KDec d(k);KOp o;while(d.next(o)){
    u64 i=d.i-1;int op=o.base;
@@ -196,28 +261,43 @@ struct Search{
      assert(kind>=0&&kind<5&&newpaid<2);
      // Prevent overlapping intervals; all interior gates remain exactly original.
      if(r->size()>10000)continue;
-     writer.patches[it->i]={};writer.patches[i]=move(*r);hits[kind]++;saved+=2-newpaid;
+     commitRepay(*it);writer.patches[it->i]={};writer.patches[i]=move(*r);hits[kind]++;saved+=2-newpaid;
      if(scopes.empty()&&!o.hascond)guardless+=2-newpaid;
      cout<<"TRANSPORT "<<it->i<<" "<<i<<" kind "<<kind<<" old "<<int(it->op.base)<<" "<<op<<" new_paid "<<newpaid<<" guarded "<<(!scopes.empty()||o.hascond)<<"\n";
      found=true;break;
     }
    }
    if(found){debts.clear();continue;}
-   size_t keep=0;for(size_t j=0;j<debts.size();j++)if(i-debts[j].i<=window&&transport(debts[j],o)){
+   size_t keep=0;
+   for(size_t j=0;j<debts.size();j++)if(i-debts[j].i<=window&&transport(debts[j],o,i)){
+    if(debts[j].n==2&&debts[j].d.none()){
+     if(!orthogonal(debts[j]))abort();
+     // All state differences have vanished; every earlier phase difference
+     // has an exact Clifford repayment. One CCX can be deleted outright.
+     commitRepay(debts[j]);writer.patches[debts[j].i]={};saved++;erased++;
+     if(scopes.empty()&&!debts[j].op.hascond)guardless++;
+     cout<<"TRANSPORT_ERASE "<<debts[j].i<<" "<<i<<" repayments "<<debts[j].repayments.size()<<"\n";
+     found=true;break;
+    }
+    if(debts[j].repayments.size()>128)continue;
     if(keep!=j)debts[keep]=move(debts[j]);keep++;
-   }debts.resize(keep);
+   }
+   if(found){debts.clear();continue;}debts.resize(keep);
    if(nonlinear){assert(o.q[0]!=o.q[1]&&o.q[0]!=o.q[2]&&o.q[1]!=o.q[2]);
     if(debts.size()==cap)debts.erase(debts.begin());debts.push_back(makeDebt(i,o));}
   }
   assert(scopes.empty());
-  cout<<"TRANSPORT_SCAN ops "<<k.nops<<" CCX "<<ccx<<" CCZ "<<ccz<<" HMR "<<hmr<<" probes "<<probes<<" data_plane "<<hits[0]<<" data_common_line "<<hits[1]<<" data_phase "<<hits[2]<<" phase_phase "<<hits[3]<<" phase_data "<<hits[4]<<" static_saved "<<saved<<" unconditional_saved "<<guardless<<"\n"<<flush;
+  cout<<"TRANSPORT_SCAN ops "<<k.nops<<" CCX "<<ccx<<" CCZ "<<ccz<<" HMR "<<hmr<<" probes "<<probes<<" data_plane "<<hits[0]<<" data_common_line "<<hits[1]<<" data_phase "<<hits[2]<<" phase_phase "<<hits[3]<<" phase_data "<<hits[4]<<" direct_erased "<<erased<<" clifford_repayments "<<repaid<<" static_saved "<<saved<<" unconditional_saved "<<guardless<<"\n"<<flush;
  }
 };
 
 #include <random>
-struct Tiny{unsigned q;bool phase=false;};
-void tiny(Tiny &s,const KOp&o,unsigned guards){
- if(o.hascond){bool g=(guards>>(o.cond&0x7fffffff))&1;if(g==bool(o.cond>>31))return;}
+struct Tiny{unsigned q;bool phase=false;unsigned guards=0,scope=1,depth=0;};
+void tiny(Tiny &s,const KOp&o,bool coin=false){
+ bool g=true;if(o.hascond)g=bool((s.guards>>(o.cond&0x7fffffff))&1)!=bool(o.cond>>31);
+ bool on=s.scope>>s.depth&1;
+ if(o.base==OP_POP){if(o.hascond){s.depth++;assert(s.depth<8);s.scope=(s.scope&~(1u<<s.depth))|((on&&g)?1u<<s.depth:0);}else{assert(s.depth);s.depth--;}return;}
+ if(!on||!g)return;
  auto bit=[&](u32 i){assert(i<6);return bool(s.q>>i&1);};
  auto flip=[&](u32 i,bool b){assert(i<6);if(b)s.q^=1u<<i;};
  u32 a=o.q[0],b=o.q[1],t=o.q[2];
@@ -231,20 +311,37 @@ void tiny(Tiny &s,const KOp&o,unsigned guards){
  case OP_Z:s.phase^=bit(a);break;
  case OP_CZ:s.phase^=bit(a)&&bit(b);break;
  case OP_CCZ:s.phase^=bit(a)&&bit(b)&&bit(t);break;
+ case OP_HMR:s.phase^=bit(a)&&coin;flip(a,bit(a));s.guards=(s.guards&~(1u<<o.bit))|(unsigned(coin)<<o.bit);break;
+ case OP_R:flip(a,bit(a));break;
  default:abort();
  }
 }
 int testPair(KOp first,const vector<KOp>&mid,KOp last,int expected=-1){
  Debt d=makeDebt(0,first);
- for(auto o:mid)if(!transport(d,o)){assert(expected<0);return -1;}
+ for(size_t j=0;j<mid.size();j++)if(!transport(d,mid[j],j+1)){assert(expected<0);return -1;}
  int kind=-1;auto r=merge(d,last,kind);
  if(expected>=0){assert(r&&kind==expected);}if(!r)return -1;
- for(unsigned g=0;g<4;g++)for(unsigned x=0;x<64;x++){
-  Tiny a{x},b{x};tiny(a,first,g);
-  for(auto o:mid){tiny(a,o,g);tiny(b,o,g);}
-  tiny(a,last,g);for(auto o:*r)tiny(b,o,g);
-  if(a.q!=b.q||a.phase!=b.phase){cerr<<"FAIL synthetic kind "<<kind<<" input "<<x<<" guards "<<g<<"\n";abort();}
+ for(unsigned g=0;g<4;g++)for(unsigned x=0;x<64;x++)for(unsigned coin=0;coin<2;coin++){
+  Tiny a{x,false,g},b{x,false,g};tiny(a,first);
+  for(size_t j=0;j<mid.size();j++){
+   tiny(a,mid[j],coin);tiny(b,mid[j],coin);
+   for(auto &z:d.repayments)if(z.i==j+1)for(size_t u=1;u<z.ops.size();u++)tiny(b,z.ops[u]);
+  }
+  tiny(a,last);for(auto o:*r)tiny(b,o);
+  if(a.q!=b.q||a.phase!=b.phase||a.guards!=b.guards||a.depth!=b.depth){cerr<<"FAIL synthetic kind "<<kind<<" input "<<x<<" guards "<<g<<"\n";abort();}
  }return kind;
+}
+void testErase(KOp first,const vector<KOp>&mid){
+ Debt d=makeDebt(0,first);for(size_t j=0;j<mid.size();j++)assert(transport(d,mid[j],j+1));
+ assert(d.n==2&&d.d.none());
+ for(unsigned g=0;g<4;g++)for(unsigned x=0;x<64;x++)for(unsigned coin=0;coin<2;coin++){
+  Tiny a{x,false,g},b{x,false,g};tiny(a,first);
+  for(size_t j=0;j<mid.size();j++){
+   tiny(a,mid[j],coin);tiny(b,mid[j],coin);
+   for(auto &z:d.repayments)if(z.i==j+1)for(size_t u=1;u<z.ops.size();u++)tiny(b,z.ops[u]);
+  }
+  assert(a.q==b.q&&a.phase==b.phase&&a.guards==b.guards&&a.depth==b.depth);
+ }
 }
 void selftest(){
  for(int mode=0;mode<3;mode++){
@@ -254,6 +351,12 @@ void selftest(){
   testPair(k(OP_CCX,0,1,2),{k(OP_CX,2,3)},k(OP_CCZ,0,1,4),2);
   testPair(k(OP_CCZ,0,1,2),{k(OP_CX,0,1),k(OP_X,2)},k(OP_CCZ,0,1,2),3);
   testPair(k(OP_CCZ,0,1,2),{k(OP_CX,0,1),k(OP_X,2)},k(OP_CCX,0,1,3),4);
+  auto h=k(OP_HMR,2);h.hasbit=true;h.bit=1;
+  testPair(k(OP_CCX,0,1,2),{k(OP_CX,2,3),h},k(OP_CCX,0,1,4),0);
+  testErase(k(OP_CCX,0,1,2),{k(OP_Z,2),h});
+  // On the p=1 support the extra control a is always one, so the
+  // quadratic differential a*(t+p)+a*t is exactly p.
+  testPair(k(OP_CCX,0,1,2),{k(OP_CCX,0,2,3)},k(OP_CCX,0,1,4),0);
  }
  mt19937 rng(260202);u64 count[5]={};
  auto randomGate=[&](int op,int g){
@@ -264,7 +367,7 @@ void selftest(){
  for(int i=0;i<20000;i++){
   int guard=rng()%3;auto a=randomGate(rng()%2?OP_CCX:OP_CCZ,guard);Debt d=makeDebt(0,a);vector<KOp> mid;
   int length=rng()%9;
-  for(int j=0;j<length;j++){auto o=randomGate(alphabet[rng()%8],rng()%4);auto c=d;if(transport(c,o)){d=c;mid.push_back(o);}}
+  for(int j=0;j<length;j++){auto o=randomGate(alphabet[rng()%8],rng()%4);auto c=d;if(transport(c,o,mid.size()+1)){d=c;mid.push_back(o);}}
   for(int j=0;j<8;j++){auto b=randomGate(rng()%2?OP_CCX:OP_CCZ,guard);int k=testPair(a,mid,b);if(k>=0)count[k]++;}
  }
  cout<<"EXHAUSTIVE_SYNTHETIC_CASES fixed 15 randomized accepted";
