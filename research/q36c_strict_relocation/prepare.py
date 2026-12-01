@@ -23,28 +23,72 @@ def validate(p):
     assert h[0] == MAGIC and h[1] == 2 and h[2] == 900 and h[5] == 132046043
     return True
 
-def acquire(source, target):
+def acquire(source, target, depth=0):
+    import gzip, tempfile
     if target.exists():
         if validate(target):
             return
         raise ValueError("existing target has wrong SHA")
+    if depth > 3:
+        raise ValueError("archive nesting limit")
     if source.is_file() and validate(source):
         shutil.copyfile(source, target)
         assert validate(target)
         return
-    if not zipfile.is_zipfile(source):
-        raise ValueError("not the pinned KMB or a donor archive")
-    with zipfile.ZipFile(source) as z:
-        for info in z.infolist():
-            if info.file_size != SIZE:
+    if source.is_dir():
+        for f in sorted(source.rglob("*")):
+            if not f.is_file() or not any(x in f.name.lower() for x in ("dqi","submission","output",".zip",".zst",".gz",".kmb")):
                 continue
-            tmp = target.with_suffix(".tmp")
-            with z.open(info) as f, tmp.open("wb") as g:
-                shutil.copyfileobj(f, g, 4*1024*1024)
+            try:
+                acquire(f,target,depth+1)
+                return
+            except (ValueError,OSError,zipfile.BadZipFile) as exc:
+                print("source rejected",f.name,str(exc),flush=True)
+        raise ValueError("exact donor absent from directory")
+    if source.suffix.lower() in (".zst",".gz"):
+        tmp=target.with_name("decoded-"+str(depth)+".kmb")
+        try:
+            if source.suffix.lower()==".zst":
+                import zstandard as zstd
+                with source.open("rb") as f, zstd.ZstdDecompressor().stream_reader(f) as g, tmp.open("wb") as h:
+                    shutil.copyfileobj(g,h,4*1024*1024)
+            else:
+                with gzip.open(source,"rb") as f,tmp.open("wb") as h:
+                    shutil.copyfileobj(f,h,4*1024*1024)
             if validate(tmp):
                 tmp.replace(target)
                 return
-            tmp.unlink()
+        finally:
+            tmp.unlink(missing_ok=True)
+        raise ValueError("compressed file does not match exact SHA")
+    if not zipfile.is_zipfile(source):
+        raise ValueError("not the pinned KMB or donor archive")
+    with zipfile.ZipFile(source) as z:
+        print("archive",source.name,"entries",[(x.filename,x.file_size) for x in z.infolist()[:50]],flush=True)
+        for idx,info in enumerate(z.infolist()):
+            if info.is_dir() or info.file_size > 1_300_000_000:
+                continue
+            name=Path(info.filename).name
+            suffix=Path(name).suffix.lower()
+            if info.file_size!=SIZE and suffix not in (".zip",".zst",".gz",".kmb"):
+                continue
+            tmp=target.with_name("nested-"+str(depth)+"-"+str(idx)+suffix)
+            try:
+                with z.open(info) as f,tmp.open("wb") as g:
+                    shutil.copyfileobj(f,g,4*1024*1024)
+                if validate(tmp):
+                    tmp.replace(target)
+                    return
+                if suffix in (".zip",".zst",".gz"):
+                    try:
+                        acquire(tmp,target,depth+1)
+                        return
+                    except (ValueError,OSError,zipfile.BadZipFile) as exc:
+                        print("nested source rejected",name,str(exc),flush=True)
+                elif suffix==".kmb":
+                    print("wrong KMB hash",sha(tmp),tmp.stat().st_size,flush=True)
+            finally:
+                tmp.unlink(missing_ok=True)
     raise ValueError("exact 3fb3bafb circuit absent; no substitute")
 
 def tables(out):
