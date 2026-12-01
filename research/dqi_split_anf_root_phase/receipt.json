@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "package": "q36a, PR #461",
+    "official_default_score": 33.473033,
+    "dqi_sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52"
+  },
+  "phase": [
+    {
+      "Q": 892,
+      "roots": 35,
+      "paid": 28315,
+      "ops": 3642454,
+      "sha256": "e80c39337aff1b737075a4797d9d9ce0b4a799fe7f226b7cf2ef131078fde877",
+      "replay": 2048,
+      "errors": 0
+    },
+    {
+      "Q": 896,
+      "roots": 35,
+      "paid": 28175,
+      "ops": 3605774,
+      "sha256": "25b689cdd10dcff5ae2baa06df30d00eb8b18f477538fe169ef5b42128b29613",
+      "replay": 8192,
+      "errors": 0
+    }
+  ],
+  "raw_syndrome_classical": {
+    "cases": 2048,
+    "failures": 0,
+    "variable_muls_mean": [
+      7686.46,
+      10113.5,
+      2126.81
+    ],
+    "inversions_mean": [
+      1,
+      65.5449,
+      0.989258
+    ],
+    "variable_muls_max": [
+      11167,
+      16670,
+      3220
+    ]
+  },
+  "scope": "Physical phase-only root-list stage with all 35 pairs; independently simulated; no official verifier or full raw-syndrome KMB; classical connector too expensive; no adoption or score gain."
+}
