@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work
-          python -m pip install numpy==2.3.5
+          python -m pip install numpy==2.3.5 zstandard kagglehub==1.0.3
           python - <<'PY'
           from pathlib import Path
           d=Path('research/claude_dqi_debt_relocation_20261202')
@@ -50,8 +50,17 @@ jobs:
         run: |
           set -euo pipefail
           url='https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3'
-          curl --fail --location --retry 1 --max-time 300 "$url" -o work/public.zip
-          python research/q36c_strict_relocation/prepare.py work/public.zip work
+          if curl --fail --location --retry 1 --max-time 300 "$url" -o work/public.zip && python research/q36c_strict_relocation/prepare.py work/public.zip work; then
+            echo "exact donor recovered from public dataset"
+          else
+            python - <<'PY'
+            import kagglehub
+            p=kagglehub.notebook_output_download("konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051/versions/6",output_dir="work/notebook-v6")
+            print("Public notebook output:",p)
+            PY
+            python research/q36c_strict_relocation/prepare.py work/notebook-v6 work
+          fi
+          sha256sum work/dqi.kmb | tee work/donor.log
       - name: Serialize full 900Q candidate and record exact HMR map
         shell: bash
         run: |
