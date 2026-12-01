@@ -1,0 +1,61 @@
+name: QV2 889Q integrated full circuit
+on:
+  push:
+    branches: ['research/qv2-889-integrated-ci-20261202']
+  workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          for proof in qv2_exact_889/LocalLaws qv2_affine_hmr/AffineHMR qv2_coherent_return/CoherentReturn q36c_bilinear_transport/Transport; do
+            "$HOME/.elan/bin/lean" -DwarningAsError=true "research/$proof.lean"
+          done | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install kickmix==1.0.0 numpy==2.3.5 scipy kagglehub==1.0.3 zstandard
+      - name: Recover exact published full circuits
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          curl -fsSL --retry 2 'https://www.kaggle.com/api/v1/datasets/download/mliston/vqcc-milestone-set-32-30740' -o work/qv2.zip &
+          qv2=$!
+          curl -fsSL --retry 2 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/q36c.zip &
+          q36c=$!
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          wait "$qv2"
+          wait "$q36c"
+          python research/qv2_integrated/experiment.py recover
+      - name: Construct full 889Q candidates and search affine transport
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 research/qv2_integrated/integrate.cpp -o work/integrate
+          g++ -O3 -march=native -std=c++17 research/q36c_bilinear_transport/transport.cpp -o work/transport
+          work/transport --selftest
+          for panel in hmr integrated; do
+            work/integrate work/qv2.kmb "work/$panel.kmb" "research/qv2_affine_hmr/sites.csv" "$panel"
+          done
+          sha256sum work/{qv2,hmr,integrated}.kmb
+          work/transport work/integrated.kmb work/transported.kmb 8192 24 | tee work/transport.log
+      - name: Paired KickMix 1.0.0 ordinary and mixed panels
+        run: python -u research/qv2_integrated/experiment.py native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qv2-889-integrated-receipts
+          path: |
+            work/*.json
+            work/*.log
