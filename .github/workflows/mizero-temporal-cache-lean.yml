@@ -1,0 +1,24 @@
+name: Temporal cache laws (Lean 4.35.0)
+on:
+  pull_request:
+    paths:
+      - 'research/mizero_temporal_cache/**'
+      - '.github/workflows/mizero-temporal-cache-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 and strict axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" research/mizero_temporal_cache/Cache.lean | tee lean.log
+          test "$(grep -c 'does not depend on any axioms' lean.log)" -eq 5
+          ! grep -E 'sorryAx|error:' lean.log
