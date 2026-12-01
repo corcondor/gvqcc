@@ -1,0 +1,49 @@
+name: QV2 trace lifetime finite certificates
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_trace_lifetime/**'
+      - '.github/workflows/qv2-trace-lifetime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Strict Lean checks
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_trace_lifetime/TracePhase.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce finite phase and adapter checks
+        run: |
+          set -euo pipefail
+          python research/qv2_889_trace_lifetime/phase.py
+          export PYTHONPATH=research/qv2_889_score_frontier:research/qv2_889_batched_norm:research/qv2_889_restricted19
+          python research/qv2_889_trace_lifetime/test_adapter.py
+      - uses: actions/checkout@v4
+        with:
+          repository: Acceleratorer/quantum-circuit-compilation-clean
+          ref: 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          path: upstream-qv2
+          sparse-checkout: src/dqi/qv2_m4
+          persist-credentials: false
+      - name: Test source overlay and compile syntax (not native decoder build)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/trace-stage/{parent,qv2_889_batched_norm,qv2_889_restricted19}
+          cp research/qv2_889_trace_lifetime/*.py /tmp/trace-stage/
+          cp research/qv2_889_score_frontier/{frontier_native,patch_qv2_frontier}.py /tmp/trace-stage/parent/
+          cp research/qv2_889_batched_norm/{retained_core,patch_qv2}.py /tmp/trace-stage/parent/
+          cp research/qv2_889_restricted19/gf64_restricted.py /tmp/trace-stage/parent/
+          cp research/qv2_889_batched_norm/retained_core.py /tmp/trace-stage/qv2_889_batched_norm/
+          cp research/qv2_889_restricted19/gf64_restricted.py /tmp/trace-stage/qv2_889_restricted19/
+          python /tmp/trace-stage/patch_qv2_trace.py upstream-qv2/src/dqi/qv2_m4/kit /tmp/trace-patched
+          python -m py_compile /tmp/trace-patched/repo/tools/dqi_pair_v12/{npclose,native_trace,phase}.py

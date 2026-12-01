@@ -1,0 +1,64 @@
+{
+  "scope": "Local independently simulated KMX; not full native QV2; no official score",
+  "parent": "#506",
+  "standalone": {
+    "width": 12,
+    "static_paid": 6,
+    "expected_paid_uniform": 5.90625,
+    "checks": 28672,
+    "errors": 0,
+    "ops": 1042,
+    "sha256": "54a6abeae448ee05e60e5b8fc7f2b894a1027138ca42cab9fe63df72fe843f01"
+  },
+  "four_word": {
+    "width": 54,
+    "old_paid": 103,
+    "new_expected_paid": 99.90625,
+    "static_paid": 100,
+    "ops": 3271,
+    "checks": 204800,
+    "errors": 0,
+    "sha256": "233c8ca0eda035f6e67d14ed96460acd004374642d9c2c891731391aeb9bfd5d",
+    "panel_means": [
+      99.90478515625,
+      99.90255859375
+    ]
+  },
+  "two_lifetime": {
+    "width": 78,
+    "old_paid": 206,
+    "new_expected_paid": 159.90625,
+    "static_paid": 160,
+    "old_ops": 5216,
+    "new_ops": 4685,
+    "checks_each": 401408,
+    "errors": 0,
+    "panel_means": [
+      159.9080137914541,
+      159.90343989158163
+    ],
+    "old_sha256": "ea4b83fe54325ae52b9d595e5faed1156375e6d34ffba2d40fbcc28a307cd6d7",
+    "new_sha256": "0b0d1270a45c22a7a2a49de1910a69434802ec2f431f8f47c0aa995a078fc599"
+  },
+  "adapter": {
+    "field_polynomials": [
+      "0x43",
+      "0x61"
+    ],
+    "k": [
+      0,
+      1,
+      2
+    ],
+    "old": [
+      28,
+      27,
+      25
+    ],
+    "new_expected": 24.90625,
+    "peak": 18,
+    "checks": 319488,
+    "errors": 0
+  },
+  "official_score": null
+}
