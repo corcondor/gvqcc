@@ -1,0 +1,42 @@
+name: Five-product trace proof and public QV2 source archive
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_five_product_trace/**'
+      - '.github/workflows/qv2-five-product-trace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean strict finite certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_five_product_trace/FiveProduct.lean | tee lean.log
+          ! grep -E 'sorryAx|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trace-five-lean
+          path: lean.log
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch only pinned public Apache source
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/Acceleratorer/quantum-circuit-compilation-clean.git
+          git -C upstream fetch --depth 1 origin 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          git -C upstream archive HEAD src/dqi/qv2_m4/kit | gzip -c > public_qv2_source.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-public-qv2-source
+          path: public_qv2_source.tar.gz
+          compression-level: 0
