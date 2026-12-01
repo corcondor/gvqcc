@@ -48,3 +48,11 @@ for n,b in entries(p):
 print("=== GENERATOR SOURCE INDEX ===")
 for n in manifests:
  if re.search(r'/src/gen/[^/]+\.(py|cpp|sh)$|/src/gen/(?:snap/gapb-simple-middle|syed)/[^/]+\.(py|cpp|sh)$|/src/[^/]+\.(py|cpp|sh)$',n):print(n)
+
+# Selected files from the exact reconstruction path, not arbitrary unused alternatives.
+print("=== SELECTED NATIVE BUILD AND ARITHMETIC PATH ===")
+select={"dqi/src/gen/build_bounded.sh","dqi/src/gen/build_bounded.py","dqi/src/gen/production_j.py","dqi/src/s01/splice.py","dqi/src/s02/passes.sh","dqi/src/s06/build.py","dqi/src/s08/build.py","dqi/src/s14/head.py","dqi/src/s14/rebase.py","dqi/requirements.txt"}
+for n,b in entries(p):
+ if n in select:
+  print("FILE",n,"SHA256",digest(b),"BYTES",len(b));print(b.decode("utf-8",errors="replace")[:13000])
+ elif re.search(r'kickmix\.so$|verify_submission_dqi\.py$|requirements\.txt$|src/s0[68]/[^/]+$|src/kit/[^/]+$',n):print("PATH",n,"BYTES",len(b))
