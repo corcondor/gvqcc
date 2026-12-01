@@ -38,6 +38,11 @@ jobs:
           set -euo pipefail
           g++ -O3 -std=c++17 -march=native research/q36c_temporal_trace_centralizer/audit.cpp -o work/audit
           work/audit work/dqi.kmb | tee work/audit.log
+      - name: Temporal trace relation extraction and exact ANF certificate
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -march=native research/q36c_temporal_trace_centralizer/trace.cpp -o work/trace
+          work/trace work/dqi.kmb work/relations.txt | tee work/trace.log
       - name: Exact whole-prefix rank quotient and two-boundary lending
         run: |
           set -euo pipefail
@@ -105,5 +110,6 @@ jobs:
           path: |
             work/*.log
             work/*.json
+            work/relations.txt
             work/resynth.kmb.zst
             work/NOTICE
