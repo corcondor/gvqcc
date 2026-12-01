@@ -1,0 +1,82 @@
+{
+  "status": "research-only; no adoption or score claim",
+  "parent": {
+    "pr": 568,
+    "sha256": "685dd2b373fe270a58b0f12763ff47cdf5f0ce17e25c04b23de6ad832e13af2e",
+    "qubits": 889,
+    "ops": 58552925,
+    "ccx": 324791,
+    "paid": 333634,
+    "hmr": 65290
+  },
+  "candidate": {
+    "sha256": "8a377a3e053da06d13c2b33743b94ec94c84ea55d0055181ddf2bcc24c4117da",
+    "qubits": 889,
+    "ops": 62698926,
+    "ccx": 324791,
+    "ccz": 8003,
+    "cswap": 840,
+    "paid": 333634,
+    "hmr": 65276,
+    "classical_bits": 319387
+  },
+  "physical_certificate": {
+    "cells": 4026,
+    "basis_relations": 252,
+    "banks": 14,
+    "candidates_per_bank": 48,
+    "exact_candidates": 672,
+    "private_removed_hmr": 14,
+    "guard_shadow_sources": 48324,
+    "guard_shadow_ops": 1403083,
+    "checked_later_reads": 40473
+  },
+  "native": {
+    "runtime": "KickMix 1.0.0 alternative runtime",
+    "shots": 2048,
+    "parent_mean_paid": 333191.44384765625,
+    "candidate_mean_paid": 333188.82373046875,
+    "parent_value_errors": 229,
+    "candidate_value_errors": 229,
+    "phase_errors_on_value_correct": 0,
+    "mask_errors": 0,
+    "raw_mismatches": 120,
+    "raw_mismatch_panel": "uniform stress; different HMR stream after deletion; coupled check separate"
+  },
+  "coupled": {
+    "shots": 2048,
+    "parent_paid": 682379262,
+    "candidate_paid": 682374901,
+    "value_diff": 0,
+    "phase_diff": 0,
+    "mask_diff": 0,
+    "parent_executed_ccx": 664364019,
+    "candidate_executed_ccx": 664359658,
+    "parent_executed_hmr": 133217491,
+    "candidate_executed_hmr": 133184458
+  },
+  "weight_audit": {
+    "version": "adaptive before HMR removal",
+    "shots_per_weight": 64,
+    "weights_1_to_15": "64 value errors each",
+    "weights_0_and_16_to_35": "zero sampled value and phase errors"
+  },
+  "local_toeplitz": {
+    "integrated": false,
+    "sha256": "a08ec6b81800adc7d0d39317c3fddcf57f99a09e4d6f3933d118f6aa27eed862",
+    "qubits": 854,
+    "clean_work": 14,
+    "residual_bits": 840,
+    "sketch_bits": 56,
+    "fresh_seed_bits": 839,
+    "ops": 89045,
+    "shots": 2048,
+    "mean_paid": 76.009765625,
+    "zero_inputs": 128,
+    "phase_mismatch": 0,
+    "data_mismatch": 0,
+    "work_mismatch": 0,
+    "collision_bound": "2^-56 fixed nonzero residual independent uniform seed",
+    "analytic_mean_paid": 76
+  }
+}
