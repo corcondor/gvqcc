@@ -26,9 +26,9 @@ int main(int ac,char**av){
  assert(ac==4);ifstream f(av[1]);ofstream out(av[2]);uint64_t budget=stoull(av[3]);
  int id,n;mt19937_64 rng(20261202580ULL);
  while(f>>id>>n){
-  vector<V> src(n);for(auto&x:src)f>>x[0]>>x[1]>>x[2];assert(f.good()&&n==99);
+  vector<V> src(n);for(auto&x:src)f>>x[0]>>x[1]>>x[2];assert(f.good()&&n>=2&&n<=128);
   vector<V> best=src,v=src;reduce(best);v=best;uint64_t flips=0,stale=0;
-  for(uint64_t i=0;i<budget;i++){
+  for(uint64_t i=0;i<budget&&best.size()>1;i++){
    if(stale>=25000||v.size()>best.size()+2){v=best;stale=0;}
    int axis=rng()%3,b=(axis+1)%3,c=(axis+2)%3;
    int x=rng()%v.size(),y=-1;vector<int> peers;
