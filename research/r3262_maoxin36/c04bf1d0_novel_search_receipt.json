@@ -1,0 +1,84 @@
+{
+  "source_sha256": "c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87",
+  "baseline_projected_score": 33.473495609,
+  "full_package_reverified": false,
+  "accepted_paid_saving": 0,
+  "history_gauge": {
+    "training_lanes": 40960,
+    "targets": [
+      {
+        "guard": 474,
+        "columns": 1052,
+        "single_fit": false,
+        "group_fit": false
+      },
+      {
+        "guard": 522,
+        "columns": 1021,
+        "single_fit": false,
+        "group_fit": false
+      },
+      {
+        "guard": 534,
+        "columns": 1011,
+        "single_fit": false,
+        "group_fit": false
+      },
+      {
+        "guard": 602,
+        "columns": 996,
+        "single_fit": false,
+        "group_fit": false
+      },
+      {
+        "guard": 1315,
+        "columns": 496,
+        "single_fit": false
+      },
+      {
+        "guard": 1380,
+        "columns": 467,
+        "single_fit": false
+      }
+    ]
+  },
+  "phase_only_rejected": {
+    "candidate_sha256": "57deaf59f131cbdd148c68c9bcf828098d438a7cea0bcfa69e26cd7e960b32ae",
+    "static_paid": 1763,
+    "baseline_static_paid": 1764,
+    "forced_b474_1_full_domain_shots": 3133452,
+    "phase_errors": 131,
+    "forced_b474_0_phase_errors": 0
+  },
+  "guarded_quotient": {
+    "columns_examined": 3804509,
+    "high_signature_classes": 600908,
+    "low_corrections": 7157,
+    "low_rank": 437,
+    "fit": false
+  },
+  "rotation_column_exchange": {
+    "history_invariant_sample_columns": 11381,
+    "training_lanes": 7022,
+    "two_for_one_positive_margin_candidates": 0,
+    "one_for_one_candidate_sha256": "ca7c23a0eeb28e8e454875e4d0675a31a413b3180c055bc75cfa50d3e3e8c41f",
+    "full_domain_paired_histories": 6266904,
+    "tolerance_errors": 1326,
+    "accepted": false
+  },
+  "conditional_affine_width_audit": {
+    "random_history_full_rank_spans": 428,
+    "fixed_zero_history_full_rank_spans": 300,
+    "zero_history_all_300_boundaries": "CCX/HMR",
+    "no_width_claim": true
+  },
+  "chemistry": {
+    "pairwise_copy_rotations_gain": 0,
+    "joint_copy_trials": 2400,
+    "joint_copy_improvements": 0,
+    "offset_only_numerical_lambda_before": 46.914265725252676,
+    "offset_only_numerical_lambda_after": 46.91426566450826,
+    "not_admitted": "tiny near-floor numerical difference; not official circuit reevaluation"
+  },
+  "official_dqi_binary_recovered": false
+}
