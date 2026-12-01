@@ -189,8 +189,11 @@ struct LiveDAG{
     if(f.size()>8192||c.size()>128)return false;
    }return true;
   };
+  vector<F> kernel;
   auto insert=[&](F f,F c){
-   if(reduce(f,c)&&!f.empty()){u32 j=f.back();rows.emplace(j,Row{move(f),move(c)});}
+   if(!reduce(f,c))return;
+   if(!f.empty()){u32 j=f.back();rows.emplace(j,Row{move(f),move(c)});}
+   else if(!c.empty())kernel.push_back(move(c));
   };
   for(auto &v:ideals)insert(v,{});
   // Minimize emitted Clifford cost by preferring shorter columns.
@@ -199,6 +202,21 @@ struct LiveDAG{
   for(auto &[f,j]:cols)insert(f,{j});
   maxBasis=max<u64>(maxBasis,rows.size());
   F c;if(!reduce(p,c)||!p.empty())return {};
+  // #584-style adaptive affine subspace selection. Dependencies are
+  // exact zero representations; choose the least-cost leaf basis.
+  sort(kernel.begin(),kernel.end(),[](const F&a,const F&b){return make_tuple(a.size(),a)<make_tuple(b.size(),b);});
+  if(kernel.size()<=12){
+   F best=c,now=c;unsigned prev=0;
+   for(unsigned i=1;i<(1u<<kernel.size());i++){
+    unsigned gray=i^(i>>1),diff=gray^prev;now=xo(now,kernel[__builtin_ctz(diff)]);prev=gray;
+    if(now.size()<best.size())best=now;
+   }c=move(best);
+  }else{
+   for(int pass=0;pass<4;pass++){bool improved=false;
+    for(auto &z:kernel){F a=xo(c,z);if(a.size()<c.size()){c=move(a);improved=true;}}
+    if(!improved)break;
+   }
+  }
   solves++;maxSupport=max<u64>(maxSupport,c.size());
   return {true,move(c),move(keep)};
  }
@@ -243,9 +261,14 @@ struct LiveDAG{
   int n=ph?3:1;
   for(int j=0;j<n;j++){
    u32 a=ph?w[(j+1)%3]:w[0],b0=ph?w[(j+2)%3]:w[1],t=ph?w[j]:w[2];
-   F p=A.prod(q[a],q[b0]);
-   auto r=solve(p,ph?0xffffffffu:t,true,g,{q[a],q[b0]});
-   if(r.ok)offer(lower(r,o,t,ph),"live_rank");
+   u32 before=A.next;F p=A.prod(q[a],q[b0]);
+   // A newly allocated atom cannot be in the span of earlier columns
+   // unless an active guard allows a specialization or ideal relation.
+   bool freshAtom=!p.empty()&&p.back()>=before;
+   if(!freshAtom||!frames.empty()||g!=one){
+    auto r=solve(p,ph?0xffffffffu:t,true,g,{q[a],q[b0]});
+    if(r.ok)offer(lower(r,o,t,ph),"live_rank");
+   }else filtered++;
    if(best&&best->empty())break;
    for(int k=0;k<2;k++){
     u32 c=k?b0:a,other=k?a:b0;
