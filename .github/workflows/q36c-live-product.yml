@@ -1,0 +1,102 @@
+name: q36c exact live-product ANF full tape
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_live_product/**'
+      - '.github/workflows/q36c-live-product.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_live_product/LiveProduct.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact public circuit and pinned verifier
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard kagglehub==1.0.3
+          curl --fail --location --retry 1 --max-time 300 'https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3' -o work/public.zip
+          python - <<'PY'
+          import hashlib, lzma, shutil, zipfile
+          from pathlib import Path
+          p=Path("work/dqi.kmb")
+          with zipfile.ZipFile("work/public.zip") as z:
+              with z.open("dqi_3fb3bafb.kmb.xz") as src, lzma.LZMAFile(src) as dec, p.open("wb") as dst:
+                  shutil.copyfileobj(dec,dst,4*1024*1024)
+          assert p.stat().st_size == 1014609960
+          with p.open("rb") as f:
+              assert hashlib.file_digest(f,"sha256").hexdigest()=="3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+          print("Exact q36c recovered")
+          PY
+          mkdir -p work/public_donor
+          unzip -j work/public.zip NOTICE dqi_3fb3bafb.kmb.xz -d work/public_donor
+          curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o work/public_donor/LICENSE.txt
+          printf '%s\n' 'Source: konradbhopenottaken/qcc-light-mu-selector-dqi, v3 (public dataset, Apache-2.0).' 'SHA256 (decompressed KMB): 3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f' > work/public_donor/SOURCE.txt
+          rm work/public.zip
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q36c-live-product-pinned-donor-xz
+          path: work/public_donor/*
+          compression-level: 0
+          retention-days: 3
+      - name: Live-product reconstruction over exact 900Q complete tape
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 research/q36c_live_product/live.cpp -o work/live
+          work/live work/dqi.kmb work/resynth.kmb 16 32 | tee work/live.log
+          sha256sum work/resynth.kmb | tee work/hash.log
+      - name: Native KickMix 1.0.0 paired diagnostic
+        run: |
+          set -euo pipefail
+          python research/q36c_exact_resynthesis/native.py | tee work/native.log
+          python - <<'PY'
+          import json
+          d=json.load(open('work/native.json'))
+          assert d['output_mismatches']==0
+          print('Matched stress and ordinary diagnostic saving:',d['mean_saving'])
+          PY
+          # A larger ordinary paired audit is only worthwhile after observed savings.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.load(open('work/native.json'))
+          if d['mean_saving']>0 and d['output_mismatches']==0:
+              s=Path('research/q36c_exact_resynthesis/native.py').read_text()
+              s=s.replace('N=2048','N=102400').replace('p=probs if i<4 else (np.full(spec.max_errors+1,1/(spec.max_errors+1)) if i<6 else np.eye(spec.max_errors+1)[-1])','p=probs').replace('2026120203','int(sys.argv[1])').replace("'work/native.json'","'work/native-'+sys.argv[1]+'.json'")
+              Path('work/large.py').write_text(s)
+          PY
+          if test -f work/large.py; then
+            for salt in 2026120204 2026120205; do
+              python work/large.py "$salt" > "work/native-$salt.log"
+              python - "$salt" <<'PY'
+          import json,sys
+          d=json.load(open('work/native-'+sys.argv[1]+'.json'))
+          assert d['mean_saving']>0 and d['output_mismatches']==0
+          assert d['base']['value_errors']==d['base']['phase_errors']==d['candidate']['value_errors']==d['candidate']['phase_errors']==0
+          PY
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-live-product-receipt
+          path: |
+            work/*.log
+            work/native*.json
