@@ -1,0 +1,29 @@
+name: Q36 joint coherent erasure budget
+on:
+  pull_request:
+    paths:
+      - 'research/q36_joint_erasure/**'
+      - '.github/workflows/q36-joint-erasure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" research/q36_joint_erasure/JointErasure.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - run: python research/q36_joint_erasure/budget.py
