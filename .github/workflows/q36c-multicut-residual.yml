@@ -1,0 +1,105 @@
+name: q36c multicuts raw residual repair
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_multicut_residual/**'
+      - '.github/workflows/q36c-multicut-residual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local guard and residual law
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_multicut_residual/MulticutResidual.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile full paired simulation, search and phase-only KMB serializer
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          python -m pip install numpy==2.3.5 zstandard kagglehub==1.0.3
+          python - <<'PY'
+          from pathlib import Path
+          d=Path('research/claude_dqi_debt_relocation_20261202')
+          s=(d/'patch.cpp').read_text()
+          old='if (o.base != OP_HMR || delScope)'
+          assert s.count(old)==1
+          s=s.replace(old,'if (o.base != OP_HMR || !st.empty() || o.hascond || o.q[0] != 78 || o.bit != 49183)')
+          old='if (r.cst) emit'
+          assert s.count(old)==1
+          s=s.replace(old,'printf("CHILD_CUT %llu\\n", (unsigned long long)s1.size());\n      if (r.cst) emit')
+          Path('work/patch.cpp').write_text(s)
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='|| anydiff || cf ||'
+          assert s.count(old)==1
+          s=s.replace(old,'|| anydiff ||')
+          Path('work/equiv.cpp').write_text(s)
+          PY
+          g++ -O3 -march=native -std=c++17 -I research/claude_dqi_debt_relocation_20261202 work/patch.cpp -o work/patch
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/equiv.cpp -o work/equiv
+          g++ -O3 -march=native -std=c++17 -pthread research/q36c_multicut_residual/search.cpp -o work/search
+          g++ -O3 -march=native -std=c++17 research/q36c_multicut_residual/insert.cpp -o work/insert
+      - name: Recover only exact public q36c bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://www.kaggle.com/api/v1/datasets/download/konradbhopenottaken/qcc-light-mu-selector-dqi?datasetVersionNumber=3'
+          if curl --fail --location --retry 1 --max-time 300 "$url" -o work/public.zip && python research/q36c_strict_relocation/prepare.py work/public.zip work; then
+            echo "exact donor recovered"
+          else
+            python -c 'import kagglehub; print(kagglehub.notebook_output_download("konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051/versions/6",output_dir="work/notebook-v6"))'
+            python research/q36c_strict_relocation/prepare.py work/notebook-v6 work
+          fi
+          sha256sum work/dqi.kmb | tee work/donor.log
+      - name: Generate full candidate from exact parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          work/patch work/dqi.kmb work/child.kmb work/hmrmap.bin "123179212 123234472 1 4 418 479 509 661" | tee work/patch.log
+          grep -q '421 static toffolis' work/patch.log
+      - name: Fit actual raw phase difference on randomized histories, held-out validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cut=$(awk '/^CHILD_CUT /{print $2}' work/patch.log)
+          test -n "$cut"
+          work/search work/dqi.kmb work/child.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 24 72509013 1 123179212 "$cut" work/plan.txt | tee work/search.log
+          test -s work/plan.txt
+      - name: Insert zero-paid phase correction and independently replay complete tape
+        shell: bash
+        run: |
+          set -euo pipefail
+          work/insert work/child.kmb work/plan.txt 691866 work/repaired.kmb | tee work/insert.log
+          sha256sum work/dqi.kmb work/child.kmb work/repaired.kmb | tee work/hashes.log
+          # Strict equivalence relative to parent even on inherited failing inputs.
+          # This does not certify absolute correctness nor official cost.
+          fail=0
+          for mode in -1 0 1; do
+            for seed in 771733 992017; do
+              work/equiv work/dqi.kmb work/repaired.kmb work/hmrmap.bin work/antilog.txt work/weights.txt 4 "$seed" "$mode" 123179212 | tee "work/replay-$mode-$seed.log" || fail=1
+            done
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-multicut-logs-only
+          path: |
+            work/*.log
+            work/plan.txt
+          if-no-files-found: ignore
