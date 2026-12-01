@@ -1,0 +1,60 @@
+name: r3262 exact guard and joint shear strict Lean
+on:
+  pull_request:
+    paths:
+      - 'research/r3262_joint_shear_guard/**'
+      - '.github/workflows/r3262-joint-shear-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict theorem and axiom check
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/r3262_joint_shear_guard/Proof.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          assert not re.search(r'sorryAx|native_decide|error:|warning:',s),s
+          lines=[l for l in s.splitlines() if 'axiom' in l]
+          assert len(lines)==7,lines
+          for line in lines:
+              m=re.search(r'\[(.*?)\]',line)
+              if m: assert set(a.strip() for a in m.group(1).split(',') if a.strip()) <= {'propext','Quot.sound','Classical.choice'},line
+          print('7 theorem axiom audits passed')
+          PY
+  binary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - name: Exact 36Q donor
+        run: |
+          python research/r3262_maoxin36/merge.py --extract-donor original.kmb
+          python research/r3262_maoxin36/build_deferred.py original.kmb invsqrt.kmb
+      - name: Full-domain exact dead guard replay, not an official score
+        run: |
+          python research/r3262_joint_shear_guard/scan.py invsqrt.kmb dead_guard36.kmb
+          python research/r3262_joint_shear_guard/joint.py invsqrt.kmb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-dead-guard36-research
+          path: |
+            dead_guard36.kmb
+            dead_guard_replay.json
+            research/r3262_maoxin36/LICENSE.txt
+            research/r3262_maoxin36/merge.py

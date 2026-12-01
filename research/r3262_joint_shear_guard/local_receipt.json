@@ -1,0 +1,71 @@
+{
+  "source": "c04bf1d09ff7e51bede10680cdeef79e87781dfa5c179fa2bea34f28a4cafa87",
+  "candidate": "2d69e2588538a73403aeaabd087125089648f17bdf42a551acf7463c68211d8c",
+  "qubits": 36,
+  "static": {
+    "paid": [
+      1764,
+      1762
+    ],
+    "CCX": [
+      1703,
+      1702
+    ],
+    "instructions": [
+      35471,
+      35466
+    ]
+  },
+  "removed": [
+    11289,
+    11299,
+    11300,
+    11301,
+    21302
+  ],
+  "replays": [
+    {
+      "seed": 11025,
+      "shots": 3133452,
+      "base_mean_paid": 1434.989626775837,
+      "new_mean_paid": 1434.989626775837
+    },
+    {
+      "seed": 41206,
+      "shots": 3133452,
+      "base_mean_paid": 1435.0029698875235,
+      "new_mean_paid": 1435.0029698875235
+    }
+  ],
+  "state_phase_rotation_restoration_errors": 0,
+  "affine_scan": {
+    "invsqrt_checked": 1762,
+    "chemistry_checked": 3262,
+    "admitted": 0
+  },
+  "joint_shear": {
+    "invsqrt_windows": 174,
+    "chemistry_windows": 15430,
+    "admitted": 0,
+    "scope": "original local scanner; restricted affine invariant windows"
+  },
+  "classical_guard_refinement": {
+    "single_bit_32768": 3,
+    "single_bit_holdout_65536": 1,
+    "single_bit_holdout_262144": 0,
+    "xor_pair_32768": 1,
+    "xor_pair_holdout_131072": 0
+  },
+  "rotation_column_screen": {
+    "full_domain": 3133452,
+    "baseline_margin_units": 58803256,
+    "baseline_margin_pico": 3.1877308952210637,
+    "observables": 5561,
+    "fit_panel_best_34_rotation_margin_pico": 4.3637929505116535,
+    "required_break_even_margin_pico": 9.298539822118563,
+    "admitted": 0,
+    "scope": "screen only; not full-domain proof of new feature"
+  },
+  "official_score_change": null,
+  "dqi_exact_source_available": false
+}
