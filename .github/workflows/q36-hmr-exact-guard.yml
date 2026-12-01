@@ -1,0 +1,39 @@
+name: Exact guard HMR coherent erasure
+on:
+  pull_request:
+    paths:
+      - 'research/q36_hmr_exact_guard/**'
+      - '.github/workflows/q36-hmr-exact-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Strict kernel audit
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36_hmr_exact_guard/ExactHMR.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy
+      - name: Reproduce exact integrated donor, BDD budget and complete candidate
+        run: python research/q36_hmr_exact_guard/reproduce.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hmr-affine13-research-only
+          path: |
+            hmr_affine13.kmb
+            hmr_audit.json
+            research/r3262_maoxin36/LICENSE.txt
