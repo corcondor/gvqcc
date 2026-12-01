@@ -66,7 +66,7 @@ static void simulate(const Kmb& K, Run& R, u64 seed, u64 pass, const std::vector
 }
 
 int main(int argc, char** argv) {
-  if (argc != 10) { fprintf(stderr, "usage: parent child hmrmap alog weights passes seed forced_coin(-1|0|1)\n"); return 1; }
+  if (argc != 10) { fprintf(stderr, "usage: parent child hmrmap alog weights passes seed forced_coin(-1|0|1) target_hmr\n"); return 1; }
   const double t0 = now();
   Kmb P, C; P.load(argv[1]); C.load(argv[2]);
   std::vector<u64> map; { FILE* f = fopen(argv[3], "rb"); u64 v; while (fread(&v, 8, 1, f) == 1) map.push_back(v); fclose(f); }
@@ -85,7 +85,7 @@ int main(int argc, char** argv) {
   std::vector<u8> isS(P.nq, 0); for (u32 s : sq) isS[s] = 1;
   std::atomic<u64> nextPass{0};
   std::mutex mu;
-  u64 lanes = 0, pf = 0, cf = 0, conly = 0, ponly = 0, ptof = 0, ctof = 0, pv=0, cv=0, pp=0, cp=0, qdiff=0, phdiff=0, anydiff=0; double lastLog = now();
+  u64 lanes = 0, pf = 0, cf = 0, conly = 0, ponly = 0, ptof = 0, ctof = 0, pv=0, cv=0, pp=0, cp=0, qdiff=0, phdiff=0, anydiff=0, ediff=0; double lastLog = now();
   auto worker = [&]() {
     Run rp, rc;
     std::vector<u64> syn((size_t)sq.size() * W), mk((size_t)eb.size() * W), phx(W);
@@ -133,12 +133,13 @@ int main(int argc, char** argv) {
       u64 batchpv=0,batchcv=0,batchpp=0,batchcp=0,batchqd=0,batchpd=0;
       for(int w=0;w<W;w++){
         u64 vp=val(rp,w),vc=val(rc,w),ap=rp.ph[w]^phx[w],ac=rc.ph[w]^phx[w];
-        u64 f=vp|ap,g=vc|ac,dq=0,dp=rp.ph[w]^rc.ph[w];
+        u64 f=vp|ap,g=vc|ac,dq=0,dp=rp.ph[w]^rc.ph[w],de=0;
         for(u32 q=0;q<P.nq;q++) dq |= rp.q[(size_t)q*W+w]^rc.q[(size_t)q*W+w];
         auto pop=[](u64 a){return (u64)__builtin_popcountll(a);};
         batchpv+=pop(vp); batchcv+=pop(vc); batchpp+=pop(ap&~vp); batchcp+=pop(ac&~vc);
         batchqd+=pop(dq); batchpd+=pop(dp);
-        anydiff+=pop(dq|dp); pf+=pop(f);cf+=pop(g);conly+=pop(g&~f);ponly+=pop(f&~g);
+        for(u32 bit:eb) de |= rp.b[(size_t)bit*W+w]^rc.b[(size_t)bit*W+w];
+        ediff+=pop(de); anydiff+=pop(dq|dp|de); pf+=pop(f);cf+=pop(g);conly+=pop(g&~f);ponly+=pop(f&~g);
       }
       pv+=batchpv;cv+=batchcv;pp+=batchpp;cp+=batchcp;qdiff+=batchqd;phdiff+=batchpd;
       printf("BATCH %llu shots %d profile %s parent_value %llu child_value %llu parent_phase %llu child_phase %llu qdiff %llu phdiff %llu mean_paid %.6f %.6f\n",
@@ -159,7 +160,7 @@ int main(int argc, char** argv) {
   for (auto& t : th) t.join();
   printf("FINAL shots %" PRIu64 " parent fail %" PRIu64 " child fail %" PRIu64 " child-only %" PRIu64 " parent-only %" PRIu64 " mean paid parent %.3f child %.3f saving %.3f\n",
          lanes, pf, cf, conly, ponly, (double)ptof / lanes, (double)ctof / lanes, ((double)ptof - (double)ctof) / lanes);
-  printf("STRICT parent_value %" PRIu64 " child_value %" PRIu64 " parent_phase %" PRIu64 " child_phase %" PRIu64 " raw_quantum_diff %" PRIu64 " raw_phase_diff %" PRIu64 " anydiff %" PRIu64 "\n",pv,cv,pp,cp,qdiff,phdiff,anydiff);
-  if(lanes!=passes*LANES || anydiff || cf || ctof>=ptof) return 4;
+  printf("STRICT parent_value %" PRIu64 " child_value %" PRIu64 " parent_phase %" PRIu64 " child_phase %" PRIu64 " raw_quantum_diff %" PRIu64 " raw_phase_diff %" PRIu64 " external_classical_diff %" PRIu64 " anydiff %" PRIu64 "\n",pv,cv,pp,cp,qdiff,phdiff,ediff,anydiff);
+  if(lanes!=passes*LANES || anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)) return 4;
   return 0;
 }
