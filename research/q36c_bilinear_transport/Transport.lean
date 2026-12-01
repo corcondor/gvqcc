@@ -43,7 +43,7 @@ theorem derivative_transport (u v p k : Bool)
   | false =>
     have he : u = v := h0 rfl
     subst v
-    cases u <;> decide
+    cases u <;> cases k <;> decide
   | true => exact h rfl
 #print axioms hmr_difference
 #print axioms derivative_transport
