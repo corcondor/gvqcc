@@ -1,0 +1,29 @@
+name: General895 V17 integration certificates
+on:
+  pull_request:
+    paths:
+      - 'research/general895_v15/**'
+      - '.github/workflows/general895-v17.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0 audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/general895_v15/GeneralV15.lean | tee lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/general895_v15/GuardedIntegration.lean | tee integration.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log integration.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: general895-v17-lean
+          path: |
+            lean.log
+            integration.log
