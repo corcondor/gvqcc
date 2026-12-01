@@ -38,6 +38,32 @@ jobs:
           set -euo pipefail
           g++ -O3 -std=c++17 -march=native research/q36c_temporal_trace_centralizer/audit.cpp -o work/audit
           work/audit work/dqi.kmb | tee work/audit.log
+      - name: Lifetime transport of disjoint future measurements
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -march=native research/q36c_temporal_trace_centralizer/lifetime.cpp -o work/lifetime
+          work/lifetime work/dqi.kmb work/lifetime.kmb work/lifetime-map.bin | tee work/lifetime.log
+          sha256sum work/lifetime.kmb | tee work/lifetime-hash.log
+          if grep -qE 'LIFETIME_RESULT released [1-9][0-9]*' work/lifetime.log; then
+            python -m pip install numpy==2.3.5 scipy
+            python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='|| anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)'
+          assert s.count(old)==1
+          s=s.replace(old,'|| anydiff || ctof!=ptof')
+          Path('work/lifetime-replay.cpp').write_text(s)
+          PY
+            g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/lifetime-replay.cpp -o work/lifetime-replay
+            for seed in 20261202711 20261202712; do
+              work/lifetime-replay work/dqi.kmb work/lifetime.kmb work/lifetime-map.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/lifetime-coupled-$seed.log"
+            done
+          else
+            cmp work/dqi.kmb work/lifetime.kmb
+          fi
+          rm work/lifetime.kmb
       - name: Temporal trace relation extraction and exact ANF certificate
         run: |
           set -euo pipefail
