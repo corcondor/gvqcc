@@ -1,0 +1,22 @@
+name: QV2 exact 889 local laws
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_exact_889/**'
+      - '.github/workflows/qv2-exact-889.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict local certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_exact_889/LocalLaws.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
