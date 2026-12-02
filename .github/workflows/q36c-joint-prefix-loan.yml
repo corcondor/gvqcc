@@ -1,0 +1,28 @@
+name: q36c joint-prefix loan concrete phase certificates
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_joint_prefix_loan/**'
+      - '.github/workflows/q36c-joint-prefix-loan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Check actual 226 and 235 gate Boolean SSA certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_joint_prefix_loan/Concrete.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joint-prefix-loan-lean
+          path: lean.log
