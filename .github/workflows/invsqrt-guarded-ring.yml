@@ -49,7 +49,7 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/invsqrt/verify_submission_invsqrt.py -o verifier/verify_submission_invsqrt.py
           echo 'ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a  verifier/verify_submission_invsqrt.py' | sha256sum -c -
           for p in parent candidate; do
-            python verifier/verify_submission_invsqrt.py "$p.kmb" --format kmb --shots-per-x 1 --batch-size 4 --seed 20261202608 --max-workers 2 | tee "native-$p.json"
+            python verifier/verify_submission_invsqrt.py "$p.kmb" --format kmb --shots-per-x 1 --batch-size 588 --seed 20261202608 --max-workers 2 | tee "native-$p.json"
           done
           python - <<'PY'
           import json
