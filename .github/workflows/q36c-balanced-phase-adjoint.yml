@@ -1,0 +1,32 @@
+name: q36c balanced phase adjoint model
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_balanced_phase_adjoint/**'
+      - '.github/workflows/q36c-balanced-phase-adjoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Verify generic binary rank-one phase identity
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_balanced_phase_adjoint/Phase.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run matrix and binary rank certificates
+        run: node research/q36c_balanced_phase_adjoint/experiment.mjs
