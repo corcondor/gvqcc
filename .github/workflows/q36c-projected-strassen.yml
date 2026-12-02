@@ -5,6 +5,10 @@ on:
     paths:
       - 'research/q36c_projected_strassen/**'
       - '.github/workflows/q36c-projected-strassen.yml'
+  pull_request:
+    paths:
+      - 'research/q36c_projected_strassen/**'
+      - '.github/workflows/q36c-projected-strassen.yml'
   workflow_dispatch:
 permissions:
   contents: read
