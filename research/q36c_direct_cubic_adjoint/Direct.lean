@@ -5,7 +5,7 @@ def x (a b : Bool) : Bool := Bool.xor a b
 theorem xor_assoc (a b c : Bool) :
   x (x a b) c = x a (x b c) := by cases a <;> cases b <;> cases c <;> decide
 theorem mask_split (m u v : Bool) :
-  m && x u v = x (m && u) (m && v) := by
+  (m && x u v) = x (m && u) (m && v) := by
   cases m <;> cases u <;> cases v <;> decide
 theorem transpose_pair (m n a b c d : Bool) :
   x (m && x (a && c) (b && d)) (n && x (a && d) (b && c)) =
