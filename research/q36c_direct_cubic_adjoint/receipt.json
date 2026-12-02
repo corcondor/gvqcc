@@ -1,0 +1,76 @@
+{
+  "status": "research_only_not_adopted",
+  "original": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+  "parent600": "9c65442d79ce9ce86625ecd2737ef3b47dd7292b04fb59beb232ca09ccbb1e76",
+  "candidate": "5a168c1e7cfcbc15111d091212abbfc55399aa4657442d703559bc0111b3e7eb",
+  "q": 900,
+  "b": 692165,
+  "ops": 132401178,
+  "ccx": 311976,
+  "ccz": 6983,
+  "static_paid": 318959,
+  "hmr": 80573,
+  "paired_vs600": {
+    "shots": 1536,
+    "distinct_inputs": 512,
+    "measurement_seeds": [
+      26012,
+      26013,
+      26014
+    ],
+    "paid_parent": 485545830,
+    "paid_child": 485544380,
+    "paid_saved": 1450,
+    "ccx_saved": 203549,
+    "hmr_saved": 42219,
+    "raw_q_diff": 0,
+    "raw_phase_diff": 0,
+    "public_mask_diff": 0,
+    "dirty_R_each": 0
+  },
+  "analytical_expected_saving_vs_original": "5/4+265/(2*2^24)",
+  "analytical_expected_saving_vs_600": "3/4+265/(2*2^24)",
+  "regions": [
+    {
+      "lo": 115926092,
+      "hi": 115965452,
+      "observed_rank": 23,
+      "kept": 5,
+      "projected_donor_terms_removed": 10,
+      "old_conditional_paid": 415.5,
+      "new_conditional_paid": "413-89/2^24",
+      "initial_classical_zero": 49569
+    },
+    {
+      "lo": 117269776,
+      "hi": 117308321,
+      "observed_rank": 24,
+      "kept": 5,
+      "projected_donor_terms_removed": 10,
+      "old_conditional_paid": 415.5,
+      "new_conditional_paid": "415.5-89/2^24",
+      "initial_classical_zero": 49633
+    },
+    {
+      "lo": 123179215,
+      "hi": 123217235,
+      "observed_rank": 24,
+      "kept": 6,
+      "projected_donor_terms_removed": 12,
+      "old_conditional_paid": 413.5,
+      "new_conditional_paid": "413.5-87/2^24",
+      "initial_classical_zero": 49645
+    }
+  ],
+  "targeted_local": {
+    "shots": 3456,
+    "distinct_boundary_states": 1152,
+    "includes_constructed_zero_and_projection_kernel": true,
+    "required_classical_zero_verified_by_original_unconditional_BS0_before_each_guard": true,
+    "raw_quantum_and_phase_diff": 0,
+    "note": "Without the required zero-bit initialization arbitrary boundary histories differ; the physical original writes BS0 at lo-2 before the corresponding guard, preserved unchanged."
+  },
+  "native_kickmix": null,
+  "official_102400": null,
+  "adoption": false
+}
