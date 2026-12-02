@@ -1,0 +1,23 @@
+name: q36c joint adjoint local certificate
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_joint_adjoint_integration/**'
+      - '.github/workflows/q36c-joint-adjoint-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Local identities only
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_joint_adjoint_integration/Integrated.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
