@@ -1,0 +1,42 @@
+name: q36c guard quotient local certificates
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_guard_quotient/**'
+      - '.github/workflows/q36c-guard-quotient.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover exact certificate source and select kernel case splits
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, pathlib, re, zlib
+          p=pathlib.Path("research/q36c_guard_quotient/GuardCores.zlib.b64")
+          raw=zlib.decompress(base64.b64decode(p.read_text()))
+          assert hashlib.sha256(raw).hexdigest()=="c17fc594a55898973b5e9795b1fa6f4767f794f8a239df9b5f391de41ef1d1c5"
+          src=raw.decode()
+          lines=[]
+          variables=[]
+          for line in src.splitlines():
+              if line.startswith("theorem guard_"):
+                  variables=re.findall(r'\bx\d+\b',line)
+              if line.strip()=="bv_decide":
+                  line="  "+" <;> ".join(["cases "+v for v in variables]+["decide"])
+              lines.append(line)
+          for i in range(38):
+              lines.append(f"#print axioms GuardQuotient.guard_{i}")
+          pathlib.Path("GuardCoresChecked.lean").write_text("\n".join(lines)+"\n")
+          PY
+      - name: Lean 4.35.0 kernel verification
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true GuardCoresChecked.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -c 'GuardQuotient.guard_' lean.log)" -eq 38
