@@ -21,9 +21,9 @@ def gmul : Nat → Nat → Nat → Nat
 def actualTensor : List (Nat × Nat × Nat) :=
   [(112,112,751),(135,135,1158),(197,197,980),(330,330,1573),(332,332,2623),(419,419,1363),(484,484,1902),(668,668,2565),(678,678,486),(731,731,342),(831,831,3926),(866,866,36),(1040,1040,1537),(1488,1488,875),(1587,1587,1597),(1592,1592,3136),(1634,1634,3696),(1704,1704,2414),(1803,1803,573),(1868,1868,3584),(1890,1890,2160),(1906,1906,2661),(2054,2054,2556),(2224,2224,3181),(2380,2380,1468),(2480,2480,1053),(2582,2582,3467),(2608,2608,2895),(2640,2640,3801),(2709,2709,3341),(2765,2765,3125),(2838,2838,3990),(2916,2916,2520),(2919,2919,3031),(2940,2940,368),(2981,2981,1999),(3029,3029,1312),(3040,3040,3921),(3188,3188,2022),(3326,3326,2568),(3420,3420,957),(4050,4050,2669)]
 theorem physical_tensor_certificate :
-  (actualTensor.length == 42) &&
+  ((actualTensor.length == 42) &&
   (List.range 12).all (fun i => (List.range 12).all
-    (fun j => coeff actualTensor i j == gmul 12 (2^i) (2^j))) = true := by decide
+    (fun j => coeff actualTensor i j == gmul 12 (2^i) (2^j)))) = true := by decide
 
 -- Characteristic-2 polynomial normal form: monomial exponents encoded
 -- in base four. The particular certificate never has an exponent >= 4.
@@ -75,4 +75,19 @@ theorem storage_obstruction : (48 : Nat) > 35 ∧ (72 : Nat) > 35 := by decide
 #print axioms transpose_mask
 #print axioms merge_cost
 #print axioms storage_obstruction
+-- Shifted degree bounds of the syzygy witness. ra+1 and rc+1
+-- reduced first-column words; g+min(u,v) free second-column words.
+theorem adaptive_payload_bound (k g u v ra rc : Nat)
+    (ha : ra + g + u = k) (hc : rc + g + v + 1 = k) :
+    ra + rc + 2 + g + min u v ≤ 2*k+1 := by
+  have hm : min u v ≤ u := Nat.min_le_left u v
+  omega
+
+theorem codec_capacities :
+    (2*8+1)*12+7+8 = 219 ∧
+    (2*10+1)*12+9+8 = 269 ∧
+    (2*26+1)*12+25+10 = 671 ∧
+    269 ≤ 240+47 := by decide
+#print axioms adaptive_payload_bound
+#print axioms codec_capacities
 end StrassenReset
