@@ -1,0 +1,61 @@
+name: InvSqrt temporal lifetime exact patch
+on:
+  pull_request:
+    paths:
+      - 'research/invsqrt_temporal_lifetime/**'
+      - '.github/workflows/invsqrt-temporal-lifetime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact 1024 local state and coin cases on actual gate lists
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/invsqrt_temporal_lifetime/Temporal.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  physical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: invsqrt-global-phase-research
+          run-id: 46830117461
+          github-token: ${{ github.token }}
+          path: work
+      - name: Reproduce exact physical candidate
+        run: python research/invsqrt_temporal_lifetime/reproduce.py work/phase_candidate.kmb
+      - name: Native KickMix 1.0.0 full input domain
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 kickmix==1.0.0
+          mkdir -p verifier
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/invsqrt/verify_submission_invsqrt.py -o verifier/verify_submission_invsqrt.py
+          echo 'ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a  verifier/verify_submission_invsqrt.py' | sha256sum -c -
+          for p in work/phase_candidate lifetime_candidate; do
+            python verifier/verify_submission_invsqrt.py "$p.kmb" --format kmb --shots-per-x 1 --batch-size 588 --seed 20261202614 --max-workers 2 | tee "native-$(basename "$p").json"
+          done
+          python - <<'PY'
+          import json
+          for p in ('phase_candidate','lifetime_candidate'):
+              d=json.load(open('native-'+p+'.json'))
+              assert d['status']=='PASS' and d['verified_shots']==3133452
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-temporal-lifetime-diagnostic
+          path: |
+            lifetime_candidate.kmb
+            native-*.json
+            research/r3262_maoxin36/LICENSE.txt
+          if-no-files-found: warn
