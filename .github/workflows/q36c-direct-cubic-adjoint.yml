@@ -1,0 +1,19 @@
+name: q36c direct cubic adjoint local identities
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_direct_cubic_adjoint/**'
+      - '.github/workflows/q36c-direct-cubic-adjoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_direct_cubic_adjoint/Direct.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
