@@ -60,7 +60,7 @@ def evaluate(raw,seed=918223):
     h,_,rows=mod.read(raw);minmargin=1<<64;errors=0;paid=0;worst=0.
     for a in range(1,M+1,262144):
         x=np.arange(a,min(a+262144,M+1),dtype=np.uint32);n=len(x)
-        bad,phase,rot,count=mod.cross.run(rows,x,seed+a,h[3]);assert bad==0
+        bad,phase,rot,count=mod.cross.test.__globals__['run'](rows,x,seed+a,h[3]);assert bad==0
         hi=unpack(phase,n)<<np.uint64(63);lo=np.zeros(n,np.uint64)
         for ang,v in rot:
             z=unpack(v,n);v=int.from_bytes(ang,'little')
