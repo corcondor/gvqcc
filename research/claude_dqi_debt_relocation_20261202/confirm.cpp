@@ -84,14 +84,23 @@ int main(int argc, char** argv) {
         u64* c2 = o.nq >= 3 ? &q[(size_t)o.q[2] * W] : nullptr;
         while (hi < hs.size() && hs[hi].op == i) {
           const H& h = hs[hi];
-          if (o.base != OP_CCX) { fprintf(stderr, "op %" PRIu64 " is not a CCX\n", i); exit(3); }
           u64 diff = 0; u64 ex = 0;
-          for (int k = 0; k < W; k++) {
-            u64 want = 0;
-            if (h.t == 'A') want = a[k]; else if (h.t == 'B') want = c1[k];
-            else for (u32 w : h.comb) want ^= w < NQ ? q[(size_t)w * W + k] : ~0ULL;
-            diff += __builtin_popcountll(((a[k] & c1[k]) ^ want) & cm[k]);
-            ex += __builtin_popcountll(cm[k]);
+          if (h.t == 'I') {  // CCZ with operands x, y listed: x & y implies the third operand
+            if (o.base != OP_CCZ || h.comb.size() != 2) { fprintf(stderr, "op %" PRIu64 " does not fit an I entry\n", i); exit(3); }
+            int zi = -1, seen = 0;
+            for (int r = 0; r < 3; r++) { if (o.q[r] == h.comb[0] || o.q[r] == h.comb[1]) seen++; else zi = r; }
+            if (seen != 2 || zi < 0) { fprintf(stderr, "op %" PRIu64 ": operands do not match\n", i); exit(3); }
+            const u64* x = &q[(size_t)h.comb[0] * W]; const u64* y = &q[(size_t)h.comb[1] * W]; const u64* z = &q[(size_t)o.q[zi] * W];
+            for (int k = 0; k < W; k++) { diff += __builtin_popcountll(x[k] & y[k] & ~z[k] & cm[k]); ex += __builtin_popcountll(cm[k]); }
+          } else {
+            if (o.base != OP_CCX) { fprintf(stderr, "op %" PRIu64 " is not a CCX\n", i); exit(3); }
+            for (int k = 0; k < W; k++) {
+              u64 want = 0;
+              if (h.t == 'A') want = a[k]; else if (h.t == 'B') want = c1[k];
+              else for (u32 w : h.comb) want ^= w < NQ ? q[(size_t)w * W + k] : ~0ULL;
+              diff += __builtin_popcountll(((a[k] & c1[k]) ^ want) & cm[k]);
+              ex += __builtin_popcountll(cm[k]);
+            }
           }
           lb[hi] += diff; le[hi] += ex;
           if (pass == 0) {
