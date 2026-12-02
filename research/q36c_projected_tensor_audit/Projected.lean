@@ -8,11 +8,11 @@ def groupA : List (Nat × Nat × Nat) :=
   [(1,2,1),(4,8,2),(11,13,4),(16,32,8),(35,49,15)]
 def groupB : List (Nat × Nat × Nat) :=
   [(1,2,1),(4,8,2),(14,7,4),(16,32,8),(50,19,15)]
-def odd (n : Nat) : Bool :=
-  (List.range 4).foldl (fun r i => Bool.xor r (n.testBit i)) false
+def odd (m d : Nat) : Bool :=
+  (List.range 4).foldl (fun r i => Bool.xor r (m.testBit i && d.testBit i)) false
 def slice (ts : List (Nat × Nat × Nat)) (m i : Nat) : Nat :=
   ts.foldl (fun r (a,b,d) =>
-    if odd (Nat.and m d) then Nat.xor r (wedgeRow a b i) else r) 0
+    if odd m d then Nat.xor r (wedgeRow a b i) else r) 0
 def span (rs : List Nat) : List Nat :=
   rs.foldl (fun xs r => xs ++ xs.map (Nat.xor r)) [0]
 def spanSize (ts : List (Nat × Nat × Nat)) (m : Nat) : Nat :=
