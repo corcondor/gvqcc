@@ -1,0 +1,24 @@
+name: Terminal-ten projective fibre Lean
+on:
+  push:
+    branches: ['research/projective-fibre-terminal10-20261203']
+  workflow_dispatch:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify finite certificates
+        run: |
+          set -o pipefail
+          lean --version
+          lean research/projective_fibre/ProjectiveFibre.lean | tee lean.log
+          if grep -E 'sorryAx|ofReduceBool' lean.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: projective-fibre-lean
+          path: lean.log
