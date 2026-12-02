@@ -300,7 +300,7 @@ def paired(raw,new,limit=M):
         C=collections.Counter()
         for a in range(1,limit+1,131072):
             xs=np.arange(a,min(a+131072,limit+1),dtype=np.uint32)
-            u=mod.cross.run(r,xs,seed+a,h[3]);v=mod.cross.run(s,xs,seed+a,hh[3])
+            u=mod.cross.test.__globals__['run'](r,xs,seed+a,h[3]);v=mod.cross.test.__globals__['run'](s,xs,seed+a,hh[3])
             delta=0
             for (p,x),(qq,y) in zip(u[2],v[2],strict=True):
                 assert p==qq;delta|=x^y
