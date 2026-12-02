@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - research/q36c-622-phase-graph-20261203
+  pull_request:
+    paths:
+      - 'research/q36c_622_phase_graph/**'
+      - '.github/workflows/q36c-622-phase-graph.yml'
   workflow_dispatch:
 permissions:
   contents: read
