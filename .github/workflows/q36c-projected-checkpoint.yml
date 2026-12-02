@@ -1,0 +1,23 @@
+name: q36c bit projected checkpoint certificate
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_projected_checkpoint/**'
+      - '.github/workflows/q36c-projected-checkpoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Verify finite projection and phase identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_projected_checkpoint/Projected.lean | tee projected.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' projected.log
