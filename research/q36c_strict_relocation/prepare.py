@@ -24,7 +24,7 @@ def validate(p):
     return True
 
 def acquire(source, target, depth=0):
-    import gzip, tempfile
+    import gzip, lzma
     if target.exists():
         if validate(target):
             return
@@ -37,7 +37,7 @@ def acquire(source, target, depth=0):
         return
     if source.is_dir():
         for f in sorted(source.rglob("*")):
-            if not f.is_file() or not any(x in f.name.lower() for x in ("dqi","submission","output",".zip",".zst",".gz",".kmb")):
+            if not f.is_file() or not any(x in f.name.lower() for x in ("dqi","submission","output",".zip",".zst",".gz",".xz",".kmb")):
                 continue
             try:
                 acquire(f,target,depth+1)
@@ -45,7 +45,7 @@ def acquire(source, target, depth=0):
             except (ValueError,OSError,zipfile.BadZipFile) as exc:
                 print("source rejected",f.name,str(exc),flush=True)
         raise ValueError("exact donor absent from directory")
-    if source.suffix.lower() in (".zst",".gz"):
+    if source.suffix.lower() in (".zst",".gz",".xz"):
         tmp=target.with_name("decoded-"+str(depth)+".kmb")
         try:
             if source.suffix.lower()==".zst":
@@ -53,7 +53,8 @@ def acquire(source, target, depth=0):
                 with source.open("rb") as f, zstd.ZstdDecompressor().stream_reader(f) as g, tmp.open("wb") as h:
                     shutil.copyfileobj(g,h,4*1024*1024)
             else:
-                with gzip.open(source,"rb") as f,tmp.open("wb") as h:
+                open_compressed = lzma.open if source.suffix.lower() == ".xz" else gzip.open
+                with open_compressed(source,"rb") as f,tmp.open("wb") as h:
                     shutil.copyfileobj(f,h,4*1024*1024)
             if validate(tmp):
                 tmp.replace(target)
@@ -70,7 +71,7 @@ def acquire(source, target, depth=0):
                 continue
             name=Path(info.filename).name
             suffix=Path(name).suffix.lower()
-            if info.file_size!=SIZE and suffix not in (".zip",".zst",".gz",".kmb"):
+            if info.file_size!=SIZE and suffix not in (".zip",".zst",".gz",".xz",".kmb"):
                 continue
             tmp=target.with_name("nested-"+str(depth)+"-"+str(idx)+suffix)
             try:
@@ -79,7 +80,7 @@ def acquire(source, target, depth=0):
                 if validate(tmp):
                     tmp.replace(target)
                     return
-                if suffix in (".zip",".zst",".gz"):
+                if suffix in (".zip",".zst",".gz",".xz"):
                     try:
                         acquire(tmp,target,depth+1)
                         return
