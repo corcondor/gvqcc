@@ -1,0 +1,33 @@
+name: q36c fused rolling action certificates
+on:
+  push:
+    branches: ['research/q36c-fused-rolling-action-20261203']
+    paths:
+      - 'research/q36c_fused_rolling_action/**'
+      - '.github/workflows/q36c-fused-rolling-action.yml'
+  pull_request:
+    paths:
+      - 'research/q36c_fused_rolling_action/**'
+      - '.github/workflows/q36c-fused-rolling-action.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0 algebra and physical HMR rank certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_fused_rolling_action/Fusion.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fused-rolling-action-lean-receipt
+          path: lean.log
