@@ -24,3 +24,37 @@ jobs:
         with:
           name: q36c-strassen-reset-lean
           path: lean.log
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce reset fibers, adaptive codec and all GL2 split costs
+        run: |
+          set -euo pipefail
+          cd research/q36c_strassen_reset
+          python3 reset_fiber.py
+          python3 quotient_codec.py
+          python3 gl_search.py
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native KickMix 1.0.0 dirty accumulation and HMR test
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 kickmix==1.0.0
+          cd research/q36c_strassen_reset
+          python compile_merge.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strassen-native-receipts
+          path: |
+            research/q36c_strassen_reset/merge_receipt.json
+            research/q36c_strassen_reset/*.kmb
+          if-no-files-found: warn
