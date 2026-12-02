@@ -1,0 +1,22 @@
+name: q36c output chart proof
+on:
+  push:
+    branches: [research/q36c-output-chart-accumulation-20261203]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true research/q36c_output_chart/PersistentChart.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' lean.log
