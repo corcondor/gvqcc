@@ -1,0 +1,27 @@
+name: q36c 622 phase graph local formal checks
+on:
+  push:
+    branches:
+      - research/q36c-622-phase-graph-20261203
+  pull_request:
+    paths:
+      - 'research/q36c_622_phase_graph/**'
+      - '.github/workflows/q36c-622-phase-graph.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0 field tensor and phase graph
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_622_phase_graph/PhaseGraph.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q36c-622-phase-graph-lean
+          path: lean.log
