@@ -72,5 +72,45 @@
   },
   "native_kickmix": null,
   "official_102400": null,
-  "adoption": false
+  "adoption": false,
+  "fresh_ordinary": {
+    "shots": 2048,
+    "distinct_inputs": 2048,
+    "input_seeds": [
+      26120211,
+      26120212,
+      26120213,
+      26120214
+    ],
+    "paid_parent": 647394903,
+    "paid_child": 647392358,
+    "paid_saved": 2545,
+    "mean_parent": 316110.79248046875,
+    "mean_child": 316109.5498046875,
+    "absolute_value_errors": [
+      0,
+      0
+    ],
+    "absolute_phase_errors": [
+      0,
+      0
+    ],
+    "absolute_mask_errors": [
+      0,
+      0
+    ],
+    "dirty_R": [
+      0,
+      0
+    ],
+    "raw_differences": 0,
+    "runtime": "independent bit-parallel simulator; not native KickMix"
+  },
+  "lean": {
+    "version": "4.35.0",
+    "scope": "local identities and exact cost accounting",
+    "run": 46832442422,
+    "result": "success",
+    "commit": "8e0eedda3308571d3348df24ba95c8e0bf4ed8ff"
+  }
 }
