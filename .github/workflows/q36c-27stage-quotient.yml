@@ -1,0 +1,22 @@
+name: q36c 27-stage restricted quotient audit
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_27stage_quotient/**'
+      - '.github/workflows/q36c-27stage-quotient.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute actual symmetric and nonsymmetric restricted searches
+        run: python3 research/q36c_27stage_quotient/quotient_audit.py
+      - name: Lean 4.35 local identities only
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_27stage_quotient/Quotient.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
