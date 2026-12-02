@@ -19,3 +19,5 @@ jobs:
         run: lean research/q36c_physical_continuant/Continuant.lean
       - name: Check exact recurrence model
         run: python3 research/q36c_physical_continuant/model_test.py
+      - name: Check one-column arithmetic schedule
+        run: python3 research/q36c_physical_continuant/serial_columns.py
