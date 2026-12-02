@@ -1,0 +1,36 @@
+name: External donor source and local laws
+on:
+  pull_request:
+    paths:
+      - 'research/external_donor_port/**'
+      - '.github/workflows/external-donor-port.yml'
+  push:
+    branches: ['research/q36c-external-donor-port-20261202']
+    paths:
+      - 'research/external_donor_port/**'
+      - '.github/workflows/external-donor-port.yml'
+permissions:
+  contents: read
+jobs:
+  algebra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean local laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/external_donor_port/DonorLaws.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  donor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify imported rank-42 tensor and build exploration tools
+        run: |
+          set -euo pipefail
+          cd research/external_donor_port/vendor/nasir/tasks/dqi
+          python3 scheme42.py /tmp/scheme42.txt
+          gcc -O3 -Wall flipgraph.c -o /tmp/flipgraph
+          gcc -O3 -Wall flipsym.c -o /tmp/flipsym
+          test "$(wc -w < /tmp/scheme42.txt)" -eq 42
