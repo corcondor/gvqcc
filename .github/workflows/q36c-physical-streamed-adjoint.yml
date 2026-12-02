@@ -1,0 +1,26 @@
+name: q36c physical streamed adjoint certificates
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_physical_streamed_adjoint/**'
+      - '.github/workflows/q36c-physical-streamed-adjoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 exact field tensor, inverse and phase repayment
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_physical_streamed_adjoint/Stream.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: streamed-adjoint-lean
+          path: lean.log
