@@ -1,0 +1,25 @@
+name: q36c public determinant adjoint algebra
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_public_determinant_adjoint/**'
+      - '.github/workflows/q36c-public-determinant-adjoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 adjugate, exact rank-42 tensor and public determinants
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_public_determinant_adjoint/Adjugate.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-determinant-lean
+          path: lean.log
