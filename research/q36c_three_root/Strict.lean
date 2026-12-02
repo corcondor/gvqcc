@@ -7,7 +7,7 @@ def bx (a b : Bool) := Bool.xor a b
 theorem guarded_step (r s w p z : Bool)
     (h : (r && s && w) = false) :
     (r && s && bx w (p && z)) = (r && s && p && z) := by
-  cases r <;> cases s <;> cases w <;> cases p <;> cases z <;> simp_all [bx]
+  cases r <;> cases s <;> cases w <;> cases p <;> cases z <;> first | decide | contradiction
 theorem third_root (r s t u v : Bool) :
     (r && s && ((t && u) && v)) = (r && s && t && u && v) := by
   cases r <;> cases s <;> cases t <;> cases u <;> cases v <;> decide
