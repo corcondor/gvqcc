@@ -18,7 +18,7 @@ constexpr U UNIT=1ULL<<40,INF=1ULL<<60;
 struct S{U paid=INF,hmr=INF;W sp=0,sh=0;};
 bool lt(S a,S b){return tie(a.paid,a.hmr,a.sp,a.sh)<tie(b.paid,b.hmr,b.sp,b.sh);}
 bool eq(S a,S b){return tie(a.paid,a.hmr,a.sp,a.sh)==tie(b.paid,b.hmr,b.sp,b.sh);}
-S plus(S a,S b){if(a.paid==INF||b.paid==INF)return {};return {a.paid+b.paid,a.hmr+b.hmr,a.sp+b.sp,a.sh+b.sh};}
+S sum_score(S a,S b){if(a.paid==INF||b.paid==INF)return {};return {a.paid+b.paid,a.hmr+b.hmr,a.sp+b.sp,a.sh+b.sh};}
 S scale(S a,int e){if(a.paid==INF)return {};U m=(1ULL<<e)-1;assert(!(a.paid&m)&&!(a.hmr&m));return {a.paid>>e,a.hmr>>e,a.sp,a.sh};}
 S unit(W p,W h){return {U(p)*UNIT,U(h)*UNIT,p,h};}
 struct Plan{S cost;vector<int> act;};
@@ -31,15 +31,15 @@ S debt(const vector<int>&d,int free){
  auto key=make_pair(free,d);auto it=memo.find(key);if(it!=memo.end())return it->second;
  vector<S> v(d.size()+1);v[0]=unit(0,0);
  for(size_t j=1;j<=d.size();j++){
-  v[j]=plus(v[j-1],scale(P[d[j-1]][free].cost,1));
+  v[j]=sum_score(v[j-1],scale(P[d[j-1]][free].cost,1));
   if(d[j-1]>free+3)continue;
   for(size_t a=0;a<j;a++){
    S e=unit(0,0);
    for(size_t z=a;z<j;z++){
     int k=d[z];
-    e=plus(e,scale(unit(max(0,k-2),max(0,k-3)),j-z));
+    e=sum_score(e,scale(unit(max(0,k-2),max(0,k-3)),j-z));
    }
-   auto c=plus(v[a],e);if(lt(c,v[j]))v[j]=c;
+   auto c=sum_score(v[a],e);if(lt(c,v[j]))v[j]=c;
   }
  }
  memo.emplace(move(key),v.back());return v.back();
@@ -50,10 +50,10 @@ S erase(W r,W keep,int free){
  W m=r|keep;
  while(m){
   int j=__builtin_ctz(m),p=j+2;W bit=1u<<j;m^=bit;
-  if(keep&bit){cost=plus(cost,debt(d,free));d.clear();base=p;}
+  if(keep&bit){cost=sum_score(cost,debt(d,free));d.clear();base=p;}
   else d.push_back(p-base+1);
  }
- return plus(cost,debt(d,free));
+ return sum_score(cost,debt(d,free));
 }
 struct Entry{S cost;W prev=~0u;int act=0;};
 struct Q{S s;W st;};
@@ -63,7 +63,7 @@ Plan solve(int n,int s){
  unordered_map<W,Entry> dist;dist.reserve(500000);
  priority_queue<Q,vector<Q>,Cmp> pq;dist.emplace(0,Entry{unit(0,0),~0u,0});pq.push({unit(0,0),0});
  auto relax=[&](W from,W to,int action,S x,S edge){
-  S a=plus(x,edge);if(a.paid==INF)return;
+  S a=sum_score(x,edge);if(a.paid==INF)return;
   auto it=dist.find(to);
   if(it==dist.end()||lt(a,it->second.cost)){dist[to]={a,from,action};pq.push({a,to});}
  };
