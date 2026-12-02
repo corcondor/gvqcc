@@ -1,0 +1,80 @@
+{
+  "status": "research_only",
+  "parent": "1157992458ef16a23ed2ae6afa0c8405b3304ea74c4d7824c33286c4a264f187",
+  "child": "2fdbafa57f9527c9d6b2275615f56953c8b21d2e2530819d0f402aa6a122dfdd",
+  "q": 900,
+  "ops": 132234615,
+  "static": {
+    "ccx": 311622,
+    "ccz": 6962,
+    "paid": 318584,
+    "hmr": 80541
+  },
+  "physical_parent_intervals": [
+    [
+      116077540,
+      116077759
+    ],
+    [
+      117435490,
+      117435718
+    ]
+  ],
+  "exact_conditional": {
+    "old_paid": [
+      "65/2",
+      "34"
+    ],
+    "new_paid": [
+      "127/4",
+      "133/4"
+    ],
+    "old_ccx": [
+      "57/2",
+      "30"
+    ],
+    "new_ccx": [
+      "28",
+      "59/2"
+    ],
+    "old_hmr": [
+      "73/2",
+      "75/2"
+    ],
+    "new_hmr": [
+      "36",
+      "37"
+    ],
+    "outer_guard_probability": "1/2",
+    "additional_mean_paid_saving": "3/4",
+    "additional_mean_ccx_saving": "1/2",
+    "additional_mean_hmr_saving": "1/2"
+  },
+  "coupled": {
+    "shots": 512,
+    "seed": 261270,
+    "parent_paid": 161852530,
+    "child_paid": 161851931,
+    "parent_ccx": 158407159,
+    "child_ccx": 158406689,
+    "parent_hmr": 40934120,
+    "child_hmr": 40933773,
+    "raw_value_errors": 0,
+    "phase_errors": 0,
+    "mask_errors": 0,
+    "dirty_R": 0
+  },
+  "native": {
+    "version": "1.0.0",
+    "mode": "balanced-scope streaming; official sampler, not unmodified CLI",
+    "shots": 2048,
+    "seed": 20261202612,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "mean_paid": 316076.0126953125,
+    "sha256": "2fdbafa57f9527c9d6b2275615f56953c8b21d2e2530819d0f402aa6a122dfdd",
+    "different_measurement_streams": true
+  },
+  "official_102400": null,
+  "adopted": false
+}
