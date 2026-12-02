@@ -1,0 +1,89 @@
+name: InvSqrt all-domain global angle and joint parity optimization
+on:
+  pull_request:
+    paths:
+      - 'research/invsqrt_global_phase/**'
+      - '.github/workflows/invsqrt-global-phase.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 phase and margin laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/invsqrt_global_phase/Global.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct exact #488 and run global actual-domain experiments
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy
+          python research/invsqrt_global_phase/fit.py | tee phase.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-global-phase-research
+          path: |
+            *.kmb
+            phase_receipt.json
+            phase.log
+            research/r3262_maoxin36/LICENSE.txt
+          if-no-files-found: warn
+      - name: Native KickMix full-domain score diagnostic
+        run: |
+          set -euo pipefail
+          python -m pip install kickmix==1.0.0
+          mkdir -p verifier
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/invsqrt/verify_submission_invsqrt.py -o verifier/verify_submission_invsqrt.py
+          echo 'ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a  verifier/verify_submission_invsqrt.py' | sha256sum -c -
+          for p in parent candidate; do
+            python verifier/verify_submission_invsqrt.py "phase_$p.kmb" --format kmb --shots-per-x 1 --batch-size 588 --seed 20261202611 --max-workers 2 | tee "native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          for p in ('parent','candidate'):
+              d=json.load(open('native-'+p+'.json'));assert d['status']=='PASS' and d['verified_shots']==3133452
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-phase-native
+          path: native-*.json
+          if-no-files-found: warn
+      - name: Official 200540928 shots for positive candidate
+        run: |
+          set -euo pipefail
+          if ! python -c 'import json,sys;sys.exit(not json.load(open("phase_receipt.json"))["positive"])'; then echo 'NO_PHASE_COST_IMPROVEMENT'; exit 0; fi
+          for p in parent candidate; do
+            python verifier/verify_submission_invsqrt.py "phase_$p.kmb" --format kmb --seed 20261202612 --max-workers 2 | tee "official-$p-paired.json"
+          done
+          python verifier/verify_submission_invsqrt.py phase_candidate.kmb --format kmb --max-workers 2 | tee official-default.json
+          python verifier/verify_submission_invsqrt.py phase_candidate.kmb --format kmb --salt invsqrt-phase-fresh-20261202 --max-workers 2 | tee official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ('parent-paired','candidate-paired','default','fresh'):
+              d=json.load(open('official-'+p+'.json'));assert d['status']=='PASS' and d['verified_shots']==200540928
+          a,b=[json.load(open('official-'+p+'-paired.json')) for p in ('parent','candidate')]
+          assert b['score']<a['score']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-phase-official
+          path: official-*.json
+          if-no-files-found: warn
