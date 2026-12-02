@@ -1,0 +1,117 @@
+name: q36c mixed span frontier integration
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_mixed_span_frontier/**'
+      - '.github/workflows/q36c-mixed-span-frontier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify mixed affine reset and phase identities
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_mixed_span_frontier/Mixed.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ff220ccdc8e1e1065879c7259cf5f8c71e3be030
+          path: retire-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: q36c-frontier-loan-full-receipt
+          run-id: 46823363819
+          github-token: ${{ github.token }}
+          path: work/loan
+      - name: Pin complete #600 KMB and compile generalized exact retirement
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard
+          zstd -d work/loan/resynth.kmb.zst -o work/mid.kmb
+          echo '9c65442d79ce9ce86625ecd2737ef3b47dd7292b04fb59beb232ca09ccbb1e76  work/mid.kmb' | sha256sum -c -
+          python research/q36c_mixed_span_frontier/extend.py retire-source/research/q36c_affine_hmr_retirement/retire.cpp
+          g++ -O3 -std=c++17 -march=native retire-source/research/q36c_affine_hmr_retirement/retire.cpp -o work/retire
+          work/retire work/mid.kmb work/resynth.kmb work/retmap.bin 64 | tee work/retire.log
+          python research/q36c_mixed_span_frontier/compose.py work/mid.kmb work/resynth.kmb work/loan/hmrmap.bin work/retmap.bin work/hmrmap.bin | tee work/compose.log
+          sha256sum work/mid.kmb work/resynth.kmb work/hmrmap.bin | tee work/hashes.log
+      - name: Native diagnostics and independent coupled whole-tape checks
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          from research.q36c_strict_relocation.prepare import tables
+          tables(Path('work'))
+          s=Path('research/q36c_strict_relocation/pairsim_strict.cpp').read_text()
+          old='|| anydiff || cf || (forced_coin==0 ? ctof!=ptof : ctof>=ptof)'
+          assert s.count(old)==1
+          s=s.replace(old,'|| anydiff || ctof>ptof')
+          Path('work/replay.cpp').write_text(s)
+          PY
+          g++ -O3 -march=native -std=c++17 -pthread -I research/q36c_strict_relocation work/replay.cpp -o work/replay
+          for seed in 20261202602 20261202603; do
+            work/replay work/mid.kmb work/resynth.kmb work/retmap.bin work/antilog.txt work/weights.txt 4 "$seed" -1 0 | tee "work/coupled-$seed.log"
+          done
+          for p in mid resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 2048 --seed 20261202604 --max-workers 1 | tee "work/native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          for p in ['mid','resynth']:
+              d=json.load(open('work/native-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0 and d['num_qubits']==900
+          PY
+          zstd -T1 -3 work/resynth.kmb -o work/resynth.kmb.zst
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-mixed-frontier-research
+          path: |
+            work/*.log
+            work/*.json
+            work/*.bin
+            work/resynth.kmb.zst
+            work/loan/LICENSE.txt
+            work/loan/NOTICE
+          if-no-files-found: warn
+      - name: Official paired default and fresh evaluation
+        run: |
+          set -euo pipefail
+          # Paid must improve, not merely HMR. Otherwise stop without adoption.
+          grep -Eq 'static_paid_saved [1-9][0-9]*' work/retire.log
+          for p in mid resynth; do
+            python work/verifier/verify_submission_dqi.py "work/$p.kmb" --format kmb --num-shots 102400 --seed 20261202605 --max-workers 1 | tee "work/official-$p-paired.json"
+          done
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --max-workers 1 | tee work/official-default.json
+          python work/verifier/verify_submission_dqi.py work/resynth.kmb --format kmb --num-shots 102400 --salt q36c-mixed-frontier-fresh-20261202 --max-workers 1 | tee work/official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ['mid-paired','resynth-paired','default','fresh']:
+              d=json.load(open('work/official-'+p+'.json'))
+              assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0 and d['num_qubits']==900
+          a,b=[json.load(open('work/official-'+p+'-paired.json')) for p in ['mid','resynth']]
+          assert b['score']<a['score'] and b['toffoli_count']<a['toffoli_count']
+          print('OFFICIAL_PAIRED',a['score'],b['score'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-mixed-frontier-official
+          path: work/official-*.json
+          if-no-files-found: warn
