@@ -12,6 +12,7 @@ variable (mc : ∀ a b, mul a b = mul b a)
 variable (ld : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c))
 variable (rd : ∀ a b c, mul (add a b) c = add (mul a c) (mul b c))
 
+include aa ac in
 theorem shuffle (a b c d : R) :
     add (add a b) (add c d) = add (add a c) (add b d) := by
   calc
@@ -24,6 +25,7 @@ theorem shuffle (a b c d : R) :
 /-- One row of transfer-matrix composition with the public initial W
 factored out of the second column. Applies to a commutative semiring,
 including polynomials over GF(4096), on supplying its laws. -/
+include aa ac ma mc ld rd in
 theorem normalized_transfer (z v a b c d w p q : R) :
     add (mul z (add (mul a p) (mul w (mul b q))))
         (mul v (add (mul c p) (mul w (mul d q)))) =
