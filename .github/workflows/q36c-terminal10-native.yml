@@ -1,0 +1,25 @@
+name: q36c terminal10 native paired algebra
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_terminal10_native/**'
+      - '.github/workflows/q36c-terminal10-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 generic paired transport, exact tensor and scalar certificates
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_terminal10_native/Terminal10.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terminal10-lean
+          path: lean.log
