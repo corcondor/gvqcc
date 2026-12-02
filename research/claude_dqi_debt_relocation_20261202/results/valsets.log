@@ -1,0 +1,12 @@
+ops 132046043 qubits 900 static paid gates 318962, syndrome bits 840, mask bits 49140
+pass 0 done after 10 s
+sanity: official-weight lanes 2584576 failing 22 | uniform 18..35 lanes 2580480 failing 20  (2404 s)
+mean executed paid (pass 0) 316119.4
+never executed in any lane 1145
+candidate cswap_never_acts     gates 0 expected paid 0.00
+candidate product_always_zero  gates 0 expected paid 0.00
+candidate a_implies_b          gates 2 expected paid 1.01
+candidate b_implies_a          gates 0 expected paid 0.00
+layers checked 1821 (expected paid with a 4..24-dim operand 112945), operand sides with unusually few values 633 (paid in those layers 9297)
+
+--- stderr ---

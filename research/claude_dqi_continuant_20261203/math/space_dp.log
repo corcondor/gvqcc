@@ -1,0 +1,55 @@
+part 1: linear independence of window-transfer coefficients
+  k= 2: rank mod constants = 7 registers; window A's = 4 ; extra >= 3 registers
+  k= 3: rank mod constants = 12 registers; window A's = 6 ; extra >= 6 registers
+  k= 4: rank mod constants = 16 registers; window A's = 8 ; extra >= 8 registers
+  k= 5: rank mod constants = 20 registers; window A's = 10 ; extra >= 10 registers
+  k= 6: rank mod constants = 24 registers; window A's = 12 ; extra >= 12 registers
+  k= 7: rank mod constants = 28 registers; window A's = 14 ; extra >= 14 registers
+  k= 8: rank mod constants = 32 registers; window A's = 16 ; extra >= 16 registers
+  k= 9: rank mod constants = 36 registers; window A's = 18 ; extra >= 18 registers
+  k=10: rank mod constants = 40 registers; window A's = 20 ; extra >= 20 registers
+  k=11: rank mod constants = 44 registers; window A's = 22 ; extra >= 22 registers
+  bit level k=3: GF(2) rank mod constants = 144 of 144 core bits (window data 72 bits)
+  bit level k=5: GF(2) rank mod constants = 240 of 240 core bits (window data 120 bits)
+  bit level k=6: GF(2) rank mod constants = 288 of 288 core bits (window data 144 bits)
+
+part 2/3: minimum total variable field products vs extra clean bits
+  window k= 2: build   3 | peak extra bits: floor   36, lenient  120, strict   108
+  window k= 3: build  10 | peak extra bits: floor   72, lenient  168, strict   216
+  window k= 4: build  19 | peak extra bits: floor   96, lenient  216, strict   348
+  window k= 5: build  30 | peak extra bits: floor  120, lenient  264, strict   504
+  window k= 6: build  43 | peak extra bits: floor  144, lenient  312, strict   684
+  window k= 7: build  58 | peak extra bits: floor  168, lenient  360, strict   888
+  window k= 8: build  75 | peak extra bits: floor  192, lenient  408, strict  1116
+  window k= 9: build  94 | peak extra bits: floor  216, lenient  456, strict  1368
+  window k=10: build 115 | peak extra bits: floor  240, lenient  504, strict  1644
+  window k=11: build 138 | peak extra bits: floor  264, lenient  552, strict  1944
+  window k=12: build 163 | peak extra bits: floor  288, lenient  600, strict  2268
+  window k=13: build 188 | peak extra bits: floor  312, lenient  648, strict  2616
+  floor (no schedule achieves less)
+    extra bits >=    0 : 567 products, windows []
+    extra bits >=  144 : 547 products, windows [(16, 6), (22, 6)]
+    extra bits >=  168 : 530 products, windows [(14, 7), (21, 7)]
+    extra bits >=  192 : 521 products, windows [(12, 8), (20, 8)]
+    extra bits >=  216 : 518 products, windows [(11, 8), (19, 9)]
+    extra bits >=  240 : 517 products, windows [(18, 10)]
+    extra bits >=  264 : 516 products, windows [(17, 11)]
+  lenient schedule
+    extra bits >=    0 : 567 products, windows []
+    extra bits >=  312 : 547 products, windows [(16, 6), (22, 6)]
+    extra bits >=  360 : 530 products, windows [(14, 7), (21, 7)]
+    extra bits >=  408 : 521 products, windows [(12, 8), (20, 8)]
+    extra bits >=  456 : 518 products, windows [(11, 8), (19, 9)]
+    extra bits >=  504 : 517 products, windows [(18, 10)]
+    extra bits >=  552 : 516 products, windows [(17, 11)]
+  strict schedule
+    extra bits >=    0 : 567 products, windows []
+    extra bits >=  684 : 547 products, windows [(16, 6), (22, 6)]
+    extra bits >=  888 : 530 products, windows [(14, 7), (21, 7)]
+    extra bits >= 1116 : 521 products, windows [(12, 8), (20, 8)]
+    extra bits >= 1368 : 518 products, windows [(11, 8), (19, 9)]
+    extra bits >= 1644 : 517 products, windows [(18, 10)]
+    extra bits >= 1944 : 516 products, windows [(17, 11)]
+budget 47 bits, floor accounting: 567
+budget 47 bits, lenient accounting: 567
+budget 47 bits, strict accounting: 567
