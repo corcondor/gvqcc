@@ -1,0 +1,88 @@
+name: InvSqrt guarded Boolean ring exact whole circuit
+on:
+  pull_request:
+    paths:
+      - 'research/invsqrt_guarded_ring/**'
+      - '.github/workflows/invsqrt-guarded-ring.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean 4.35.0
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/invsqrt_guarded_ring/Guarded.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore actual 36Q tape and run five complete experiments
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          python research/invsqrt_guarded_ring/search.py | tee experiment.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-guarded-ring-research
+          path: |
+            *.kmb
+            receipt.json
+            experiment.log
+            research/r3262_maoxin36/LICENSE.txt
+          if-no-files-found: warn
+      - name: Native KickMix 1.0.0 complete input-domain diagnostics
+        run: |
+          set -euo pipefail
+          python -m pip install kickmix==1.0.0
+          mkdir -p verifier
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/invsqrt/verify_submission_invsqrt.py -o verifier/verify_submission_invsqrt.py
+          echo 'ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a  verifier/verify_submission_invsqrt.py' | sha256sum -c -
+          for p in parent candidate; do
+            python verifier/verify_submission_invsqrt.py "$p.kmb" --format kmb --shots-per-x 1 --batch-size 4 --seed 20261202608 --max-workers 2 | tee "native-$p.json"
+          done
+          python - <<'PY'
+          import json
+          for p in ('parent','candidate'):
+              d=json.load(open('native-'+p+'.json'))
+              assert d['status']=='PASS' and d['verified_shots']==3133452
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-native-diagnostic
+          path: native-*.json
+          if-no-files-found: warn
+      - name: Full official 64 histories per input if exact scored improvement
+        run: |
+          set -euo pipefail
+          if ! python -c 'import json,sys;sys.exit(not json.load(open("receipt.json"))["positive"])'; then echo 'NO_STRUCTURAL_PAID_OR_WIDTH_GAIN'; exit 0; fi
+          for p in parent candidate; do
+            python verifier/verify_submission_invsqrt.py "$p.kmb" --format kmb --seed 20261202609 --max-workers 2 | tee "official-$p-paired.json"
+          done
+          python verifier/verify_submission_invsqrt.py candidate.kmb --format kmb --max-workers 2 | tee official-default.json
+          python verifier/verify_submission_invsqrt.py candidate.kmb --format kmb --salt invsqrt-guarded-ring-fresh-20261202 --max-workers 2 | tee official-fresh.json
+          python - <<'PY'
+          import json
+          for p in ('parent-paired','candidate-paired','default','fresh'):
+              d=json.load(open('official-'+p+'.json'))
+              assert d['status']=='PASS' and d['verified_shots']==200540928
+          a,b=[json.load(open('official-'+p+'-paired.json')) for p in ('parent','candidate')]
+          assert b['score']<a['score']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-official-receipt
+          path: official-*.json
+          if-no-files-found: warn
