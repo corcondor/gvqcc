@@ -1,0 +1,78 @@
+{
+  "status": "research_only",
+  "parent": "2fdbafa57f9527c9d6b2275615f56953c8b21d2e2530819d0f402aa6a122dfdd",
+  "child": "a2233e4acb13ea80c9f7a74faa5e55ce70bd1ac0d9a4513fc0a624d95a9b5d79",
+  "q": 900,
+  "physical_interval": [
+    123360001,
+    123360216
+  ],
+  "new_gates": 221,
+  "b": 707692,
+  "static": {
+    "paid": 318583,
+    "ccx": 311621,
+    "ccz": 6962,
+    "hmr": 80540
+  },
+  "conditional_cost": {
+    "old_paid": "63/2",
+    "new_paid": "31",
+    "old_ccx": "57/2",
+    "new_ccx": "28",
+    "old_hmr": "75/2",
+    "new_hmr": "37",
+    "outer_guard_probability": "1/2",
+    "additional_expected_paid_saving": "1/4",
+    "additional_expected_ccx_saving": "1/4",
+    "additional_expected_hmr_saving": "1/4"
+  },
+  "paired": [
+    {
+      "shots": 512,
+      "seed": 261280,
+      "parent_paid": 161850461,
+      "child_paid": 161850202,
+      "parent_ccx": 158407892,
+      "child_ccx": 158407667,
+      "parent_hmr": 40933458,
+      "child_hmr": 40933299,
+      "raw_errors": 0
+    },
+    {
+      "shots": 512,
+      "seed": 261282,
+      "parent_paid": 161853349,
+      "child_paid": 161853103,
+      "parent_ccx": 158408784,
+      "child_ccx": 158408571,
+      "parent_hmr": 40933870,
+      "child_hmr": 40933721,
+      "raw_errors": 0
+    }
+  ],
+  "native": {
+    "shots": 2048,
+    "seed": 20261202620,
+    "paid": 316089.0556640625,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "mode": "balanced-scope streaming KickMix 1.0.0, official sampler not unmodified CLI"
+  },
+  "profile": {
+    "sample_shots": 512,
+    "mean_total_paid": 316119.822265625,
+    "phase_scan_cells": 4026,
+    "static_phase_scan_paid": 44286,
+    "mean_phase_scan_paid": 44196.689453125,
+    "mean_phase_scan_active": 4017.880859375,
+    "physical_factor_banks": 32,
+    "bank_bits": 12,
+    "consecutive_repeated_bank_intervals": 3994,
+    "unchanged_bank_intervals_ignoring_X": 0,
+    "affine_product_scan_repeat_queries": 306,
+    "affine_product_scan_admitted": 0
+  },
+  "official_102400": null,
+  "adopted": false
+}
