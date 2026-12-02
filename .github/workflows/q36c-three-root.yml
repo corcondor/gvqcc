@@ -1,0 +1,37 @@
+name: q36c three-root exact phase certificates
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_three_root/**'
+      - '.github/workflows/q36c-three-root.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Concrete physical gate slice
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_three_root/Concrete.lean | tee concrete.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' concrete.log
+      - name: Strict local identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_three_root/Strict.lean | tee strict.log
+          test "$(grep -c 'does not depend on any axioms' strict.log)" -eq 8
+          ! grep -E 'sorryAx|Lean.ofReduceBool|_native|depends on axioms:' strict.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-three-root-lean
+          path: |
+            concrete.log
+            strict.log
