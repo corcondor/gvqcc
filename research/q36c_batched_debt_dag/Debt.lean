@@ -19,7 +19,7 @@ theorem high (m p : Bool) (rest : List (Bool × Bool)) :
   simp only [debt]
   generalize h : debt rest = r
   cases m <;> cases p <;> cases r <;> decide
-theorem prefix (a b m : Bool) :
+theorem prefix_repay (a b m : Bool) :
     x (m && (a && b)) (m && a && b) = false := by
   cases a <;> cases b <;> cases m <;> decide
 theorem share (a b c m n : Bool) :
@@ -30,7 +30,7 @@ theorem exclusive (m n : Bool) :
     (m && !n && n) = false := by cases m <;> cases n <;> decide
 #print axioms split
 #print axioms high
-#print axioms prefix
+#print axioms prefix_repay
 #print axioms share
 #print axioms exclusive
 end BatchDebt
