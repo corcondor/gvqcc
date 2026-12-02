@@ -1,0 +1,93 @@
+name: q36c physical CRT port exact and native replay
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_crt_physical_port/**'
+      - '.github/workflows/q36c-crt-physical-port.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 all twenty CRT tensors and local gate laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          cd research/q36c_crt_physical_port
+          python3 generate_lean.py > TensorCheck.lean
+          "$HOME/.elan/bin/lean" -DwarningAsError=true TensorCheck.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-crt-lean
+          path: |
+            research/q36c_crt_physical_port/TensorCheck.lean
+            research/q36c_crt_physical_port/lean.log
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46825304413
+          name: q36c-mixed-frontier-research
+          path: work
+      - name: Verify byte-pinned #602 and rebuild all 567 physical multiplications
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y zstd
+          python -m pip install numpy==2.3.5 scipy kickmix==1.0.0 zstandard
+          zstd -dc work/resynth.kmb.zst > work/parent.kmb
+          echo '89a57246764eeb5ea641db9be0a5ee835fd158bd109182eef9ac53130d608fbe  work/parent.kmb' | sha256sum -c -
+          cd research/q36c_crt_physical_port
+          g++ -O3 -march=native -std=c++17 local_extract.cpp -o /tmp/extract
+          g++ -O3 -march=native -std=c++17 emit.cpp -o /tmp/emit
+          /tmp/extract ../../work/parent.kmb 0 ranges.txt > ../../work/terms.txt
+          python compile_port.py ../../work/terms.txt ../../work/patch.bin | tee ../../work/compile.log
+          cp compiler_receipt.json ../../work/
+          /tmp/emit ../../work/parent.kmb ../../work/patch.bin ../../work/child.kmb | tee ../../work/emit.log
+          cd ../..
+          echo 'caeba1e4059206158ab7cce210e416d71075330e631e937de834c7615cf5df14  work/child.kmb' | sha256sum -c -
+      - name: Native KickMix 1.0.0 whole-tape parent and child verification, no zero-gain skip
+        run: |
+          set -euo pipefail
+          mkdir -p work/verifier
+          curl -fsSL https://raw.githubusercontent.com/Inzainos/quantum-circuit-compilation/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/dqi/verify_submission_dqi.py -o work/verifier/verify_submission_dqi.py
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  work/verifier/verify_submission_dqi.py' | sha256sum -c -
+          for v in parent child; do
+            python work/verifier/verify_submission_dqi.py "work/$v.kmb" --format kmb --num-shots 2048 --seed 20261202915 --max-workers 1 | tee "work/native-$v.json"
+          done
+          python - <<'PY'
+          import json
+          a,b=[json.load(open('work/native-'+x+'.json')) for x in ('parent','child')]
+          for d in (a,b):assert d['status']=='PASS' and d['value_errors']==d['phase_errors']==0 and d['num_qubits']==900
+          assert a['toffoli_count']==b['toffoli_count']
+          print('FULL NATIVE PASS; equal paid, not adopted')
+          PY
+          zstd -T1 -3 work/child.kmb -o work/child.kmb.zst
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q36c-crt-physical
+          path: |
+            work/compile.log
+            work/emit.log
+            work/compiler_receipt.json
+            work/native-parent.json
+            work/native-child.json
+            work/child.kmb.zst
+            work/loan/LICENSE.txt
+            work/loan/NOTICE
+          if-no-files-found: warn
