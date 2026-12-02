@@ -5,15 +5,11 @@ namespace PhysicalContinuant
 section Generic
 variable {R : Type}
 variable (add mul : R → R → R)
-variable (aa : ∀ a b c, add (add a b) c = add a (add b c))
-variable (ac : ∀ a b, add a b = add b a)
-variable (ma : ∀ a b c, mul (mul a b) c = mul a (mul b c))
-variable (mc : ∀ a b, mul a b = mul b a)
-variable (ld : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c))
-variable (rd : ∀ a b c, mul (add a b) c = add (mul a c) (mul b c))
 
-include aa ac in
-theorem shuffle (a b c d : R) :
+theorem shuffle
+    (aa : ∀ a b c, add (add a b) c = add a (add b c))
+    (ac : ∀ a b, add a b = add b a)
+    (a b c d : R) :
     add (add a b) (add c d) = add (add a c) (add b d) := by
   calc
     add (add a b) (add c d) = add a (add b (add c d)) := aa a b (add c d)
@@ -25,8 +21,14 @@ theorem shuffle (a b c d : R) :
 /-- One row of transfer-matrix composition with the public initial W
 factored out of the second column. Applies to a commutative semiring,
 including polynomials over GF(4096), on supplying its laws. -/
-include aa ac ma mc ld rd in
-theorem normalized_transfer (z v a b c d w p q : R) :
+theorem normalized_transfer
+    (aa : ∀ a b c, add (add a b) c = add a (add b c))
+    (ac : ∀ a b, add a b = add b a)
+    (ma : ∀ a b c, mul (mul a b) c = mul a (mul b c))
+    (mc : ∀ a b, mul a b = mul b a)
+    (ld : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c))
+    (rd : ∀ a b c, mul (add a b) c = add (mul a c) (mul b c))
+    (z v a b c d w p q : R) :
     add (mul z (add (mul a p) (mul w (mul b q))))
         (mul v (add (mul c p) (mul w (mul d q)))) =
     add (mul (add (mul z a) (mul v c)) p)
