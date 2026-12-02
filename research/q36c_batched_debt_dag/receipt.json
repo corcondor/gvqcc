@@ -1,0 +1,55 @@
+{
+  "status": "RESEARCH_ONLY_NOT_ADOPTED",
+  "parent_sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+  "candidate_sha256": "a773d92a15960ca02fa02334cf28135e28cbaf98bb0ed4bb7bfbd53b1f8d1a5f",
+  "width": 900,
+  "instructions": 132045985,
+  "static_hmr": 80630,
+  "static_paid": 318961,
+  "exact_conditional_phase_cost": {
+    "parent": 28.5,
+    "child": 28,
+    "outer_guard": "fair HMR",
+    "expected_full_saving": 0.25
+  },
+  "native": {
+    "runtime": "KickMix 1.0.0",
+    "shots": 2048,
+    "seed": 20261202913,
+    "mean_paid_parent": 316104.04443359375,
+    "mean_paid_candidate": 316099.39794921875,
+    "CCX_parent": 633860385,
+    "CCX_candidate": 633849812,
+    "HMR_parent": 163873177,
+    "HMR_candidate": 163871209,
+    "depth_parent": 40915,
+    "depth_candidate": 40908,
+    "value_errors_each": 0,
+    "phase_errors_each": 0,
+    "cost_parent": 1922311852230.5884,
+    "cost_candidate": 1922283595736.7456
+  },
+  "coupled": [
+    {
+      "shots": 4096,
+      "seed": 20261202911,
+      "saving_rounded": 0.234,
+      "parent_value_errors": 491,
+      "parent_phase_errors": 17,
+      "raw_mismatches": 0
+    },
+    {
+      "shots": 4096,
+      "seed": 20261202912,
+      "saving_rounded": 0.213,
+      "parent_value_errors": 491,
+      "parent_phase_errors": 14,
+      "raw_mismatches": 0
+    }
+  ],
+  "artifact_id": 15557256586,
+  "workflow_run": 46780933115,
+  "lean_job": 143118631823,
+  "lean": "PASS local identities",
+  "note": "Same theoretical paid as #577; lower reaction depth than original, but improvement over #577 or #569 not established. Native sample uses different internal HMR streams. 2048-shot evaluator cost is not official 102400-shot or leaderboard score. Mixed inherited errors remain; do not adopt."
+}
