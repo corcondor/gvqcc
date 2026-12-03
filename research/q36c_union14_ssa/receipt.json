@@ -1,0 +1,63 @@
+{
+  "research_only": true,
+  "submission": false,
+  "main_merge": false,
+  "adoption": false,
+  "parent_qsort_sha256": "d9c8a18cff4a0df2f38807eb54b05a4c5b04ee604f1eed2d6a7816ad9adcac5b",
+  "candidate_sha256": "58da69c506b7a07c56c6bf4e0f70c21316c0911e4ba8d912bcadce52f8e27d64",
+  "compressed_sha256": "8ec5e06f78361e8fff238266d655a1d1740e3b9522d14412d327591b88d2c330",
+  "roundtrip_verified": true,
+  "Q": 900,
+  "charts": 14,
+  "bits": 375167,
+  "ops_before": 1018597807,
+  "ops_after": 1003824840,
+  "ops_saved": 14772967,
+  "core": {
+    "before": 68284705,
+    "after": 67229493,
+    "comparators": 953252,
+    "dead_writes": 100611,
+    "constant_removed": 1349,
+    "unused_scratch_removed": 1,
+    "increment_rewrites": 0
+  },
+  "paired512": {
+    "seed": 623625,
+    "baseline_saved_paid": 161845256,
+    "candidate_paid": 161845256,
+    "CCX": 158402202,
+    "HMR": 40927700,
+    "value_phase_mask_dirty_R_errors": 0
+  },
+  "hybrid_native": {
+    "version": "1.0.0",
+    "shots": 512,
+    "seed": 20261202612,
+    "prefix_ops": 949415670,
+    "native_ops": 54409170,
+    "paid": 161815263,
+    "mean_paid": 316045.435546875,
+    "CCX": 158375811,
+    "HMR": 40922518,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "initial_slice_header_failure": "fixed by per-slice actual max wire header"
+  },
+  "lean": {
+    "commit": "cb8f3e9a4ada19568ba747aba3f3e4a4e5d9e65e",
+    "run_id": 47216477144,
+    "job_id": 144647202690,
+    "conclusion": "success",
+    "local_axiom_free_theorems": 9,
+    "end_to_end": false
+  },
+  "diagnostics": {
+    "polarity_core_ops": 67198244,
+    "polarity_rebuilt_complete": false
+  },
+  "official_102400_two_salts": "NOT RUN",
+  "full_native": "NOT RUN",
+  "within_499M_research_budget": false,
+  "notes": "Exact relative to prior QSort construction, retains QSort's unproved global tie-consumer symmetry obligation relative to original strict sort. Paired complete replay against original physical donor uses same 512 cases/coins as archived QSort; native runs all quantum gates, classical prefix independently evaluated. No paid gain."
+}
