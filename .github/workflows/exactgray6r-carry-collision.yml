@@ -17,4 +17,5 @@ jobs:
           set -euo pipefail
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           "$HOME/.elan/bin/lean" -DwarningAsError=true research/exactgray6r_carry_collision/CarryCollision.lean | tee lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/exactgray6r_carry_collision/LetterQuotient.lean | tee -a lean.log
           ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
