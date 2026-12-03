@@ -1,0 +1,52 @@
+{
+  "research_only": true,
+  "adopted": false,
+  "submission": false,
+  "baseline_sha256": "d95c6194abc59b3fb3b13515ab4bd8dfaa2d23380f34f9daeb1ad0cc6a92d37f",
+  "candidate_sha256": "d9c8a18cff4a0df2f38807eb54b05a4c5b04ee604f1eed2d6a7816ad9adcac5b",
+  "Q": 900,
+  "charts": 14,
+  "ops_before": 1072772507,
+  "ops_after": 1018597807,
+  "bits_before": 378298,
+  "bits_after": 375167,
+  "static_paid": 318579,
+  "paired512": {
+    "paid": 161845256,
+    "CCX": 158402202,
+    "HMR": 40927700,
+    "errors": 0
+  },
+  "hybrid_native": {
+    "seed": 20261202612,
+    "shots": 512,
+    "prefix_ops": 959999654,
+    "native_ops": 58598153,
+    "paid": 161815263,
+    "CCX": 158375811,
+    "HMR": 40922518,
+    "value_errors": 0,
+    "phase_errors": 0
+  },
+  "comparator_test": {
+    "key_pairs": 262144,
+    "key_pair_disagreements": 0,
+    "changed_ties": 256
+  },
+  "live_consumer_audit": {
+    "shots": 64,
+    "live_bits": 110571,
+    "disagreements": 0
+  },
+  "lean": {
+    "run_id": 47213618615,
+    "job_id": 144637196735,
+    "conclusion": "success",
+    "scope": "local laws",
+    "full_consumer_symmetry_proof": false
+  },
+  "full_native": "TIMEOUT",
+  "official": "NOT RUN",
+  "paid_gain": 0,
+  "notes": "14-chart research candidate, not adopted. All quantum gates executed natively in hybrid test. 499M research budget exceeded. Preserve Union14 and Feedback6 controls."
+}
