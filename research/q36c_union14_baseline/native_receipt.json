@@ -1,0 +1,78 @@
+{
+  "research_only": true,
+  "union14": {
+    "sha256": "d95c6194abc59b3fb3b13515ab4bd8dfaa2d23380f34f9daeb1ad0cc6a92d37f",
+    "compressed_sha256": "5db85df29dab3094e55603cb6a9779cc5cfdbf896f51a1afd22496b96aebaf8b",
+    "compressed_roundtrip_verified": true,
+    "qubits": 900,
+    "ops": 1072772507,
+    "classical_bits": 378298,
+    "static_paid": 318579,
+    "static_CCX": 311619,
+    "static_CCZ": 6960,
+    "static_HMR": 80539,
+    "native_1024": {
+      "shots": 1024,
+      "paid": 323641403,
+      "mean_paid": 316056.0576171875,
+      "CCX": 316763089,
+      "CCZ": 6878314,
+      "HMR": 81846782,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "native_2048": {
+      "shots": 2048,
+      "paid": 647292835,
+      "mean_paid": 316060.95458984375,
+      "CCX": 633531071,
+      "CCZ": 13761764,
+      "HMR": 163695462,
+      "value_errors": 0,
+      "phase_errors": 0
+    }
+  },
+  "feedback6_control": {
+    "sha256": "5c07cfbf6208489046104371472cc2563540322472e8557825271ecb2f46e8b7",
+    "ops": 490832686,
+    "paid_2048": 647300832,
+    "mean_paid": 316064.859375,
+    "CCX": 633538341,
+    "CCZ": 13762491,
+    "HMR": 163702732
+  },
+  "native": {
+    "version": "KickMix 1.0.0",
+    "sampler_seed": 20261202612,
+    "mode": "balanced-scope streaming, complete KMB; same sampler seed as archived controls, not unmodified official CLI",
+    "panel_paid": [
+      161815263,
+      161826140,
+      161810542,
+      161840890
+    ],
+    "official_confidence_pass": false
+  },
+  "lean": {
+    "commit": "3e2b56453d277f92880135fe80ed0e07e811d846",
+    "run_id": 47203995004,
+    "job_id": 144603024482,
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "conclusion": "success",
+    "local_theorems": 8,
+    "standard_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "end_to_end": false
+  },
+  "budget": {
+    "research_limit": 499000000,
+    "union14_within": false,
+    "official_eligibility": "not verified"
+  },
+  "official_102400_two_salts": "NOT RUN",
+  "main_merge": false,
+  "adoption": false,
+  "submission": false
+}
