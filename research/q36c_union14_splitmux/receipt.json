@@ -1,0 +1,75 @@
+{
+  "research_only": true,
+  "adopted": false,
+  "submission": false,
+  "main_merge": false,
+  "parent_sha256": "58da69c506b7a07c56c6bf4e0f70c21316c0911e4ba8d912bcadce52f8e27d64",
+  "candidate_sha256": "7084044314b5814ca9fdf3410050736989a82b266dff1ab65f524d91c2b41533",
+  "compressed_roundtrip_verified": true,
+  "Q": 900,
+  "bits": 375167,
+  "charts": 14,
+  "ops_before": 1003824840,
+  "ops_after": 999877996,
+  "ops_saved": 3946844,
+  "rewrites": {
+    "single_scope": 2012,
+    "latched_guard_split": 2365692,
+    "scoped_mux": 1577128,
+    "total": 3944832
+  },
+  "hybrid": {
+    "seed": 20261202612,
+    "shots": 512,
+    "prefix_ops": 945468826,
+    "native_suffix_ops": 54409170,
+    "all_boundary_bits_equal_to_SSA": true,
+    "paid": 161815263,
+    "mean_paid": 316045.435546875,
+    "CCX": 158375811,
+    "HMR": 40922518,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "mode": "C++ rewritten classical prefix, unchanged SSA suffix in Native KickMix 1.0.0"
+  },
+  "native_local": {
+    "rules": 12,
+    "distinct_assignments": 192,
+    "mismatches": 0
+  },
+  "histogram_audit": {
+    "scope": "64 saved inputs times seven pure shifts; not independent 448 inputs; original donor strict comparator emulation, no full histogram KMB",
+    "charts": [
+      0,
+      1,
+      31,
+      137,
+      521,
+      1021,
+      2047
+    ],
+    "ascending_payload_discrepancies": 0,
+    "qsort_discrepancies": 0,
+    "descending_payload_counterexample": {
+      "chart": 1,
+      "panel": 0,
+      "shot_zero_based": 3,
+      "different_tail_live_bits": 668,
+      "total_tail_live_bits": 110571
+    },
+    "admitted": false
+  },
+  "lean": {
+    "commit": "a6b7bb5771e45ad8cc834f5a786f8b2748af0a6f",
+    "run_id": 47218848653,
+    "job_id": 144655418554,
+    "conclusion": "success",
+    "local_axiom_free_theorems": 6,
+    "end_to_end": false,
+    "initial_ci_failure": "unused argument warning-as-error corrected"
+  },
+  "full_native": "NOT RUN",
+  "official_102400_two_salts": "NOT RUN",
+  "within_499M_research_budget": false,
+  "notes": "Preserve upstream original builder Syed Asad Ali Apache-2.0 LICENSE/NOTICE. Exact local rewriting relative to SSA; inherits unproved QSort downstream tie invariance. No new paid improvement."
+}
