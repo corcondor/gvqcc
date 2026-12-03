@@ -26,7 +26,7 @@ theorem undo_regular {R : Type} (add mul : R → R → R)
     (a f w h : R) :
     add (add (mul a f) (mul w h)) (mul a f) = mul w h := cancel _ _
 
-theorem capacity (j s : Nat) (hj : j ≤ 10) (hs : 2*s ≤ j) :
+theorem capacity (j s : Nat) (hj : j ≤ 10) (_hs : 2*s ≤ j) :
     12*(2*j+1-2*s)+j+24*(10-j) ≤ 262 := by omega
 
 theorem physical_capacity : 613+262+24 = 899 ∧ 262+24 ≤ 287 := by decide
