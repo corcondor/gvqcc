@@ -29,7 +29,7 @@ theorem constant_scope (g t k : Bool) :
     write g t (write g t k) = write g t k := by
   cases g <;> cases t <;> cases k <;> decide
 -- Any equal-histogram sequence can differ on a first-winner reduction.
-def firstWinner (a b : Bool) : Bool := a
+def firstWinner (a _b : Bool) : Bool := a
 theorem tie_order_not_implied :
     firstWinner false true ≠ firstWinner true false := by decide
 #print axioms split
