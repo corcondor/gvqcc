@@ -1,0 +1,126 @@
+{
+  "research_only": true,
+  "no_merge": true,
+  "no_submission": true,
+  "parent": {
+    "sha256": "f8a5fc5c9eaa174f8145c384cd8d6cb87f416b771bc2944d57746da888390832",
+    "ops": 496738842,
+    "Q": 900,
+    "bits": 378313,
+    "native": {
+      "shots": 2048,
+      "paid": 647301118,
+      "CCX": 633538601,
+      "CCZ": 13762517,
+      "HMR": 163702992
+    }
+  },
+  "raw_parent": "a3b24cb4ca560206f5753ae98de0837ab7c323fe0c7eedc54a52197e06263d2a",
+  "compact": {
+    "sha256": "74164b1cd3cd4b74c887be32d3fd6cdc56871470244902ab242d812b9246816f",
+    "ops": 489760686,
+    "bits": 378297,
+    "paired_paid": 161847104
+  },
+  "feedback": {
+    "sha256": "5c07cfbf6208489046104371472cc2563540322472e8557825271ecb2f46e8b7",
+    "ops": 490832686,
+    "Q": 900,
+    "bits": 378298,
+    "native": {
+      "shots": 2048,
+      "paid": 647300832,
+      "CCX": 633538341,
+      "CCZ": 13762491,
+      "HMR": 163702732,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "paired": {
+      "shots": 512,
+      "seed": 623625,
+      "parent_paid": 161847104,
+      "child_paid": 161846928,
+      "parent_CCX": 158403882,
+      "child_CCX": 158403722,
+      "parent_HMR": 40929380,
+      "child_HMR": 40929220,
+      "raw_value_phase_mask_errors": 0
+    },
+    "policy": "first five exact candidates fixed, last candidate chooses chart 11:3609 if score4>=99, else 0:31:R if score1==77, else 0:1021:R; six exact evaluations; thresholds empirical, not optimality proof"
+  },
+  "letter_quotient": {
+    "sha256": "c046d58d58fb0e8403520c9a05bec2d0d2ffd6aed11fcd776beb5be522d5636f",
+    "ops": 489760683,
+    "Q": 900,
+    "bits": 378297,
+    "paired": {
+      "shots": 512,
+      "paid": 161847104,
+      "HMR": 40927332,
+      "parent_HMR": 40929380,
+      "raw_value_phase_mask_errors": 0
+    },
+    "native": {
+      "shots": 2048,
+      "paid": 647352867,
+      "CCX": 633583877,
+      "CCZ": 13768990,
+      "HMR": 163703263,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "comparison": "HMR random-stream alignment changes; not causal paired paid comparison"
+    },
+    "patches": [
+      [
+        109494348,
+        464898074,
+        59511,
+        63,
+        78831,
+        "BIT_STORE0"
+      ],
+      [
+        114664607,
+        470068333,
+        63201,
+        441,
+        96557,
+        "delete"
+      ],
+      [
+        114664608,
+        470068334,
+        63202,
+        812,
+        96557,
+        "delete"
+      ],
+      [
+        114664609,
+        470068335,
+        63203,
+        593,
+        96557,
+        "delete"
+      ]
+    ]
+  },
+  "negative_search": {
+    "paid_sites": 318579,
+    "word_pairs": 142198,
+    "transport_pairs": 305275,
+    "cubic_triples": 349426,
+    "rank_le_6": 84,
+    "quadratic_rows": 332710,
+    "linearized_products": 415,
+    "paid_rewrites": 0,
+    "zero_hmr_candidates": 538
+  },
+  "validation": {
+    "native": "KickMix 1.0.0, balanced-scope full tape slices, official sampler seed 20261202612, 4x512; confidence bound insufficient; not official PASS",
+    "lean": "local source generated, local binary absent; CI receipt pending",
+    "official_102400x2": "not run",
+    "full_generator": "separate reproduction archive, not committed here"
+  }
+}

@@ -1,0 +1,21 @@
+name: ExactGray6R carry collision local proofs
+on:
+  pull_request:
+    paths:
+      - 'research/exactgray6r_carry_collision/**'
+      - '.github/workflows/exactgray6r-carry-collision.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 local identities
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/exactgray6r_carry_collision/CarryCollision.lean | tee lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/exactgray6r_carry_collision/LetterQuotient.lean | tee -a lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
