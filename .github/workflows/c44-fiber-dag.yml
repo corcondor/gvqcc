@@ -29,3 +29,13 @@ jobs:
             "$LEAN" +leanprover/lean4:v4.35.0 -DwarningAsError=true "$proof"
           done | tee lean.log
           if grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log; then exit 1; fi
+      - name: Validate the archived KMBs against their NPZs in Lean
+        shell: bash
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/c44-numpy"
+          py="$RUNNER_TEMP/c44-numpy/bin/python"
+          "$py" -m pip install --disable-pip-version-check numpy==2.2.6
+          "$py" research/c44_fiber_dag/check_archives.py research/c44_fiber_dag/artifacts --lean "$HOME/.elan/bin/lean"
