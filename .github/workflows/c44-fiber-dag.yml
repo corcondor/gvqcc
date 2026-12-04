@@ -1,0 +1,31 @@
+name: C44 fiber DAG certificates
+on:
+  pull_request:
+    paths:
+      - 'research/c44_fiber_dag/**'
+      - '.github/workflows/c44-fiber-dag.yml'
+  push:
+    branches:
+      - 'research/c44-fiber-residual-joint-20261205'
+    paths:
+      - 'research/c44_fiber_dag/**'
+      - '.github/workflows/c44-fiber-dag.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Lean 4.35.0 certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          LEAN="$HOME/.elan/bin/lean"
+          "$LEAN" +leanprover/lean4:v4.35.0 --version
+          for proof in research/c44_fiber_dag/*.lean; do
+            "$LEAN" +leanprover/lean4:v4.35.0 -DwarningAsError=true "$proof"
+          done | tee lean.log
+          if grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log; then exit 1; fi
