@@ -1,0 +1,47 @@
+{
+  "research_only": true,
+  "adopted": false,
+  "submission": false,
+  "main_merge": false,
+  "parent_sha256": "a3b24cb4ca560206f5753ae98de0837ab7c323fe0c7eedc54a52197e06263d2a",
+  "union14_sha256": "d95c6194abc59b3fb3b13515ab4bd8dfaa2d23380f34f9daeb1ad0cc6a92d37f",
+  "candidate_sha256": "fc1b724f1bd88e97d873681f780c051fd7fd0d1b43f69860a2d81de796c5eb3f",
+  "qubits": 900,
+  "bits": 1107968,
+  "charts": 14,
+  "strict_charts": [
+    0,
+    4,
+    7,
+    10,
+    11
+  ],
+  "ops": 494958838,
+  "paired": {
+    "seed": 623625,
+    "shots": 512,
+    "union14_paid": 161845256,
+    "strictfeedback6_paid": 161846928,
+    "candidate_paid": 161847522,
+    "raw_q_phase_mask_dirty_errors": 0
+  },
+  "native": {
+    "version": "1.0.0",
+    "seed": 20261202612,
+    "shots": 512,
+    "paid": 161817705,
+    "mean": 316050.205078125,
+    "union14_same_panel": 316045.435546875,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "status": "FAIL (insufficient confidence)",
+    "mode": "all 62 balanced KMB slices, native state and RNG retained"
+  },
+  "objective": {
+    "groups": 7553,
+    "weights_sum": 50647,
+    "nonidentical_frequency_search": true
+  },
+  "scope": "Five charts preserve strict sorting; nine charts use sample shortlist of two values and zero at stage 0, zero only thereafter. Four reflected masks share linear transformation. No exact equivalence claim; no improvement over StrictFeedback6 on paired 512. Local arithmetic proof only; full circuit formal proof not completed. Official 102400 x 2 not run.",
+  "source_archive": "GVQCC_Union14_DirectRank_reproduction_RESEARCH.zip"
+}
