@@ -43,7 +43,7 @@ theorem shear_keeps_fiber {U G : Type} (select : U → Bool) (fiber : U → G)
     evaluates exactly the original word, for any word type. -/
 theorem table_after_exchange {A W : Type} (forward inverse : A → A)
     (cancel : ∀ x, inverse (forward x) = x) (word : A → W) (x : A) :
-    (fun y => word (inverse y)) (forward x) = word x := by rw [cancel]
+    (fun y => word (inverse y)) (forward x) = word x := congrArg word (cancel x)
 
 inductive Node where
   | bit (v : Bool)
