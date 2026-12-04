@@ -1,0 +1,47 @@
+[
+  {
+    "salt": "",
+    "metrics": {
+      "error_1": 2.649401898013429,
+      "error_2": 0.8381947715993857,
+      "Lambda": 856.1939973708248,
+      "E_SOS": -22265.153288370082,
+      "E_gap": 124.87993837008253,
+      "lambda_eff": 445.25038825551945,
+      "gap_in_domain": true
+    },
+    "resources": {
+      "brot": 7,
+      "keep_bits": 10,
+      "angles_toffoli_per_pass": 3157.0,
+      "angles_toffoli": 6314.0,
+      "angles_qubits": 128,
+      "angles_selection_qubits": 11,
+      "angles_persistent_qubits": 35,
+      "angles_temporary_qubits": 82,
+      "outer_state_prep_toffoli": 331,
+      "inner_state_prep_toffoli": 4060,
+      "givens_rotations_toffoli": 1950,
+      "outer_state_prep_persistent_qubits": 40,
+      "outer_state_prep_temporary_qubits": 90,
+      "outer_state_prep_qubits": 130,
+      "inner_state_prep_persistent_qubits": 43,
+      "inner_state_prep_temporary_qubits": 287,
+      "inner_state_prep_qubits": 330,
+      "heuristic_persistent_qubits": 83,
+      "heuristic_temporary_qubits": 287,
+      "heuristic_toffoli": 6341,
+      "heuristic_qubits": 370,
+      "persistent_qubits": 118,
+      "temporary_qubits": 287,
+      "toffoli": 12655.0,
+      "qubits": 405,
+      "angles_within_cap": true
+    },
+    "shots": 78016,
+    "word_differences": 0,
+    "reason": "error_1 = 2649.4019 mHa > 20 mHa; error_2 = 838.1948 mHa > 20 mHa",
+    "conditional_score": null,
+    "sha256": "df9e42fb376e28cad32c2c7f27f58a18bac2b15a6b59cf35c795a7be3319a907"
+  }
+]
