@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
 FAMILIES = {
     'points': ('C44_points_3217', 'input_3157'),
+    'dyads': ('C44_dyads_3225', 'input_3157'),
     'history': ('C44_history_3225', 'input_3225'),
     'head': ('C44_head_3225', 'input_precision_3225'),
     'paired': ('C44_paired_3225', 'input_precision_3225'),
@@ -37,10 +38,13 @@ def rebuild(name, destination):
         base, target = Path(tmp) / 'base', Path(tmp) / 'target'
         for archive, folder in ((selected, target), (parent, base)):
             read_family(ROOT / 'artifacts' / (archive + '.zip'), folder)
-        if name == 'points':
-            for n in ('row_edits.json', 'submission.npz'):
+        if name in ('points', 'dyads'):
+            recipe = 'dyads.json' if name == 'dyads' else 'row_edits.json'
+            for n in (recipe, 'submission.npz'):
                 shutil.copy2(target / n, output / n)
             cmd = [SRC / 'emit_points.py', '--parent', base, '--candidate', output, '--plane', SRC]
+            if name == 'dyads':
+                cmd.extend(['--dyads', output / recipe])
         elif name == 'history':
             cmd = [SRC / 'build_history_candidate.py', base, ROOT / 'evidence/history_rank.json', output]
         else:
