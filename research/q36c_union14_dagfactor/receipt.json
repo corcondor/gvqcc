@@ -1,0 +1,63 @@
+{
+  "research_only": true,
+  "adopted": false,
+  "submission": false,
+  "main_merge": false,
+  "parent_sha256": "7f8ad755307f0ab3c85f3dc910383368702241831ee295434b3190d3f7dcd6f7",
+  "candidate_sha256": "a560ba69bb9b8343a98d33672ac9e18e9bbe313ea717ed206fd0c4de3d781670",
+  "Q": 900,
+  "B": 1107968,
+  "charts": 14,
+  "strict_stages": 36,
+  "objective_groups": 7553,
+  "objective_predicates": 4035,
+  "dag": {
+    "old": {
+      "xor": 1744533,
+      "and": 44286,
+      "input": 95064,
+      "total": 1883883
+    },
+    "new": {
+      "xor": 1347874,
+      "and": 44286,
+      "input": 95064,
+      "total": 1487224
+    },
+    "window": 8,
+    "rounds": 4,
+    "threshold": 4,
+    "pairs": 181943,
+    "old_plan_ops": 2226940,
+    "new_plan_ops": 2167423,
+    "old_scratch_peak": 48517,
+    "new_scratch_peak": 48635
+  },
+  "ops_before": 494443791,
+  "ops_after": 493610553,
+  "ops_saved": 833238,
+  "splice": "14 exact original plan sections checked byte for byte before replacement",
+  "paired": {
+    "seed": 202612041601,
+    "shots": 512,
+    "paid_before": 161838292,
+    "paid_after": 161838292,
+    "CCX": 158396229,
+    "HMR": 40928524,
+    "value_phase_mask_dirty_errors": 0
+  },
+  "native": {
+    "version": "1.0.0",
+    "mode": "all complete KMB instructions in 62 balanced streaming slices, persistent state and RNG",
+    "seed": 20261202612,
+    "shots": 512,
+    "paid": 161817925,
+    "mean_paid": 316050.634765625,
+    "CCX": 158378231,
+    "CCZ": 3439694,
+    "HMR": 40924938,
+    "value_errors": 0,
+    "phase_errors": 0
+  },
+  "limitations": "No new paid improvement. Only expected-cost XAG factorization emitted into complete circuit. RankBudget approximate frequency search and its limits unchanged; no full cross-chart frequency sharing, dynamic refinement, or full equivalence proof. Official 102400 x 2 not run. Compiler and parent archive provided separately. Preserve Syed Asad Ali and inherited Apache-2.0 license/NOTICE."
+}
