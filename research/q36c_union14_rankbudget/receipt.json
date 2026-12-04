@@ -1,0 +1,89 @@
+{
+  "research_only": true,
+  "adopted": false,
+  "submission": false,
+  "main_merge": false,
+  "original_builder": "Syed Asad Ali (Kaggle syed3000), Apache-2.0; preserve original LICENSE and NOTICE",
+  "parent_sha256": "a3b24cb4ca560206f5753ae98de0837ab7c323fe0c7eedc54a52197e06263d2a",
+  "directrank_sha256": "fc1b724f1bd88e97d873681f780c051fd7fd0d1b43f69860a2d81de796c5eb3f",
+  "candidate_sha256": "7f8ad755307f0ab3c85f3dc910383368702241831ee295434b3190d3f7dcd6f7",
+  "compressed_roundtrip_verified": true,
+  "Q": 900,
+  "classical_bits": 1107968,
+  "ops": 494443791,
+  "ops_saved": 515047,
+  "charts": 14,
+  "strict_stage_allocation": [
+    1,
+    5,
+    3,
+    3,
+    1,
+    1,
+    2,
+    3,
+    7,
+    2,
+    1,
+    1,
+    1,
+    5
+  ],
+  "strict_stage_total": 36,
+  "objective_groups": 7553,
+  "model": {
+    "fresh_sampler_seed": 202612041550,
+    "design_shots": 256,
+    "holdout_shots": 256,
+    "corrected_directrank_score": [
+      96.9375,
+      97.92578125
+    ],
+    "rankbudget_score": [
+      99.04296875,
+      98.0546875
+    ],
+    "audit_conditions": 2688,
+    "before_flag_reset_mismatches": 272,
+    "after": 0
+  },
+  "paired": [
+    {
+      "seed": 202612041550,
+      "shots": 512,
+      "baseline_paid": 161831116,
+      "candidate_paid": 161830511,
+      "design_samples_included": true,
+      "errors": 0
+    },
+    {
+      "seed": 202612041601,
+      "shots": 512,
+      "baseline_paid": 161838512,
+      "candidate_paid": 161838292,
+      "independent": true,
+      "errors": 0
+    },
+    {
+      "seed": 623625,
+      "shots": 512,
+      "baseline_paid": 161847522,
+      "candidate_paid": 161847577,
+      "errors": 0
+    }
+  ],
+  "native": {
+    "version": "1.0.0",
+    "mode": "all 62 balanced KMB slices, persistent simulator state and RNG",
+    "seed": 20261202612,
+    "shots": 512,
+    "baseline_paid": 161817705,
+    "candidate_paid": 161817925,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "status": "FAIL (insufficient confidence)"
+  },
+  "official_102400_two_salts": "NOT RUN",
+  "lean_scope": "local scalar update identities, not end-to-end proof",
+  "notes": "All 14 charts use at least one exact stage, then zero-only updates with per-stage reset of changed flag; 7553 groups evaluated for every resulting chart. Approximate search still differs from full Union14. Native paired sample regresses vs DirectRank. Not adopted. Public Kaggle score pages were retrieved but source bodies not acquired; no claim of their implementation port."
+}
