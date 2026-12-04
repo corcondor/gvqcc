@@ -1,0 +1,134 @@
+{
+  "research_only": true,
+  "adoption": false,
+  "submission": false,
+  "main_merge": false,
+  "original_builder": "Syed Asad Ali; preserve upstream Apache-2.0 LICENSE and NOTICE",
+  "sources": [
+    303,
+    329,
+    333,
+    394,
+    410,
+    596,
+    620,
+    633
+  ],
+  "field": {
+    "modulus": "0x1053",
+    "terms": 42,
+    "field_macro_ops": 788,
+    "field_macro_data_wires": 36,
+    "scratch": 0,
+    "binary_basis_checks": 144
+  },
+  "shear": {
+    "width": 840,
+    "word_capacity": 35,
+    "degree_upper_bounds": [
+      34,
+      17,
+      8,
+      4,
+      2,
+      1
+    ],
+    "paid": [
+      6174,
+      6090,
+      5250,
+      4116,
+      2814,
+      1428
+    ],
+    "ops": [
+      507368,
+      425078,
+      230854,
+      115694,
+      52796,
+      26792
+    ],
+    "native_roundtrip_cases": 1024,
+    "mismatches": 0,
+    "notes": "Degree upper bound and active prefix length are compile-time contracts. Actual polynomial degree within bound may vary. No coherent runtime length dispatch."
+  },
+  "adjoint": {
+    "rectangles": [
+      [
+        17,
+        18,
+        34
+      ],
+      [
+        17,
+        18,
+        8
+      ],
+      [
+        11,
+        12,
+        7
+      ]
+    ],
+    "unitary_paid": [
+      2856,
+      1260,
+      1092
+    ],
+    "adjoint_paid": [
+      1428,
+      630,
+      546
+    ],
+    "hmr": [
+      216,
+      216,
+      144
+    ],
+    "native_cases_per_mode_per_rectangle": 1024,
+    "total_native_cases": 9216,
+    "mismatches": 0,
+    "contract": "Clean output at entry; immediate retirement. Inputs remain available and no target-to-control dependence."
+  },
+  "packed_joint": {
+    "m": [
+      7,
+      12,
+      17
+    ],
+    "Q": [
+      360,
+      600,
+      840
+    ],
+    "paid": [
+      2772,
+      6090,
+      9954
+    ],
+    "separate_ops": [
+      76250,
+      226294,
+      480994
+    ],
+    "joint_ops": [
+      70200,
+      205804,
+      431790
+    ],
+    "shared_tiles": [
+      4,
+      7,
+      10
+    ],
+    "native_roundtrip_cases": 1536,
+    "mismatches": 0,
+    "joint17_sha256": "d60e7ceabde2af74d4b2792c53bdeb1de2d9854e93a2e3eb2032781e7cd6b41f"
+  },
+  "native_version": "1.0.0",
+  "official_102400_two_salts": "NOT RUN",
+  "full_DQI_splice": "NOT DONE",
+  "rank41": "NOT FOUND",
+  "new_whole_circuit_paid_gain": "NOT ESTABLISHED"
+}

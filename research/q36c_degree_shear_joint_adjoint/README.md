@@ -1,0 +1,11 @@
+# Degree-parametric shear, measurement adjoint and joint packed return — research only
+
+Original builder Syed Asad Ali; preserve the upstream Apache-2.0 LICENSE and NOTICE. Sources: #394 elliptic rank42, #303 adaptive Padé, #329 packed Euclid, #333 parity-interleaved return, #410 dual HMR. No submission, merge or adoption.
+
+New measured local results (Native KickMix 1.0.0): zero-scratch 42-product field multiply-add, 788 instructions, with 144 exact GF(2)-basis pair checks. On a fixed 35+35-word data bank, degree-bounded triangular shear uses 840Q, 0 additional work qubits, 6174/6090/5250/4116/2814/1428 paid for bounds 34/17/8/4/2/1. Same bound includes arbitrary smaller actual degree. Precision and degree upper bound remain compile-time, not coherent all-degree dispatch. Full-bound historical #394 485470 ops at 842Q versus new 507368 at 840Q, same paid. 8 forward/reverse native cases of 128 input lanes each; zero errors.
+
+A disjoint rectangular bilinear map computes into a clean target, then HMR retires it. Traverse its gate list backward: target CNOT transports the classical mask by transpose; control CNOT restores quantum input basis; CCX becomes measurement-controlled CZ. Actual 17x18 degree-34 compute+erase: 2856 -> 1428 paid; 216 HMR. Only legal when target was initially clean and is dead at exit, no output-to-control dependence. This does NOT imply a whole DQI paid saving.
+
+Packed #333-type Frobenius return: reconstruct exact triangular quotient solve and odd-distance interleaved two-RHS update. Two cross rectangles share a projective interpolation basis over their shifted coefficient ranges, including zero and infinity. At m17 the same compiler with separate interpolation gives 480994 ops; joint interpolation gives 431790 (49204 fewer), 840Q and 9954 paid unchanged. 1536 native roundtrip input cases across 3 lengths and 2 modes. Independent polynomial long-division reference. No new whole-circuit DQI splice.
+
+Companion reproducibility archive contains actual KMBs, scripts and logs. This branch records local identities and receipts; does not include the full generated binary. Lean is scoped to the local phase laws, ordering identity, 144 field basis pairs and arithmetic. No end-to-end verification. Official 102400 x2 salts not run. No 41-product construction.

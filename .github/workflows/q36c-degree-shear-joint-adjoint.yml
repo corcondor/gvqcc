@@ -1,0 +1,22 @@
+name: Degree shear and joint adjoint local certificates
+on:
+  push:
+    branches:
+      - research/q36c-degree-shear-joint-adjoint-20261204
+    paths:
+      - 'research/q36c_degree_shear_joint_adjoint/**'
+      - '.github/workflows/q36c-degree-shear-joint-adjoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 finite basis and local laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_degree_shear_joint_adjoint/DegreeShear.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
