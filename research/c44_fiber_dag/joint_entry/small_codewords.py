@@ -48,6 +48,8 @@ def run(parent, files, out):
             rows=[start+j for j in addrs]
             results.append(dict(group=g,rows=rows,words=(w[rows]^delta).tolist(),recipes=list(ones(b))))
         print(g,count,[len(s) for s in sets],flush=True)
+    for i,entry in enumerate(results):
+        entry.update(id=i,bank=-1)
     out.write_text(json.dumps(results,separators=(',',':')))
 if __name__=='__main__':
     p=argparse.ArgumentParser()
