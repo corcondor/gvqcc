@@ -36,7 +36,7 @@ def zeroBonus (n : Nat) : Nat := if n = 0 then 0 else min (n+1) 15
 theorem zeroBonus_cap (n : Nat) :
     zeroBonus (cap n) = zeroBonus n := by
   unfold cap zeroBonus
-  omega
+  split <;> split <;> omega
 
 def best : List Nat → Nat
   | [] => 0
