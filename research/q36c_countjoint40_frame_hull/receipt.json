@@ -1,0 +1,60 @@
+{
+  "research_only": true,
+  "adopted": false,
+  "submission": false,
+  "main_merge": false,
+  "original_builder": "Syed Asad Ali (Kaggle syed3000), Apache-2.0 LICENSE/NOTICE must accompany derived KMB",
+  "donor_sha256": "a3b24cb4ca560206f5753ae98de0837ab7c323fe0c7eedc54a52197e06263d2a",
+  "baseline_countjoint40_sha256": "e9dfd4d7ccbd0d7ba3a647776bf307695827c22b9805edcb6fb474af05ce2286",
+  "candidate_sha256": "c92ef14665ec254d0e27f6f19d4c529f93938f98bb0a9e8edf08d97d6dce6177",
+  "Q": 900,
+  "B": 1031464,
+  "charts": 14,
+  "ops_before": 498972557,
+  "ops_after": 498729669,
+  "ops_saved": 242888,
+  "compiler": {
+    "tested_groups": 357,
+    "admitted": 228,
+    "old_ops": 411599,
+    "new_ops": 168711,
+    "exact_affine_and_nonlinear_conjugates_equal": true,
+    "native_local_arbitrary_boundary_shots": 58368,
+    "local_mismatches": 0
+  },
+  "paired512": {
+    "seed": 202612041601,
+    "paid_before": 161838006,
+    "paid_after": 161838006,
+    "CCX": 158395969,
+    "HMR": 40928264,
+    "mismatches": 0
+  },
+  "native": {
+    "version": "1.0.0",
+    "seed": 20261202612,
+    "shots": 512,
+    "slices": 63,
+    "paid": 161817628,
+    "mean_paid": 316050.0546875,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "mode": "full balanced slices, not official CLI"
+  },
+  "hull": {
+    "source": "PR #620 archived seed, not a proof about all possible multiplication schemes",
+    "quadric_dimension": 36,
+    "F2_points": 42,
+    "F4_points": 100,
+    "F8_points": 288,
+    "degree2_closed_points": 29,
+    "degree3_closed_points": 82,
+    "code_min_distance": 12,
+    "single_bundle_tests": 111,
+    "pair_tests": 1545,
+    "pair_support_limit": 18,
+    "best_rank_model": 42
+  },
+  "official_102400_two_salts": "NOT RUN",
+  "notes": "Frame pass unchanged paid; CountJoint40 selector had prior gain vs DAGFactor, not attributable to frame pass. CountJoint40 still approximate frequency search, no full end-to-end Lean proof. Full new KMB reproducible from companion archive."
+}
