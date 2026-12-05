@@ -1,0 +1,27 @@
+name: DQI streamed residue and cyclic log adjoint
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_residue_streamed_adjoint/**'
+      - '.github/workflows/dqi-residue-streamed-adjoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 concrete arithmetic and phase laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_residue_streamed_adjoint/Residue.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: streamed-residue-lean
+          path: lean.log
