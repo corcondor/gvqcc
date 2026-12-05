@@ -63,7 +63,8 @@ def kmb(rows,s,path):
         if o&64:cols[8]+=struct.pack('<I',m-SCRATCH)
         if o&128:cols[9]+=struct.pack('<I',c-SCRATCH)
     cols[11]=bytearray(8)
-    head=struct.pack('<16s4I9Q',bytes.fromhex('d750c7d5c329d326e3cc9f6834f2b8bf'),2,22+s,8,0,len(cols[1]),len(cols[2])//4,len(cols[5])//4,len(cols[7])//4,len(cols[8])//4,len(cols[9])//4,0,0,0)
+    bits=1+max([m-SCRATCH for o,a,b,t,m,c in rows if o&64]+[c-SCRATCH for o,a,b,t,m,c in rows if o&128])
+    head=struct.pack('<16s4I9Q',bytes.fromhex('d750c7d5c329d326e3cc9f6834f2b8bf'),2,22+s,bits,0,len(cols[1]),len(cols[2])//4,len(cols[5])//4,len(cols[7])//4,len(cols[8])//4,len(cols[9])//4,0,0,0)
     path.write_bytes(head+b''.join(struct.pack('<QQ',i,len(cols[i]))+cols[i] for i in range(1,12)))
 def native():
     import kickmix as km

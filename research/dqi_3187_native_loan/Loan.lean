@@ -77,12 +77,17 @@ def step (s : St) (g : Gate) : St :=
   | 80 =>
     let c := 1 <<< (22+s.next)
     let z := addPhase s (product s.q[g.a]! c)
-    {z with q := s.q.set! g.a 0, coins := s.coins.set! g.b c,
-      next := s.next+1, ok := s.ok && s.q[g.a]! != 0 && g.a >= 22}
+    { z with
+      q := s.q.set! g.a 0
+      coins := s.coins.set! g.b c
+      next := s.next+1
+      ok := s.ok && (s.q[g.a]! != 0) && decide (g.a >= 22) }
   | 129 =>
     let c := s.coins[g.a]!
-    {s with guard := s.guard ||| c, stack := (s.guard,s.q)::s.stack,
-      ok := s.ok && c != 0 && (s.guard &&& c) == 0}
+    { s with
+      guard := s.guard ||| c
+      stack := (s.guard,s.q)::s.stack
+      ok := s.ok && (c != 0) && ((s.guard &&& c) == 0) }
   | 1 =>
     match s.stack with
     | [] => {s with ok := false}
