@@ -1,0 +1,68 @@
+{
+  "scope": "research component only; root guard active; not full DQI",
+  "parent_sha256": "5c72489e412dbd961ef7d52ccddd6d24fcdbf71fc0c4505ea4614ef7f4960f33",
+  "parent_ops": 159907831,
+  "cut": 158399218,
+  "gauge_dimension": 360,
+  "source": {
+    "Q": 900,
+    "paid": 3761,
+    "ccx": 3438,
+    "ccz": 323,
+    "hmr": 659
+  },
+  "quotient": {
+    "Q": 540,
+    "paid": 2333,
+    "ccx": 2010,
+    "ccz": 323,
+    "hmr": 659,
+    "pivot_changes": 1051,
+    "ops": 3202074,
+    "sha256": "4be80b61f8e7f07ee6e6c3fbb813b2ce4549b12e8e1b5afe00026bf22ee9f152"
+  },
+  "paired": {
+    "shots": 2048,
+    "paid_before": 7692260,
+    "paid_after": 4767716,
+    "raw_phase_classical_quotient_mismatches": 0,
+    "delta_per_shot": -1428
+  },
+  "stress": {
+    "lanes": 320,
+    "oracle_value_repairs": 34,
+    "accumulated_parent_phase_wrong_among_repaired": 15
+  },
+  "charts": [
+    {
+      "degree": 4,
+      "weight": 31,
+      "Q": 900,
+      "paid": 0,
+      "ledger": 48,
+      "basis_checks": 420,
+      "bilinear": 138384,
+      "random": 256,
+      "sha256": "c7c51cc0c8484817d97576ca729bbf1b05396ece0f3c927e4e7f20bca9867333"
+    },
+    {
+      "degree": 2,
+      "weight": 33,
+      "Q": 900,
+      "paid": 0,
+      "ledger": 24,
+      "basis_checks": 420,
+      "bilinear": 156816,
+      "random": 256,
+      "sha256": "ebad452e301de88f5f8ba131bdb01b1f947c82f78fc8498bcd8b27fcc9df43ce"
+    }
+  ],
+  "limitations": [
+    "value gauge reconstruction omitted",
+    "fixed locator offline",
+    "ledger not erased",
+    "no new full native/official verification",
+    "no score"
+  ],
+  "artifact_sha256": "d0772ee7b287f423e934542be039aaf374fa72a2a5162f09576d62f87783cee5"
+}
