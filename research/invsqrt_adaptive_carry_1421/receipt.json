@@ -1,0 +1,131 @@
+{
+  "status": "RESEARCH_ONLY",
+  "archive_sha256": "b238ffd87d5a6df63833b08807cdd2b8e2ee7090b55c096243235ea4b6d3e8a5",
+  "baseline36": {
+    "sha256": "546ebacdd602f9a41f8db1d53cabfdfca194940297873e346fe9fe90f65ae5f5",
+    "q": 36,
+    "ops": 34744,
+    "expected_paid": 1433.25,
+    "expected_ccx": 1375.75,
+    "expected_hmr": 1196.25,
+    "static_paid": 1714,
+    "static_hmr": 1550
+  },
+  "parent37": {
+    "sha256": "4d489657071ed99fbacc596172ecf3cfa2af46735d3eb32c9a31cb01d625f7dc",
+    "q": 37,
+    "ops": 33434,
+    "expected_paid": 1422.75,
+    "expected_ccx": 1365.25,
+    "expected_hmr": 1185.75,
+    "static_paid": 1574,
+    "static_hmr": 1368,
+    "regenerated_from_36q": true
+  },
+  "candidate": {
+    "sha256": "9c7be73b2fd86a3912c3936c28a2a215ba40dd0589471718dc89290311f4e53f",
+    "q": 37,
+    "ops": 33764,
+    "expected_paid": 1421.25,
+    "expected_ccx": 1363.75,
+    "expected_hmr": 1181.25,
+    "static_paid": 1572,
+    "static_hmr": 1367
+  },
+  "blocks": [
+    [
+      28600,
+      28734,
+      6,
+      5,
+      8,
+      7.5
+    ],
+    [
+      28802,
+      28967,
+      7,
+      5,
+      9.5,
+      9
+    ],
+    [
+      30342,
+      30493,
+      8,
+      8,
+      9.5,
+      9
+    ]
+  ],
+  "all_three_local_boolean_bdd_value_phase_equal": true,
+  "replay": [
+    {
+      "seed": 17,
+      "inputs": 3133452,
+      "restore_parent": 0,
+      "restore_child": 0,
+      "sign_diff": 0,
+      "rotation_diff": 0,
+      "value_diff": 0,
+      "paid_parent": 1422.7477839137157,
+      "paid_child": 1421.2476824281973,
+      "hmr_parent": 1185.7480500738482,
+      "hmr_child": 1181.2481560272824,
+      "max_ratio": 0.9988234118136461,
+      "margin": 3.1877309543694406e-12,
+      "worst_x": 1395,
+      "failures": 0
+    },
+    {
+      "seed": 31,
+      "inputs": 3133452,
+      "restore_parent": 0,
+      "restore_child": 0,
+      "sign_diff": 0,
+      "rotation_diff": 0,
+      "value_diff": 0,
+      "paid_parent": 1422.752979142492,
+      "paid_child": 1421.2534205087552,
+      "hmr_parent": 1185.7521123668082,
+      "hmr_child": 1181.2515414309842,
+      "max_ratio": 0.9988234118136461,
+      "margin": 3.1877309543694406e-12,
+      "worst_x": 1395,
+      "failures": 0
+    }
+  ],
+  "inplace_model": [
+    {
+      "n": 7,
+      "s": 3,
+      "h": 20,
+      "depth": 1,
+      "states": 3262,
+      "paid": 10.25
+    },
+    {
+      "n": 7,
+      "s": 3,
+      "h": 22,
+      "depth": 2,
+      "states": 4184,
+      "paid": 10.25
+    },
+    {
+      "n": 7,
+      "s": 4,
+      "h": 22,
+      "depth": 2,
+      "states": 4805,
+      "paid": 9.5
+    }
+  ],
+  "quadratic_debt_states": 99,
+  "quadratic_debt_new_free_masks": 0,
+  "control36_byte_identical": true,
+  "lean": "not run",
+  "native_kickmix": "not run",
+  "official": "not run",
+  "submission": false
+}
