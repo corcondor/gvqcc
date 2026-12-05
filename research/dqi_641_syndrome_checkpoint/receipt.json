@@ -1,0 +1,134 @@
+{
+  "research_only": true,
+  "parent_sha256": "5c72489e412dbd961ef7d52ccddd6d24fcdbf71fc0c4505ea4614ef7f4960f33",
+  "prior": [
+    641,
+    642,
+    643,
+    644,
+    645
+  ],
+  "filter": {
+    "degree": 30,
+    "coefficients": [
+      622,
+      1564,
+      2527,
+      3151,
+      2347,
+      3845,
+      1381,
+      3757,
+      1110,
+      1890,
+      2495,
+      2111,
+      385,
+      1853,
+      833,
+      4013,
+      1470,
+      35,
+      2821,
+      778,
+      1368,
+      257,
+      370,
+      3547,
+      2871,
+      1678,
+      2793,
+      3639,
+      954,
+      2089,
+      1
+    ],
+    "field_points_nonzero": 4096,
+    "basis_filter_checks": 14400,
+    "irreducible_quadratics": 15,
+    "physical_kernel_equal": true
+  },
+  "affine_prefix": {
+    "shots": 1536,
+    "desired_bits": 360,
+    "intersection_540": 0,
+    "intersection_900": 0,
+    "abstract_pullback_zero_at": 141993212
+  },
+  "fixed_linear_collisions": 360,
+  "components": [
+    {
+      "Q": 900,
+      "checkpoint": 360,
+      "paid": 2333,
+      "sha256": "93aa7288999968c2df0f23aa01e8541486794be0edb9ffe146e618bcd5d0c7ac",
+      "shots": 320,
+      "paid_parent": 1201926,
+      "paid_child": 744966,
+      "restore_CX": 33832,
+      "value_errors": [
+        100,
+        100
+      ],
+      "phase_errors": [
+        45,
+        45
+      ]
+    },
+    {
+      "Q": 900,
+      "checkpoint": 12,
+      "paid": 3719,
+      "sha256": "93cd5950c2a17df38f833f19059225ae9cc2d4fa85651861f156ddb7ce416b12",
+      "shots": 320,
+      "paid_parent": 1201926,
+      "paid_child": 1188486,
+      "restore_CX": 4403,
+      "value_errors": [
+        100,
+        100
+      ],
+      "phase_errors": [
+        45,
+        45
+      ]
+    },
+    {
+      "Q": 840,
+      "known_cover": 35,
+      "paid": 2333,
+      "shots": 256,
+      "paid_parent": 961546,
+      "paid_child": 595978,
+      "value_errors": [
+        0,
+        0
+      ],
+      "phase_errors": [
+        0,
+        0
+      ]
+    },
+    {
+      "Q": 840,
+      "known_cover": 40,
+      "paid": 2333,
+      "shots": 256,
+      "paid_parent": 961546,
+      "paid_child": 595978,
+      "value_errors": [
+        54,
+        54
+      ],
+      "phase_errors": [
+        20,
+        20
+      ]
+    }
+  ],
+  "full_candidate": null,
+  "official": null,
+  "native": null,
+  "lean_local": "CI requested",
+  "archive_sha256": "e559c60e2d62918ed9ae4b3d31ec02836c3338d86f3fba0b17942115114ddc13"
+}
