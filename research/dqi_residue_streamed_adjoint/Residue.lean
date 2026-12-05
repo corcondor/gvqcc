@@ -77,7 +77,7 @@ theorem inverse6All :
        else mul (coord b6 v) (coord b6 (inverse6 v)) == 1)) = true := by decide
 
 theorem pullback (a b c m : Bool) :
-    m && (a ^^ b ^^ c) = ((m && a) ^^ (m && b) ^^ (m && c)) := by
+    (m && (a ^^ b ^^ c)) = ((m && a) ^^ (m && b) ^^ (m && c)) := by
   cases a <;> cases b <;> cases c <;> cases m <;> rfl
 
 theorem root_share (f r a b c d : Bool) :
