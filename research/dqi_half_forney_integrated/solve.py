@@ -102,6 +102,9 @@ def serialize(c,path):
         reg=struct.pack('<II',1,c.q)+b'W'+b''.join(p(i|0x80000000) for i in range(c.q))
         out.write(struct.pack('<QQ',0,len(reg)));out.write(reg)
         for k,v in sections.items():out.write(struct.pack('<QQ',k,len(v)));out.write(v)
+        # KMB v2 requires angle and info-tag packets even when both counts are zero.
+        out.write(struct.pack('<QQ',10,0))
+        out.write(struct.pack('<QQQ',11,8,0))
     with Path(path).open('rb') as x:sha=hashlib.file_digest(x,'sha256').hexdigest()
     return dict(Q=c.q,paid=paid,CCX=cnt[49],CCZ=cnt[48],HMR=cnt[80],ops=len(c.g),bits=c.c,sha256=sha)
 
