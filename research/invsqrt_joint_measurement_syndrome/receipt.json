@@ -1,0 +1,113 @@
+{
+  "parent_sha256": "f5d4cad34d4d5fa93f8950db8916ee9bc532087689bb0e210f58eef0a6c012e4",
+  "child_sha256": "9b4160450323744787c7b2110904229e7e5f73fe9680b06404d49635a24580ed",
+  "scope": "research control; no adoption",
+  "Q": 36,
+  "ops": [
+    34975,
+    34977
+  ],
+  "expected_paid": [
+    1432.75,
+    1432.75
+  ],
+  "expected_HMR": [
+    1202.25,
+    1202.25
+  ],
+  "rotation_section_unchanged": true,
+  "block": {
+    "interval": [
+      24025,
+      24207
+    ],
+    "entry_clean": [
+      27,
+      30,
+      34,
+      35
+    ],
+    "phase_terms": 296,
+    "phase_degrees": {
+      "0": 1,
+      "1": 2,
+      "2": 16,
+      "3": 71,
+      "4": 112,
+      "5": 57,
+      "6": 32,
+      "7": 5
+    },
+    "data_identity": true,
+    "external_HMR": [
+      23951,
+      24023,
+      24024
+    ],
+    "paid_table": [
+      0,
+      6,
+      2,
+      6,
+      3,
+      6,
+      4,
+      6
+    ],
+    "expected": 4.125
+  },
+  "replay": [
+    {
+      "N": 131072,
+      "seed": 999,
+      "paid": [
+        187792430,
+        187792430
+      ],
+      "hmr": [
+        157581266,
+        157581266
+      ],
+      "mismatch": 0
+    },
+    {
+      "N": 131072,
+      "seed": 1001,
+      "paid": [
+        187794155,
+        187794155
+      ],
+      "hmr": [
+        157581991,
+        157581991
+      ],
+      "mismatch": 0
+    },
+    {
+      "N": 3133452,
+      "seed": 1003,
+      "paid": [
+        4489458890,
+        4489458890
+      ],
+      "hmr": [
+        3767196356,
+        3767196356
+      ],
+      "mismatch": 0
+    }
+  ],
+  "negative": {
+    "physical_cubic_temporal_search": 479891,
+    "affine_third_pairs": 534427,
+    "affine_third_unique_cubic_functions": 178465,
+    "branch_110_top_plane_partitions": 280,
+    "branch_110_top_first_planes": 155,
+    "retained_side_information_cubic_span": "no fit for the tested existing-generator subsets",
+    "new_paid_saving": 0
+  },
+  "lean": "workflow requested; check exact commit",
+  "native": "not run",
+  "official": "not run",
+  "adopted": false
+}
