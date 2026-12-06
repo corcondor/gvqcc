@@ -1,0 +1,160 @@
+{
+  "kickmix_version": "1.0.0",
+  "numpy_version": "2.5.5",
+  "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+  "circuit_sha256": "6faebf1cc1f0920ca413b59d484f61d7ef281cde4e4cc135765663842e9d177d",
+  "num_qubits": 900,
+  "num_bits": 691866,
+  "num_ops": 69782187,
+  "static_paid": 318961,
+  "static_gate_counts": {
+    "NEG": 309,
+    "BIT_INVERT": 20687847,
+    "BIT_STORE0": 5425604,
+    "BIT_STORE1": 12275,
+    "X": 202688,
+    "Z": 403847,
+    "R": 40741,
+    "HMR": 80632,
+    "CX": 38856027,
+    "CZ": 1773977,
+    "SWAP": 557467,
+    "CCX": 312245,
+    "CCZ": 6716,
+    "POP_CONDITION": 710906,
+    "PUSH_CONDITION": 710906
+  },
+  "register_signature_sha256": "c8d87e5a070d1fc1f2ad7a8bae81b3fcad94bbf133d62fe04a906fda54b67363",
+  "ordinary": {
+    "shots": 2048,
+    "seed": 20261202612,
+    "input_sha256": "01fe57d772f22162587d814214f12423cd737c14bb7809a1d9d680811d320ac0",
+    "seed_pairs_sha256": "72044b78f863715465f9306245969e4f40c341f5177b3fe043ea8a4c385ba1e4",
+    "paid_total": 647385773,
+    "mean_paid": 316106.33447265625,
+    "paid_by_batch": [
+      80930290,
+      80922833,
+      80926392,
+      80928098,
+      80915051,
+      80919330,
+      80931130,
+      80912649
+    ],
+    "errors": {
+      "syndrome": 0,
+      "ancilla": 0,
+      "raw_phase": 0,
+      "public_mask": 0,
+      "official_value": 0,
+      "official_phase": 0
+    },
+    "executed_gate_counts": {
+      "NEG": 237631,
+      "BIT_INVERT": 18516197257,
+      "BIT_STORE0": 8507308569,
+      "BIT_STORE1": 18288659,
+      "X": 408030834,
+      "Z": 279089210,
+      "R": 83348913,
+      "HMR": 163891407,
+      "CX": 75157067659,
+      "CZ": 1818126710,
+      "SWAP": 332015665,
+      "CCX": 633862638,
+      "CCZ": 13523135,
+      "POP_CONDITION": 1455935488,
+      "PUSH_CONDITION": 1455935488
+    }
+  },
+  "stress": {
+    "shots": 256,
+    "seed": "2880461922290899538417665916971704117840752168614815286871912902587515530989",
+    "archived_fixture_sha256": "74c22feac998b76363d7381aa691b31affb18b8ff0ecae16ef4e74499bae90f5",
+    "input_sha256": "5a5f7d222ed17e2f2d51c78c6240b90e425d68f515b550ed5687be3b67a3025f",
+    "mean_paid": 303800.94140625,
+    "groups": {
+      "uniform": {
+        "shots": 36,
+        "syndrome": 17,
+        "ancilla": 0,
+        "raw_phase": 12,
+        "public_mask": 0,
+        "official_value": 17,
+        "official_phase": 1
+      },
+      "zero_mask": {
+        "shots": 36,
+        "syndrome": 17,
+        "ancilla": 0,
+        "raw_phase": 11,
+        "public_mask": 0,
+        "official_value": 17,
+        "official_phase": 0
+      },
+      "full_mask": {
+        "shots": 36,
+        "syndrome": 17,
+        "ancilla": 0,
+        "raw_phase": 9,
+        "public_mask": 0,
+        "official_value": 17,
+        "official_phase": 1
+      },
+      "one_hot_mask": {
+        "shots": 36,
+        "syndrome": 17,
+        "ancilla": 0,
+        "raw_phase": 11,
+        "public_mask": 0,
+        "official_value": 17,
+        "official_phase": 1
+      },
+      "alternating_mask": {
+        "shots": 36,
+        "syndrome": 17,
+        "ancilla": 0,
+        "raw_phase": 9,
+        "public_mask": 0,
+        "official_value": 17,
+        "official_phase": 1
+      },
+      "constant_magnitude": {
+        "shots": 36,
+        "syndrome": 17,
+        "ancilla": 0,
+        "raw_phase": 7,
+        "public_mask": 0,
+        "official_value": 17,
+        "official_phase": 1
+      },
+      "archived_counterexample": {
+        "shots": 40,
+        "syndrome": 0,
+        "ancilla": 0,
+        "raw_phase": 0,
+        "public_mask": 0,
+        "official_value": 0,
+        "official_phase": 0
+      }
+    },
+    "executed_gate_counts": {
+      "NEG": 29728,
+      "BIT_INVERT": 1819716185,
+      "BIT_STORE0": 1023365887,
+      "BIT_STORE1": 2156662,
+      "X": 37883614,
+      "Z": 34567113,
+      "R": 8422418,
+      "HMR": 17631878,
+      "CX": 9389818138,
+      "CZ": 226623937,
+      "SWAP": 41493996,
+      "CCX": 76367920,
+      "CCZ": 1405121,
+      "POP_CONDITION": 181991936,
+      "PUSH_CONDITION": 181991936
+    }
+  }
+}

@@ -1,0 +1,45 @@
+PROVENANCE - WHAT IS OURS AND WHAT IS THEIRS
+================================================================================
+
+OURS
+  dfthcsos/submission.npz  sha256 8f8703e915ed49e55765a694f8c8c6a26ec86456059bab8afba7dee178bb16a5
+  The continuous weights W and H2_I, refitted by EigenOS Quantum with an
+  orthant-wise L-BFGS search on the exact one-norm, on top of the published
+  Apache-2.0 factorisation.  The factorisation, tree, U, H1_I, Hsym_lower and
+  the angle words inside that file are the published set and are unchanged;
+  only the continuous weights are ours.
+
+  Measured with the competition's own unmodified dfthcsos verifier:
+      lambda_eff  46.861527861796354
+      T_total     12,872        Q_total  405
+      cost        244,296,642.5880023
+
+  The best published chemistry table we know of (goodpjw2008, "Past the
+  One-Norm Kink" version 4, lambda_eff 46.861527871892655, same T and Q)
+  costs 244,296,642.6406359 on the same verifier.  We are LOWER by
+  0.0526336 points, so the beat is strict, not a tie.
+  (Against goodpjw2008's version 1 of 12-03, lambda_eff 46.861869656186535,
+  the then-leading published table at 244,298,424.4168454, the beat was
+  1,781.83 points.)
+
+THEIRS - full credit, Apache-2.0, unchanged bytes
+  dfthcsos/angle_k_0.kmb .. angle_k_14.kmb   the 15 chemistry loader circuits
+        Atakan Aldemir and goodpjw2008, published.
+  dfthcsos/submission.npz                    the factorisation, tree, U, H1_I,
+        Hsym_lower, angle words               Hsym_lower, angle words (all but
+                                             the continuous weights).
+  invsqrt.kmb    sha256 648b715b4653b3cae35ce1f539d90c2bfd7a73f923fcfb3e2aab0013a522486d
+        Kydyrbek Kozykorpesh, published inverse-square-root circuit, 36 wires.
+  dqi.kmb        sha256 6faebf1cc1f0920ca413b59d484f61d7ef281cde4e4cc135765663842e9d177d
+        Arsen Zakaryan, published DQI decoder, 900 qubits.  Shipped here
+        xz-compressed as dqi.kmb.xz; the notebook decompresses it and checks
+        the member hash above.
+
+  Syed Asad Ali is the original builder of the inverse-square-root generator,
+  the DQI decoder generator and the chemistry loader compiler that every
+  circuit here descends from (Apache-2.0).  His NOTICE asks for that
+  acknowledgement first, and it is carried here and in the notebook.
+
+LICENCE
+  Everything in this dataset is released under the Apache License 2.0.
+  The upstream works it contains are Apache-2.0 and are credited above.
