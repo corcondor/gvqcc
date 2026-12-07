@@ -115,7 +115,8 @@ theorem selection_no_regression (base fixed moving : Nat)
     (fixedOK movingOK : Bool)
     (h : fixedOK = true → movingOK = true ∧ fixed ≤ moving) :
     selectCount base fixed fixedOK ≤ selectCount base moving movingOK := by
-  cases fixedOK <;> cases movingOK <;> simp_all [selectCount] <;> omega
+  by_cases hf : base < fixed <;> by_cases hm : base < moving <;>
+    cases fixedOK <;> cases movingOK <;> simp_all [selectCount] <;> omega
 
 theorem width : 865 + 10 + 13 + 1 = (889 : Nat) := by decide
 
