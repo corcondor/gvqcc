@@ -1,0 +1,108 @@
+{
+  "parent_sha256": "a833f89f27c38eebb10dd92d90e44419188727fc564b41e0462d5e17ce3cd4ec",
+  "candidate_sha256": "197f65e1c411e3505b30eefae0d347d9a28bbccac771a2ca90689b4ef4b40323",
+  "comparisons": {
+    "legal": {
+      "shots": 1024,
+      "parent_mean": 332922.0439453125,
+      "candidate_mean": 332920.2529296875,
+      "mean_saving": 1.791015625,
+      "total_saving": 1834,
+      "paired_panel_savings": [
+        490,
+        405,
+        431,
+        508
+      ],
+      "identical_raw_outputs": {
+        "quantum": false,
+        "phase": false,
+        "mask": true
+      },
+      "equal_restore_failure_set": true,
+      "errors": {
+        "value_errors": [
+          108,
+          108
+        ],
+        "workspace_errors": [
+          8,
+          8
+        ],
+        "phase_errors": [
+          58,
+          59
+        ],
+        "restored_phase_errors": [
+          0,
+          0
+        ],
+        "mask_errors": [
+          0,
+          0
+        ],
+        "union": [
+          108,
+          108
+        ]
+      }
+    },
+    "source_distribution": {
+      "shots": 4096,
+      "parent_mean": 332922.2224121094,
+      "candidate_mean": 332920.2370605469,
+      "mean_saving": 1.9853515625,
+      "total_saving": 8132,
+      "paired_panel_savings": [
+        556,
+        507,
+        615,
+        380,
+        503,
+        537,
+        483,
+        418,
+        470,
+        487,
+        501,
+        560,
+        472,
+        505,
+        600,
+        538
+      ],
+      "identical_raw_outputs": {
+        "quantum": true,
+        "phase": true,
+        "mask": true
+      },
+      "equal_restore_failure_set": true,
+      "errors": {
+        "value_errors": [
+          0,
+          0
+        ],
+        "workspace_errors": [
+          0,
+          0
+        ],
+        "phase_errors": [
+          0,
+          0
+        ],
+        "restored_phase_errors": [
+          0,
+          0
+        ],
+        "mask_errors": [
+          0,
+          0
+        ],
+        "union": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}
