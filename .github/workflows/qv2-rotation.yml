@@ -1,0 +1,27 @@
+name: QV2 rotation lemmas
+on:
+  push:
+    branches: [research/qv2-rotation-portfolio-20261207]
+  pull_request:
+    paths:
+      - 'research/qv2_rotation/**'
+      - '.github/workflows/qv2-rotation.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check rotation identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true research/qv2_rotation/Rotation.lean | tee rotation.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' rotation.log
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' rotation.log)" -eq 7
