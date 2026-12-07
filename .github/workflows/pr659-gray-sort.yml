@@ -1,0 +1,26 @@
+name: PR659 Gray comparator local proof
+on:
+  pull_request:
+    paths:
+      - 'integration/four_chart_hmr_free/**'
+      - '.github/workflows/pr659-gray-sort.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true integration/four_chart_hmr_free/GraySort.lean | tee gray_lean.log
+          ! grep -E 'sorryAx|error:' gray_lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr659-gray-lean
+          path: gray_lean.log
