@@ -1,0 +1,22 @@
+name: PR659 mixed CRT local algebra
+on:
+  pull_request:
+    paths:
+      - 'integration/four_chart_hmr_free/MixedCRT.lean'
+      - '.github/workflows/pr659-mixed-crt.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true integration/four_chart_hmr_free/MixedCRT.lean | tee lean.log
+          ! grep -E 'sorryAx|error:' lean.log
