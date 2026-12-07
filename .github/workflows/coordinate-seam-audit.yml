@@ -1,0 +1,67 @@
+name: Coordinate seam diagnostic (not adopted)
+on:
+  push:
+    branches:
+      - research/dqi-672-671-coordinate-seam-audit-20261208
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: joint
+            profile: '16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0'
+            label: joint-descending
+          - mode: deferred
+            profile: '14,9,5,2,0'
+            label: deferred-gapped
+          - mode: normal
+            profile: '14,9,5,2,0'
+            label: normalized-gapped
+          - mode: deferred
+            profile: '0'
+            label: deferred-constant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Generate and replay full fixed-chart P,N stage
+        working-directory: research/dqi_half_forney_integrated
+        env:
+          MODE: ${{ matrix.mode }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          python -u seam_audit.py "$MODE" "$PROFILE" | tee audit_emit.log
+          g++ -O3 -std=c++17 audit_integrated.cpp -o audit_integrated
+          ./audit_integrated audit_forward.kmb audit_reverse.kmb audit_stage.kmb audit_fixture.bin "$PROFILE" | tee audit_stage.log
+          sha256sum audit_stage.kmb | tee audit_stage.sha256
+          pip install kickmix==1.0.0 numpy==2.2.6
+          python -u audit_native.py audit_stage.kmb audit_fixture.bin | tee audit_native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.label }}-diagnostic
+          retention-days: 1
+          path: |
+            research/dqi_half_forney_integrated/audit*.log
+            research/dqi_half_forney_integrated/audit_stage.sha256
+            research/dqi_half_forney_integrated/audit_stage.kmb
+            research/dqi_half_forney_integrated/audit_fixture.bin
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict conditional identity and costs
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_half_forney_integrated/CoordinateSeam.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 5
