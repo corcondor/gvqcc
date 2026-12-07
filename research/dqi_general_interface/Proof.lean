@@ -208,21 +208,21 @@ theorem fixed_profile_not_universal :
   exact (by decide : [0] ≠ fixedProfile) hp
 
 -- A total raw-S connection must select a valid chart for EVERY legal input
--- and restore the prefix, including the phase contract. This is a composition
--- lemma, not a certificate that any existing prefix or physical selector works.
+-- and restore the encodePrefix, including the phase contract. This is a composition
+-- lemma, not a certificate that any existing encodePrefix or physical selector works.
 theorem compose_total_charts {Raw Mid Chart : Type}
-    (legal : Raw → Prop) (prefix : Raw → Mid) (unprefix : Mid → Raw)
+    (legal : Raw → Prop) (encodePrefix : Raw → Mid) (unprefix : Mid → Raw)
     (select : Mid → Chart) (domain : Chart → Mid → Prop)
     (stage : Chart → Mid → Mid × Bool) (phaseSpec : Raw → Bool)
-    (coverage : ∀ x, legal x → domain (select (prefix x)) (prefix x))
-    (inverse_prefix : ∀ x, legal x → unprefix (prefix x) = x)
-    (local_restore_phase : ∀ x c, legal x → domain c (prefix x) →
-      stage c (prefix x) = (prefix x, phaseSpec x)) :
+    (coverage : ∀ x, legal x → domain (select (encodePrefix x)) (encodePrefix x))
+    (inverse_prefix : ∀ x, legal x → unprefix (encodePrefix x) = x)
+    (local_restore_phase : ∀ x c, legal x → domain c (encodePrefix x) →
+      stage c (encodePrefix x) = (encodePrefix x, phaseSpec x)) :
     ∀ x, legal x →
-      (unprefix (stage (select (prefix x)) (prefix x)).1,
-       (stage (select (prefix x)) (prefix x)).2) = (x, phaseSpec x) := by
+      (unprefix (stage (select (encodePrefix x)) (encodePrefix x)).1,
+       (stage (select (encodePrefix x)) (encodePrefix x)).2) = (x, phaseSpec x) := by
   intro x hx
-  rw [local_restore_phase x (select (prefix x)) hx (coverage x hx)]
+  rw [local_restore_phase x (select (encodePrefix x)) hx (coverage x hx)]
   rw [inverse_prefix x hx]
 
 end GVQCC.GeneralDQI
