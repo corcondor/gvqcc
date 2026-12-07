@@ -1,0 +1,25 @@
+name: QV2 measurement frontier
+on:
+  push:
+    branches: [research/qv2-measurement-frontier-20261207]
+  pull_request:
+    paths:
+      - research/qv2_measurement_frontier/**
+      - .github/workflows/qv2-measurement-frontier.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile actual KMB rewriter
+        run: g++ -std=c++20 -O3 research/qv2_measurement_frontier/frontier.cpp -o /tmp/frontier
+      - name: Strict Lean 4.35.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_measurement_frontier/Frontier.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 4
