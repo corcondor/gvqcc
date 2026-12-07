@@ -32,7 +32,8 @@ theorem phase_rotation (es : List (Nat × Nat)) (mask : Nat → Nat)
       intro q hq
       exact h q (by simp [hq])
     simp only [List.map_cons, phase]
-    rw [unrotate_rotate p.1 hp, ih ht]
+    have hh := congrArg (fun i => dot p.2 (mask i)) (unrotate_rotate p.1 hp)
+    exact congr (congrArg Bool.xor hh) (ih ht)
 
 -- A common field scalar factors out of the sum of the syndrome terms.
 -- This is an abstract distributivity lemma, not a formal proof of GF4096.
