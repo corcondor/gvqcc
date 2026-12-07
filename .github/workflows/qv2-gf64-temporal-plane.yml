@@ -1,0 +1,77 @@
+name: QV2 GF64 temporal-plane local evidence
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_gf64_temporal_plane/**'
+      - '.github/workflows/qv2-gf64-temporal-plane.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd research/qv2_gf64_temporal_plane
+          python emit_stream.py
+          python candidate_blob.py
+          python verify.py
+          g++ -O3 -std=c++17 joint_plane.cpp -o /tmp/qv2-plane
+          /tmp/qv2-plane < data.txt > /tmp/joint
+          diff -u joint_expected.txt /tmp/joint
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qv2-temporal-independent
+          path: |
+            research/qv2_gf64_temporal_plane/inverse17.kmx
+            research/qv2_gf64_temporal_plane/receipt.json
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - run: |
+          set -euo pipefail
+          cd research/qv2_gf64_temporal_plane
+          python generate_gate_lean.py
+          "$HOME/.elan/bin/lean" -DwarningAsError=true TimeCharts.lean | tee charts.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true GateReplay.lean | tee gate.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' charts.log gate.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qv2-temporal-lean
+          path: |
+            research/qv2_gf64_temporal_plane/GateReplay.lean
+            research/qv2_gf64_temporal_plane/charts.log
+            research/qv2_gf64_temporal_plane/gate.log
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'kickmix==1.0.0' numpy
+      - run: python research/qv2_gf64_temporal_plane/native.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qv2-temporal-native-local-kmb
+          path: |
+            inverse18_parent.kmb
+            inverse17_temporal.kmb
+            native_receipt.json
+  overlay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Acceleratorer/quantum-circuit-compilation-clean
+          ref: 3d8ef1950ec861816d6a9d0daeb47898f070679d
+          path: upstream-qv2
+          sparse-checkout: src/dqi/qv2_m4
+          persist-credentials: false
+      - run: |
+          python research/qv2_gf64_temporal_plane/patch_qv2.py upstream-qv2/src/dqi/qv2_m4/kit /tmp/qv2-temporal
+          python -m py_compile /tmp/qv2-temporal/repo/tools/dqi_pair_v12/{npclose,temporal_plane_adapter,candidate_blob}.py
