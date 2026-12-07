@@ -24,3 +24,22 @@ Run `./rebuild.sh /absolute/path/to/pr662.kmb /absolute/path/to/new-child.kmb` w
 - The companion KMB is `GVQCC_QV2_889Q_THREE_ROTATIONS_RESEARCH.kmb.zst`, SHA-256 `beba03365912c446f8490d62397dfde76fd7667247d6ea51a587dc77b7e3255c`.
 
 The Lean 4.35.0 checks in `proof/check.sh` cover local identities including the selector, the syndrome coordinate change, invariance of the ideal dual-mask phase, the comparator and commuting XORs. They do not certify the full decoder on arbitrary inputs. The upstream compiler attribution is in NOTICE.
+
+## Decoder behavior by error weight
+
+A separate matched diagnostic generated 64 fresh inputs at each error weight from 0 to 35, with data seed 202612071659 and a new measurement seed per batch. Both circuits failed restoration on the same 960 of 2,304 inputs. Every sampled input of weight 1 through 15 failed, and every input at weight 0 or 16 through 35 restored correctly. Both circuits had 64 workspace failures, all at weight 2. Absolute phase errors were 504 for PR 670 and 507 for the candidate; every phase error occurred on a failed restoration. Both restored the public mask on all 2,304 inputs. This identifies an inherited failure across the sampled low weights. These observations are finite-sample results.
+
+## Fixed-input replay of the official counterexample
+
+On the parent notebook salt, official shot 7,443 (zero-based; batch starts at 7,424) has weight 33. Replaying the same full batch with the parent's published input seed and measurement seed reproduces the error on **both** circuits. Both return an incorrect syndrome and raw phase on that shot. Workspace and the public mask restore correctly. The official evaluator counts phase errors on restored shots, so it records this as one value error and zero phase errors. The candidate's own notebook salt sampled a different batch and observed zero errors. The large difference in the notebook component cost primarily comes from this change in the error confidence bound; it is not evidence of a repaired decoder. Across that fixed batch the executed paid total falls by 623.
+
+## Official local DQI evaluation
+
+Both circuits completed the unmodified DQI verifier with KickMix 1.0.0, batch size 256, 102,400 shots per salt and log2(delta) = -128. Official sampling uses each circuit's canonical hash. The two paired comparisons above isolate the circuit change with identical inputs and measurement seeds. For the native reaction-depth calculation large temporary buffers were file-backed. The returned native depth is 10,872 for both circuits.
+
+| Salt | PR 670 paid/shot | Candidate paid/shot | PR 670 component cost | Candidate component cost | Parent value/phase errors | Child value/phase errors |
+|---|---:|---:|---:|---:|---:|---:|
+| empty | 332922.176191 | 332920.167021 | 313,438,958,466.59 | 313,437,066,876.98 | 0/0 | 0/0 |
+| notebook-verification | 332922.150195 | 332919.882617 | 314,878,447,202.76 | 313,436,799,116.55 | 1/0 | 0/0 |
+
+An independent build from the distributed source and PR 662 input reproduced all 945,663,169 raw candidate bytes. The decoded KMB SHA-256 matches the official evaluator's canonical hash. This is an 889Q research result and has not been integrated into a three-task submission.
