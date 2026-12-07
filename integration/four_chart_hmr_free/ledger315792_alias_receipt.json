@@ -1,0 +1,68 @@
+{
+  "scope": "exact 315792 temporal-ledger branch, existing three CCX removals not double counted; new alias-only integration",
+  "parent_full_sha256": "9b99cbaa3f82fedd0b71d54b9ddefbfe27086e9ae3a2250b0fb002df2e379a22",
+  "parent_body_sha256": "11a41eebeb3fa0b76d716d64d9f3ebb8db77b591026441881352b3c09772f790",
+  "child_body_sha256": "a7aa01c6ec22b118ea73612180eb0bfb271d39fe9e0463e8f64d13738e66c571",
+  "child_full_stream_sha256": "7c819f9f7c7e5e2909fb9a932cabdbff2fb4d52b66b7eb81d617029a2a26a4d9",
+  "q": 900,
+  "cbits": 1405026,
+  "ops": [
+    479710848,
+    479694312
+  ],
+  "bytes": [
+    4162532197,
+    4162416445
+  ],
+  "static_paid": 318481,
+  "copy_start_body": 2842073,
+  "copy_end_body": 2858657,
+  "scope_end_body": 49458460,
+  "private_aliases": 8268,
+  "public_copies": 24,
+  "removed_ops": 16536,
+  "rewritten_refs": 12238256,
+  "unchanged_slices": 6,
+  "native_runtime_sha256": "3f505732bb3a6427079ef8e2ba9f51bc22a986d3bf02a364f6c033eefd3c37d2",
+  "native_version": "1.0.0",
+  "hmr_seed": 1230401,
+  "panels": [
+    {
+      "seed": 202612070832,
+      "shots": 256,
+      "paid": 80842651,
+      "ccx": 79125195,
+      "ccz": 1689808,
+      "hmr": 20437754,
+      "error_union": 0,
+      "raw_hash": "ae6ef9610f0b66eb95f6934e5ab83dccae13cfa7f5ce986e8538b0a9b97a6b9c"
+    },
+    {
+      "seed": 202612070933,
+      "shots": 256,
+      "paid": 80842871,
+      "ccx": 79125395,
+      "ccz": 1689828,
+      "hmr": 20437954,
+      "error_union": 0,
+      "raw_hash": "696d81ee1b74cfb0e3452878162261c8be4b249561a58643ba2cc27639951051"
+    },
+    {
+      "seed": 202612070832,
+      "shots": 96,
+      "paid": 30312924,
+      "ccx": 29668879,
+      "ccz": 633677,
+      "hmr": 7663741,
+      "error_union": 35,
+      "raw_hash": "02b3edb37966cfa3cb1f429a8e508162335c63bc2105acf74d7d7865f55d6ded"
+    }
+  ],
+  "all_match_peer_receipts": true,
+  "ordinary_mean": 315792.03515625,
+  "new_paid_delta": 0,
+  "official": false,
+  "submission": false,
+  "scope_warning": "seven sequential slices on one native simulator; full stream SHA computed, monolithic ZIP not transferred; inherited 35 stress failures; no official adoption",
+  "credit": "peer temporal HMR ledger, Syed Asad Ali and upstream Apache-2.0 notices retained"
+}
