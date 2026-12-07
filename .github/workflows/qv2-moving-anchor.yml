@@ -1,0 +1,22 @@
+name: QV2 moving anchor Lean
+on:
+  push:
+    branches: ['research/qv2-moving-anchor-full-gauge-20261207']
+  pull_request:
+    paths:
+      - 'research/qv2_moving_anchor/**'
+      - '.github/workflows/qv2-moving-anchor.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_moving_anchor/MovingAnchor.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 9
