@@ -1,0 +1,19 @@
+name: QV2 Joint Mask Reuse Lean
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_joint_mask_reuse/**'
+      - '.github/workflows/qv2-joint-mask-reuse-lean.yml'
+  push:
+    branches: ['research/qv2-joint-mask-reuse-20261207']
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check invariants
+        run: lean research/qv2_joint_mask_reuse/JointMaskReuse.lean
