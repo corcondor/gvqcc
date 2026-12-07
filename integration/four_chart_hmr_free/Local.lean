@@ -37,3 +37,29 @@ theorem depth_bucket :
 #print axioms instruction_count
 #print axioms depth_bucket
 end FourChartIntegration
+
+namespace Ledger315792Alias
+def bx (x y : Bool) : Bool := Bool.xor x y
+-- Original copy into live bit: store0 then conditional invert from winner.
+theorem copy_elision (winner : Bool) :
+    bx false winner = winner := by cases winner <;> decide
+-- Once the old live bit and the alias agree, conditional writes preserve the relation.
+def write (g old value : Bool) : Bool := if g then value else old
+theorem guarded_write (g old alias value : Bool) (h : old = alias) :
+    write g old value = write g alias value := by rw [h]
+theorem guarded_toggle (g old alias : Bool) (h : old = alias) :
+    bx old g = bx alias g := by rw [h]
+theorem guarded_read (outer old alias : Bool) (h : old = alias) :
+    (outer && old) = (outer && alias) := by rw [h]
+theorem same_coin_phase (q old alias : Bool) (h : old = alias) :
+    (q && old) = (q && alias) := by rw [h]
+theorem copy_count : (8292 - 24 : Nat) * 2 = 16536 := by decide
+theorem fused_count : (479710848 : Nat) - 16536 = 479694312 := by decide
+#print axioms copy_elision
+#print axioms guarded_write
+#print axioms guarded_toggle
+#print axioms guarded_read
+#print axioms same_coin_phase
+#print axioms copy_count
+#print axioms fused_count
+end Ledger315792Alias
