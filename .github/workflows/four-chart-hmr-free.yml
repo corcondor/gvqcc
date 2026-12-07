@@ -1,0 +1,25 @@
+name: Four-chart integration local Lean checks
+on:
+  pull_request:
+    paths:
+      - 'integration/four_chart_hmr_free/**'
+      - '.github/workflows/four-chart-hmr-free.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0 local algebra
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true integration/four_chart_hmr_free/Local.lean | tee lean.log
+          ! grep -E 'sorryAx|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: four-chart-local-lean
+          path: lean.log
