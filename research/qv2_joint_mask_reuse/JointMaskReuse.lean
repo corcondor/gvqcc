@@ -4,7 +4,7 @@ namespace QV2JointMaskReuse
 -- A conditional shear never changes whether its two-bit source/target word is zero.
 -- The guard is arbitrary, and the source and target are distinct bits.
 theorem conditional_shear_zero (x y g : Bool) :
-    (x == false && (y ^^^ (x && g)) == false) =
+    (x == false && (y == (x && g))) =
     (x == false && y == false) := by
   cases x <;> cases y <;> cases g <;> decide
 
