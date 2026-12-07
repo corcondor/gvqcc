@@ -1,0 +1,54 @@
+name: Deferred projective Euclid stage
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_half_forney_integrated/deferred.py'
+      - 'research/dqi_half_forney_integrated/Deferred.lean'
+      - '.github/workflows/deferred-projective-euclid.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Emit actual directions and independently replay full P,N phase stage
+        working-directory: research/dqi_half_forney_integrated
+        run: |
+          set -euo pipefail
+          python -u deferred.py | tee deferred.log
+          g++ -O3 -std=c++17 deferred_integrated.cpp -o deferred_integrated
+          ./deferred_integrated deferred_forward.kmb deferred_reverse.kmb deferred_stage.kmb deferred_fixture.bin | tee deferred_stage.log
+          sha256sum deferred_stage.kmb | tee deferred_stage.sha256
+      - name: Native KickMix 1.0.0
+        working-directory: research/dqi_half_forney_integrated
+        run: |
+          set -euo pipefail
+          pip install kickmix==1.0.0 numpy==2.2.6
+          python -u native.py deferred_stage.kmb deferred_fixture.bin | tee deferred_native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deferred-projective-stage
+          path: |
+            research/dqi_half_forney_integrated/deferred*.log
+            research/dqi_half_forney_integrated/deferred*.json
+            research/dqi_half_forney_integrated/deferred_stage.sha256
+            research/dqi_half_forney_integrated/deferred_stage.kmb
+            research/dqi_half_forney_integrated/deferred_fixture.bin
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict algebra and budget audit
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_half_forney_integrated/Deferred.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 5
