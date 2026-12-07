@@ -1,0 +1,22 @@
+name: Singular midpoint CRT research
+on:
+  pull_request:
+    paths:
+      - 'research/singular_midpoint_crt/**'
+      - '.github/workflows/singular-midpoint-crt.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/singular_midpoint_crt/Singular.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - name: Independent local gate replay
+        run: python3 research/singular_midpoint_crt/singular_merge.py
