@@ -1,0 +1,74 @@
+{
+  "Q": 900,
+  "max_used_wire": 895,
+  "classical_bits": 51239,
+  "instructions": 64557236,
+  "CCX": 952744,
+  "CCZ": 0,
+  "HMR": 1218160,
+  "paid": 952744,
+  "sha256": "94afff1f22bd058a85034a9c1b04335520b3e7aa0f5eb102785e248aaa576f4d",
+  "program_sha256": "ecca26c5b45a5cf1ce61dd1d4d9fad79cde540c9233f20d838d13b90d3824d8e",
+  "stages": {
+    "front_forward": 316392,
+    "derivative_quotient_forward": 137837,
+    "root_only_phase": 44286,
+    "derivative_quotient_reverse": 137837,
+    "front_reverse": 316392
+  },
+  "independent_replay": {
+    "serialized_ops": 64557236,
+    "paid": 952744,
+    "HMR": 1218160,
+    "panels": [
+      {
+        "panel": 0,
+        "seed_index": 0,
+        "shots": 64,
+        "restore_errors": 0,
+        "scratch_errors": 0,
+        "mask_errors": 0,
+        "private_bit_errors": 0,
+        "phase_errors": 0,
+        "regular_chart_phase_errors": 0
+      },
+      {
+        "panel": 0,
+        "seed_index": 1,
+        "shots": 64,
+        "restore_errors": 0,
+        "scratch_errors": 0,
+        "mask_errors": 0,
+        "private_bit_errors": 0,
+        "phase_errors": 0,
+        "regular_chart_phase_errors": 0
+      },
+      {
+        "panel": 1,
+        "seed_index": 0,
+        "shots": 64,
+        "restore_errors": 0,
+        "scratch_errors": 0,
+        "mask_errors": 0,
+        "private_bit_errors": 0,
+        "phase_errors": 11,
+        "regular_chart_phase_errors": 0
+      },
+      {
+        "panel": 1,
+        "seed_index": 1,
+        "shots": 64,
+        "restore_errors": 0,
+        "scratch_errors": 0,
+        "mask_errors": 0,
+        "private_bit_errors": 0,
+        "phase_errors": 11,
+        "regular_chart_phase_errors": 0
+      }
+    ]
+  },
+  "scope": "regular Thiele chart; fixed descending half-degree Euclid profile; not official, not adopted",
+  "native_kickmix": false,
+  "lean": false,
+  "official": false
+}
