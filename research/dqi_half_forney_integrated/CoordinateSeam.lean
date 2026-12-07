@@ -1,7 +1,7 @@
 import Std
 namespace CoordinateSeam
 -- Conditional ring identity on any truncated coefficient-series algebra.
-theorem seam {R : Type} (add mul : R → R)
+theorem seam {R : Type} (add mul : R → R → R)
     (X a b g h G H t : R)
     (assoc : ∀ u v w, mul (mul u v) w = mul u (mul v w))
     (hg : mul b g = G) (hh : mul b h = H) (ht : mul t b = a) :

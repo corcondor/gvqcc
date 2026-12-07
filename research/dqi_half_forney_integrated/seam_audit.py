@@ -75,7 +75,7 @@ def main():
     src=Path('integrated.cpp').read_text()
     old='for(int i=16;i>=0;i--)prof.push_back(i);'
     assert src.count(old)==1
-    src=src.replace(old,'assert(argc>=6); {stringstream ss(argv[5]); string token; while(getline(ss,token,44))prof.push_back(stoi(token));}')
+    src=src.replace(old,'assert(argc>=6); {stringstream ss(argv[5]); string token; while(getline(ss,token,char(44)))prof.push_back(stoi(token));}')
     lo=src.index('int w=lane<36?');hi=src.index('// Obtain independent V',lo)
     original=src[lo:hi]
     alt=r'''set<int> roots;vector<int>P,N(35);map<int,int> err;
