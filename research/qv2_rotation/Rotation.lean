@@ -1,4 +1,5 @@
 import Std
+set_option maxRecDepth 10000
 namespace QV2.RotationPortfolio
 
 def rotate (i : Nat) : Nat := (i + 127) % 4095
@@ -25,7 +26,7 @@ theorem phase_rotation (es : List (Nat × Nat)) (mask : Nat → Nat)
     phase (fun i => mask (unrotate i)) dot
       (es.map (fun p => (rotate p.1, p.2))) = phase mask dot es := by
   induction es with
-  | nil => rfl
+  | nil => simp only [List.map_nil, phase]
   | cons p ps ih =>
     have hp : p.1 < 4095 := h p (by simp)
     have ht : ∀ q ∈ ps, q.1 < 4095 := by
