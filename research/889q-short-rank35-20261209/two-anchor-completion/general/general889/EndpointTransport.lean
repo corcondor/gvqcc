@@ -39,9 +39,29 @@ theorem interpolationPointwise {F : Type} (s : Scalar F) (a b r q p : F) :
   congrArg (s.add p) (Eq.trans (s.rightDist a (s.mul b r) q)
     (combine s rfl (s.mulAssoc b r q)))
 
+theorem cancelSavedDiscrepancy {F : Type} (s : Scalar F) (fresh inverse saved : F)
+    (h : Eq (s.mul inverse saved) s.one) :
+    Eq (s.add fresh (s.mul (s.mul fresh inverse) saved)) s.zero :=
+  have rightUnit : Eq (s.mul fresh s.one) fresh :=
+    Eq.trans (s.mulComm fresh s.one) (s.oneMul fresh)
+  have cancel : Eq (s.mul (s.mul fresh inverse) saved) fresh :=
+    Eq.trans (s.mulAssoc fresh inverse saved)
+      (Eq.trans (congrArg (s.mul fresh) h) rightUnit)
+  Eq.trans (congrArg (s.add fresh) cancel) (s.selfAdd fresh)
+
+theorem cancelEndpointWithAnchor {F : Type} (s : Scalar F) (value anchor point : F)
+    (h : Eq (s.mul anchor point) s.one) :
+    Eq (s.add value (s.mul anchor (s.mul point value))) s.zero :=
+  have cancel : Eq (s.mul anchor (s.mul point value)) value :=
+    Eq.trans (Eq.symm (s.mulAssoc anchor point value))
+      (Eq.trans (congrArg (fun y => s.mul y value) h) (s.oneMul value))
+  Eq.trans (congrArg (s.add value) cancel) (s.selfAdd value)
+
 #print axioms endpointRowAdd
 #print axioms endpointShift
 #print axioms endpointLift
 #print axioms interpolationPointwise
+#print axioms cancelSavedDiscrepancy
+#print axioms cancelEndpointWithAnchor
 
 end TwoAnchorCompletion

@@ -36,6 +36,15 @@ CPU版は全4,095位置でロケータの根を調べ、公開マスクのアン
 
 Lean 4.35.0で、射影の残差、端点を運ぶ行演算と桁シフト、端点の消去、評価点での積の合成を局所的に検査しました。`evidence/lean-endpoint.log` に結果があります。
 
+## 更新後のCPU再生
+
+パデ近似で最後の次数更新前の行と逆元を保持し、付け足すアンカーの数が次数上限に収まる場合は端点の連立計算を省きます。同じ入力と比較したCPUの演算回数、Nativeで再実行した部品、Leanの局所証明を記録しました。
+
+- [更新後の実装](general889/complete.cpp) · [CPUと部品の再生結果](evidence/delayed-replay.json) · [Lean](evidence/delayed-lean.log)
+- [同じ25,600件の内訳](evidence/paired-contraction-coverage.json) · [81aef7bcのNative原票](evidence/81aef7bc-paired.jsonl) · [81aef7bcの公式結果](evidence/81aef7bc-official.json)
+
+更新前のCPU演算回数を含む実行票は、元のソースとともにコミット `7a8b4e7f` にあります。下のコマンドで更新後の実装を再生できます。`audit_method.py` の引数は親の固定パネル原票、81aef7bcの固定パネル原票、再生で生成される `paired-boundary.bin` です。
+
 ## 再実行
 
 ZIPを展開した場所で実行します。C++20、Python、NumPy、zstandard、KickMix 1.0.0を使います。Windows x64のNative検査用アダプタを収録しています。

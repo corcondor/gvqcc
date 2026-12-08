@@ -116,42 +116,39 @@ BerlekampMassey berlekamp_massey(const Poly &sequence) {
 
 using Endpoints = std::array<Word, 2>;
 
-// The projected approximants (q,n) satisfy q*T + n = 0 mod z^i.
-// Carry only q and the two values of W = D*q + z^2*n. The leading
-// coefficient of the shifted residual is known from the preceding step.
+// Keep the normalised Berlekamp-Massey row and the row before the last
+// degree increase. The latter is shifted to expose its saved discrepancy
+// at the current moment. Its numerator need not be materialised.
 std::array<PadeRow, 2> projected_basis(const Poly &projected, const Endpoints &anchor,
                                       const Endpoints &initial) {
-    std::array<PadeRow,2> rows{{{{1}, 0, initial},
-                               {{}, 1, {gf.mul(anchor[0],anchor[0]), gf.mul(anchor[1],anchor[1])}}}};
-    unsigned shifted = 1;
-    Word shifted_discrepancy = 1;
-    Word inverse_discrepancy = 1;
+    PadeRow active{{1}, 0, initial};
+    PadeRow backup{{}, 1, {gf.mul(anchor[0], anchor[0]), gf.mul(anchor[1], anchor[1])}};
+    int backup_index = 0;
+    Word inverse_backup_discrepancy = 1;
     for (int i = 0; i < static_cast<int>(projected.size()); ++i) {
-        const unsigned unshifted = shifted ^ 1;
-        const Word fresh = coefficient(rows[unshifted].q, projected, i);
-        // The row index breaks equal shifted degrees in favor of the q-leading row.
-        unsigned pivot = shifted;
-        if (fresh && std::pair{rows[unshifted].shifted_degree, unshifted} <
-                     std::pair{rows[shifted].shifted_degree, shifted})
-            pivot = unshifted;
-        const unsigned other = pivot ^ 1;
-        const Word dp = pivot == shifted ? shifted_discrepancy : fresh;
-        const Word dr = pivot == shifted ? fresh : shifted_discrepancy;
-        if (pivot != shifted) inverse_discrepancy = gf.inv(dp);
-        if (dr) {
-            const Word scale = gf.mul(dr, inverse_discrepancy);
-            add_scaled(rows[other].q, rows[pivot].q, scale);
-            for (unsigned k = 0; k < 2; ++k)
-                rows[other].endpoint[k] ^= gf.mul(scale, rows[pivot].endpoint[k]);
+        const Word fresh = coefficient(active.q, projected, i);
+        if (fresh) {
+            const bool advance = 2 * active.shifted_degree <= i;
+            PadeRow previous;
+            if (advance) previous = active;
+            const Word scale = gf.mul(fresh, inverse_backup_discrepancy);
+            if (!backup.q.empty()) add_scaled(active.q, backup.q, scale, i - backup_index);
+            for (std::size_t k = 0; k < anchor.size(); ++k)
+                active.endpoint[k] ^= gf.mul(scale, backup.endpoint[k]);
+            if (advance) {
+                active.shifted_degree = i + 1 - active.shifted_degree;
+                backup = std::move(previous);
+                backup_index = i;
+                inverse_backup_discrepancy = gf.inv(fresh);
+            }
         }
-        if (!rows[pivot].q.empty()) rows[pivot].q.insert(rows[pivot].q.begin(), 0);
-        ++rows[pivot].shifted_degree;
-        for (unsigned k = 0; k < 2; ++k)
-            rows[pivot].endpoint[k] = gf.mul(anchor[k], rows[pivot].endpoint[k]);
-        shifted = pivot;
-        shifted_discrepancy = dp;
+        for (std::size_t k = 0; k < anchor.size(); ++k)
+            backup.endpoint[k] = gf.mul(anchor[k], backup.endpoint[k]);
     }
-    return rows;
+    const int final_shift = static_cast<int>(projected.size()) - backup_index;
+    if (!backup.q.empty()) backup.q.insert(backup.q.begin(), final_shift, 0);
+    backup.shifted_degree += final_shift;
+    return {std::move(active), std::move(backup)};
 }
 
 using Boundary = std::array<Word, 9>;  // a,b,c,d,r,s,det,x,y
@@ -161,6 +158,7 @@ struct Completion {
     Boundary boundary{};
     bool used_two_by_two = false;
     int projected_minimum = 0;
+    bool attached_anchors = false;
 };
 
 struct Column {
@@ -244,6 +242,23 @@ Completion complete(const Poly &raw, Word a, Word b) {
         projected[i] = raw[i + 2] ^ gf.mul(sum, raw[i + 1]) ^ gf.mul(product, raw[i]);
     const auto rows = projected_basis(projected, anchor, initial);
     const int minimum = std::min(rows[0].shifted_degree, rows[1].shifted_degree);
+    // Each linear factor annihilates one boundary evaluation. If their
+    // product fits the degree bound, the resulting row already satisfies all
+    // 70 original moments and we can skip solving the boundary system.
+    const auto &normalised = rows[0];
+    const auto &[at_a, at_b] = normalised.endpoint;
+    if (normalised.shifted_degree + (at_a != 0) + (at_b != 0) <= radius) {
+        Poly locator = normalised.q;
+        if (at_a) add_scaled(locator, normalised.q, a, 1);
+        if (at_b) {
+            const auto partial = locator;
+            add_scaled(locator, partial, b, 1);
+        }
+        // With at most 35 true positions, any annihilator of degree at most
+        // 35 contains the complete support. On a legal input, the projected
+        // minimum is the projected support size whenever it is at most 34.
+        return {std::move(locator), {}, false, minimum, at_a || at_b};
+    }
     for (int d = minimum; d <= radius; ++d) {
         Completion result = finish(anchor, rows, d);
         if (result.locator.empty()) continue;
@@ -348,7 +363,7 @@ int main(int argc, char **argv) try {
     Poly raw(moments);
     std::array<Word, order> mask{};
     std::array<int, radius + 1> weights{};
-    int samples = 0, two_by_two = 0, errors = 0, completion_34_to_35 = 0;
+    int samples = 0, two_by_two = 0, errors = 0, completion_34_to_35 = 0, attached_anchors = 0;
     std::uint64_t completion_muls = 0, completion_invs = 0, reference_muls = 0, reference_invs = 0;
     while (input.read(reinterpret_cast<char *>(raw.data()), moments * sizeof(Word))) {
         if (std::any_of(raw.begin(), raw.end(), [](Word x) { return x > order; }))
@@ -367,6 +382,7 @@ int main(int argc, char **argv) try {
         completion_34_to_35 += solved.projected_minimum == 34 && solved.locator.size() == 36;
         ++samples;
         two_by_two += solved.used_two_by_two;
+        attached_anchors += solved.attached_anchors;
         output.write(reinterpret_cast<const char *>(solved.boundary.data()), sizeof(Boundary));
         if (with_phase) {
             if (!input.read(reinterpret_cast<char *>(mask.data()), sizeof(mask))) throw std::runtime_error("truncated mask");
@@ -382,6 +398,7 @@ int main(int argc, char **argv) try {
     if (!output || !samples) throw std::runtime_error("incomplete run");
     std::cout << "{\"shots\":" << samples << ",\"raw_locator_disagreements\":0,\"two_by_two\":" << two_by_two
               << ",\"completion_34_to_35\":" << completion_34_to_35
+              << ",\"attached_anchors\":" << attached_anchors
               << ",\"phase_checked\":" << (with_phase ? samples : 0) << ",\"phase_errors\":" << errors
               << ",\"phase_from_projected_moments\":" << (use_projection ? "true" : "false")
               << ",\"completion_muls\":" << completion_muls << ",\"completion_invs\":" << completion_invs
