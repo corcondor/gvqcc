@@ -1,0 +1,114 @@
+{
+  "parent_sha256": "5af0e1954fb3e870bdbc169469b370c0197853b6b4fa25979f1d3913480d2420",
+  "candidate_sha256": "e3adfccf3a7efb642e188e0706cd212ee8d5006c9027207a52eb719d49b3a5c9",
+  "width": 889,
+  "classical_bits": 268780,
+  "instructions": 183356844,
+  "common_prefix": 178270329,
+  "simulator": "independent C++ bitsliced CPU; not Native KickMix",
+  "stages": [
+    {
+      "mode": 0,
+      "static_paid": 9466,
+      "expected_paid": 9466,
+      "hmr": 62
+    },
+    {
+      "mode": 1,
+      "static_paid": 9445,
+      "expected_paid": 9440,
+      "hmr": 83
+    },
+    {
+      "mode": 2,
+      "static_paid": 9439,
+      "expected_paid": 9032,
+      "hmr": 89
+    },
+    {
+      "mode": 3,
+      "static_paid": 9416,
+      "expected_paid": 8985,
+      "hmr": 111
+    }
+  ],
+  "panels": [
+    {
+      "name": "primary",
+      "seed": 202612070889,
+      "rows": [
+        {
+          "batch": 0,
+          "parent_paid": 19436598,
+          "candidate_paid": 19432904,
+          "phase_errors": 4,
+          "phase_hex": "ba5d292303ca063a"
+        },
+        {
+          "batch": 1,
+          "parent_paid": 18462932,
+          "candidate_paid": 18457626,
+          "phase_errors": 4,
+          "phase_hex": "5779b11fdd23dea6"
+        },
+        {
+          "batch": 2,
+          "parent_paid": 17163991,
+          "candidate_paid": 17158277,
+          "phase_errors": 7,
+          "phase_hex": "c49a0330c183b9e"
+        },
+        {
+          "batch": 3,
+          "parent_paid": 17812596,
+          "candidate_paid": 17808522,
+          "phase_errors": 6,
+          "phase_hex": "70e384e81e9036df"
+        }
+      ],
+      "all_q_mask_phase_differences": 0
+    },
+    {
+      "name": "holdout",
+      "seed": 202612070890,
+      "rows": [
+        {
+          "batch": 0,
+          "parent_paid": 18787529,
+          "candidate_paid": 18783901,
+          "phase_errors": 2,
+          "phase_hex": "8701ae2f2b54c9f9"
+        },
+        {
+          "batch": 1,
+          "parent_paid": 18462893,
+          "candidate_paid": 18458039,
+          "phase_errors": 4,
+          "phase_hex": "ac53bcabdfbdb602"
+        },
+        {
+          "batch": 2,
+          "parent_paid": 17488262,
+          "candidate_paid": 17483556,
+          "phase_errors": 3,
+          "phase_hex": "59327b01ce23bce7"
+        },
+        {
+          "batch": 3,
+          "parent_paid": 18137616,
+          "candidate_paid": 18132502,
+          "phase_errors": 2,
+          "phase_hex": "66b51c917a6ec6b1"
+        }
+      ],
+      "all_q_mask_phase_differences": 0
+    }
+  ],
+  "validation": {
+    "native_kickmix_candidate": "not run",
+    "lean": "not run",
+    "official": "not run"
+  },
+  "reproduction_zip_sha256": "8e010eeb95d25fe2eecab4e81e67bf8e01818a1e6ebec6e3aa9f79349206b5d7",
+  "status": "research only, inherited errors remain"
+}
