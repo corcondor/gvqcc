@@ -1,0 +1,113 @@
+--- src/direct.cpp
++++ src/direct.cpp
+@@ -70,12 +70,92 @@
+     size_t ready=tape.size();
+     phase_at(x0,u,logarithm);phase_at(x1,v,logarithm);undo(start,ready);
+ }
++
++// The seven certificate flags are globally clean at creation.
++// In later groups only the previous-prefix-accepted lane has clean borrowed
++// residual bits. Never HMR those dirty bits; measure the flag, then repay
++// its exact phase by computing and reversing the same dirty ladder.
++void certificate_opt(bool erase,int mode){
++    const Vec lengths={12,12,24,48,96,192,36};
++    int offsets[7];int offset=24;
++    for(int i=0;i<7;i++){offsets[i]=offset;offset+=lengths[i];}
++    for(int k=0;k<7;k++){
++        int group=erase?6-k:k, n=lengths[group], dst=group==6?valid:D[group];
++        int prev=group?D[group-1]:-1;
++        Vec controls=range(offsets[group],n);
++        for(int q:controls)x(q);
++        if(group==0){
++            if(mode>=1)clean_and::apply(controls,dst,range(841,11),erase);
++            else mcx(controls,dst,range(841,11),true);
++        }else{
++            bool measured=erase&&mode>=2;
++            if(measured){clean_and::measure(dst,clean_and::branch_coin);
++                tape.push_back({129,0,0,0,clean_and::branch_coin});}
++            Vec scratch=range(24,n-1);
++            assert(24+n-1<=offsets[group]);
++            size_t start=tape.size();cc(controls[0],controls[1],scratch[0]);
++            for(int i=2;i<n;i++)cc(scratch[i-2],controls[i],scratch[i-1]);
++            size_t end=tape.size();
++            if(measured)tape.push_back({32,U(prev),U(scratch[n-2])});
++            else cc(prev,scratch[n-2],dst);
++            undo(start,end);
++            if(measured)tape.push_back({1});
++        }
++        for(int q:controls)x(q);
++    }
++}
++// Controlled phase of an AND of arbitrary input bits with dirty borrowed
++// work. The two ladders differ by the true input conjunction and cancel
++// every term depending on the original scratch contents.
++void dirty_all_phase(const Vec& controls,const Vec& work){
++    int n=controls.size();assert(n>=3&&int(work.size())>=n-2);
++    auto ladder=[&](bool bottom){
++        if(bottom)cc(controls[0],controls[1],work[0]);
++        for(int j=1;j<n-2;j++)cc(work[j-1],controls[j+1],work[j]);
++    };
++    for(bool bottom:{true,false}){
++        size_t a=tape.size();ladder(bottom);size_t b=tape.size();
++        tape.push_back({32,U(work[n-3]),U(controls[n-1])});undo(a,b);
++    }
++}
++void clear_rank_flag_dirty(){
++    clean_and::measure(valid,clean_and::branch_coin);
++    tape.push_back({129,0,0,0,clean_and::branch_coin});
++    for(int q:D)x(q);
++    dirty_all_phase(D,range(480,10));
++    for(int q:D)x(q);
++    tape.push_back({1});
++}
++void rank_flag_clean(bool erase){
++    for(int q:D)x(q);
++    clean_and::apply(D,valid,range(864,10),erase);
++    for(int q:D)x(q);
++}
++pair<size_t,size_t> coefficients_opt(){
++    det();rank_flag_clean(false);size_t lo=tape.size();
++    add_controlled(valid,A,D);inverse_wide(D,W,range(864,18));
++    add_controlled(valid,A,D);det();
++    sum_num();add_product(D,W,R);sum_num();
++    prod_num();add_product(D,W,P);prod_num();
++    det();size_t hi=tape.size();
++    clear_rank_flag_dirty();det();return {lo,hi};
++}
++void coefficients_opt_inverse(pair<size_t,size_t> core){
++    det();eqword(D,0,valid,range(480,10),false);
++    undo(core.first,core.second);
++    rank_flag_clean(true);det();
++}
++
+ }
+ int main(int argc,char** argv){
+-    if(argc!=2)return 2;
++    if(argc!=3)return 2; int mode=atoi(argv[2]);assert(mode>=0&&mode<=3);
+     public_residual();
+     size_t start=tape.size();
+-    auto poly=order_two::filter();order_two::coefficients();paired::residuals();order_two::certificate();
++    auto poly=order_two::filter();size_t filter_end=tape.size();
++    pair<size_t,size_t> core{};
++    if(mode>=3)core=direct::coefficients_opt();else order_two::coefficients();
++    size_t coeff_end=tape.size();paired::residuals();size_t residual_end=tape.size();
++    if(mode)direct::certificate_opt(false,mode);else order_two::certificate();
+     size_t ready=tape.size();
+     // Move public multiplication by 1/(xP(x)) onto the classical table.
+     array<int,4096> logarithm{};logarithm.fill(-1);
+@@ -86,7 +166,14 @@
+         clear_word(fold_words);add_transposed(fold_words,word,factor);
+         clear_word(word);add_transposed(word,fold_words,1);
+     }
+-    direct::phases(logarithm);undo(start,ready);
++    direct::phases(logarithm);
++    if(!mode)undo(start,ready);
++    else{
++        direct::certificate_opt(true,mode);
++        undo(coeff_end,residual_end);
++        if(mode>=3)direct::coefficients_opt_inverse(core);else undo(filter_end,coeff_end);
++        undo(start,filter_end);
++    }
+     for(U b=49140;b<bits_used;b++)clclear(b);
+     write_filtered(argv[1]);
+     cerr<<"889Q "<<bits_used<<" bits "<<tape.size()<<" gates "<<paid(0,tape.size())<<" paid\n";
