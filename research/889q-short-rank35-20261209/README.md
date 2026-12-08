@@ -4,6 +4,8 @@
 
 開発の基準は両saltで平均285,000 paid以下を実測した `2abc4bb8` です。短縮経路で未知位置を求める処理の統合状況、既存の振り分け・残差検査との違い、同一入力での内訳を確認できます。[確率的縮約の実装状況](CONTRACTION_STATUS_JA.md)
 
+有限体のトレース分割によるCPU位相計算と、70→68射影から補完係数までのNative実測を追加しました。連分数方式は単独の往復費用が短縮経路の予算を超えています。[トレース分割とNative原票](two-anchor-completion/general/PROBABILISTIC_FACTORS_JA.md)
+
 ## 未知支持の射影補完を含む比較回路
 
 全回路 `91838a36` は889量子ビット、229,804,686命令です。短縮経路に未知支持用の階数34→35補完 `897879ff` を接続し、通常経路には次数35の復号器を使用しています。回路の生成方法とNativeで再生できる試験記録を [complete](complete/README.md)、射影行の実行可能KMBと生成コードを [projective](projective/README.md) に収録しています。

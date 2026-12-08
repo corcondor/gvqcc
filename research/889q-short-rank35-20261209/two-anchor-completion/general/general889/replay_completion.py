@@ -119,7 +119,8 @@ def panel(args, name, salt, pin):
     raw_file = args.scratch/(name+'-raw.bin')
     boundary_file = args.scratch/(name+'-boundary.bin')
     with (args.scratch/(name+'-cpu.stderr')).open('wb') as err, raw_file.open('wb') as raw:
-        phase_mode = '--with-projected-phase' if args.projected_phase else '--with-phase'
+        phase_mode = '--with-factored-phase' if args.factored_phase else (
+            '--with-projected-phase' if args.projected_phase else '--with-phase')
         command = [str(args.cpu),'-',str(boundary_file),*map(str,ANCHORS),phase_mode]
         with subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err) as cpu:
             for row, (start,sample,seed) in zip(rows,seed_pairs(pin,salt,len(rows)),strict=True):
@@ -155,7 +156,9 @@ def main():
     for flag in ('cpu','chart','kmb','scratch','scored','out'):
         p.add_argument('--'+flag,type=Path,required=True)
     p.add_argument('--panels',nargs='+',default=['paired','default','notebook'])
-    p.add_argument('--projected-phase',action='store_true')
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--projected-phase',action='store_true')
+    mode.add_argument('--factored-phase',action='store_true')
     args = p.parse_args()
     args.cpu,args.chart = args.cpu.resolve(),args.chart.resolve()
     args.scratch.mkdir(parents=True,exist_ok=True)

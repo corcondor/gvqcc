@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <fstream>
 #include <iostream>
+#include <random>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -274,6 +275,120 @@ Word evaluate(const Poly &p, Word x) {
     return y;
 }
 
+void make_monic(Poly &p) {
+    if (p.back() == 1) return;
+    const Word inverse = gf.inv(p.back());
+    for (auto &value : p) value = gf.mul(value, inverse);
+}
+
+// The divisor is monic. When a quotient is requested, it is defined even
+// for a zero remainder and nontrivial highest-degree cancellation.
+Poly remainder(Poly dividend, const Poly &divisor, Poly *quotient = nullptr) {
+    if (dividend.size() < divisor.size()) {
+        if (quotient) quotient->clear();
+        return dividend;
+    }
+    if (quotient) quotient->assign(dividend.size() - divisor.size() + 1, 0);
+    while (dividend.size() >= divisor.size()) {
+        const std::size_t offset = dividend.size() - divisor.size();
+        const Word lead = dividend.back();
+        if (quotient) (*quotient)[offset] = lead;
+        dividend.pop_back();
+        for (std::size_t j = 0; j + 1 < divisor.size(); ++j)
+            if (lead && divisor[j]) dividend[offset + j] ^= gf.mul(lead, divisor[j]);
+        while (!dividend.empty() && !dividend.back()) dividend.pop_back();
+    }
+    return dividend;
+}
+
+Poly gcd(Poly first, Poly second) {
+    while (!second.empty()) {
+        make_monic(second);
+        auto next = remainder(std::move(first), second);
+        first = std::move(second);
+        second = std::move(next);
+    }
+    return first;
+}
+
+// Sample a full binary basis. The trace pairing is nondegenerate, so all
+// twelve tests distinguish every pair of field elements for every seed.
+std::array<Word, 12> trace_basis() {
+    std::mt19937 rng(0x343568);
+    std::array<Word, 12> basis{}, echelon{};
+    for (Word &chosen : basis) {
+        while (!chosen) {
+            const Word candidate = static_cast<Word>(rng() & 4095);
+            Word remaining = candidate;
+            for (unsigned bit = 0; bit < 12 && remaining; ++bit) {
+                if (!(remaining & (1u << bit))) continue;
+                if (!echelon[bit]) {
+                    echelon[bit] = remaining;
+                    chosen = candidate;
+                    break;
+                }
+                remaining ^= echelon[bit];
+            }
+        }
+    }
+    return basis;
+}
+
+void trace_split(const Poly &factor, const std::array<Word, 12> &basis, std::size_t first,
+                 std::vector<Word> &roots) {
+    if (factor.size() == 2) {
+        roots.push_back(factor.front());
+        return;
+    }
+    std::array<Poly, 12> powers{Poly{0, 1}};
+    for (std::size_t i = 1; i < powers.size(); ++i) {
+        const auto &previous = powers[i - 1];
+        if (previous.empty()) break;
+        Poly squared(2 * previous.size() - 1);
+        for (std::size_t j = 0; j < previous.size(); ++j)
+            squared[2*j] = gf.mul(previous[j], previous[j]);
+        powers[i] = remainder(std::move(squared), factor);
+    }
+    for (std::size_t i = first; i < basis.size(); ++i) {
+        Poly trace;
+        Word scalar = basis[i];
+        for (const auto &power : powers) {
+            add_scaled(trace, power, scalar);
+            scalar = gf.mul(scalar, scalar);
+        }
+        const Poly part = gcd(factor, std::move(trace));
+        if (part.size() == 1 || part.size() == factor.size()) continue;
+        Poly complement;
+        if (!remainder(factor, part, &complement).empty())
+            throw std::logic_error("trace factor failed exact division");
+        trace_split(part, basis, i + 1, roots);
+        trace_split(complement, basis, i + 1, roots);
+        return;
+    }
+    throw std::logic_error("locator did not split into distinct field roots");
+}
+
+std::vector<Word> locate_roots(Poly locator, bool factor) {
+    std::vector<Word> roots;
+    if (locator.size() <= 1) return roots;
+    if (factor) {
+        static const auto basis = trace_basis();
+        make_monic(locator);
+        trace_split(locator, basis, 0, roots);
+        std::sort(roots.begin(), roots.end());
+        if (roots.empty() || !roots.front() || std::adjacent_find(roots.begin(), roots.end()) != roots.end() ||
+            std::any_of(roots.begin(), roots.end(), [&](Word point) { return evaluate(locator, point); }))
+            throw std::logic_error("factor roots failed locator verification");
+    } else {
+        for (int j = 0; j < order; ++j) {
+            const Word point = gf.exp[order-j];
+            if (!evaluate(locator, point)) roots.push_back(point);
+        }
+    }
+    if (roots.size() + 1 != locator.size()) throw std::logic_error("locator root count");
+    return roots;
+}
+
 // Forney evaluation is used only when the replay record includes a mask.
 bool phase(const Poly &raw, const Poly &q, const std::array<Word, order> &mask) {
     const int d = static_cast<int>(q.size()) - 1;
@@ -301,7 +416,7 @@ bool phase(const Poly &raw, const Poly &q, const std::array<Word, order> &mask) 
 }
 
 bool projected_phase(const Poly &raw, const Poly &q, const std::array<Word,order> &mask,
-                     int a, int b) {
+                     int a, int b, bool factor) {
     const Word u = gf.exp[a], v = gf.exp[b], uv = gf.mul(u,v), sum = u ^ v;
     Poly projected(68);
     for (int i = 0; i < 68; ++i)
@@ -316,11 +431,8 @@ bool projected_phase(const Poly &raw, const Poly &q, const std::array<Word,order
     for (int i = 0; i < d; ++i) n[i] = coefficient(q,projected,i);
     for (int i = 1; i <= d; i += 2) derivative[i-1] = q[i];
     Poly rebuild(68);
-    int roots = 0;
-    for (int j = 0; j < order; ++j) {
-        const Word point = gf.exp[order-j];
-        if (evaluate(q,point)) continue;
-        ++roots;
+    for (const Word point : locate_roots(q, factor)) {
+        const int j = (order - gf.log[point]) % order;
         const Word x = gf.exp[j], value = evaluate(n,point);
         if (j == a || j == b) {
             if (value) throw std::logic_error("projected numerator did not cancel the anchor");
@@ -333,20 +445,21 @@ bool projected_phase(const Poly &raw, const Poly &q, const std::array<Word,order
         Word term = magnitude;
         for (auto &moment : rebuild) { term = gf.mul(term,x); moment ^= term; }
     }
-    if (roots != d || rebuild != projected) throw std::logic_error("projected reconstruction failed");
+    if (rebuild != projected) throw std::logic_error("projected reconstruction failed");
     return answer;
 }
 
 int main(int argc, char **argv) try {
     if (argc != 5 && argc != 6) {
-        std::cerr << "usage: complete (INPUT.bin|-) BOUNDARIES.bin ANCHOR_INDEX_A ANCHOR_INDEX_B [--with-phase|--with-projected-phase]\n";
+        std::cerr << "usage: complete (INPUT.bin|-) BOUNDARIES.bin ANCHOR_INDEX_A ANCHOR_INDEX_B [--with-phase|--with-projected-phase|--with-factored-phase]\n";
         return 2;
     }
     const int a = std::stoi(argv[3]), b = std::stoi(argv[4]);
     if (a < 0 || a >= order || b < 0 || b >= order || a == b)
         throw std::runtime_error("anchors must be distinct indexes in [0,4095)");
     const bool with_phase = argc == 6;
-    const bool use_projection = with_phase && std::string(argv[5]) == "--with-projected-phase";
+    const bool use_factor = with_phase && std::string(argv[5]) == "--with-factored-phase";
+    const bool use_projection = use_factor || (with_phase && std::string(argv[5]) == "--with-projected-phase");
     if (with_phase && !use_projection && std::string(argv[5]) != "--with-phase")
         throw std::runtime_error("unknown option");
     const bool from_stdin = std::string(argv[1]) == "-";
@@ -365,6 +478,7 @@ int main(int argc, char **argv) try {
     std::array<int, radius + 1> weights{};
     int samples = 0, two_by_two = 0, errors = 0, completion_34_to_35 = 0, attached_anchors = 0;
     std::uint64_t completion_muls = 0, completion_invs = 0, reference_muls = 0, reference_invs = 0;
+    std::uint64_t phase_muls = 0, phase_invs = 0;
     while (input.read(reinterpret_cast<char *>(raw.data()), moments * sizeof(Word))) {
         if (std::any_of(raw.begin(), raw.end(), [](Word x) { return x > order; }))
             throw std::runtime_error("invalid syndrome word");
@@ -389,8 +503,11 @@ int main(int argc, char **argv) try {
             if (std::any_of(mask.begin(), mask.end(), [](Word x) { return x > order; })) throw std::runtime_error("invalid mask");
             const int expected = input.get();
             if (expected != 0 && expected != 1) throw std::runtime_error("missing phase label");
-            const bool actual = use_projection ? projected_phase(raw,solved.locator,mask,a,b)
+            gf.multiplications = gf.inversions = 0;
+            const bool actual = use_projection ? projected_phase(raw,solved.locator,mask,a,b,use_factor)
                                                : phase(raw,solved.locator,mask);
+            phase_muls += gf.multiplications;
+            phase_invs += gf.inversions;
             errors += actual != expected;
         }
     }
@@ -401,6 +518,8 @@ int main(int argc, char **argv) try {
               << ",\"attached_anchors\":" << attached_anchors
               << ",\"phase_checked\":" << (with_phase ? samples : 0) << ",\"phase_errors\":" << errors
               << ",\"phase_from_projected_moments\":" << (use_projection ? "true" : "false")
+              << ",\"factored_roots\":" << (use_factor ? "true" : "false")
+              << ",\"phase_muls\":" << phase_muls << ",\"phase_invs\":" << phase_invs
               << ",\"completion_muls\":" << completion_muls << ",\"completion_invs\":" << completion_invs
               << ",\"projection_constant_muls\":" << static_cast<std::uint64_t>(samples) * (1 + 2 * (moments - 2))
               << ",\"reference_muls\":" << reference_muls << ",\"reference_invs\":" << reference_invs
