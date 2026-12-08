@@ -27,8 +27,8 @@ def offsets(path,sites):
     out=[]
     with ExitStack() as st:
         s=reader(st,path); read_exact(s,104); t,n=struct.unpack('<QQ',read_exact(s,16))
-        if t!=0:raise ValueError('missing register metadata')
-        read_exact(s,n);t,n=struct.unpack('<QQ',read_exact(s,16))
+        while t==0:
+            read_exact(s,n);t,n=struct.unpack('<QQ',read_exact(s,16))
         if t!=1:raise ValueError('opcode plane missing')
         hist=np.zeros(256,dtype='i8');ops=np.arange(256);last=0
         for pc in sites:
@@ -66,13 +66,15 @@ def promote(source,donor,dest):
         with zstandard.ZstdCompressor(level=2).stream_writer(tmp,closefd=False) as w:
             def put(b):w.write(b);out.update(b)
             put(h[:32]+struct.pack('<9Q',*(pc+2*delta)))
-            for tag in range(12):
-                t,n=struct.unpack('<QQ',read_exact(a,16,hp));dt,dn=struct.unpack('<QQ',read_exact(d,16,hd))
-                if tag!=t or tag!=dt:raise ValueError('section order')
+            while True:
+                tag,n=struct.unpack('<QQ',read_exact(a,16,hp));dt,dn=struct.unpack('<QQ',read_exact(d,16,hd))
+                if tag!=dt or not 0<=tag<=11:raise ValueError('section order')
                 if tag in (0,10,11):
                     av=read_exact(a,n,hp);dv=read_exact(d,dn,hd)
                     if av!=dv:raise ValueError('public register map mismatch')
-                    rec=struct.pack('<QQ',tag,n)+av;meta.update(rec);put(rec);continue
+                    rec=struct.pack('<QQ',tag,n)+av;meta.update(rec);put(rec)
+                    if tag==11:break
+                    continue
                 unit=1 if tag==1 else 4; ix=SLOTS[tag-1]
                 lo,hi=(int(v[ix])*unit for v in (left,right))
                 f=planes[tag]
