@@ -1,0 +1,109 @@
+{
+ "note": "xcall (8d21367b) against all1 (7ba45a85) on the same official inputs; balanced = weights 0..35 equally likely, 2304 shots",
+ "official_new": {
+  "fresh-90db19a4": {
+   "status": "PASS",
+   "value_errors": 1,
+   "phase_errors": 0,
+   "toffoli_count": 332422.94958984375,
+   "verified_shots": 102400,
+   "circuit_sha256": "8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2"
+  },
+  "pair-31776a1c": {
+   "status": "PASS",
+   "value_errors": 0,
+   "phase_errors": 0,
+   "toffoli_count": 332422.8294238281,
+   "verified_shots": 102400,
+   "circuit_sha256": "8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2"
+  },
+  "pair-6c8a957d": {
+   "status": "PASS",
+   "value_errors": 0,
+   "phase_errors": 0,
+   "toffoli_count": 332422.9653613281,
+   "verified_shots": 102400,
+   "circuit_sha256": "8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2"
+  },
+  "pair-e39604ac": {
+   "status": "PASS",
+   "value_errors": 0,
+   "phase_errors": 0,
+   "toffoli_count": 332423.22165039065,
+   "verified_shots": 102400,
+   "circuit_sha256": "8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2"
+  }
+ },
+ "official_ref_same_inputs": {
+  "of:8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2:fresh-90db19a4": {
+   "status": "PASS",
+   "value_errors": 1,
+   "phase_errors": 0,
+   "toffoli_count": 333083.073984375,
+   "verified_shots": 102400,
+   "circuit_sha256": "7ba45a85addf7fb350316bc75718db7bc621a51c9dff06aa3cd46307de90098b"
+  },
+  "of:8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2:pair-31776a1c": {
+   "status": "PASS",
+   "value_errors": 1,
+   "phase_errors": 0,
+   "toffoli_count": 333082.9141894531,
+   "verified_shots": 102400,
+   "circuit_sha256": "7ba45a85addf7fb350316bc75718db7bc621a51c9dff06aa3cd46307de90098b"
+  },
+  "of:8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2:pair-6c8a957d": {
+   "status": "PASS",
+   "value_errors": 0,
+   "phase_errors": 0,
+   "toffoli_count": 333083.1711132813,
+   "verified_shots": 102400,
+   "circuit_sha256": "7ba45a85addf7fb350316bc75718db7bc621a51c9dff06aa3cd46307de90098b"
+  },
+  "of:8d21367b0b5c075a107e331e71c125dc1c279f91f5cb49e311e06a9864ccf1f2:pair-e39604ac": {
+   "status": "PASS",
+   "value_errors": 0,
+   "phase_errors": 0,
+   "toffoli_count": 333083.1459472656,
+   "verified_shots": 102400,
+   "circuit_sha256": "7ba45a85addf7fb350316bc75718db7bc621a51c9dff06aa3cd46307de90098b"
+  }
+ },
+ "balanced_failing_by_weight": {
+  "new": {
+   "1": 70,
+   "2": 57,
+   "3": 58,
+   "4": 65,
+   "5": 70,
+   "6": 58,
+   "7": 61,
+   "8": 70,
+   "9": 66,
+   "10": 59,
+   "11": 56,
+   "12": 75,
+   "13": 69,
+   "14": 77,
+   "15": 68
+  },
+  "ref": {
+   "1": 70,
+   "2": 57,
+   "3": 58,
+   "4": 65,
+   "5": 70,
+   "6": 58,
+   "7": 61,
+   "8": 70,
+   "9": 66,
+   "10": 59,
+   "11": 56,
+   "12": 75,
+   "13": 69,
+   "14": 77,
+   "15": 68
+  }
+ },
+ "balanced_only_new": [],
+ "balanced_only_ref": []
+}
