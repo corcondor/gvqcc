@@ -1,0 +1,20 @@
+{
+  "source": "Native KickMix 1.0.0 complete-circuit replay, six independent 256-lane batches, recorded from the comparison console before the runtime restart",
+  "seed_reference": "61c7713015369f36f30b464253113cb68a5405c0d5a75efe8926db049ac82f85",
+  "candidate": "3123840deddb3dbdbca2a328dcc93986346c9ac28168ac5003d2c1f5ef64dc97",
+  "intermediate_candidate": "c6e391788a495a4ff95f0578fd242809edd871513431bf07863a7b8ebbe77f82",
+  "columns": ["population", "salt", "shots", "parent_phase_errors", "intermediate_phase_errors", "candidate_phase_errors", "candidate_mean_paid"],
+  "rows": [
+    ["official_weight_distribution", "default", 256, 15, 2, 0, 335484.5625],
+    ["official_weight_distribution", "notebook", 256, 16, 2, 0, 335484.41015625],
+    ["uniform_weight_34", "default", 256, 18, 0, 0, 335484.5625],
+    ["uniform_weight_34", "notebook", 256, 12, 0, 0, 335484.41015625],
+    ["uniform_weight_35", "default", 256, 109, 93, 0, 335484.5625],
+    ["uniform_weight_35", "notebook", 256, 116, 104, 0, 335484.41015625]
+  ],
+  "candidate_syndrome_errors": 0,
+  "candidate_public_mask_errors": 0,
+  "candidate_work_errors": 0,
+  "same_input_hash_and_measurement_seed_checked_per_batch": true,
+  "note": "These six populations do not use the candidate's own salts."
+}

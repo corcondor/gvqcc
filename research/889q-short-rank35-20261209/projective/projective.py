@@ -7,15 +7,21 @@ import os
 import sys
 import kickmix as km
 
-ROOT = Path('/workspace/library-files/gvq-rank-recover/rank')
-sys.path.insert(0,str(ROOT))
-from rows import initialize
-v,M = initialize(Path('/workspace/scratch/cfab8be6a8d7'))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "vendor"))
 from narrow_field130 import invert_twelve12
-from tower_inverse import init_norm,erase_norm,quadratic_basis,apply_inplace_linear,rows_from_columns
-from endnode import lin,const_rows
-from monic_forney import add_scaled
+from tower_inverse import init_norm, erase_norm, quadratic_basis, apply_inplace_linear, rows_from_columns
+from quantum_reciprocal import xor_linear
 from rolling_tail import zero_xor
+
+FIELD = km.GF2Field(12)
+POINTS = (2220, 19)
+FACTORS = ((3532, 3530, 3530, 3544, 3544, 3550, 3550, 3460, 3460, 3458, 3458, 3472, 3472, 3478, 3478, 3292, 3292, 3290, 3290, 3272, 3272, 3278, 3278, 3220, 3220, 2538, 2538, 3200, 3200, 2558, 2558, 2300, 2300), (2326, 2320, 2320, 2306, 2306, 2308, 2308, 2398, 2398, 2392, 2392, 2378, 2378, 2380, 2380, 2054, 2054, 2048, 2048, 2066, 2066, 2068, 2068, 2126, 2126, 3376, 3376, 2138, 2138, 3364, 3364, 3110, 3110))
+
+def const_rows(c):
+    return rows_from_columns([FIELD.mul(c,1<<j) for j in range(12)])
+
+def add_scaled(b,source,target,c):
+    xor_linear(b,source,target,[FIELD.mul(c,1<<j) for j in range(12)])
 
 @cache
 def scale_data():
@@ -85,12 +91,12 @@ def invert10(b,word,flag):
     apply_inplace_linear(b,word,info['from_tower'])
 
 def row(b,heads,word,flag,axis,inverse,step_inverter):
-    x=M.EXP[(127,3125)[axis]]
+    x=POINTS[axis]
     if inverse:step_inverter(b,word,flag)
     for i in (reversed(range(33)) if inverse else range(33)):
         head=heads[i];p,h=head[:12],head[12:]
-        q=M.peval(v.C.q(v.SLOT_NODE[i]),x)
-        if inverse:lin(b,word,const_rows(q))
+        q=FACTORS[axis][i]
+        if inverse:apply_inplace_linear(b,word,const_rows(q))
         else:step_inverter(b,word,flag)
         add_scaled(b,h,p,x)
         b.x(flag)
@@ -98,7 +104,7 @@ def row(b,heads,word,flag,axis,inverse,step_inverter):
         b.x(flag)
         add_scaled(b,h,p,x)
         if inverse:step_inverter(b,word,flag)
-        else:lin(b,word,const_rows(M.inv(q)))
+        else:apply_inplace_linear(b,word,const_rows(FIELD.invert(q)))
     if not inverse:step_inverter(b,word,flag)
 
 def complete(b,heads,word,axis,inverse):

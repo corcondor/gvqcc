@@ -7,22 +7,22 @@ import kickmix as km
 import projective as p
 
 def action(a,b,c,d,z):
-    if z is None:return None if c==0 else p.M.mul(a,p.M.inv(c))
-    den=p.M.mul(c,z)^d
-    return None if not den else p.M.mul(p.M.mul(a,z)^b,p.M.inv(den))
+    if z is None:return None if c==0 else p.FIELD.mul(a,p.FIELD.invert(c))
+    den=p.FIELD.mul(c,z)^d
+    return None if not den else p.FIELD.mul(p.FIELD.mul(a,z)^b,p.FIELD.invert(den))
 def truth(heads,axis,w,mode):
-    x=p.M.EXP[(127,3125)[axis]]
+    x=p.POINTS[axis]
     # Each forward fragment is z -> (1/z + h)/q, followed by an inverse.
     a,b,c,d=1,0,0,1
     middle=[]
     for i,(h0,h1) in enumerate(heads):
-        h=int(h0)^p.M.mul(int(h1),x)
-        q=p.M.peval(p.v.C.q(p.v.SLOT_NODE[i]),x)
-        if a:middle.append(p.M.mul(b,p.M.inv(a))) # a*z+b = 0
-        a,b,c,d=c^p.M.mul(h,a),d^p.M.mul(h,b),p.M.mul(q,a),p.M.mul(q,b)
+        h=int(h0)^p.FIELD.mul(int(h1),x)
+        q=p.FACTORS[axis][i]
+        if a:middle.append(p.FIELD.mul(b,p.FIELD.invert(a))) # a*z+b = 0
+        a,b,c,d=c^p.FIELD.mul(h,a),d^p.FIELD.mul(h,b),p.FIELD.mul(q,a),p.FIELD.mul(q,b)
     a,b,c,d=c,d,a,b
-    if mode==0 and c:w=p.M.mul(d,p.M.inv(c))
-    elif mode==1 and a:w=p.M.mul(b,p.M.inv(a))
+    if mode==0 and c:w=p.FIELD.mul(d,p.FIELD.invert(c))
+    elif mode==1 and a:w=p.FIELD.mul(b,p.FIELD.invert(a))
     elif mode==2 and middle:w=middle[len(middle)//2]
     got=action(a,b,c,d,w)
     if got is None:got=action(a,b,c,d,None)
