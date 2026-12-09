@@ -1,0 +1,5561 @@
+{
+  "algorithm": "raw moments / Mobius idempotents / Frobenius orbits / certified occupancy-rank residue",
+  "field": "0x1053",
+  "seed": "0x6e624eb7",
+  "tests": 144,
+  "errors": 0,
+  "weight35": [
+    {
+      "weight": 35,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 1152,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4568,
+          "inv": 0,
+          "sq": 1630
+        },
+        "rank_certificate": {
+          "mul": 2662,
+          "inv": 78,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 3300,
+          "inv": 0,
+          "sq": 131
+        }
+      },
+      "total": 14273,
+      "inversions": 149,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1457,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4647,
+          "inv": 0,
+          "sq": 2066
+        },
+        "sieve": {
+          "mul": 3432,
+          "inv": 0,
+          "sq": 225
+        },
+        "rank_certificate": {
+          "mul": 3060,
+          "inv": 81,
+          "sq": 0
+        }
+      },
+      "total": 15187,
+      "inversions": 152,
+      "phase": 1
+    },
+    {
+      "weight": 35,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4515,
+          "inv": 0,
+          "sq": 1619
+        },
+        "sieve": {
+          "mul": 3744,
+          "inv": 0,
+          "sq": 187
+        },
+        "rank_certificate": {
+          "mul": 2332,
+          "inv": 79,
+          "sq": 0
+        }
+      },
+      "total": 13255,
+      "inversions": 150,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 807,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4331,
+          "inv": 0,
+          "sq": 1556
+        },
+        "rank_certificate": {
+          "mul": 2403,
+          "inv": 72,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 3382,
+          "inv": 0,
+          "sq": 144
+        }
+      },
+      "total": 13514,
+      "inversions": 143,
+      "phase": 0
+    }
+  ],
+  "mean_products": 5915.451388888889,
+  "max_products": 15187,
+  "records": [
+    {
+      "weight": 0,
+      "kind": 0,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 0,
+      "kind": 1,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 0,
+      "kind": 2,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 0,
+      "kind": 3,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 1,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 1
+    },
+    {
+      "weight": 1,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 1
+    },
+    {
+      "weight": 1,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 1
+    },
+    {
+      "weight": 1,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 0
+    },
+    {
+      "weight": 2,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 72,
+          "inv": 0,
+          "sq": 43
+        },
+        "sieve": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 3
+        },
+        "rank_certificate": {
+          "mul": 28,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 272,
+      "inversions": 7,
+      "phase": 0
+    },
+    {
+      "weight": 2,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 114,
+          "inv": 0,
+          "sq": 76
+        },
+        "sieve": {
+          "mul": 15,
+          "inv": 0,
+          "sq": 3
+        },
+        "rank_certificate": {
+          "mul": 17,
+          "inv": 1,
+          "sq": 0
+        }
+      },
+      "total": 302,
+      "inversions": 6,
+      "phase": 1
+    },
+    {
+      "weight": 2,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 78,
+          "inv": 0,
+          "sq": 43
+        },
+        "sieve": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 3
+        },
+        "rank_certificate": {
+          "mul": 28,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 278,
+      "inversions": 7,
+      "phase": 1
+    },
+    {
+      "weight": 2,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 78,
+          "inv": 0,
+          "sq": 43
+        },
+        "sieve": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 3
+        },
+        "rank_certificate": {
+          "mul": 28,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 278,
+      "inversions": 7,
+      "phase": 1
+    },
+    {
+      "weight": 3,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 163,
+          "inv": 0,
+          "sq": 66
+        },
+        "sieve": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 6
+        },
+        "rank_certificate": {
+          "mul": 48,
+          "inv": 3,
+          "sq": 0
+        }
+      },
+      "total": 483,
+      "inversions": 10,
+      "phase": 0
+    },
+    {
+      "weight": 3,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 226,
+          "inv": 0,
+          "sq": 117
+        },
+        "sieve": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 6
+        },
+        "rank_certificate": {
+          "mul": 45,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 533,
+      "inversions": 9,
+      "phase": 0
+    },
+    {
+      "weight": 3,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 232,
+          "inv": 0,
+          "sq": 99
+        },
+        "sieve": {
+          "mul": 53,
+          "inv": 0,
+          "sq": 9
+        },
+        "rank_certificate": {
+          "mul": 91,
+          "inv": 6,
+          "sq": 0
+        }
+      },
+      "total": 608,
+      "inversions": 13,
+      "phase": 1
+    },
+    {
+      "weight": 3,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 163,
+          "inv": 0,
+          "sq": 66
+        },
+        "sieve": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 6
+        },
+        "rank_certificate": {
+          "mul": 48,
+          "inv": 3,
+          "sq": 0
+        }
+      },
+      "total": 483,
+      "inversions": 10,
+      "phase": 1
+    },
+    {
+      "weight": 4,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 11,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 238,
+          "inv": 0,
+          "sq": 87
+        },
+        "sieve": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 7
+        },
+        "rank_certificate": {
+          "mul": 72,
+          "inv": 4,
+          "sq": 0
+        }
+      },
+      "total": 674,
+      "inversions": 13,
+      "phase": 1
+    },
+    {
+      "weight": 4,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 17,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 324,
+          "inv": 0,
+          "sq": 154
+        },
+        "sieve": {
+          "mul": 76,
+          "inv": 0,
+          "sq": 13
+        },
+        "rank_certificate": {
+          "mul": 59,
+          "inv": 3,
+          "sq": 0
+        }
+      },
+      "total": 773,
+      "inversions": 12,
+      "phase": 0
+    },
+    {
+      "weight": 4,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 11,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 378,
+          "inv": 0,
+          "sq": 138
+        },
+        "sieve": {
+          "mul": 81,
+          "inv": 0,
+          "sq": 13
+        },
+        "rank_certificate": {
+          "mul": 156,
+          "inv": 9,
+          "sq": 0
+        }
+      },
+      "total": 923,
+      "inversions": 18,
+      "phase": 0
+    },
+    {
+      "weight": 4,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 11,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 307,
+          "inv": 0,
+          "sq": 120
+        },
+        "sieve": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 7
+        },
+        "rank_certificate": {
+          "mul": 106,
+          "inv": 6,
+          "sq": 0
+        }
+      },
+      "total": 775,
+      "inversions": 15,
+      "phase": 1
+    },
+    {
+      "weight": 5,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 13,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 433,
+          "inv": 0,
+          "sq": 176
+        },
+        "sieve": {
+          "mul": 109,
+          "inv": 0,
+          "sq": 15
+        },
+        "rank_certificate": {
+          "mul": 134,
+          "inv": 7,
+          "sq": 0
+        }
+      },
+      "total": 1060,
+      "inversions": 18,
+      "phase": 1
+    },
+    {
+      "weight": 5,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 19,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 613,
+          "inv": 0,
+          "sq": 276
+        },
+        "sieve": {
+          "mul": 135,
+          "inv": 0,
+          "sq": 24
+        },
+        "rank_certificate": {
+          "mul": 111,
+          "inv": 5,
+          "sq": 0
+        }
+      },
+      "total": 1249,
+      "inversions": 16,
+      "phase": 0
+    },
+    {
+      "weight": 5,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 13,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 323,
+          "inv": 0,
+          "sq": 112
+        },
+        "sieve": {
+          "mul": 98,
+          "inv": 0,
+          "sq": 12
+        },
+        "rank_certificate": {
+          "mul": 80,
+          "inv": 4,
+          "sq": 0
+        }
+      },
+      "total": 885,
+      "inversions": 15,
+      "phase": 0
+    },
+    {
+      "weight": 5,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 21,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 389,
+          "inv": 0,
+          "sq": 145
+        },
+        "rank_certificate": {
+          "mul": 83,
+          "inv": 4,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 85,
+          "inv": 0,
+          "sq": 10
+        }
+      },
+      "total": 949,
+      "inversions": 15,
+      "phase": 0
+    },
+    {
+      "weight": 6,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 39,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 464,
+          "inv": 0,
+          "sq": 166
+        },
+        "rank_certificate": {
+          "mul": 184,
+          "inv": 9,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 98,
+          "inv": 0,
+          "sq": 10
+        }
+      },
+      "total": 1230,
+      "inversions": 22,
+      "phase": 0
+    },
+    {
+      "weight": 6,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 692,
+          "inv": 0,
+          "sq": 327
+        },
+        "sieve": {
+          "mul": 201,
+          "inv": 0,
+          "sq": 34
+        },
+        "rank_certificate": {
+          "mul": 175,
+          "inv": 9,
+          "sq": 0
+        }
+      },
+      "total": 1538,
+      "inversions": 22,
+      "phase": 1
+    },
+    {
+      "weight": 6,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 15,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 461,
+          "inv": 0,
+          "sq": 166
+        },
+        "sieve": {
+          "mul": 136,
+          "inv": 0,
+          "sq": 16
+        },
+        "rank_certificate": {
+          "mul": 162,
+          "inv": 8,
+          "sq": 0
+        }
+      },
+      "total": 1219,
+      "inversions": 21,
+      "phase": 0
+    },
+    {
+      "weight": 6,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 15,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 594,
+          "inv": 0,
+          "sq": 217
+        },
+        "sieve": {
+          "mul": 161,
+          "inv": 0,
+          "sq": 22
+        },
+        "rank_certificate": {
+          "mul": 254,
+          "inv": 13,
+          "sq": 0
+        }
+      },
+      "total": 1469,
+      "inversions": 26,
+      "phase": 0
+    },
+    {
+      "weight": 7,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 47,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 467,
+          "inv": 0,
+          "sq": 154
+        },
+        "rank_certificate": {
+          "mul": 153,
+          "inv": 6,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 147,
+          "inv": 0,
+          "sq": 13
+        }
+      },
+      "total": 1333,
+      "inversions": 21,
+      "phase": 0
+    },
+    {
+      "weight": 7,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 29,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 790,
+          "inv": 0,
+          "sq": 352
+        },
+        "sieve": {
+          "mul": 174,
+          "inv": 0,
+          "sq": 26
+        },
+        "rank_certificate": {
+          "mul": 347,
+          "inv": 15,
+          "sq": 0
+        }
+      },
+      "total": 1859,
+      "inversions": 30,
+      "phase": 1
+    },
+    {
+      "weight": 7,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 17,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 467,
+          "inv": 0,
+          "sq": 154
+        },
+        "sieve": {
+          "mul": 165,
+          "inv": 0,
+          "sq": 14
+        },
+        "rank_certificate": {
+          "mul": 168,
+          "inv": 7,
+          "sq": 0
+        }
+      },
+      "total": 1336,
+      "inversions": 22,
+      "phase": 1
+    },
+    {
+      "weight": 7,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 17,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 536,
+          "inv": 0,
+          "sq": 187
+        },
+        "sieve": {
+          "mul": 178,
+          "inv": 0,
+          "sq": 17
+        },
+        "rank_certificate": {
+          "mul": 212,
+          "inv": 10,
+          "sq": 0
+        }
+      },
+      "total": 1462,
+      "inversions": 25,
+      "phase": 0
+    },
+    {
+      "weight": 8,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 49,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 878,
+          "inv": 0,
+          "sq": 323
+        },
+        "rank_certificate": {
+          "mul": 442,
+          "inv": 21,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 200,
+          "inv": 0,
+          "sq": 24
+        }
+      },
+      "total": 2162,
+      "inversions": 38,
+      "phase": 1
+    },
+    {
+      "weight": 8,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 49,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 890,
+          "inv": 0,
+          "sq": 403
+        },
+        "sieve": {
+          "mul": 243,
+          "inv": 0,
+          "sq": 36
+        },
+        "rank_certificate": {
+          "mul": 421,
+          "inv": 19,
+          "sq": 0
+        }
+      },
+      "total": 2196,
+      "inversions": 36,
+      "phase": 0
+    },
+    {
+      "weight": 8,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 19,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 678,
+          "inv": 0,
+          "sq": 226
+        },
+        "sieve": {
+          "mul": 222,
+          "inv": 0,
+          "sq": 21
+        },
+        "rank_certificate": {
+          "mul": 292,
+          "inv": 13,
+          "sq": 0
+        }
+      },
+      "total": 1804,
+      "inversions": 30,
+      "phase": 0
+    },
+    {
+      "weight": 8,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 21,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 788,
+          "inv": 0,
+          "sq": 290
+        },
+        "sieve": {
+          "mul": 232,
+          "inv": 0,
+          "sq": 24
+        },
+        "rank_certificate": {
+          "mul": 325,
+          "inv": 15,
+          "sq": 0
+        }
+      },
+      "total": 1959,
+      "inversions": 32,
+      "phase": 0
+    },
+    {
+      "weight": 9,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 77,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 831,
+          "inv": 0,
+          "sq": 303
+        },
+        "rank_certificate": {
+          "mul": 366,
+          "inv": 15,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 221,
+          "inv": 0,
+          "sq": 17
+        }
+      },
+      "total": 2162,
+      "inversions": 34,
+      "phase": 1
+    },
+    {
+      "weight": 9,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 61,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 955,
+          "inv": 0,
+          "sq": 425
+        },
+        "sieve": {
+          "mul": 350,
+          "inv": 0,
+          "sq": 45
+        },
+        "rank_certificate": {
+          "mul": 279,
+          "inv": 11,
+          "sq": 0
+        }
+      },
+      "total": 2312,
+      "inversions": 30,
+      "phase": 0
+    },
+    {
+      "weight": 9,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 21,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 762,
+          "inv": 0,
+          "sq": 270
+        },
+        "sieve": {
+          "mul": 301,
+          "inv": 0,
+          "sq": 30
+        },
+        "rank_certificate": {
+          "mul": 298,
+          "inv": 13,
+          "sq": 0
+        }
+      },
+      "total": 2049,
+      "inversions": 32,
+      "phase": 1
+    },
+    {
+      "weight": 9,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 77,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 831,
+          "inv": 0,
+          "sq": 303
+        },
+        "rank_certificate": {
+          "mul": 362,
+          "inv": 15,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 236,
+          "inv": 0,
+          "sq": 20
+        }
+      },
+      "total": 2173,
+      "inversions": 34,
+      "phase": 1
+    },
+    {
+      "weight": 10,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 23,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 949,
+          "inv": 0,
+          "sq": 355
+        },
+        "sieve": {
+          "mul": 353,
+          "inv": 0,
+          "sq": 34
+        },
+        "rank_certificate": {
+          "mul": 392,
+          "inv": 17,
+          "sq": 0
+        }
+      },
+      "total": 2458,
+      "inversions": 38,
+      "phase": 0
+    },
+    {
+      "weight": 10,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1206,
+          "inv": 0,
+          "sq": 523
+        },
+        "sieve": {
+          "mul": 402,
+          "inv": 0,
+          "sq": 53
+        },
+        "rank_certificate": {
+          "mul": 477,
+          "inv": 19,
+          "sq": 0
+        }
+      },
+      "total": 2897,
+      "inversions": 40,
+      "phase": 0
+    },
+    {
+      "weight": 10,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 23,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 942,
+          "inv": 0,
+          "sq": 336
+        },
+        "sieve": {
+          "mul": 367,
+          "inv": 0,
+          "sq": 37
+        },
+        "rank_certificate": {
+          "mul": 393,
+          "inv": 16,
+          "sq": 0
+        }
+      },
+      "total": 2466,
+      "inversions": 37,
+      "phase": 0
+    },
+    {
+      "weight": 10,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 981,
+          "inv": 0,
+          "sq": 327
+        },
+        "sieve": {
+          "mul": 350,
+          "inv": 0,
+          "sq": 34
+        },
+        "rank_certificate": {
+          "mul": 507,
+          "inv": 21,
+          "sq": 0
+        }
+      },
+      "total": 2604,
+      "inversions": 42,
+      "phase": 1
+    },
+    {
+      "weight": 11,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 976,
+          "inv": 0,
+          "sq": 345
+        },
+        "sieve": {
+          "mul": 376,
+          "inv": 0,
+          "sq": 26
+        },
+        "rank_certificate": {
+          "mul": 454,
+          "inv": 17,
+          "sq": 0
+        }
+      },
+      "total": 2646,
+      "inversions": 40,
+      "phase": 1
+    },
+    {
+      "weight": 11,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 173,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1183,
+          "inv": 0,
+          "sq": 516
+        },
+        "sieve": {
+          "mul": 433,
+          "inv": 0,
+          "sq": 52
+        },
+        "rank_certificate": {
+          "mul": 552,
+          "inv": 19,
+          "sq": 0
+        }
+      },
+      "total": 3156,
+      "inversions": 42,
+      "phase": 0
+    },
+    {
+      "weight": 11,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1103,
+          "inv": 0,
+          "sq": 394
+        },
+        "sieve": {
+          "mul": 446,
+          "inv": 0,
+          "sq": 41
+        },
+        "rank_certificate": {
+          "mul": 517,
+          "inv": 22,
+          "sq": 0
+        }
+      },
+      "total": 2906,
+      "inversions": 45,
+      "phase": 0
+    },
+    {
+      "weight": 11,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 973,
+          "inv": 0,
+          "sq": 345
+        },
+        "sieve": {
+          "mul": 406,
+          "inv": 0,
+          "sq": 32
+        },
+        "rank_certificate": {
+          "mul": 442,
+          "inv": 18,
+          "sq": 0
+        }
+      },
+      "total": 2661,
+      "inversions": 41,
+      "phase": 1
+    },
+    {
+      "weight": 12,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 147,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1113,
+          "inv": 0,
+          "sq": 399
+        },
+        "rank_certificate": {
+          "mul": 564,
+          "inv": 20,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 373,
+          "inv": 0,
+          "sq": 25
+        }
+      },
+      "total": 3086,
+      "inversions": 45,
+      "phase": 0
+    },
+    {
+      "weight": 12,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 95,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1552,
+          "inv": 0,
+          "sq": 676
+        },
+        "sieve": {
+          "mul": 482,
+          "inv": 0,
+          "sq": 62
+        },
+        "rank_certificate": {
+          "mul": 992,
+          "inv": 38,
+          "sq": 0
+        }
+      },
+      "total": 4010,
+      "inversions": 63,
+      "phase": 1
+    },
+    {
+      "weight": 12,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 27,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1204,
+          "inv": 0,
+          "sq": 429
+        },
+        "sieve": {
+          "mul": 507,
+          "inv": 0,
+          "sq": 45
+        },
+        "rank_certificate": {
+          "mul": 607,
+          "inv": 24,
+          "sq": 0
+        }
+      },
+      "total": 3234,
+      "inversions": 49,
+      "phase": 1
+    },
+    {
+      "weight": 12,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 27,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 906,
+          "inv": 0,
+          "sq": 300
+        },
+        "sieve": {
+          "mul": 429,
+          "inv": 0,
+          "sq": 27
+        },
+        "rank_certificate": {
+          "mul": 408,
+          "inv": 13,
+          "sq": 0
+        }
+      },
+      "total": 2659,
+      "inversions": 38,
+      "phase": 0
+    },
+    {
+      "weight": 13,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 153,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1446,
+          "inv": 0,
+          "sq": 503
+        },
+        "rank_certificate": {
+          "mul": 843,
+          "inv": 33,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 495,
+          "inv": 0,
+          "sq": 43
+        }
+      },
+      "total": 3900,
+      "inversions": 60,
+      "phase": 1
+    },
+    {
+      "weight": 13,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 179,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1471,
+          "inv": 0,
+          "sq": 652
+        },
+        "sieve": {
+          "mul": 589,
+          "inv": 0,
+          "sq": 65
+        },
+        "rank_certificate": {
+          "mul": 601,
+          "inv": 21,
+          "sq": 0
+        }
+      },
+      "total": 3803,
+      "inversions": 48,
+      "phase": 1
+    },
+    {
+      "weight": 13,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 29,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1376,
+          "inv": 0,
+          "sq": 468
+        },
+        "sieve": {
+          "mul": 590,
+          "inv": 0,
+          "sq": 47
+        },
+        "rank_certificate": {
+          "mul": 632,
+          "inv": 25,
+          "sq": 0
+        }
+      },
+      "total": 3590,
+      "inversions": 52,
+      "phase": 1
+    },
+    {
+      "weight": 13,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 29,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1307,
+          "inv": 0,
+          "sq": 469
+        },
+        "sieve": {
+          "mul": 556,
+          "inv": 0,
+          "sq": 40
+        },
+        "rank_certificate": {
+          "mul": 539,
+          "inv": 22,
+          "sq": 0
+        }
+      },
+      "total": 3394,
+      "inversions": 49,
+      "phase": 0
+    },
+    {
+      "weight": 14,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 199,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1369,
+          "inv": 0,
+          "sq": 490
+        },
+        "rank_certificate": {
+          "mul": 766,
+          "inv": 29,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 552,
+          "inv": 0,
+          "sq": 39
+        }
+      },
+      "total": 3923,
+      "inversions": 58,
+      "phase": 1
+    },
+    {
+      "weight": 14,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 244,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1650,
+          "inv": 0,
+          "sq": 735
+        },
+        "sieve": {
+          "mul": 690,
+          "inv": 0,
+          "sq": 80
+        },
+        "rank_certificate": {
+          "mul": 760,
+          "inv": 27,
+          "sq": 0
+        }
+      },
+      "total": 4381,
+      "inversions": 56,
+      "phase": 0
+    },
+    {
+      "weight": 14,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 31,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1389,
+          "inv": 0,
+          "sq": 492
+        },
+        "sieve": {
+          "mul": 643,
+          "inv": 0,
+          "sq": 47
+        },
+        "rank_certificate": {
+          "mul": 630,
+          "inv": 26,
+          "sq": 0
+        }
+      },
+      "total": 3730,
+      "inversions": 55,
+      "phase": 1
+    },
+    {
+      "weight": 14,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 122,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1444,
+          "inv": 0,
+          "sq": 489
+        },
+        "rank_certificate": {
+          "mul": 769,
+          "inv": 26,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 569,
+          "inv": 0,
+          "sq": 40
+        }
+      },
+      "total": 3941,
+      "inversions": 55,
+      "phase": 0
+    },
+    {
+      "weight": 15,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 33,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1658,
+          "inv": 0,
+          "sq": 637
+        },
+        "sieve": {
+          "mul": 718,
+          "inv": 0,
+          "sq": 48
+        },
+        "rank_certificate": {
+          "mul": 630,
+          "inv": 25,
+          "sq": 0
+        }
+      },
+      "total": 4150,
+      "inversions": 56,
+      "phase": 1
+    },
+    {
+      "weight": 15,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 285,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1746,
+          "inv": 0,
+          "sq": 788
+        },
+        "sieve": {
+          "mul": 759,
+          "inv": 0,
+          "sq": 79
+        },
+        "rank_certificate": {
+          "mul": 724,
+          "inv": 26,
+          "sq": 0
+        }
+      },
+      "total": 4625,
+      "inversions": 57,
+      "phase": 0
+    },
+    {
+      "weight": 15,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 33,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1687,
+          "inv": 0,
+          "sq": 637
+        },
+        "sieve": {
+          "mul": 793,
+          "inv": 0,
+          "sq": 63
+        },
+        "rank_certificate": {
+          "mul": 850,
+          "inv": 34,
+          "sq": 0
+        }
+      },
+      "total": 4474,
+      "inversions": 65,
+      "phase": 1
+    },
+    {
+      "weight": 15,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 241,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1380,
+          "inv": 0,
+          "sq": 495
+        },
+        "rank_certificate": {
+          "mul": 604,
+          "inv": 20,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 627,
+          "inv": 0,
+          "sq": 37
+        }
+      },
+      "total": 3963,
+      "inversions": 51,
+      "phase": 0
+    },
+    {
+      "weight": 16,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 374,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1153,
+          "inv": 16,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1650,
+          "inv": 0,
+          "sq": 581
+        },
+        "rank_certificate": {
+          "mul": 916,
+          "inv": 30,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 644,
+          "inv": 0,
+          "sq": 39
+        }
+      },
+      "total": 4769,
+      "inversions": 63,
+      "phase": 1
+    },
+    {
+      "weight": 16,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 294,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1147,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1927,
+          "inv": 0,
+          "sq": 843
+        },
+        "sieve": {
+          "mul": 822,
+          "inv": 0,
+          "sq": 83
+        },
+        "rank_certificate": {
+          "mul": 1117,
+          "inv": 37,
+          "sq": 0
+        }
+      },
+      "total": 5339,
+      "inversions": 69,
+      "phase": 0
+    },
+    {
+      "weight": 16,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 35,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1153,
+          "inv": 16,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1706,
+          "inv": 0,
+          "sq": 614
+        },
+        "sieve": {
+          "mul": 835,
+          "inv": 0,
+          "sq": 58
+        },
+        "rank_certificate": {
+          "mul": 846,
+          "inv": 35,
+          "sq": 0
+        }
+      },
+      "total": 4607,
+      "inversions": 68,
+      "phase": 0
+    },
+    {
+      "weight": 16,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 287,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1153,
+          "inv": 16,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1511,
+          "inv": 0,
+          "sq": 532
+        },
+        "rank_certificate": {
+          "mul": 753,
+          "inv": 23,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 685,
+          "inv": 0,
+          "sq": 38
+        }
+      },
+      "total": 4421,
+      "inversions": 56,
+      "phase": 1
+    },
+    {
+      "weight": 17,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 169,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1708,
+          "inv": 0,
+          "sq": 589
+        },
+        "rank_certificate": {
+          "mul": 875,
+          "inv": 30,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 826,
+          "inv": 0,
+          "sq": 43
+        }
+      },
+      "total": 4837,
+      "inversions": 65,
+      "phase": 0
+    },
+    {
+      "weight": 17,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 377,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2205,
+          "inv": 0,
+          "sq": 956
+        },
+        "sieve": {
+          "mul": 937,
+          "inv": 0,
+          "sq": 104
+        },
+        "rank_certificate": {
+          "mul": 1086,
+          "inv": 36,
+          "sq": 0
+        }
+      },
+      "total": 5864,
+      "inversions": 71,
+      "phase": 1
+    },
+    {
+      "weight": 17,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 37,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1772,
+          "inv": 0,
+          "sq": 605
+        },
+        "sieve": {
+          "mul": 962,
+          "inv": 0,
+          "sq": 70
+        },
+        "rank_certificate": {
+          "mul": 816,
+          "inv": 31,
+          "sq": 0
+        }
+      },
+      "total": 4846,
+      "inversions": 66,
+      "phase": 1
+    },
+    {
+      "weight": 17,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 41,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1642,
+          "inv": 0,
+          "sq": 556
+        },
+        "sieve": {
+          "mul": 899,
+          "inv": 0,
+          "sq": 57
+        },
+        "rank_certificate": {
+          "mul": 754,
+          "inv": 24,
+          "sq": 0
+        }
+      },
+      "total": 4595,
+      "inversions": 59,
+      "phase": 0
+    },
+    {
+      "weight": 18,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 265,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2015,
+          "inv": 0,
+          "sq": 706
+        },
+        "rank_certificate": {
+          "mul": 839,
+          "inv": 28,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 881,
+          "inv": 0,
+          "sq": 49
+        }
+      },
+      "total": 5333,
+      "inversions": 65,
+      "phase": 0
+    },
+    {
+      "weight": 18,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 349,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2299,
+          "inv": 0,
+          "sq": 1023
+        },
+        "sieve": {
+          "mul": 1050,
+          "inv": 0,
+          "sq": 104
+        },
+        "rank_certificate": {
+          "mul": 1048,
+          "inv": 36,
+          "sq": 0
+        }
+      },
+      "total": 6079,
+      "inversions": 73,
+      "phase": 1
+    },
+    {
+      "weight": 18,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 39,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1836,
+          "inv": 0,
+          "sq": 624
+        },
+        "sieve": {
+          "mul": 1037,
+          "inv": 0,
+          "sq": 71
+        },
+        "rank_certificate": {
+          "mul": 848,
+          "inv": 29,
+          "sq": 0
+        }
+      },
+      "total": 5093,
+      "inversions": 66,
+      "phase": 0
+    },
+    {
+      "weight": 18,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 177,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1842,
+          "inv": 0,
+          "sq": 643
+        },
+        "rank_certificate": {
+          "mul": 990,
+          "inv": 35,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 990,
+          "inv": 0,
+          "sq": 69
+        }
+      },
+      "total": 5332,
+      "inversions": 72,
+      "phase": 1
+    },
+    {
+      "weight": 19,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 385,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1823,
+          "inv": 0,
+          "sq": 629
+        },
+        "rank_certificate": {
+          "mul": 973,
+          "inv": 29,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 999,
+          "inv": 0,
+          "sq": 57
+        }
+      },
+      "total": 5587,
+      "inversions": 68,
+      "phase": 0
+    },
+    {
+      "weight": 19,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 429,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2399,
+          "inv": 0,
+          "sq": 1059
+        },
+        "sieve": {
+          "mul": 1154,
+          "inv": 0,
+          "sq": 107
+        },
+        "rank_certificate": {
+          "mul": 1125,
+          "inv": 35,
+          "sq": 0
+        }
+      },
+      "total": 6514,
+      "inversions": 74,
+      "phase": 1
+    },
+    {
+      "weight": 19,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 41,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2103,
+          "inv": 0,
+          "sq": 731
+        },
+        "sieve": {
+          "mul": 1196,
+          "inv": 0,
+          "sq": 83
+        },
+        "rank_certificate": {
+          "mul": 1023,
+          "inv": 39,
+          "sq": 0
+        }
+      },
+      "total": 5770,
+      "inversions": 78,
+      "phase": 1
+    },
+    {
+      "weight": 19,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 170,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2157,
+          "inv": 0,
+          "sq": 758
+        },
+        "rank_certificate": {
+          "mul": 1020,
+          "inv": 35,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1067,
+          "inv": 0,
+          "sq": 67
+        }
+      },
+      "total": 5821,
+      "inversions": 74,
+      "phase": 0
+    },
+    {
+      "weight": 20,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 369,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2180,
+          "inv": 0,
+          "sq": 794
+        },
+        "rank_certificate": {
+          "mul": 1115,
+          "inv": 35,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1108,
+          "inv": 0,
+          "sq": 67
+        }
+      },
+      "total": 6253,
+      "inversions": 76,
+      "phase": 0
+    },
+    {
+      "weight": 20,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 570,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2491,
+          "inv": 0,
+          "sq": 1102
+        },
+        "sieve": {
+          "mul": 1174,
+          "inv": 0,
+          "sq": 112
+        },
+        "rank_certificate": {
+          "mul": 1379,
+          "inv": 42,
+          "sq": 0
+        }
+      },
+      "total": 7095,
+      "inversions": 83,
+      "phase": 0
+    },
+    {
+      "weight": 20,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 43,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2167,
+          "inv": 0,
+          "sq": 767
+        },
+        "sieve": {
+          "mul": 1275,
+          "inv": 0,
+          "sq": 84
+        },
+        "rank_certificate": {
+          "mul": 828,
+          "inv": 32,
+          "sq": 0
+        }
+      },
+      "total": 5794,
+      "inversions": 73,
+      "phase": 1
+    },
+    {
+      "weight": 20,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 373,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2030,
+          "inv": 0,
+          "sq": 701
+        },
+        "rank_certificate": {
+          "mul": 1104,
+          "inv": 35,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1084,
+          "inv": 0,
+          "sq": 61
+        }
+      },
+      "total": 6072,
+      "inversions": 76,
+      "phase": 1
+    },
+    {
+      "weight": 21,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 395,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2212,
+          "inv": 0,
+          "sq": 771
+        },
+        "rank_certificate": {
+          "mul": 1297,
+          "inv": 40,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1245,
+          "inv": 0,
+          "sq": 71
+        }
+      },
+      "total": 6704,
+      "inversions": 83,
+      "phase": 0
+    },
+    {
+      "weight": 21,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 567,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2817,
+          "inv": 0,
+          "sq": 1243
+        },
+        "sieve": {
+          "mul": 1418,
+          "inv": 0,
+          "sq": 128
+        },
+        "rank_certificate": {
+          "mul": 1737,
+          "inv": 57,
+          "sq": 0
+        }
+      },
+      "total": 8094,
+      "inversions": 100,
+      "phase": 0
+    },
+    {
+      "weight": 21,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 45,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2453,
+          "inv": 0,
+          "sq": 899
+        },
+        "sieve": {
+          "mul": 1448,
+          "inv": 0,
+          "sq": 95
+        },
+        "rank_certificate": {
+          "mul": 1086,
+          "inv": 41,
+          "sq": 0
+        }
+      },
+      "total": 6587,
+      "inversions": 84,
+      "phase": 1
+    },
+    {
+      "weight": 21,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 269,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2030,
+          "inv": 0,
+          "sq": 706
+        },
+        "rank_certificate": {
+          "mul": 1234,
+          "inv": 39,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1253,
+          "inv": 0,
+          "sq": 63
+        }
+      },
+      "total": 6341,
+      "inversions": 82,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 377,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2469,
+          "inv": 0,
+          "sq": 887
+        },
+        "rank_certificate": {
+          "mul": 1296,
+          "inv": 45,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1376,
+          "inv": 0,
+          "sq": 81
+        }
+      },
+      "total": 7147,
+      "inversions": 90,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 466,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2806,
+          "inv": 0,
+          "sq": 1251
+        },
+        "sieve": {
+          "mul": 1608,
+          "inv": 0,
+          "sq": 142
+        },
+        "rank_certificate": {
+          "mul": 1447,
+          "inv": 48,
+          "sq": 0
+        }
+      },
+      "total": 7956,
+      "inversions": 93,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 47,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2500,
+          "inv": 0,
+          "sq": 876
+        },
+        "sieve": {
+          "mul": 1523,
+          "inv": 0,
+          "sq": 93
+        },
+        "rank_certificate": {
+          "mul": 1176,
+          "inv": 45,
+          "sq": 0
+        }
+      },
+      "total": 6875,
+      "inversions": 90,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 505,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2560,
+          "inv": 0,
+          "sq": 863
+        },
+        "rank_certificate": {
+          "mul": 1790,
+          "inv": 57,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1361,
+          "inv": 0,
+          "sq": 86
+        }
+      },
+      "total": 7845,
+      "inversions": 102,
+      "phase": 1
+    },
+    {
+      "weight": 23,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 65,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2637,
+          "inv": 0,
+          "sq": 913
+        },
+        "sieve": {
+          "mul": 1539,
+          "inv": 0,
+          "sq": 72
+        },
+        "rank_certificate": {
+          "mul": 1450,
+          "inv": 52,
+          "sq": 0
+        }
+      },
+      "total": 7394,
+      "inversions": 99,
+      "phase": 0
+    },
+    {
+      "weight": 23,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 789,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2956,
+          "inv": 0,
+          "sq": 1333
+        },
+        "sieve": {
+          "mul": 1563,
+          "inv": 0,
+          "sq": 132
+        },
+        "rank_certificate": {
+          "mul": 1604,
+          "inv": 52,
+          "sq": 0
+        }
+      },
+      "total": 8615,
+      "inversions": 99,
+      "phase": 0
+    },
+    {
+      "weight": 23,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 49,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2755,
+          "inv": 0,
+          "sq": 934
+        },
+        "sieve": {
+          "mul": 1694,
+          "inv": 0,
+          "sq": 103
+        },
+        "rank_certificate": {
+          "mul": 1538,
+          "inv": 53,
+          "sq": 0
+        }
+      },
+      "total": 7739,
+      "inversions": 100,
+      "phase": 1
+    },
+    {
+      "weight": 23,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 751,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2601,
+          "inv": 0,
+          "sq": 892
+        },
+        "rank_certificate": {
+          "mul": 1605,
+          "inv": 47,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1381,
+          "inv": 0,
+          "sq": 74
+        }
+      },
+      "total": 8041,
+      "inversions": 94,
+      "phase": 0
+    },
+    {
+      "weight": 24,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 781,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2664,
+          "inv": 0,
+          "sq": 947
+        },
+        "rank_certificate": {
+          "mul": 1385,
+          "inv": 40,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1468,
+          "inv": 0,
+          "sq": 72
+        }
+      },
+      "total": 8075,
+      "inversions": 89,
+      "phase": 1
+    },
+    {
+      "weight": 24,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 802,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3242,
+          "inv": 0,
+          "sq": 1460
+        },
+        "sieve": {
+          "mul": 1818,
+          "inv": 0,
+          "sq": 151
+        },
+        "rank_certificate": {
+          "mul": 2137,
+          "inv": 64,
+          "sq": 0
+        }
+      },
+      "total": 9776,
+      "inversions": 113,
+      "phase": 0
+    },
+    {
+      "weight": 24,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 51,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2875,
+          "inv": 0,
+          "sq": 1016
+        },
+        "sieve": {
+          "mul": 1814,
+          "inv": 0,
+          "sq": 109
+        },
+        "rank_certificate": {
+          "mul": 1628,
+          "inv": 56,
+          "sq": 0
+        }
+      },
+      "total": 8145,
+      "inversions": 105,
+      "phase": 1
+    },
+    {
+      "weight": 24,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 503,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2611,
+          "inv": 0,
+          "sq": 903
+        },
+        "rank_certificate": {
+          "mul": 1698,
+          "inv": 50,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1545,
+          "inv": 0,
+          "sq": 74
+        }
+      },
+      "total": 8134,
+      "inversions": 99,
+      "phase": 1
+    },
+    {
+      "weight": 25,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 58,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2885,
+          "inv": 0,
+          "sq": 1036
+        },
+        "sieve": {
+          "mul": 1849,
+          "inv": 0,
+          "sq": 89
+        },
+        "rank_certificate": {
+          "mul": 1364,
+          "inv": 46,
+          "sq": 0
+        }
+      },
+      "total": 8007,
+      "inversions": 97,
+      "phase": 1
+    },
+    {
+      "weight": 25,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 559,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3347,
+          "inv": 0,
+          "sq": 1472
+        },
+        "sieve": {
+          "mul": 1931,
+          "inv": 0,
+          "sq": 159
+        },
+        "rank_certificate": {
+          "mul": 1765,
+          "inv": 53,
+          "sq": 0
+        }
+      },
+      "total": 9453,
+      "inversions": 104,
+      "phase": 0
+    },
+    {
+      "weight": 25,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 53,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3059,
+          "inv": 0,
+          "sq": 1080
+        },
+        "sieve": {
+          "mul": 1976,
+          "inv": 0,
+          "sq": 112
+        },
+        "rank_certificate": {
+          "mul": 1560,
+          "inv": 60,
+          "sq": 0
+        }
+      },
+      "total": 8499,
+      "inversions": 111,
+      "phase": 0
+    },
+    {
+      "weight": 25,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 295,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2801,
+          "inv": 0,
+          "sq": 1003
+        },
+        "rank_certificate": {
+          "mul": 1621,
+          "inv": 49,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1737,
+          "inv": 0,
+          "sq": 76
+        }
+      },
+      "total": 8305,
+      "inversions": 100,
+      "phase": 0
+    },
+    {
+      "weight": 26,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 676,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3204,
+          "inv": 0,
+          "sq": 1212
+        },
+        "rank_certificate": {
+          "mul": 1767,
+          "inv": 55,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1765,
+          "inv": 0,
+          "sq": 81
+        }
+      },
+      "total": 9337,
+      "inversions": 108,
+      "phase": 1
+    },
+    {
+      "weight": 26,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 937,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3288,
+          "inv": 0,
+          "sq": 1466
+        },
+        "sieve": {
+          "mul": 1946,
+          "inv": 0,
+          "sq": 158
+        },
+        "rank_certificate": {
+          "mul": 1889,
+          "inv": 53,
+          "sq": 0
+        }
+      },
+      "total": 9985,
+      "inversions": 106,
+      "phase": 0
+    },
+    {
+      "weight": 26,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 55,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3417,
+          "inv": 0,
+          "sq": 1214
+        },
+        "sieve": {
+          "mul": 2139,
+          "inv": 0,
+          "sq": 128
+        },
+        "rank_certificate": {
+          "mul": 1789,
+          "inv": 69,
+          "sq": 0
+        }
+      },
+      "total": 9325,
+      "inversions": 122,
+      "phase": 1
+    },
+    {
+      "weight": 26,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 309,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2891,
+          "inv": 0,
+          "sq": 1026
+        },
+        "rank_certificate": {
+          "mul": 1375,
+          "inv": 46,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1912,
+          "inv": 0,
+          "sq": 89
+        }
+      },
+      "total": 8412,
+      "inversions": 99,
+      "phase": 1
+    },
+    {
+      "weight": 27,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 515,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3232,
+          "inv": 0,
+          "sq": 1185
+        },
+        "rank_certificate": {
+          "mul": 1833,
+          "inv": 61,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 1999,
+          "inv": 0,
+          "sq": 89
+        }
+      },
+      "total": 9578,
+      "inversions": 116,
+      "phase": 0
+    },
+    {
+      "weight": 27,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1111,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3404,
+          "inv": 0,
+          "sq": 1518
+        },
+        "sieve": {
+          "mul": 2025,
+          "inv": 0,
+          "sq": 144
+        },
+        "rank_certificate": {
+          "mul": 2266,
+          "inv": 60,
+          "sq": 0
+        }
+      },
+      "total": 10805,
+      "inversions": 115,
+      "phase": 0
+    },
+    {
+      "weight": 27,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 57,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3290,
+          "inv": 0,
+          "sq": 1188
+        },
+        "sieve": {
+          "mul": 2268,
+          "inv": 0,
+          "sq": 120
+        },
+        "rank_certificate": {
+          "mul": 1660,
+          "inv": 58,
+          "sq": 0
+        }
+      },
+      "total": 9274,
+      "inversions": 113,
+      "phase": 1
+    },
+    {
+      "weight": 27,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 330,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3019,
+          "inv": 0,
+          "sq": 1044
+        },
+        "rank_certificate": {
+          "mul": 1946,
+          "inv": 59,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2057,
+          "inv": 0,
+          "sq": 88
+        }
+      },
+      "total": 9351,
+      "inversions": 114,
+      "phase": 1
+    },
+    {
+      "weight": 28,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 751,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3285,
+          "inv": 0,
+          "sq": 1147
+        },
+        "rank_certificate": {
+          "mul": 1833,
+          "inv": 55,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2057,
+          "inv": 0,
+          "sq": 89
+        }
+      },
+      "total": 9999,
+      "inversions": 112,
+      "phase": 0
+    },
+    {
+      "weight": 28,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 976,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3753,
+          "inv": 0,
+          "sq": 1688
+        },
+        "sieve": {
+          "mul": 2359,
+          "inv": 0,
+          "sq": 185
+        },
+        "rank_certificate": {
+          "mul": 2234,
+          "inv": 68,
+          "sq": 0
+        }
+      },
+      "total": 11395,
+      "inversions": 125,
+      "phase": 1
+    },
+    {
+      "weight": 28,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 59,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3467,
+          "inv": 0,
+          "sq": 1181
+        },
+        "sieve": {
+          "mul": 2372,
+          "inv": 0,
+          "sq": 120
+        },
+        "rank_certificate": {
+          "mul": 2205,
+          "inv": 76,
+          "sq": 0
+        }
+      },
+      "total": 10176,
+      "inversions": 133,
+      "phase": 0
+    },
+    {
+      "weight": 28,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 900,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3127,
+          "inv": 0,
+          "sq": 1100
+        },
+        "rank_certificate": {
+          "mul": 1854,
+          "inv": 53,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2018,
+          "inv": 0,
+          "sq": 80
+        }
+      },
+      "total": 9972,
+      "inversions": 110,
+      "phase": 1
+    },
+    {
+      "weight": 29,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 613,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3446,
+          "inv": 0,
+          "sq": 1216
+        },
+        "rank_certificate": {
+          "mul": 2151,
+          "inv": 66,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2290,
+          "inv": 0,
+          "sq": 93
+        }
+      },
+      "total": 10647,
+      "inversions": 125,
+      "phase": 0
+    },
+    {
+      "weight": 29,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1253,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3787,
+          "inv": 0,
+          "sq": 1713
+        },
+        "sieve": {
+          "mul": 2289,
+          "inv": 0,
+          "sq": 171
+        },
+        "rank_certificate": {
+          "mul": 2576,
+          "inv": 69,
+          "sq": 0
+        }
+      },
+      "total": 12052,
+      "inversions": 128,
+      "phase": 0
+    },
+    {
+      "weight": 29,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 61,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3459,
+          "inv": 0,
+          "sq": 1251
+        },
+        "sieve": {
+          "mul": 2571,
+          "inv": 0,
+          "sq": 126
+        },
+        "rank_certificate": {
+          "mul": 1663,
+          "inv": 66,
+          "sq": 0
+        }
+      },
+      "total": 9901,
+      "inversions": 125,
+      "phase": 0
+    },
+    {
+      "weight": 29,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 388,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3301,
+          "inv": 0,
+          "sq": 1164
+        },
+        "rank_certificate": {
+          "mul": 2048,
+          "inv": 60,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2352,
+          "inv": 0,
+          "sq": 95
+        }
+      },
+      "total": 10236,
+      "inversions": 119,
+      "phase": 0
+    },
+    {
+      "weight": 30,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 358,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3602,
+          "inv": 0,
+          "sq": 1285
+        },
+        "rank_certificate": {
+          "mul": 2492,
+          "inv": 78,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2505,
+          "inv": 0,
+          "sq": 109
+        }
+      },
+      "total": 11178,
+      "inversions": 139,
+      "phase": 1
+    },
+    {
+      "weight": 30,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1064,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4170,
+          "inv": 0,
+          "sq": 1883
+        },
+        "sieve": {
+          "mul": 2755,
+          "inv": 0,
+          "sq": 202
+        },
+        "rank_certificate": {
+          "mul": 3020,
+          "inv": 92,
+          "sq": 0
+        }
+      },
+      "total": 13230,
+      "inversions": 153,
+      "phase": 1
+    },
+    {
+      "weight": 30,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 63,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3602,
+          "inv": 0,
+          "sq": 1228
+        },
+        "sieve": {
+          "mul": 2683,
+          "inv": 0,
+          "sq": 126
+        },
+        "rank_certificate": {
+          "mul": 1922,
+          "inv": 67,
+          "sq": 0
+        }
+      },
+      "total": 10491,
+      "inversions": 128,
+      "phase": 1
+    },
+    {
+      "weight": 30,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 956,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3396,
+          "inv": 0,
+          "sq": 1225
+        },
+        "rank_certificate": {
+          "mul": 1695,
+          "inv": 47,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2317,
+          "inv": 0,
+          "sq": 85
+        }
+      },
+      "total": 10585,
+      "inversions": 108,
+      "phase": 1
+    },
+    {
+      "weight": 31,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 924,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3654,
+          "inv": 0,
+          "sq": 1281
+        },
+        "rank_certificate": {
+          "mul": 2364,
+          "inv": 71,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2569,
+          "inv": 0,
+          "sq": 105
+        }
+      },
+      "total": 11806,
+      "inversions": 134,
+      "phase": 0
+    },
+    {
+      "weight": 31,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 925,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4078,
+          "inv": 0,
+          "sq": 1804
+        },
+        "sieve": {
+          "mul": 2804,
+          "inv": 0,
+          "sq": 186
+        },
+        "rank_certificate": {
+          "mul": 2196,
+          "inv": 61,
+          "sq": 0
+        }
+      },
+      "total": 12298,
+      "inversions": 124,
+      "phase": 0
+    },
+    {
+      "weight": 31,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 65,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3520,
+          "inv": 0,
+          "sq": 1217
+        },
+        "sieve": {
+          "mul": 2846,
+          "inv": 0,
+          "sq": 121
+        },
+        "rank_certificate": {
+          "mul": 1704,
+          "inv": 56,
+          "sq": 0
+        }
+      },
+      "total": 10430,
+      "inversions": 119,
+      "phase": 1
+    },
+    {
+      "weight": 31,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 920,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3530,
+          "inv": 0,
+          "sq": 1228
+        },
+        "rank_certificate": {
+          "mul": 2438,
+          "inv": 69,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2536,
+          "inv": 0,
+          "sq": 96
+        }
+      },
+      "total": 11719,
+      "inversions": 132,
+      "phase": 0
+    },
+    {
+      "weight": 32,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 83,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3794,
+          "inv": 0,
+          "sq": 1380
+        },
+        "sieve": {
+          "mul": 2905,
+          "inv": 0,
+          "sq": 112
+        },
+        "rank_certificate": {
+          "mul": 1914,
+          "inv": 61,
+          "sq": 0
+        }
+      },
+      "total": 11065,
+      "inversions": 126,
+      "phase": 1
+    },
+    {
+      "weight": 32,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1168,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4311,
+          "inv": 0,
+          "sq": 1949
+        },
+        "sieve": {
+          "mul": 2851,
+          "inv": 0,
+          "sq": 185
+        },
+        "rank_certificate": {
+          "mul": 2740,
+          "inv": 79,
+          "sq": 0
+        }
+      },
+      "total": 13439,
+      "inversions": 144,
+      "phase": 1
+    },
+    {
+      "weight": 32,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 67,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3899,
+          "inv": 0,
+          "sq": 1393
+        },
+        "sieve": {
+          "mul": 3040,
+          "inv": 0,
+          "sq": 137
+        },
+        "rank_certificate": {
+          "mul": 2130,
+          "inv": 71,
+          "sq": 0
+        }
+      },
+      "total": 11505,
+      "inversions": 136,
+      "phase": 0
+    },
+    {
+      "weight": 32,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 751,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3892,
+          "inv": 0,
+          "sq": 1373
+        },
+        "rank_certificate": {
+          "mul": 2451,
+          "inv": 73,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2751,
+          "inv": 0,
+          "sq": 107
+        }
+      },
+      "total": 12214,
+      "inversions": 138,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 1236,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4077,
+          "inv": 0,
+          "sq": 1417
+        },
+        "rank_certificate": {
+          "mul": 2517,
+          "inv": 74,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2877,
+          "inv": 0,
+          "sq": 116
+        }
+      },
+      "total": 13150,
+      "inversions": 141,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1127,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4529,
+          "inv": 0,
+          "sq": 2016
+        },
+        "sieve": {
+          "mul": 3324,
+          "inv": 0,
+          "sq": 235
+        },
+        "rank_certificate": {
+          "mul": 2680,
+          "inv": 78,
+          "sq": 0
+        }
+      },
+      "total": 14103,
+      "inversions": 145,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 69,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4320,
+          "inv": 0,
+          "sq": 1524
+        },
+        "sieve": {
+          "mul": 3368,
+          "inv": 0,
+          "sq": 178
+        },
+        "rank_certificate": {
+          "mul": 2473,
+          "inv": 83,
+          "sq": 0
+        }
+      },
+      "total": 12673,
+      "inversions": 150,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 439,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3961,
+          "inv": 0,
+          "sq": 1388
+        },
+        "rank_certificate": {
+          "mul": 2182,
+          "inv": 64,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2991,
+          "inv": 0,
+          "sq": 106
+        }
+      },
+      "total": 12016,
+      "inversions": 131,
+      "phase": 0
+    },
+    {
+      "weight": 34,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 1678,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4144,
+          "inv": 0,
+          "sq": 1490
+        },
+        "rank_certificate": {
+          "mul": 2631,
+          "inv": 75,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 2936,
+          "inv": 0,
+          "sq": 115
+        }
+      },
+      "total": 13906,
+      "inversions": 144,
+      "phase": 1
+    },
+    {
+      "weight": 34,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1484,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4756,
+          "inv": 0,
+          "sq": 2130
+        },
+        "sieve": {
+          "mul": 3279,
+          "inv": 0,
+          "sq": 228
+        },
+        "rank_certificate": {
+          "mul": 2948,
+          "inv": 85,
+          "sq": 0
+        }
+      },
+      "total": 14984,
+      "inversions": 154,
+      "phase": 0
+    },
+    {
+      "weight": 34,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4273,
+          "inv": 0,
+          "sq": 1564
+        },
+        "sieve": {
+          "mul": 3517,
+          "inv": 0,
+          "sq": 182
+        },
+        "rank_certificate": {
+          "mul": 1962,
+          "inv": 64,
+          "sq": 0
+        }
+      },
+      "total": 12340,
+      "inversions": 133,
+      "phase": 1
+    },
+    {
+      "weight": 34,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 458,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4046,
+          "inv": 0,
+          "sq": 1394
+        },
+        "rank_certificate": {
+          "mul": 2249,
+          "inv": 69,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 3267,
+          "inv": 0,
+          "sq": 145
+        }
+      },
+      "total": 12537,
+      "inversions": 138,
+      "phase": 1
+    },
+    {
+      "weight": 35,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 1152,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4568,
+          "inv": 0,
+          "sq": 1630
+        },
+        "rank_certificate": {
+          "mul": 2662,
+          "inv": 78,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 3300,
+          "inv": 0,
+          "sq": 131
+        }
+      },
+      "total": 14273,
+      "inversions": 149,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 1457,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4647,
+          "inv": 0,
+          "sq": 2066
+        },
+        "sieve": {
+          "mul": 3432,
+          "inv": 0,
+          "sq": 225
+        },
+        "rank_certificate": {
+          "mul": 3060,
+          "inv": 81,
+          "sq": 0
+        }
+      },
+      "total": 15187,
+      "inversions": 152,
+      "phase": 1
+    },
+    {
+      "weight": 35,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4515,
+          "inv": 0,
+          "sq": 1619
+        },
+        "sieve": {
+          "mul": 3744,
+          "inv": 0,
+          "sq": 187
+        },
+        "rank_certificate": {
+          "mul": 2332,
+          "inv": 79,
+          "sq": 0
+        }
+      },
+      "total": 13255,
+      "inversions": 150,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 807,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 4331,
+          "inv": 0,
+          "sq": 1556
+        },
+        "rank_certificate": {
+          "mul": 2403,
+          "inv": 72,
+          "sq": 0
+        },
+        "sieve": {
+          "mul": 3382,
+          "inv": 0,
+          "sq": 144
+        }
+      },
+      "total": 13514,
+      "inversions": 143,
+      "phase": 0
+    }
+  ]
+}
