@@ -1,0 +1,117 @@
+{
+  "baseline_sha256": "2abc4bb871ce5c1ddf97d0ea63971e613e138728b83a52e0671f196ea409384e",
+  "candidate_sha256": "8866aae90bf4243312a3b8e5e59cb773c8e2bee0baeadbb5e2835b93dda0e5c7",
+  "input_seed_reference_sha256": "f8108a0ef6f740587aa88ce6686424d97cf28399a8fa4a74080d778c697579f6",
+  "paired": {
+    "shots": 25600,
+    "baseline": {
+      "value": 0,
+      "syndrome": 0,
+      "ancilla": 0,
+      "phase": 1943,
+      "mask": 0,
+      "paid": 7289596676,
+      "mean_paid": 284749.87015625
+    },
+    "candidate": {
+      "value": 0,
+      "syndrome": 0,
+      "ancilla": 0,
+      "phase": 10,
+      "mask": 0,
+      "paid": 153927181650,
+      "mean_paid": 6012780.533203125
+    },
+    "fixed": 1939,
+    "introduced": 6
+  },
+  "forced": {
+    "shots": 2048,
+    "baseline": {
+      "value": 0,
+      "syndrome": 0,
+      "ancilla": 0,
+      "phase": 26,
+      "mask": 0,
+      "paid": 581370400,
+      "mean_paid": 283872.265625
+    },
+    "candidate": {
+      "value": 0,
+      "syndrome": 0,
+      "ancilla": 0,
+      "phase": 0,
+      "mask": 0,
+      "paid": 12520941864,
+      "mean_paid": 6113741.14453125
+    },
+    "fixed": 26,
+    "introduced": 0,
+    "groups": [
+      {
+        "label": "weight35 first34 plus one (A)",
+        "shots": 256,
+        "old_errors": 0,
+        "new_errors": 0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      {
+        "label": "weight35 first34 plus one (B)",
+        "shots": 256,
+        "old_errors": 0,
+        "new_errors": 0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      {
+        "label": "weight34 first33 plus one",
+        "shots": 256,
+        "old_errors": 0,
+        "new_errors": 0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      {
+        "label": "weight17 first16 plus one",
+        "shots": 256,
+        "old_errors": 0,
+        "new_errors": 0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      {
+        "label": "singleton outside",
+        "shots": 256,
+        "old_errors": 0,
+        "new_errors": 0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      {
+        "label": "weight34 inside",
+        "shots": 256,
+        "old_errors": 0,
+        "new_errors": 0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      {
+        "label": "weight35 first33 plus two",
+        "shots": 256,
+        "old_errors": 26,
+        "new_errors": 0,
+        "fixed": 26,
+        "introduced": 0
+      },
+      {
+        "label": "zero",
+        "shots": 256,
+        "old_errors": 0,
+        "new_errors": 0,
+        "fixed": 0,
+        "introduced": 0
+      }
+    ]
+  }
+}

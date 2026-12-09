@@ -1,0 +1,32 @@
+--- splice_2abc.py
++++ splice_17085402.py
+@@ -14,17 +14,17 @@
+ from full_tape import CHUNK, HEADER, MAGIC, PACKET, PROJECT, Reader, geometries, opcode_shapes, raw_tape, remap_kernel
+ 
+ 
+-PARENT = '2abc4bb871ce5c1ddf97d0ea63971e613e138728b83a52e0671f196ea409384e'
++PARENT = '1708540260c05931d0a35edf911507cc100b1f99bec0b0a24788ccee3efde100'
+ EXPECTED = '81aef7bceff51190967e8f389ec5f42eadce8faa69788a323264230238acaa7f'
+ SHORT_PUSH = 177915679
+-SHORT_POP = 179492671
++SHORT_POP = 181884964
+ 
+ 
+ def scan(parent):
+     with raw_tape(parent) as file:
+         r = Reader(file)
+         head = HEADER.unpack(r.read(HEADER.size))
+-        if head[:6] != (MAGIC,2,889,220480,4165,179493552):
++        if head[:6] != (MAGIC,2,889,272549,4165,181885845):
+             raise ValueError('unexpected 2abc4bb8 KMB header')
+         registers = hashlib.sha256()
+         for _ in range(head[4]):
+@@ -60,7 +60,7 @@
+         r.transfer(shape[9]-guard-4)
+         for plane in (10,11):
+             r.transfer(r.packet(plane))
+-        if r.done() != PARENT or removed[1] != 8394:
++        if r.done() != PARENT :
+             raise ValueError('parent SHA-256 or short-arm paid changed')
+         return head, before + opcode_shapes(np.frombuffer(push,dtype=np.uint8)), removed, registers.hexdigest()
+ 

@@ -1,0 +1,191 @@
+--- divisor_fraction.cpp
++++ divisor_crt_decoder.cpp
+@@ -1,3 +1,4 @@
++#include <set>
+ // SPDX-License-Identifier: Apache-2.0
+ // 70 moments -> generalized continued fraction -> residues on cyclic cosets.
+ #define DQI_RANK34_LIBRARY
+@@ -154,26 +155,157 @@
+     for (int k = 0; k < 12; ++k) cc(control, from[k], to[k]);
+ }
+ 
+-void invert_series(const Row& row) {
+-    const auto& w = row.moment_order;
+-    const int r = row.size();
+-    // H^256 = 1 modulo z^L for L <= 70 and H(0)=1. Each pass
+-    // multiplies the current H by H^stride, high coefficient first.
+-    for (int stride : {2, 4, 16}) {
+-        const Vec power = basis_image(stride);
+-        for (int j = 2*r-1; j >= stride; --j) {
+-            const int last = min(r, 2*r-j);
+-            const int check = last == r ? was_active : within;
+-            if (check == within) toggle_interval(1, last, within, row.borrow);
+-            for (int k = 1; k <= j/stride; ++k) {
+-                copy_selected(w[k], bank_a, check);
+-                const int other = j-stride*k;
+-                if (other == 0) add_linear(bank_a, w[j], power);
+-                else bilinear(bank_a, power, w[other], identity, w[j]);
+-                copy_selected(w[k], bank_a, check);
++
++// Exact divisor-DFT middle products for the in-place reciprocal transform.
++// Each cross-block uses only source words strictly below its target block.
++// No measurements, known support, or input-dependent host calculations.
++struct CrossTerm { int k,b,j; };
++static long long saved_pairs=0, batched_products=0, direct_products=0;
++int check_for(const Row& row,int j){
++    return j<=row.size()?was_active:within;
++}
++void on_check(const Row& row,int j){
++    if(j>row.size())toggle_interval(1,2*row.size()-j,within,row.borrow);
++}
++void single_cross(const Row& row,int stride,const Vec& power,const CrossTerm& t){
++    const auto& w=row.moment_order;
++    int check=check_for(row,t.j);
++    on_check(row,t.j);
++    copy_selected(w[t.k],bank_a,check);
++    if(t.b==0)add_linear(bank_a,w[t.j],power);
++    else bilinear(bank_a,power,w[t.b],identity,w[t.j]);
++    copy_selected(w[t.k],bank_a,check);
++    on_check(row,t.j);
++    direct_products+=t.b!=0;
++}
++void eval_add(const Vec& input,const Vec& output,int scalar,int frob){
++    Vec columns(12);
++    for(int i=0;i<12;++i)columns[i]=mul(scalar,pw(1<<i,frob));
++    add_linear(input,output,columns);
++}
++// Add a field product to multiple dirty destinations by distributing each
++// Boolean tensor term through its inverse-DFT output column.
++void product_multi(const Vec& left,const Vec& right,const Words& w,
++                   const Vec& js,const Vec& coeff){
++    for(auto& p:product_terms){
++        Vec l=select_bits(p[0],left), rr=select_bits(p[1],right), dst;
++        for(size_t i=0;i<js.size();++i){
++            auto d=select_bits(mul(p[2],coeff[i]),w[js[i]]);
++            dst.insert(dst.end(),d.begin(),d.end());
++        }
++        if(dst.empty())continue;
++        size_t start=tape.size();
++        for(size_t i=1;i<l.size();++i)cx(l[i],l[0]);
++        for(size_t i=1;i<rr.size();++i)cx(rr[i],rr[0]);
++        size_t ready=tape.size();
++        multiout({l[0],rr[0]},dst);
++        undo(start,ready);
++    }
++}
++void batch_rect(const Row& row,int stride,const Vec& power,Vec ka,Vec bs,
++                int lo,int hi,int residue){
++    const auto& w=row.moment_order;
++    vector<CrossTerm> ts;
++    set<int> aa,bb,jset;
++    for(int k:ka)for(int b:bs){
++        int j=stride*k+b;
++        if(j>=lo&&j<hi){ts.push_back({k,b,j});aa.insert(k);bb.insert(b);jset.insert(j);}
++    }
++    if(ts.empty())return;
++    ka=Vec(aa.begin(),aa.end());bs=Vec(bb.begin(),bb.end());
++    Vec js(jset.begin(),jset.end());
++    // Exact cyclic alias criterion, not a heuristic or random fingerprint.
++    set<int> sums;
++    for(int k:ka)for(int b:bs)sums.insert(k+(b-residue)/stride);
++    int m=4095;
++    for(int d=1;d<=4095;++d)if(4095%d==0){
++        bool good=true;
++        for(int j:js){
++            int e=(j-residue)/stride;
++            for(int v:sums)if(v!=e && (v-e)%d==0){good=false;break;}
++            if(!good)break;
++        }
++        if(good){m=d;break;}
++    }
++    bool common=js.back()<=row.size();
++    // Varying cutoff costs include the two clean control calculations.
++    // Avoid dense batches unless there is a substantial static paid gain.
++    long long cost=common?66LL*m:(84LL+110LL*js.size())*m;
++    if(m>91 || cost*10>=66LL*ts.size()*9){
++        for(auto t:ts)single_cross(row,stride,power,t);
++        return;
++    }
++    saved_pairs+=ts.size();
++    batched_products+=m;
++    int generator=pw(2,4095/m);
++    for(int t=0;t<m;++t){
++        int v=pw(generator,t);
++        size_t start=tape.size();
++        for(int k:ka)eval_add(w[k],bank_a,pw(v,k),stride);
++        for(int b:bs)eval_add(w[b],bank_b,pw(v,(b-residue)/stride),1);
++        size_t eval=tape.size();
++        Vec coeff;
++        for(int j:js)coeff.push_back(pw(v,(4095-((j-residue)/stride)%4095)%4095));
++        if(common){
++            copy_selected(bank_a,bank_c,was_active);
++            product_multi(bank_c,bank_b,w,js,coeff);
++            copy_selected(bank_a,bank_c,was_active);
++        }else{
++            add_product(bank_a,bank_b,bank_c);
++            for(size_t i=0;i<js.size();++i){
++                int j=js[i], check=check_for(row,j);
++                Vec map(4096);for(int k=0;k<4096;++k)map[k]=mul(k,coeff[i]);
++                size_t s=tape.size();
++                linear_transform(bank_c,map);
++                size_t e=tape.size();
++                on_check(row,j);copy_selected(bank_c,w[j],check);on_check(row,j);
++                undo(s,e);
++            }
++            add_product(bank_a,bank_b,bank_c);
++        }
++        undo(start,eval);
++    }
++}
++void crt_cross_rec(const Row& row,int stride,const Vec& power,int lo,int hi){
++    if(hi-lo<=1)return;
++    int mid=(lo+hi)/2;
++    crt_cross_rec(row,stride,power,mid,hi);
++    // Partition pairs by the maximum source index. Both rectangles are
++    // disjoint, and every term is assigned exactly once at its split.
++    for(int res=0;res<stride;++res){
++        Vec a1,a2,b1,b2;
++        for(int k=1;k<mid&&stride*k<hi;++k){
++            a1.push_back(k);if(k>=lo)a2.push_back(k);
++        }
++        for(int b=1;b<mid;++b)if(b%stride==res){
++            if(b>=lo)b1.push_back(b);
++            else b2.push_back(b);
++        }
++        batch_rect(row,stride,power,a1,b1,mid,hi,res);
++        batch_rect(row,stride,power,a2,b2,mid,hi,res);
++    }
++    for(int k=lo;k<mid;++k)if(stride*k>=mid&&stride*k<hi)
++        single_cross(row,stride,power,{k,0,stride*k});
++    crt_cross_rec(row,stride,power,lo,mid);
++}
++void invert_series(const Row& row){
++    const auto& w=row.moment_order;
++    int r=row.size();
++    for(int stride:{2,4,16}){
++        const Vec power=basis_image(stride);
++        for(int j=2*r-1;j>r&&j>=stride;--j){
++            on_check(row,j);
++            for(int k=1;k<=j/stride;++k){
++                copy_selected(w[k],bank_a,within);
++                int other=j-stride*k;
++                if(other==0)add_linear(bank_a,w[j],power);
++                else bilinear(bank_a,power,w[other],identity,w[j]);
++                copy_selected(w[k],bank_a,within);
++                direct_products+=other!=0;
+             }
+-            if (check == within) toggle_interval(1, last, within, row.borrow);
++            on_check(row,j);
+         }
++        crt_cross_rec(row,stride,power,1,r+1);
+     }
+ }
+ 
+@@ -386,6 +518,7 @@
+     const size_t start = tape.size();
+     rational_function();
+     const size_t decoded = tape.size();
++    std::cerr << "decoded instructions=" << decoded << " batched_products=" << batched_products << " replaced_pairs=" << saved_pairs << " direct_products=" << direct_products << "\n";
+     cosets(Row(0),0,4095,0,35,35);
+     undo(start,decoded);
+     clear_bit(mask_bits);

@@ -1,0 +1,113 @@
+[
+  {
+    "salt": "",
+    "seed_tape": "f8108a0ef6f740587aa88ce6686424d97cf28399a8fa4a74080d778c697579f6",
+    "baseline": "2abc4bb871ce5c1ddf97d0ea63971e613e138728b83a52e0671f196ea409384e",
+    "panel": "paired",
+    "cpu": {
+      "shots": 25600,
+      "raw_locator_disagreements": 0,
+      "two_by_two": 658,
+      "completion_34_to_35": 679,
+      "attached_anchors": 371,
+      "phase_checked": 25600,
+      "phase_errors": 0,
+      "phase_from_projected_moments": true,
+      "factored_roots": false,
+      "phase_muls": 3482795039,
+      "phase_invs": 1665324,
+      "completion_muls": 67646217,
+      "completion_invs": 845248,
+      "projection_constant_muls": 3507200,
+      "reference_muls": 59023759,
+      "reference_invs": 794434,
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        6,
+        10,
+        29,
+        94,
+        179,
+        426,
+        898,
+        1594,
+        2562,
+        3568,
+        4499,
+        4787,
+        3937,
+        2330,
+        679
+      ]
+    },
+    "chart": {
+      "shots": 25600,
+      "rank35": 679,
+      "rank35_outside_rank34_chart": 0,
+      "charted": 2974,
+      "boundary_cases": [
+        2295,
+        8,
+        13,
+        658
+      ]
+    },
+    "lift_native": {
+      "samples": 2974,
+      "native_lanes": 25600,
+      "locator_disagreements": 0,
+      "value_mismatches": 0,
+      "phase_mismatches": 0,
+      "ancilla_mismatches": 0,
+      "forward": {
+        "sha256": "a36123690180c60145b94634b5141445594e47f2d38665412dcdbc9f4c969663",
+        "qubits": 889,
+        "gates": 342118,
+        "paid_static": 2556,
+        "executed_paid": 0,
+        "mean_paid": 2556.0
+      },
+      "roundtrip": {
+        "sha256": "fb3f269a84776ead3316d2b736823017dd8b6ba648f16494c4ca4a1c32267c84",
+        "qubits": 889,
+        "gates": 684236,
+        "paid_static": 5112,
+        "executed_paid": 0,
+        "mean_paid": 5112.0
+      }
+    },
+    "projection_native": {
+      "sha256": "e97c3e30ec92cf2d269fb21130341f5b398716773a4812a225be111b89e7719f",
+      "qubits": 864,
+      "gates": 10419,
+      "paid_static": 0,
+      "executed_paid": 0,
+      "shots": 256,
+      "mean_paid": 0.0,
+      "value_mismatches": 0,
+      "phase_mismatches": 0,
+      "ancilla_mismatches": 0
+    },
+    "source_input_digest": "ee0c9cd521f2a975515f70ff4b4ae08777e890be10bb773523556d032ab532ea"
+  }
+]
