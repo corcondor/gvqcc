@@ -241,21 +241,26 @@ if __name__=='__main__':
         # Native full phase replay by 117 invocations of the exact same block KMB.
         # The raw public mask is Fourier-transformed by the harness, NOT a full physical integration.
         fs=[fixture(w,6000+w) for w in range(36)];dd=np.array([f[0][1:]+f[1] for f in fs],dtype=np.int64)
-        C=[mask_coeff(f[2]) for f in fs];want=np.array([f[3] for f in fs],dtype=bool)
+        C=[[bitdual(x) for x in mask_coeff(f[2])] for f in fs];want=np.array([f[3] for f in fs],dtype=bool)
         def tobits(a):return ((np.array(a,dtype=np.int64)[:,:,None]>>np.arange(12))&1).transpose(1,2,0).reshape(-1,len(a)).astype(bool)
         q=km.array([km.q(i) for i in range(840)]);anc=km.array([km.q(i) for i in range(840,889)])
         mask=km.array([km.b(i) for i in range(420)])
         sim=km.Simulator(batch_size=len(fs),debug_print=False,counting_operations=True,seed=129773)
         sim.use_same_registers_as(start);sim.write_across_shots(q,tobits(dd));sim.do(start)
+        states=[f[1][:] for f in fs]
+        intermediate_errors=0
         for k in range(0,N,W):
             sim.write_across_shots(mask,tobits([a[k:k+W] for a in C]));sim.do(body)
+            states=[advance(f[0],x) for f,x in zip(fs,states)]
+            target=[f[0][1:]+x for f,x in zip(fs,states)]
+            intermediate_errors+=int((sim.read_across_shots(q)^tobits(target)).any(axis=0).sum())
         sim.do(start)
         err=(sim.read_across_shots(q)^tobits(dd)).any(axis=0)
         junk=sim.read_across_shots(anc).any(axis=0)
         ph=sim.read_phase_flipped_across_shots()^want
         stat=sim.operation_statistics()
-        result=dict(cases=len(fs),value_errors=int(err.sum()),ancilla_errors=int(junk.sum()),phase_errors=int(ph.sum()),phase_blocks=N//W,
+        result=dict(cases=len(fs),value_errors=int(err.sum()),ancilla_errors=int(junk.sum()),phase_errors=int(ph.sum()),intermediate_errors=intermediate_errors,phase_blocks=N//W,
                     init=si,step=sb,expected_total_paid_per_shot=2*si['paid']+(N//W)*sb['paid'],
                     native_paid=int(stat.num_toffoli_like),native_stats=dict(stat))
         print(json.dumps(result),flush=True);Path('streamed_cyclic_native_receipt.json').write_text(json.dumps(result,indent=2))
-        assert not (err.any() or junk.any() or ph.any())
+        assert not (err.any() or junk.any() or ph.any() or intermediate_errors)
