@@ -118,7 +118,7 @@ def build():
     g=chart_gates()
     chart=Tape()
     for x in g:chart.g(*x)
-    chart.g(17,888);chart.g(17,888)
+    chart.g(17,888);chart.g(17,888);chart.g(64,NC-1)
     ci=chart.write('hermite_chart.kmb')
     t=Tape()
     for x in g:t.g(*x)
