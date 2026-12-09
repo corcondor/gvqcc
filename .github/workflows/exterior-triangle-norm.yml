@@ -1,0 +1,28 @@
+name: Exterior triangle norm proof
+on:
+  pull_request:
+    paths:
+      - 'research/exterior_triangle_norm/**'
+      - '.github/workflows/exterior-triangle-norm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/exterior_triangle_norm/Triangle.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - name: Actual physical norm chart
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/exterior_triangle_norm/ActualChart.lean | tee actual-chart.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' actual-chart.log
+          python3 research/exterior_triangle_norm/actual_chart.py
+      - name: GF4096 replay
+        run: python3 research/exterior_triangle_norm/audit.py
