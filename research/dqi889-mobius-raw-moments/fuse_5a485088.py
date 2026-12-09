@@ -179,7 +179,8 @@ def emit_artifact(parent, path, anchor):
                 km.q(q & 0x7fffffff) if q>>31 else km.b(q) for q in ids]
             regs.extend(packet_data)
             regs.extend(payload)
-        shape = SimpleNamespace(num_qubits=header[2],num_bits=header[3],register_data=registry)
+        shape = SimpleNamespace(num_qubits=header[2],num_bits=header[3],
+                                num_registers=header[4],register_data=registry)
         sy, mask, _ = match_interface(shape)
         public = [[m.id for m in mask[i:i+12]] for i in range(0,len(mask),12)]
         tapes = boundary([q.id for q in sy[:12]],public,range(header[3],header[3]+12),anchor)
