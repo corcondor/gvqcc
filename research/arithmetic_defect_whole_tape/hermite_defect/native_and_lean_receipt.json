@@ -1,0 +1,53 @@
+{
+  "scope": "Native linear part only, not full DQI phase",
+  "cases": 40,
+  "all_weights_cases": 36,
+  "chart_errors": 0,
+  "linear_phase_errors": 0,
+  "syndrome_errors": 0,
+  "ancilla_errors": 0,
+  "mask_errors": 0,
+  "private_bits_errors": 0,
+  "mismatch_against_full_DQI_phase_on_36": 15,
+  "chart": {
+    "Q": 889,
+    "classical_bits": 49152,
+    "ops": 300438,
+    "paid": 0,
+    "sha256": "2a3d8e1304ade6b9b427d80b7c5ef2e6b59caaff0602b8ea0d22562051c9097a"
+  },
+  "linear": {
+    "Q": 889,
+    "classical_bits": 49152,
+    "ops": 11221822,
+    "paid": 0,
+    "sha256": "db4cbf5995d118ba4299f3561eecf07f784f92fcbb5c03edd6fe758914b08ca4"
+  },
+  "native_paid": 0,
+  "native_stats": {
+    "BIT_INVERT": 212426206,
+    "BIT_STORE0": 33600,
+    "X": 80,
+    "Z": 16764,
+    "CX": 24009200,
+    "SWAP": 25600
+  },
+  "lean": {
+    "version": "4.35.0",
+    "exit": 0,
+    "scope": "9 local generic ring and jet composition identities; no full decoder proof"
+  },
+  "cpu": {
+    "cases": 144,
+    "weights": "0..35, four cases each",
+    "first": 4224.763888888889,
+    "two_constraint": 3408.034722222222,
+    "global_defect": 3365.2013888888887,
+    "phase_errors": 0,
+    "weight35_last_case": 4286
+  },
+  "verified_parent_sha": "1708540260c05931d0a35edf911507cc100b1f99bec0b0a24788ccee3efde100",
+  "full_kmb": false,
+  "official": false,
+  "adoption": false
+}
