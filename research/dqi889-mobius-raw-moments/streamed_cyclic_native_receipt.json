@@ -1,0 +1,49 @@
+{
+  "status": "NOT_ADOPTED",
+  "source": "950a923b669068c37d7b226a82db17aad439c0e6",
+  "kickmix": "1.0.0",
+  "cases": 36,
+  "weights": "0..35",
+  "value_errors": 0,
+  "ancilla_errors": 0,
+  "phase_errors": 0,
+  "intermediate_errors": 0,
+  "intermediate_checks": 4212,
+  "phase_blocks": 117,
+  "init": {
+    "Q": 889,
+    "ops": 5662,
+    "paid": 510,
+    "sha256": "345b4a76a3d115a7041c2a9274ee29611495be92085f37bfeecc2b3673a927ae",
+    "native_stats": {
+      "X": 2,
+      "CX": 5150,
+      "CCX": 510
+    }
+  },
+  "step": {
+    "Q": 889,
+    "ops": 2157214,
+    "paid": 15288,
+    "sha256": "ccf8b42de7fccaf1fc00b5bc2ba6b9cc708ae328565aec19b44a4f0d27c82ec5",
+    "native_stats": {
+      "X": 2,
+      "Z": 420,
+      "CX": 2141084,
+      "SWAP": 420,
+      "CCX": 15288
+    }
+  },
+  "expected_total_paid_per_shot": 1789716,
+  "native_paid": 64429776,
+  "native_stats": {
+    "X": 8568,
+    "Z": 885646,
+    "CX": 9018616608,
+    "SWAP": 1769040,
+    "CCX": 64429776
+  },
+  "parent_raw_sha_verified": "1708540260c05931d0a35edf911507cc100b1f99bec0b0a24788ccee3efde100",
+  "parent_compressed_sha_verified": "e6479748925c87393ca3fb1ac061b231e63d12b42aba226ce24d323eeab6677a",
+  "scope": "Two serialized native components, init+117 invocations of step+init; supplied padded annihilator and 35 moments, external classical mask DFT in harness. No raw syndrome decoder integration, no single complete DQI KMB, no official salt tests. Actual components generated but binary transfer tool truncated, so reproducible source and hashes only."
+}
