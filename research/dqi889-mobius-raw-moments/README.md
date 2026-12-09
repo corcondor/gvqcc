@@ -1,5 +1,10 @@
 # Raw-syndrome arithmetic Möbius decoder — CPU research, NOT ADOPTED
 
+The end-to-end follow-up starts with the raw 70 words and public mask, uses a packed Padé reconstruction, and evaluates the adjoint on an in-place cyclic moment register.
+The standalone 889Q KMB returns every input and work register in the native panel at 55,353,000 paid per shot.
+See the [reversible design](FUSED_PADE_ADJOINT_JA.md), the [native receipt](fused_native_receipt.json),
+and the [single-KMB byte manifest](fused_manifest_receipt.json).
+
 The Cartier follow-up adds a raw-syndrome CPU round trip, a standalone 889Q phase tail, and Lean proofs.
 See the [design and scope](CARTIER_ABI_NOT_ADOPTED_JA.md), [primary sources](CARTIER_SOURCES_JA.md),
 and [verification receipt](cartier_abi_receipt.json).

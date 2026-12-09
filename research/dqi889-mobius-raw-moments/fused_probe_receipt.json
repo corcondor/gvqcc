@@ -1,0 +1,366 @@
+{
+  "status": "RESEARCH_ONLY",
+  "builder_sha256": "b0271a527a61dc2bd8b8f6c2659233e46551509998f807cb711ea257b9db7530",
+  "scope": "Single example decoder KMB, no official benchmark salts",
+  "qubits": 889,
+  "official_salts": null,
+  "segments": 341,
+  "operations": 622172672,
+  "static_paid_by_stage": {
+    "fft": 0,
+    "extract": 32186568,
+    "expand": 21352644,
+    "moments": 24696,
+    "scale": 396,
+    "phase": 1788696
+  },
+  "native": {
+    "cases": [
+      {
+        "label": "w0-uniform",
+        "weight": 0,
+        "quotient_degrees": [],
+        "phase": 0
+      },
+      {
+        "label": "w1-max-gap",
+        "weight": 1,
+        "quotient_degrees": [
+          1
+        ],
+        "phase": 0
+      },
+      {
+        "label": "w17-max-gap",
+        "weight": 17,
+        "quotient_degrees": [
+          17
+        ],
+        "phase": 0
+      },
+      {
+        "label": "w34-uniform",
+        "weight": 34,
+        "quotient_degrees": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "phase": 0
+      },
+      {
+        "label": "w35-uniform",
+        "weight": 35,
+        "quotient_degrees": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "phase": 1
+      },
+      {
+        "label": "w35-max-gap",
+        "weight": 35,
+        "quotient_degrees": [
+          35
+        ],
+        "phase": 0
+      },
+      {
+        "label": "rank-one-support_a",
+        "weight": 35,
+        "quotient_degrees": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "phase": 0
+      },
+      {
+        "label": "rank-one-support_b",
+        "weight": 35,
+        "quotient_degrees": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "phase": 0
+      },
+      {
+        "label": "pr678_lane42",
+        "weight": 33,
+        "quotient_degrees": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "phase": 0
+      },
+      {
+        "label": "notebook_shot59420",
+        "weight": 32,
+        "quotient_degrees": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "phase": 0
+      }
+    ],
+    "width": 889,
+    "seed": 991731,
+    "errors": {
+      "phase": 0,
+      "syndrome": 0,
+      "scratch": 0,
+      "public_mask": 0,
+      "private_classical": 0
+    },
+    "paid_per_shot": 55353000,
+    "total_paid": 553530000,
+    "input_sha256": "c41fac0c4220027141a803728190c74178f6acef8710bf3ad9785fb5e7ade0e3",
+    "native_kmb_segment_sha256_chain": "5e08264727e29f89c97a7cdf4f189b4e20e55fb577b141d4cef5320fc3cfedfc",
+    "engine": {
+      "kickmix": "1.0.0",
+      "numpy": "2.5.5",
+      "python": "3.12.10",
+      "sha256": "6b0e2ae736832d294e8fe5ca6814aedbf5a0149faeffbee28328c925a58eac36"
+    },
+    "progress": [
+      {
+        "segments": 30,
+        "paid": 2756544
+      },
+      {
+        "segments": 60,
+        "paid": 9498616
+      },
+      {
+        "segments": 90,
+        "paid": 21538560
+      },
+      {
+        "segments": 120,
+        "paid": 26904456
+      },
+      {
+        "segments": 150,
+        "paid": 27363096
+      },
+      {
+        "segments": 180,
+        "paid": 27821736
+      },
+      {
+        "segments": 210,
+        "paid": 28280376
+      },
+      {
+        "segments": 240,
+        "paid": 31553982
+      },
+      {
+        "segments": 270,
+        "paid": 41363734
+      },
+      {
+        "segments": 300,
+        "paid": 50749204
+      },
+      {
+        "segments": 330,
+        "paid": 54741604
+      },
+      {
+        "segments": 341,
+        "paid": 55353000
+      }
+    ]
+  }
+}
