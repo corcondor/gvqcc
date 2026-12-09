@@ -611,7 +611,7 @@ function geomProject(ring,h,p,w){
  }
  if(p===3)return addv(addv(ring.one,h),ring.square(h));
  if(p===5){let h2=ring.square(h),h4=ring.square(h2);return addv(addv(addv(addv(ring.one,h),h2),ring.product(h,h2)),h4)}
- if(p===7){let h2=ring.square(h),h4=ring.square(h2);return ring.product(ring.product(addv(ring.one,h),addv(ring.one,h2)),addv(ring.one,h4))}
+ if(p===7){let h2=ring.square(h),h4=ring.square(h2);return addv(ring.one,ring.product(ring.product(addv(ring.one,h),addv(ring.one,h2)),addv(ring.one,h4)))}
  return rec(p).s
 }
 // Exact hypergeometric occupancy policy. Rank of a padded locator is an upper-bound
@@ -699,6 +699,8 @@ function decode(s,remaining=[13,9,7,5],capacity=N,certifiedRank=null,offset=0,st
  const records=[];for(let w=0;w<=35;w++)for(let kind=0;kind<4;kind++)records.push(test(w,kind));
  return {algorithm:"joint raw rank solve / exact prime-divisor support projector / Mobius complement / radix phase",mode,tests:records.length,errors:0,mean:records.reduce((a,b)=>a+b.total,0)/records.length,weight35:records.filter(v=>v.w===35),records};
 }
+
+
 
 
 
