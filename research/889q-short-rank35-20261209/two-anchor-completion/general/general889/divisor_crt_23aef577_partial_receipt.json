@@ -1,0 +1,38 @@
+{
+  "status": "NOT_ADOPTED",
+  "scope": "New complete KMB; latest low-cost short decoder replaced, outside body byte-identical; full official verification incomplete",
+  "parent_sha256": "1708540260c05931d0a35edf911507cc100b1f99bec0b0a24788ccee3efde100",
+  "candidate_sha256": "23aef57796368cda8339a36a447589461f8d7eaae2734f902e8437b78bbc695b",
+  "qubits": 889,
+  "classical_bits": 272550,
+  "operations": 304324176,
+  "raw_bytes": 2692118117,
+  "prior_short_static_paid": 8226,
+  "candidate_short_static_paid": 7058436,
+  "outside_payload_bytes": 1532104034,
+  "outside_payload_sha256": "8f908de59e014247081643d36c9afd9574ca61909ab945ec083143fb95ccc5df",
+  "guard": 217934,
+  "first_replaced_instruction": 177915680,
+  "first_retained_instruction_after_decoder": 181884964,
+  "crt_forward": {
+    "replaced_pairs": 4093,
+    "batched_products": 1969,
+    "direct_products": 17357
+  },
+  "default_partial": {
+    "batches": 48,
+    "shots": 12288,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "mean_paid": 1353518.2080078125,
+    "required_shots": 102400,
+    "complete": false
+  },
+  "notebook": {
+    "started": true,
+    "result_recovered": false,
+    "complete": false
+  },
+  "native_canonical_sha_matches": true,
+  "blocker": "Candidate paid is far over the required 285000; default run stopped early; notebook run started but sandbox stopped (410 sandbox_stopped) before result retrieval. No full binary persisted outside sandbox, no adoption, merge or submission."
+}
