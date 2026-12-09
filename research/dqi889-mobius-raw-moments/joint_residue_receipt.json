@@ -1,0 +1,4861 @@
+{
+  "algorithm": "raw moments / arithmetic Mobius factor sieve / joint weighted residues",
+  "field": "0x1053",
+  "seed": "0x6e624eb7",
+  "tests": 144,
+  "errors": 0,
+  "weight35": [
+    {
+      "weight": 35,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2302,
+          "inv": 0,
+          "sq": 882
+        },
+        "sieve": {
+          "mul": 10809,
+          "inv": 439,
+          "sq": 0
+        }
+      },
+      "total": 15775,
+      "inversions": 510,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3078,
+          "inv": 0,
+          "sq": 1173
+        },
+        "sieve": {
+          "mul": 8989,
+          "inv": 285,
+          "sq": 0
+        }
+      },
+      "total": 14731,
+      "inversions": 356,
+      "phase": 1
+    },
+    {
+      "weight": 35,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2285,
+          "inv": 0,
+          "sq": 868
+        },
+        "sieve": {
+          "mul": 11057,
+          "inv": 505,
+          "sq": 0
+        }
+      },
+      "total": 16006,
+      "inversions": 576,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2177,
+          "inv": 0,
+          "sq": 827
+        },
+        "sieve": {
+          "mul": 10624,
+          "inv": 392,
+          "sq": 0
+        }
+      },
+      "total": 15465,
+      "inversions": 463,
+      "phase": 0
+    }
+  ],
+  "mean_products": 5983.055555555556,
+  "max_products": 16006,
+  "records": [
+    {
+      "weight": 0,
+      "kind": 0,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 0,
+      "kind": 1,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 0,
+      "kind": 2,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 0,
+      "kind": 3,
+      "counts": {},
+      "total": 0,
+      "inversions": 0,
+      "phase": 0
+    },
+    {
+      "weight": 1,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 1
+    },
+    {
+      "weight": 1,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 1
+    },
+    {
+      "weight": 1,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 1
+    },
+    {
+      "weight": 1,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 2,
+          "sq": 0
+        }
+      },
+      "total": 71,
+      "inversions": 2,
+      "phase": 0
+    },
+    {
+      "weight": 2,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 33,
+          "inv": 0,
+          "sq": 19
+        },
+        "sieve": {
+          "mul": 81,
+          "inv": 32,
+          "sq": 0
+        }
+      },
+      "total": 270,
+      "inversions": 37,
+      "phase": 0
+    },
+    {
+      "weight": 2,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 90,
+          "inv": 0,
+          "sq": 38
+        },
+        "sieve": {
+          "mul": 47,
+          "inv": 19,
+          "sq": 0
+        }
+      },
+      "total": 293,
+      "inversions": 24,
+      "phase": 1
+    },
+    {
+      "weight": 2,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 39,
+          "inv": 0,
+          "sq": 19
+        },
+        "sieve": {
+          "mul": 46,
+          "inv": 17,
+          "sq": 0
+        }
+      },
+      "total": 241,
+      "inversions": 22,
+      "phase": 1
+    },
+    {
+      "weight": 2,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 7,
+          "inv": 3,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 145,
+          "inv": 2,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 4,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 39,
+          "inv": 0,
+          "sq": 19
+        },
+        "sieve": {
+          "mul": 46,
+          "inv": 17,
+          "sq": 0
+        }
+      },
+      "total": 241,
+      "inversions": 22,
+      "phase": 1
+    },
+    {
+      "weight": 3,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 75,
+          "inv": 0,
+          "sq": 30
+        },
+        "sieve": {
+          "mul": 90,
+          "inv": 21,
+          "sq": 0
+        }
+      },
+      "total": 397,
+      "inversions": 28,
+      "phase": 0
+    },
+    {
+      "weight": 3,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 174,
+          "inv": 0,
+          "sq": 60
+        },
+        "sieve": {
+          "mul": 80,
+          "inv": 19,
+          "sq": 0
+        }
+      },
+      "total": 486,
+      "inversions": 26,
+      "phase": 0
+    },
+    {
+      "weight": 3,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 126,
+          "inv": 0,
+          "sq": 49
+        },
+        "sieve": {
+          "mul": 138,
+          "inv": 43,
+          "sq": 0
+        }
+      },
+      "total": 496,
+      "inversions": 50,
+      "phase": 1
+    },
+    {
+      "weight": 3,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 9,
+          "inv": 4,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 217,
+          "inv": 3,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 6,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 75,
+          "inv": 0,
+          "sq": 30
+        },
+        "sieve": {
+          "mul": 72,
+          "inv": 18,
+          "sq": 0
+        }
+      },
+      "total": 379,
+      "inversions": 25,
+      "phase": 1
+    },
+    {
+      "weight": 4,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 11,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 105,
+          "inv": 0,
+          "sq": 39
+        },
+        "sieve": {
+          "mul": 154,
+          "inv": 35,
+          "sq": 0
+        }
+      },
+      "total": 567,
+      "inversions": 44,
+      "phase": 1
+    },
+    {
+      "weight": 4,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 11,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 252,
+          "inv": 0,
+          "sq": 78
+        },
+        "sieve": {
+          "mul": 153,
+          "inv": 33,
+          "sq": 0
+        }
+      },
+      "total": 713,
+      "inversions": 42,
+      "phase": 0
+    },
+    {
+      "weight": 4,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 11,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 204,
+          "inv": 0,
+          "sq": 69
+        },
+        "sieve": {
+          "mul": 164,
+          "inv": 37,
+          "sq": 0
+        }
+      },
+      "total": 676,
+      "inversions": 46,
+      "phase": 0
+    },
+    {
+      "weight": 4,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 11,
+          "inv": 5,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 289,
+          "inv": 4,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 8,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 156,
+          "inv": 0,
+          "sq": 58
+        },
+        "sieve": {
+          "mul": 143,
+          "inv": 32,
+          "sq": 0
+        }
+      },
+      "total": 607,
+      "inversions": 41,
+      "phase": 1
+    },
+    {
+      "weight": 5,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 13,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 222,
+          "inv": 0,
+          "sq": 91
+        },
+        "sieve": {
+          "mul": 242,
+          "inv": 39,
+          "sq": 0
+        }
+      },
+      "total": 848,
+      "inversions": 50,
+      "phase": 1
+    },
+    {
+      "weight": 5,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 13,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 443,
+          "inv": 0,
+          "sq": 156
+        },
+        "sieve": {
+          "mul": 214,
+          "inv": 35,
+          "sq": 0
+        }
+      },
+      "total": 1041,
+      "inversions": 46,
+      "phase": 0
+    },
+    {
+      "weight": 5,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 13,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 139,
+          "inv": 0,
+          "sq": 51
+        },
+        "sieve": {
+          "mul": 212,
+          "inv": 41,
+          "sq": 0
+        }
+      },
+      "total": 735,
+      "inversions": 52,
+      "phase": 0
+    },
+    {
+      "weight": 5,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 13,
+          "inv": 6,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 361,
+          "inv": 5,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 10,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 190,
+          "inv": 0,
+          "sq": 70
+        },
+        "sieve": {
+          "mul": 272,
+          "inv": 58,
+          "sq": 0
+        }
+      },
+      "total": 846,
+      "inversions": 69,
+      "phase": 0
+    },
+    {
+      "weight": 6,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 15,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 216,
+          "inv": 0,
+          "sq": 79
+        },
+        "sieve": {
+          "mul": 272,
+          "inv": 47,
+          "sq": 0
+        }
+      },
+      "total": 948,
+      "inversions": 60,
+      "phase": 0
+    },
+    {
+      "weight": 6,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 15,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 518,
+          "inv": 0,
+          "sq": 183
+        },
+        "sieve": {
+          "mul": 347,
+          "inv": 62,
+          "sq": 0
+        }
+      },
+      "total": 1325,
+      "inversions": 75,
+      "phase": 1
+    },
+    {
+      "weight": 6,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 15,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 216,
+          "inv": 0,
+          "sq": 79
+        },
+        "sieve": {
+          "mul": 459,
+          "inv": 75,
+          "sq": 0
+        }
+      },
+      "total": 1135,
+      "inversions": 88,
+      "phase": 0
+    },
+    {
+      "weight": 6,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 15,
+          "inv": 7,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 433,
+          "inv": 6,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 12,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 315,
+          "inv": 0,
+          "sq": 109
+        },
+        "sieve": {
+          "mul": 395,
+          "inv": 63,
+          "sq": 0
+        }
+      },
+      "total": 1170,
+      "inversions": 76,
+      "phase": 0
+    },
+    {
+      "weight": 7,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 17,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 191,
+          "inv": 0,
+          "sq": 70
+        },
+        "sieve": {
+          "mul": 435,
+          "inv": 54,
+          "sq": 0
+        }
+      },
+      "total": 1162,
+      "inversions": 69,
+      "phase": 0
+    },
+    {
+      "weight": 7,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 17,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 567,
+          "inv": 0,
+          "sq": 194
+        },
+        "sieve": {
+          "mul": 379,
+          "inv": 47,
+          "sq": 0
+        }
+      },
+      "total": 1482,
+      "inversions": 62,
+      "phase": 1
+    },
+    {
+      "weight": 7,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 17,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 191,
+          "inv": 0,
+          "sq": 70
+        },
+        "sieve": {
+          "mul": 407,
+          "inv": 51,
+          "sq": 0
+        }
+      },
+      "total": 1134,
+      "inversions": 66,
+      "phase": 1
+    },
+    {
+      "weight": 7,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 17,
+          "inv": 8,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 505,
+          "inv": 7,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 14,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 242,
+          "inv": 0,
+          "sq": 89
+        },
+        "sieve": {
+          "mul": 562,
+          "inv": 76,
+          "sq": 0
+        }
+      },
+      "total": 1340,
+      "inversions": 91,
+      "phase": 0
+    },
+    {
+      "weight": 8,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 19,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 456,
+          "inv": 0,
+          "sq": 168
+        },
+        "sieve": {
+          "mul": 634,
+          "inv": 104,
+          "sq": 0
+        }
+      },
+      "total": 1702,
+      "inversions": 121,
+      "phase": 1
+    },
+    {
+      "weight": 8,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 19,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 650,
+          "inv": 0,
+          "sq": 221
+        },
+        "sieve": {
+          "mul": 459,
+          "inv": 51,
+          "sq": 0
+        }
+      },
+      "total": 1721,
+      "inversions": 68,
+      "phase": 0
+    },
+    {
+      "weight": 8,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 19,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 316,
+          "inv": 0,
+          "sq": 109
+        },
+        "sieve": {
+          "mul": 719,
+          "inv": 89,
+          "sq": 0
+        }
+      },
+      "total": 1647,
+      "inversions": 106,
+      "phase": 0
+    },
+    {
+      "weight": 8,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 19,
+          "inv": 9,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 577,
+          "inv": 8,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 16,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 399,
+          "inv": 0,
+          "sq": 149
+        },
+        "sieve": {
+          "mul": 570,
+          "inv": 82,
+          "sq": 0
+        }
+      },
+      "total": 1581,
+      "inversions": 99,
+      "phase": 0
+    },
+    {
+      "weight": 9,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 21,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 404,
+          "inv": 0,
+          "sq": 150
+        },
+        "sieve": {
+          "mul": 572,
+          "inv": 56,
+          "sq": 0
+        }
+      },
+      "total": 1664,
+      "inversions": 75,
+      "phase": 1
+    },
+    {
+      "weight": 9,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 21,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 699,
+          "inv": 0,
+          "sq": 228
+        },
+        "sieve": {
+          "mul": 732,
+          "inv": 85,
+          "sq": 0
+        }
+      },
+      "total": 2119,
+      "inversions": 104,
+      "phase": 0
+    },
+    {
+      "weight": 9,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 21,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 353,
+          "inv": 0,
+          "sq": 131
+        },
+        "sieve": {
+          "mul": 738,
+          "inv": 78,
+          "sq": 0
+        }
+      },
+      "total": 1779,
+      "inversions": 97,
+      "phase": 1
+    },
+    {
+      "weight": 9,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 21,
+          "inv": 10,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 649,
+          "inv": 9,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 18,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 404,
+          "inv": 0,
+          "sq": 150
+        },
+        "sieve": {
+          "mul": 555,
+          "inv": 65,
+          "sq": 0
+        }
+      },
+      "total": 1647,
+      "inversions": 84,
+      "phase": 1
+    },
+    {
+      "weight": 10,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 23,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 464,
+          "inv": 0,
+          "sq": 180
+        },
+        "sieve": {
+          "mul": 1228,
+          "inv": 128,
+          "sq": 0
+        }
+      },
+      "total": 2456,
+      "inversions": 149,
+      "phase": 0
+    },
+    {
+      "weight": 10,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 23,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 863,
+          "inv": 0,
+          "sq": 289
+        },
+        "sieve": {
+          "mul": 881,
+          "inv": 92,
+          "sq": 0
+        }
+      },
+      "total": 2508,
+      "inversions": 113,
+      "phase": 0
+    },
+    {
+      "weight": 10,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 23,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 455,
+          "inv": 0,
+          "sq": 174
+        },
+        "sieve": {
+          "mul": 1230,
+          "inv": 137,
+          "sq": 0
+        }
+      },
+      "total": 2449,
+      "inversions": 158,
+      "phase": 0
+    },
+    {
+      "weight": 10,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 23,
+          "inv": 11,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 721,
+          "inv": 10,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 20,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 477,
+          "inv": 0,
+          "sq": 162
+        },
+        "sieve": {
+          "mul": 705,
+          "inv": 70,
+          "sq": 0
+        }
+      },
+      "total": 1946,
+      "inversions": 91,
+      "phase": 1
+    },
+    {
+      "weight": 11,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 454,
+          "inv": 0,
+          "sq": 169
+        },
+        "sieve": {
+          "mul": 1026,
+          "inv": 81,
+          "sq": 0
+        }
+      },
+      "total": 2320,
+      "inversions": 104,
+      "phase": 1
+    },
+    {
+      "weight": 11,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 856,
+          "inv": 0,
+          "sq": 278
+        },
+        "sieve": {
+          "mul": 872,
+          "inv": 66,
+          "sq": 0
+        }
+      },
+      "total": 2568,
+      "inversions": 89,
+      "phase": 0
+    },
+    {
+      "weight": 11,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 540,
+          "inv": 0,
+          "sq": 201
+        },
+        "sieve": {
+          "mul": 1452,
+          "inv": 167,
+          "sq": 0
+        }
+      },
+      "total": 2832,
+      "inversions": 190,
+      "phase": 0
+    },
+    {
+      "weight": 11,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 25,
+          "inv": 12,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 793,
+          "inv": 11,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 22,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 454,
+          "inv": 0,
+          "sq": 169
+        },
+        "sieve": {
+          "mul": 1087,
+          "inv": 96,
+          "sq": 0
+        }
+      },
+      "total": 2381,
+      "inversions": 119,
+      "phase": 1
+    },
+    {
+      "weight": 12,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 27,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 527,
+          "inv": 0,
+          "sq": 197
+        },
+        "sieve": {
+          "mul": 1000,
+          "inv": 78,
+          "sq": 0
+        }
+      },
+      "total": 2443,
+      "inversions": 103,
+      "phase": 0
+    },
+    {
+      "weight": 12,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 27,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1090,
+          "inv": 0,
+          "sq": 381
+        },
+        "sieve": {
+          "mul": 944,
+          "inv": 73,
+          "sq": 0
+        }
+      },
+      "total": 2950,
+      "inversions": 98,
+      "phase": 1
+    },
+    {
+      "weight": 12,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 27,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 598,
+          "inv": 0,
+          "sq": 223
+        },
+        "sieve": {
+          "mul": 1423,
+          "inv": 131,
+          "sq": 0
+        }
+      },
+      "total": 2937,
+      "inversions": 156,
+      "phase": 1
+    },
+    {
+      "weight": 12,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 27,
+          "inv": 13,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 865,
+          "inv": 12,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 24,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 374,
+          "inv": 0,
+          "sq": 140
+        },
+        "sieve": {
+          "mul": 1309,
+          "inv": 96,
+          "sq": 0
+        }
+      },
+      "total": 2599,
+      "inversions": 121,
+      "phase": 0
+    },
+    {
+      "weight": 13,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 29,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 731,
+          "inv": 0,
+          "sq": 259
+        },
+        "sieve": {
+          "mul": 1308,
+          "inv": 114,
+          "sq": 0
+        }
+      },
+      "total": 3031,
+      "inversions": 141,
+      "phase": 1
+    },
+    {
+      "weight": 13,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 29,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1052,
+          "inv": 0,
+          "sq": 358
+        },
+        "sieve": {
+          "mul": 1305,
+          "inv": 103,
+          "sq": 0
+        }
+      },
+      "total": 3349,
+      "inversions": 130,
+      "phase": 1
+    },
+    {
+      "weight": 13,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 29,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 667,
+          "inv": 0,
+          "sq": 242
+        },
+        "sieve": {
+          "mul": 1690,
+          "inv": 158,
+          "sq": 0
+        }
+      },
+      "total": 3349,
+      "inversions": 185,
+      "phase": 1
+    },
+    {
+      "weight": 13,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 29,
+          "inv": 14,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 937,
+          "inv": 13,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 26,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 635,
+          "inv": 0,
+          "sq": 239
+        },
+        "sieve": {
+          "mul": 1360,
+          "inv": 113,
+          "sq": 0
+        }
+      },
+      "total": 2987,
+      "inversions": 140,
+      "phase": 0
+    },
+    {
+      "weight": 14,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 31,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 657,
+          "inv": 0,
+          "sq": 248
+        },
+        "sieve": {
+          "mul": 1425,
+          "inv": 105,
+          "sq": 0
+        }
+      },
+      "total": 3150,
+      "inversions": 134,
+      "phase": 1
+    },
+    {
+      "weight": 14,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 31,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1182,
+          "inv": 0,
+          "sq": 409
+        },
+        "sieve": {
+          "mul": 1533,
+          "inv": 118,
+          "sq": 0
+        }
+      },
+      "total": 3783,
+      "inversions": 147,
+      "phase": 0
+    },
+    {
+      "weight": 14,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 31,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 670,
+          "inv": 0,
+          "sq": 246
+        },
+        "sieve": {
+          "mul": 1788,
+          "inv": 168,
+          "sq": 0
+        }
+      },
+      "total": 3526,
+      "inversions": 197,
+      "phase": 1
+    },
+    {
+      "weight": 14,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 31,
+          "inv": 15,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1009,
+          "inv": 14,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 28,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 689,
+          "inv": 0,
+          "sq": 251
+        },
+        "sieve": {
+          "mul": 1756,
+          "inv": 130,
+          "sq": 0
+        }
+      },
+      "total": 3513,
+      "inversions": 159,
+      "phase": 0
+    },
+    {
+      "weight": 15,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 33,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 852,
+          "inv": 0,
+          "sq": 338
+        },
+        "sieve": {
+          "mul": 2268,
+          "inv": 167,
+          "sq": 0
+        }
+      },
+      "total": 4264,
+      "inversions": 198,
+      "phase": 1
+    },
+    {
+      "weight": 15,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 33,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1235,
+          "inv": 0,
+          "sq": 438
+        },
+        "sieve": {
+          "mul": 1669,
+          "inv": 118,
+          "sq": 0
+        }
+      },
+      "total": 4048,
+      "inversions": 149,
+      "phase": 0
+    },
+    {
+      "weight": 15,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 33,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 853,
+          "inv": 0,
+          "sq": 344
+        },
+        "sieve": {
+          "mul": 2272,
+          "inv": 190,
+          "sq": 0
+        }
+      },
+      "total": 4269,
+      "inversions": 221,
+      "phase": 1
+    },
+    {
+      "weight": 15,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 33,
+          "inv": 16,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1081,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 30,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 644,
+          "inv": 0,
+          "sq": 245
+        },
+        "sieve": {
+          "mul": 1634,
+          "inv": 110,
+          "sq": 0
+        }
+      },
+      "total": 3422,
+      "inversions": 141,
+      "phase": 0
+    },
+    {
+      "weight": 16,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 35,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1153,
+          "inv": 16,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 800,
+          "inv": 0,
+          "sq": 295
+        },
+        "sieve": {
+          "mul": 1663,
+          "inv": 125,
+          "sq": 0
+        }
+      },
+      "total": 3683,
+      "inversions": 158,
+      "phase": 1
+    },
+    {
+      "weight": 16,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 35,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1147,
+          "inv": 15,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1343,
+          "inv": 0,
+          "sq": 469
+        },
+        "sieve": {
+          "mul": 1822,
+          "inv": 117,
+          "sq": 0
+        }
+      },
+      "total": 4379,
+      "inversions": 149,
+      "phase": 0
+    },
+    {
+      "weight": 16,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 35,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1153,
+          "inv": 16,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 838,
+          "inv": 0,
+          "sq": 318
+        },
+        "sieve": {
+          "mul": 2387,
+          "inv": 200,
+          "sq": 0
+        }
+      },
+      "total": 4445,
+      "inversions": 233,
+      "phase": 0
+    },
+    {
+      "weight": 16,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 35,
+          "inv": 17,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1153,
+          "inv": 16,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 32,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 698,
+          "inv": 0,
+          "sq": 267
+        },
+        "sieve": {
+          "mul": 2043,
+          "inv": 135,
+          "sq": 0
+        }
+      },
+      "total": 3961,
+      "inversions": 168,
+      "phase": 1
+    },
+    {
+      "weight": 17,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 37,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 815,
+          "inv": 0,
+          "sq": 294
+        },
+        "sieve": {
+          "mul": 2615,
+          "inv": 163,
+          "sq": 0
+        }
+      },
+      "total": 4726,
+      "inversions": 198,
+      "phase": 0
+    },
+    {
+      "weight": 17,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 37,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1532,
+          "inv": 0,
+          "sq": 538
+        },
+        "sieve": {
+          "mul": 2177,
+          "inv": 147,
+          "sq": 0
+        }
+      },
+      "total": 5005,
+      "inversions": 182,
+      "phase": 1
+    },
+    {
+      "weight": 17,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 37,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 860,
+          "inv": 0,
+          "sq": 303
+        },
+        "sieve": {
+          "mul": 2898,
+          "inv": 213,
+          "sq": 0
+        }
+      },
+      "total": 5054,
+      "inversions": 248,
+      "phase": 1
+    },
+    {
+      "weight": 17,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 37,
+          "inv": 18,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1225,
+          "inv": 17,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 34,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 764,
+          "inv": 0,
+          "sq": 275
+        },
+        "sieve": {
+          "mul": 2554,
+          "inv": 157,
+          "sq": 0
+        }
+      },
+      "total": 4614,
+      "inversions": 192,
+      "phase": 0
+    },
+    {
+      "weight": 18,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 39,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1011,
+          "inv": 0,
+          "sq": 366
+        },
+        "sieve": {
+          "mul": 3020,
+          "inv": 201,
+          "sq": 0
+        }
+      },
+      "total": 5403,
+      "inversions": 238,
+      "phase": 0
+    },
+    {
+      "weight": 18,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 39,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1601,
+          "inv": 0,
+          "sq": 574
+        },
+        "sieve": {
+          "mul": 2539,
+          "inv": 168,
+          "sq": 0
+        }
+      },
+      "total": 5512,
+      "inversions": 205,
+      "phase": 1
+    },
+    {
+      "weight": 18,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 39,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 872,
+          "inv": 0,
+          "sq": 314
+        },
+        "sieve": {
+          "mul": 3311,
+          "inv": 226,
+          "sq": 0
+        }
+      },
+      "total": 5555,
+      "inversions": 263,
+      "phase": 0
+    },
+    {
+      "weight": 18,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 39,
+          "inv": 19,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1297,
+          "inv": 18,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 36,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 888,
+          "inv": 0,
+          "sq": 322
+        },
+        "sieve": {
+          "mul": 3033,
+          "inv": 202,
+          "sq": 0
+        }
+      },
+      "total": 5293,
+      "inversions": 239,
+      "phase": 1
+    },
+    {
+      "weight": 19,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 41,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 842,
+          "inv": 0,
+          "sq": 311
+        },
+        "sieve": {
+          "mul": 3234,
+          "inv": 174,
+          "sq": 0
+        }
+      },
+      "total": 5524,
+      "inversions": 213,
+      "phase": 0
+    },
+    {
+      "weight": 19,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 41,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1662,
+          "inv": 0,
+          "sq": 595
+        },
+        "sieve": {
+          "mul": 2701,
+          "inv": 155,
+          "sq": 0
+        }
+      },
+      "total": 5811,
+      "inversions": 194,
+      "phase": 1
+    },
+    {
+      "weight": 19,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 41,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1027,
+          "inv": 0,
+          "sq": 375
+        },
+        "sieve": {
+          "mul": 3623,
+          "inv": 247,
+          "sq": 0
+        }
+      },
+      "total": 6098,
+      "inversions": 286,
+      "phase": 1
+    },
+    {
+      "weight": 19,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 41,
+          "inv": 20,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1369,
+          "inv": 19,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 38,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1065,
+          "inv": 0,
+          "sq": 392
+        },
+        "sieve": {
+          "mul": 3083,
+          "inv": 206,
+          "sq": 0
+        }
+      },
+      "total": 5596,
+      "inversions": 245,
+      "phase": 0
+    },
+    {
+      "weight": 20,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 43,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1067,
+          "inv": 0,
+          "sq": 413
+        },
+        "sieve": {
+          "mul": 3418,
+          "inv": 192,
+          "sq": 0
+        }
+      },
+      "total": 6009,
+      "inversions": 233,
+      "phase": 0
+    },
+    {
+      "weight": 20,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 43,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1717,
+          "inv": 0,
+          "sq": 616
+        },
+        "sieve": {
+          "mul": 2778,
+          "inv": 165,
+          "sq": 0
+        }
+      },
+      "total": 6019,
+      "inversions": 206,
+      "phase": 0
+    },
+    {
+      "weight": 20,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 43,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1055,
+          "inv": 0,
+          "sq": 391
+        },
+        "sieve": {
+          "mul": 4255,
+          "inv": 265,
+          "sq": 0
+        }
+      },
+      "total": 6834,
+      "inversions": 306,
+      "phase": 1
+    },
+    {
+      "weight": 20,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 43,
+          "inv": 21,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1441,
+          "inv": 20,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 40,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 965,
+          "inv": 0,
+          "sq": 350
+        },
+        "sieve": {
+          "mul": 2882,
+          "inv": 152,
+          "sq": 0
+        }
+      },
+      "total": 5371,
+      "inversions": 193,
+      "phase": 1
+    },
+    {
+      "weight": 21,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 45,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1063,
+          "inv": 0,
+          "sq": 392
+        },
+        "sieve": {
+          "mul": 4152,
+          "inv": 227,
+          "sq": 0
+        }
+      },
+      "total": 6815,
+      "inversions": 270,
+      "phase": 0
+    },
+    {
+      "weight": 21,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 45,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1933,
+          "inv": 0,
+          "sq": 711
+        },
+        "sieve": {
+          "mul": 3179,
+          "inv": 165,
+          "sq": 0
+        }
+      },
+      "total": 6712,
+      "inversions": 208,
+      "phase": 0
+    },
+    {
+      "weight": 21,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 45,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1235,
+          "inv": 0,
+          "sq": 472
+        },
+        "sieve": {
+          "mul": 4771,
+          "inv": 330,
+          "sq": 0
+        }
+      },
+      "total": 7606,
+      "inversions": 373,
+      "phase": 1
+    },
+    {
+      "weight": 21,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 45,
+          "inv": 22,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1513,
+          "inv": 21,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 42,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 935,
+          "inv": 0,
+          "sq": 351
+        },
+        "sieve": {
+          "mul": 3782,
+          "inv": 183,
+          "sq": 0
+        }
+      },
+      "total": 6317,
+      "inversions": 226,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 47,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1221,
+          "inv": 0,
+          "sq": 458
+        },
+        "sieve": {
+          "mul": 4069,
+          "inv": 246,
+          "sq": 0
+        }
+      },
+      "total": 6966,
+      "inversions": 291,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 47,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1926,
+          "inv": 0,
+          "sq": 706
+        },
+        "sieve": {
+          "mul": 3807,
+          "inv": 184,
+          "sq": 0
+        }
+      },
+      "total": 7409,
+      "inversions": 229,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 47,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1234,
+          "inv": 0,
+          "sq": 450
+        },
+        "sieve": {
+          "mul": 4329,
+          "inv": 286,
+          "sq": 0
+        }
+      },
+      "total": 7239,
+      "inversions": 331,
+      "phase": 1
+    },
+    {
+      "weight": 22,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 47,
+          "inv": 23,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1585,
+          "inv": 22,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 44,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1251,
+          "inv": 0,
+          "sq": 448
+        },
+        "sieve": {
+          "mul": 3774,
+          "inv": 219,
+          "sq": 0
+        }
+      },
+      "total": 6701,
+      "inversions": 264,
+      "phase": 1
+    },
+    {
+      "weight": 23,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 49,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1303,
+          "inv": 0,
+          "sq": 469
+        },
+        "sieve": {
+          "mul": 4673,
+          "inv": 238,
+          "sq": 0
+        }
+      },
+      "total": 7728,
+      "inversions": 285,
+      "phase": 0
+    },
+    {
+      "weight": 23,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 49,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2031,
+          "inv": 0,
+          "sq": 757
+        },
+        "sieve": {
+          "mul": 3596,
+          "inv": 160,
+          "sq": 0
+        }
+      },
+      "total": 7379,
+      "inversions": 207,
+      "phase": 0
+    },
+    {
+      "weight": 23,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 49,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1379,
+          "inv": 0,
+          "sq": 485
+        },
+        "sieve": {
+          "mul": 5948,
+          "inv": 351,
+          "sq": 0
+        }
+      },
+      "total": 9079,
+      "inversions": 398,
+      "phase": 1
+    },
+    {
+      "weight": 23,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 49,
+          "inv": 24,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1657,
+          "inv": 23,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 46,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1276,
+          "inv": 0,
+          "sq": 464
+        },
+        "sieve": {
+          "mul": 4389,
+          "inv": 216,
+          "sq": 0
+        }
+      },
+      "total": 7417,
+      "inversions": 263,
+      "phase": 0
+    },
+    {
+      "weight": 24,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 51,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1305,
+          "inv": 0,
+          "sq": 488
+        },
+        "sieve": {
+          "mul": 4732,
+          "inv": 235,
+          "sq": 0
+        }
+      },
+      "total": 7865,
+      "inversions": 284,
+      "phase": 1
+    },
+    {
+      "weight": 24,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 51,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2228,
+          "inv": 0,
+          "sq": 841
+        },
+        "sieve": {
+          "mul": 4240,
+          "inv": 213,
+          "sq": 0
+        }
+      },
+      "total": 8296,
+      "inversions": 262,
+      "phase": 0
+    },
+    {
+      "weight": 24,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 51,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1427,
+          "inv": 0,
+          "sq": 536
+        },
+        "sieve": {
+          "mul": 5210,
+          "inv": 305,
+          "sq": 0
+        }
+      },
+      "total": 8465,
+      "inversions": 354,
+      "phase": 1
+    },
+    {
+      "weight": 24,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 51,
+          "inv": 25,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1729,
+          "inv": 24,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 48,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1252,
+          "inv": 0,
+          "sq": 464
+        },
+        "sieve": {
+          "mul": 4949,
+          "inv": 247,
+          "sq": 0
+        }
+      },
+      "total": 8029,
+      "inversions": 296,
+      "phase": 1
+    },
+    {
+      "weight": 25,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 53,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1425,
+          "inv": 0,
+          "sq": 544
+        },
+        "sieve": {
+          "mul": 5455,
+          "inv": 259,
+          "sq": 0
+        }
+      },
+      "total": 8784,
+      "inversions": 310,
+      "phase": 1
+    },
+    {
+      "weight": 25,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 53,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2266,
+          "inv": 0,
+          "sq": 842
+        },
+        "sieve": {
+          "mul": 4967,
+          "inv": 229,
+          "sq": 0
+        }
+      },
+      "total": 9137,
+      "inversions": 280,
+      "phase": 0
+    },
+    {
+      "weight": 25,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 53,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1516,
+          "inv": 0,
+          "sq": 575
+        },
+        "sieve": {
+          "mul": 6820,
+          "inv": 365,
+          "sq": 0
+        }
+      },
+      "total": 10240,
+      "inversions": 416,
+      "phase": 0
+    },
+    {
+      "weight": 25,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 53,
+          "inv": 26,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1801,
+          "inv": 25,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 50,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1362,
+          "inv": 0,
+          "sq": 522
+        },
+        "sieve": {
+          "mul": 5047,
+          "inv": 233,
+          "sq": 0
+        }
+      },
+      "total": 8313,
+      "inversions": 284,
+      "phase": 0
+    },
+    {
+      "weight": 26,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 55,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1628,
+          "inv": 0,
+          "sq": 654
+        },
+        "sieve": {
+          "mul": 5943,
+          "inv": 265,
+          "sq": 0
+        }
+      },
+      "total": 9551,
+      "inversions": 318,
+      "phase": 1
+    },
+    {
+      "weight": 26,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 55,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2233,
+          "inv": 0,
+          "sq": 827
+        },
+        "sieve": {
+          "mul": 4835,
+          "inv": 217,
+          "sq": 0
+        }
+      },
+      "total": 9048,
+      "inversions": 270,
+      "phase": 0
+    },
+    {
+      "weight": 26,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 55,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1760,
+          "inv": 0,
+          "sq": 659
+        },
+        "sieve": {
+          "mul": 6609,
+          "inv": 377,
+          "sq": 0
+        }
+      },
+      "total": 10349,
+      "inversions": 430,
+      "phase": 1
+    },
+    {
+      "weight": 26,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 55,
+          "inv": 27,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1873,
+          "inv": 26,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 52,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1398,
+          "inv": 0,
+          "sq": 530
+        },
+        "sieve": {
+          "mul": 6202,
+          "inv": 301,
+          "sq": 0
+        }
+      },
+      "total": 9580,
+      "inversions": 354,
+      "phase": 1
+    },
+    {
+      "weight": 27,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 57,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1624,
+          "inv": 0,
+          "sq": 629
+        },
+        "sieve": {
+          "mul": 7585,
+          "inv": 337,
+          "sq": 0
+        }
+      },
+      "total": 11265,
+      "inversions": 392,
+      "phase": 0
+    },
+    {
+      "weight": 27,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 57,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2303,
+          "inv": 0,
+          "sq": 857
+        },
+        "sieve": {
+          "mul": 5140,
+          "inv": 219,
+          "sq": 0
+        }
+      },
+      "total": 9499,
+      "inversions": 274,
+      "phase": 0
+    },
+    {
+      "weight": 27,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 57,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1638,
+          "inv": 0,
+          "sq": 633
+        },
+        "sieve": {
+          "mul": 7610,
+          "inv": 400,
+          "sq": 0
+        }
+      },
+      "total": 11304,
+      "inversions": 455,
+      "phase": 1
+    },
+    {
+      "weight": 27,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 57,
+          "inv": 28,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 1945,
+          "inv": 27,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 54,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1461,
+          "inv": 0,
+          "sq": 537
+        },
+        "sieve": {
+          "mul": 6126,
+          "inv": 275,
+          "sq": 0
+        }
+      },
+      "total": 9643,
+      "inversions": 330,
+      "phase": 1
+    },
+    {
+      "weight": 28,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 59,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1616,
+          "inv": 0,
+          "sq": 597
+        },
+        "sieve": {
+          "mul": 6892,
+          "inv": 306,
+          "sq": 0
+        }
+      },
+      "total": 10640,
+      "inversions": 363,
+      "phase": 0
+    },
+    {
+      "weight": 28,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 59,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2539,
+          "inv": 0,
+          "sq": 973
+        },
+        "sieve": {
+          "mul": 5913,
+          "inv": 277,
+          "sq": 0
+        }
+      },
+      "total": 10584,
+      "inversions": 334,
+      "phase": 1
+    },
+    {
+      "weight": 28,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 59,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1728,
+          "inv": 0,
+          "sq": 622
+        },
+        "sieve": {
+          "mul": 6964,
+          "inv": 346,
+          "sq": 0
+        }
+      },
+      "total": 10824,
+      "inversions": 403,
+      "phase": 0
+    },
+    {
+      "weight": 28,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 59,
+          "inv": 29,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2017,
+          "inv": 28,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 56,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1512,
+          "inv": 0,
+          "sq": 570
+        },
+        "sieve": {
+          "mul": 7428,
+          "inv": 287,
+          "sq": 0
+        }
+      },
+      "total": 11072,
+      "inversions": 344,
+      "phase": 1
+    },
+    {
+      "weight": 29,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 61,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1699,
+          "inv": 0,
+          "sq": 641
+        },
+        "sieve": {
+          "mul": 7897,
+          "inv": 329,
+          "sq": 0
+        }
+      },
+      "total": 11804,
+      "inversions": 388,
+      "phase": 0
+    },
+    {
+      "weight": 29,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 61,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2561,
+          "inv": 0,
+          "sq": 981
+        },
+        "sieve": {
+          "mul": 5799,
+          "inv": 250,
+          "sq": 0
+        }
+      },
+      "total": 10568,
+      "inversions": 309,
+      "phase": 0
+    },
+    {
+      "weight": 29,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 61,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1713,
+          "inv": 0,
+          "sq": 663
+        },
+        "sieve": {
+          "mul": 7943,
+          "inv": 386,
+          "sq": 0
+        }
+      },
+      "total": 11864,
+      "inversions": 445,
+      "phase": 0
+    },
+    {
+      "weight": 29,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 61,
+          "inv": 30,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2089,
+          "inv": 29,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 58,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1616,
+          "inv": 0,
+          "sq": 609
+        },
+        "sieve": {
+          "mul": 7607,
+          "inv": 326,
+          "sq": 0
+        }
+      },
+      "total": 11431,
+      "inversions": 385,
+      "phase": 0
+    },
+    {
+      "weight": 30,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 63,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1784,
+          "inv": 0,
+          "sq": 678
+        },
+        "sieve": {
+          "mul": 8527,
+          "inv": 361,
+          "sq": 0
+        }
+      },
+      "total": 12595,
+      "inversions": 422,
+      "phase": 1
+    },
+    {
+      "weight": 30,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 63,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2792,
+          "inv": 0,
+          "sq": 1095
+        },
+        "sieve": {
+          "mul": 6718,
+          "inv": 285,
+          "sq": 0
+        }
+      },
+      "total": 11794,
+      "inversions": 346,
+      "phase": 1
+    },
+    {
+      "weight": 30,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 63,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1790,
+          "inv": 0,
+          "sq": 641
+        },
+        "sieve": {
+          "mul": 9186,
+          "inv": 412,
+          "sq": 0
+        }
+      },
+      "total": 13260,
+      "inversions": 473,
+      "phase": 1
+    },
+    {
+      "weight": 30,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 63,
+          "inv": 31,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2161,
+          "inv": 30,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 60,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1652,
+          "inv": 0,
+          "sq": 638
+        },
+        "sieve": {
+          "mul": 7021,
+          "inv": 289,
+          "sq": 0
+        }
+      },
+      "total": 10957,
+      "inversions": 350,
+      "phase": 1
+    },
+    {
+      "weight": 31,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 65,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1788,
+          "inv": 0,
+          "sq": 671
+        },
+        "sieve": {
+          "mul": 7179,
+          "inv": 300,
+          "sq": 0
+        }
+      },
+      "total": 11327,
+      "inversions": 363,
+      "phase": 0
+    },
+    {
+      "weight": 31,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 65,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2717,
+          "inv": 0,
+          "sq": 1031
+        },
+        "sieve": {
+          "mul": 7014,
+          "inv": 269,
+          "sq": 0
+        }
+      },
+      "total": 12091,
+      "inversions": 332,
+      "phase": 0
+    },
+    {
+      "weight": 31,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 65,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1717,
+          "inv": 0,
+          "sq": 628
+        },
+        "sieve": {
+          "mul": 10070,
+          "inv": 407,
+          "sq": 0
+        }
+      },
+      "total": 14147,
+      "inversions": 470,
+      "phase": 1
+    },
+    {
+      "weight": 31,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 65,
+          "inv": 32,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2233,
+          "inv": 31,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 62,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1725,
+          "inv": 0,
+          "sq": 633
+        },
+        "sieve": {
+          "mul": 7964,
+          "inv": 322,
+          "sq": 0
+        }
+      },
+      "total": 12049,
+      "inversions": 385,
+      "phase": 0
+    },
+    {
+      "weight": 32,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 67,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1888,
+          "inv": 0,
+          "sq": 728
+        },
+        "sieve": {
+          "mul": 9151,
+          "inv": 385,
+          "sq": 0
+        }
+      },
+      "total": 13475,
+      "inversions": 450,
+      "phase": 1
+    },
+    {
+      "weight": 32,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 67,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2892,
+          "inv": 0,
+          "sq": 1127
+        },
+        "sieve": {
+          "mul": 7232,
+          "inv": 241,
+          "sq": 0
+        }
+      },
+      "total": 12560,
+      "inversions": 306,
+      "phase": 1
+    },
+    {
+      "weight": 32,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 67,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1945,
+          "inv": 0,
+          "sq": 740
+        },
+        "sieve": {
+          "mul": 8813,
+          "inv": 446,
+          "sq": 0
+        }
+      },
+      "total": 13194,
+      "inversions": 511,
+      "phase": 0
+    },
+    {
+      "weight": 32,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 67,
+          "inv": 33,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2305,
+          "inv": 32,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 64,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1926,
+          "inv": 0,
+          "sq": 731
+        },
+        "sieve": {
+          "mul": 9198,
+          "inv": 365,
+          "sq": 0
+        }
+      },
+      "total": 13560,
+      "inversions": 430,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 69,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2027,
+          "inv": 0,
+          "sq": 744
+        },
+        "sieve": {
+          "mul": 9660,
+          "inv": 385,
+          "sq": 0
+        }
+      },
+      "total": 14199,
+      "inversions": 452,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 69,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3020,
+          "inv": 0,
+          "sq": 1154
+        },
+        "sieve": {
+          "mul": 8190,
+          "inv": 310,
+          "sq": 0
+        }
+      },
+      "total": 13722,
+      "inversions": 377,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 69,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2178,
+          "inv": 0,
+          "sq": 819
+        },
+        "sieve": {
+          "mul": 9352,
+          "inv": 445,
+          "sq": 0
+        }
+      },
+      "total": 14042,
+      "inversions": 512,
+      "phase": 1
+    },
+    {
+      "weight": 33,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 69,
+          "inv": 34,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2377,
+          "inv": 33,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 66,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1950,
+          "inv": 0,
+          "sq": 725
+        },
+        "sieve": {
+          "mul": 9228,
+          "inv": 367,
+          "sq": 0
+        }
+      },
+      "total": 13690,
+      "inversions": 434,
+      "phase": 0
+    },
+    {
+      "weight": 34,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2066,
+          "inv": 0,
+          "sq": 784
+        },
+        "sieve": {
+          "mul": 8898,
+          "inv": 388,
+          "sq": 0
+        }
+      },
+      "total": 13552,
+      "inversions": 457,
+      "phase": 1
+    },
+    {
+      "weight": 34,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3183,
+          "inv": 0,
+          "sq": 1226
+        },
+        "sieve": {
+          "mul": 8113,
+          "inv": 277,
+          "sq": 0
+        }
+      },
+      "total": 13884,
+      "inversions": 346,
+      "phase": 0
+    },
+    {
+      "weight": 34,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2179,
+          "inv": 0,
+          "sq": 836
+        },
+        "sieve": {
+          "mul": 10282,
+          "inv": 486,
+          "sq": 0
+        }
+      },
+      "total": 15049,
+      "inversions": 555,
+      "phase": 1
+    },
+    {
+      "weight": 34,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 71,
+          "inv": 35,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2449,
+          "inv": 34,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 68,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 1983,
+          "inv": 0,
+          "sq": 723
+        },
+        "sieve": {
+          "mul": 9694,
+          "inv": 355,
+          "sq": 0
+        }
+      },
+      "total": 14265,
+      "inversions": 424,
+      "phase": 1
+    },
+    {
+      "weight": 35,
+      "kind": 0,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2302,
+          "inv": 0,
+          "sq": 882
+        },
+        "sieve": {
+          "mul": 10809,
+          "inv": 439,
+          "sq": 0
+        }
+      },
+      "total": 15775,
+      "inversions": 510,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 1,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 3078,
+          "inv": 0,
+          "sq": 1173
+        },
+        "sieve": {
+          "mul": 8989,
+          "inv": 285,
+          "sq": 0
+        }
+      },
+      "total": 14731,
+      "inversions": 356,
+      "phase": 1
+    },
+    {
+      "weight": 35,
+      "kind": 2,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2285,
+          "inv": 0,
+          "sq": 868
+        },
+        "sieve": {
+          "mul": 11057,
+          "inv": 505,
+          "sq": 0
+        }
+      },
+      "total": 16006,
+      "inversions": 576,
+      "phase": 0
+    },
+    {
+      "weight": 35,
+      "kind": 3,
+      "counts": {
+        "terminal": {
+          "mul": 73,
+          "inv": 36,
+          "sq": 0
+        },
+        "recurrence": {
+          "mul": 2521,
+          "inv": 35,
+          "sq": 0
+        },
+        "numerator": {
+          "mul": 70,
+          "inv": 0,
+          "sq": 0
+        },
+        "jump": {
+          "mul": 2177,
+          "inv": 0,
+          "sq": 827
+        },
+        "sieve": {
+          "mul": 10624,
+          "inv": 392,
+          "sq": 0
+        }
+      },
+      "total": 15465,
+      "inversions": 463,
+      "phase": 0
+    }
+  ]
+}
