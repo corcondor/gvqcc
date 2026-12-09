@@ -241,10 +241,10 @@ def read_lines(path):
     return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
 
 
-def compare(reference_dir,candidate_dir):
+def compare(reference_dir,candidate_dir,base_sha=BASE_SHA,panel_sha=BASE_SHA):
     reference_meta = json.loads((reference_dir/'run.json').read_text(encoding='utf-8'))
     candidate_meta = json.loads((candidate_dir/'run.json').read_text(encoding='utf-8'))
-    if reference_meta['sha256'] != BASE_SHA:
+    if reference_meta['sha256'] != base_sha:
         raise ValueError('paired reference SHA differs')
     total = {}
     for tag in ('paired','forced'):
@@ -273,7 +273,7 @@ def compare(reference_dir,candidate_dir):
                     old_errors=int(old[:,sl].sum()),new_errors=int(new[:,sl].sum()),
                     fixed=int((old[:,sl] & ~new[:,sl]).sum()),introduced=int((~old[:,sl] & new[:,sl]).sum())))
     result = dict(baseline_sha256=reference_meta['sha256'],candidate_sha256=candidate_meta['sha256'],
-                  input_seed_reference_sha256=BASE_SHA,**total)
+                  input_seed_reference_sha256=panel_sha,**total)
     json_write(candidate_dir/'comparison.json',result)
     print(json.dumps(result),flush=True)
 

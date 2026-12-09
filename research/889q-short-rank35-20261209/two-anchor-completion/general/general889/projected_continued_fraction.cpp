@@ -47,6 +47,17 @@ void swap_value(const Vec &a, const Vec &b) {
     }
 }
 
+void control_products(std::size_t begin, int flag, const Vec &borrow) {
+    const Tape block(tape.begin() + begin, tape.end());
+    tape.resize(begin);
+    for (const auto &gate : block) {
+        if (gate.op == 49)
+            mcx({flag, int(gate.a), int(gate.b)}, gate.t, borrow, false);
+        else
+            tape.push_back(gate);
+    }
+}
+
 void project(int a, int b) {
     for (int position = syndrome_words - 1; position >= 2; --position) {
         add_constant_product(word(position - 1), word(position), a ^ b);
@@ -121,7 +132,7 @@ void projective_scale(const Vec &left, const Vec &right, const Vec &scale, const
     undo(setup, ready);
 }
 
-void anchor_continuation(int a, int b) {
+void anchor_continuation(int a, int b, bool for_phase = false) {
     const auto at_a = word(1), at_b = word(0);
     const auto den_a = word(70), den_b = word(71);
     add_constant_product(at_b, at_a, b);
@@ -149,7 +160,18 @@ void anchor_continuation(int a, int b) {
     add_constant_product(den_b, den_a, a);
     const auto numerator = word(72);
     const auto root_map = basis_image(2048);
-    bilinear(at_a, root_map, at_b, root_map, numerator);
+    if (for_phase) {
+        const auto last = word(68);
+        eqword(last, 0, 888, word(2), false);
+        x(888);
+        const auto begin = tape.size();
+        bilinear(at_a, root_map, at_b, root_map, numerator);
+        control_products(begin, 888, word(2));
+        x(888);
+        eqword(last, 0, 888, word(2), false);
+    } else {
+        bilinear(at_a, root_map, at_b, root_map, numerator);
+    }
     scale_constant(numerator, a ^ b);
 }
 
@@ -178,6 +200,7 @@ int main(int argc, char **argv) try {
         x(888);
     }
     write_kmb(tape, argv[1]);
+    return 0;
 } catch (const exception &error) {
     cerr << error.what() << '\n';
     return 1;
