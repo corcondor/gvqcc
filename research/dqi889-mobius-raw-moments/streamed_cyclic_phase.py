@@ -126,6 +126,8 @@ class Tape:
     def stats(self):
         return dict(Q=889,ops=len(self.ops),paid=len(self.a[2]))
     def write(self,path):
+        # Keep the declared width canonical even in the init-only tape.
+        self.gate(17,888);self.gate(17,888)
         with open(path,'wb') as f:
             f.write(bytes.fromhex('d750c7d5c329d326e3cc9f6834f2b8bf'))
             f.write(struct.pack('<4I9Q',2,889,49140,4165,len(self.ops),len(self.a[2]),len(self.a[5]),len(self.a[7]),0,len(self.a[9]),0,0,0))
