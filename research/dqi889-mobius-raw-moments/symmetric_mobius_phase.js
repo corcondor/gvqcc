@@ -1,0 +1,389 @@
+// SPDX-License-Identifier: MIT
+// Research-only arithmetic reference. No KMB or paid result.
+function directAudit(){
+ const N=4095,poly=0x1053,exp=new Uint16Array(2*N),log=new Int32Array(4096);log.fill(-1);let x=1;
+ for(let i=0;i<N;i++){if(log[x]>=0)throw Error("not primitive");exp[i]=exp[i+N]=x;log[x]=i;x<<=1;if(x&4096)x^=poly}
+ const m0=(a,b)=>a&&b?exp[log[a]+log[b]]:0;
+ const i0=a=>{if(!a)throw Error("zero inverse");return exp[N-log[a]]};
+ const zero=n=>Array(n).fill(0), mat=n=>Array.from({length:n},()=>zero(n));
+ const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+ const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ const flat=A=>A.flat();
+ let stage="",cnt={},nodes=0,splitChoices=[],rankTests=0;
+ function stat(){return cnt[stage]??(cnt[stage]={mul:0,inv:0,unit:0,sq:0})}
+ function mul(a,b){let z=stat();z.mul++;if(a===0||b===0||a===1||b===1)z.unit++;return m0(a,b)}
+ function inv(a){stat().inv++;return i0(a)}
+ function mm(A,B){
+   const n=A.length,k=B.length,m=B[0].length,C=Array.from({length:n},()=>zero(m));
+   for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=A[i][j];if(!a)continue;for(let t=0;t<m;t++){const b=B[j][t];if(b)C[i][t]^=mul(a,b)}}
+   return C;
+ }
+ function mv(A,b){return A.map(row=>row.reduce((v,a,j)=>a&&b[j]?v^mul(a,b[j]):v,0))}
+ function addv(a,b){return a.map((x,i)=>x^b[i])}
+ function scaleadd(a,b,c){for(let i=0;i<a.length;i++)a[i]^=m0(c,b[i]);return a}
+ function rank(A){
+   A=A.map(r=>r.slice());let r=0;
+   for(let j=0;j<A[0].length&&r<A.length;j++){
+     let i=r;while(i<A.length&&!A[i][j])i++;if(i===A.length)continue;
+     [A[r],A[i]]=[A[i],A[r]];const p=inv(A[r][j]);for(let k=r+1;k<A.length;k++){if(!A[k][j])continue;const z=mul(A[k][j],p);A[k][j]=0;for(let l=j+1;l<A[k].length;l++)if(A[r][l])A[k][l]^=mul(z,A[r][l])}r++;
+   }return r
+ }
+ function solve(A,B){
+   A=A.map((row,i)=>row.concat(B[i]));const n=B.length,cols=A[0].length;
+   for(let j=0;j<n;j++){let i=j;while(i<n&&!A[i][j])i++;if(i===n)throw Error("singular pencil");
+     [A[j],A[i]]=[A[i],A[j]];const p=inv(A[j][j]);for(let k=j+1;k<cols;k++)if(A[j][k])A[j][k]=mul(A[j][k],p);A[j][j]=1;
+     for(let i=0;i<n;i++){if(i===j||!A[i][j])continue;const z=A[i][j];A[i][j]=0;for(let k=j+1;k<cols;k++)if(A[j][k])A[i][k]^=mul(z,A[j][k])}
+   }return A.map(row=>row.slice(n))
+ }
+ function tr(A){return A[0].map((_,j)=>A.map(row=>row[j]))}
+ function pow(A,k){
+   let B=null;for(const b of k.toString(2)){if(B)B=mm(B,B);if(b==="1")B=B?mm(B,A):A}return B??eye(A.length);
+ }
+ function choose(n,k){if(k<0||k>n)return 0n;let c=1n;for(let i=1;i<=k;i++)c=c*BigInt(n-i+1)/BigInt(i);return c}
+ const cost=(k)=>k===0?0:k===1?1:k*k*k;
+ // Exact hypergeometric expected proxy for remaining matrix work; only selects order.
+ function plan(w,remaining,capacity){
+   const den=choose(capacity,w);
+   let best=null,score=null;
+   for(const q of remaining){
+     let n=capacity/q, e=0n;for(let k=0;k<=w;k++)e+=choose(n,k)*choose(capacity-n,w-k)*BigInt(cost(k));
+     // Matrix exponent power count plus q vector operations + anticipated recursive cubic work.
+     const bits=(N/q).toString(2);const steps=bits.length-1+bits.split("1").length-2;
+     const z=den*BigInt(steps*w*w*w+2*(q-1)*w*w)+BigInt(24*q)*e;
+     if(score===null||z<score){score=z;best=q}
+   }return best
+ }
+ function mu(n){let sign=1;for(let p=2;p*p<=n;p++)if(n%p===0){n/=p;sign=-sign;if(n%p===0)return 0}return n>1?-sign:sign}
+ function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+ function terminal(s){
+   if(!s.some(Boolean))return [];
+   if(!s[0])return null;stage="singleton";const x=mul(s[1],inv(s[0]));if(!x)return null;
+   let y=s[0];for(let i=1;i<s.length;i++){y=mul(y,x);if(y!==s[i])return null}
+   return [[log[x],mul(s[0],inv(x))]];
+ }
+
+
+const charts=new Map();let factorCache=new Map();
+function linear(A,b){return A.map(r=>r.reduce((v,x,i)=>v^m0(x,b[i]),0))}
+function dotFixed(a,b){return a.reduce((z,x,i)=>z^m0(x,b[i]),0)}
+function nodesChart(n,start){
+ const x=Array.from({length:n},(_,i)=>start+i),V=Array.from({length:n},()=>zero(n));for(let j=0;j<n;j++){V[0][j]=1;for(let i=1;i<n;i++)V[i][j]=m0(V[i-1][j],x[j])}
+ let P=[1];for(const t of x){let q=zero(P.length+1);for(let j=0;j<P.length;j++){q[j]^=m0(t,P[j]);q[j+1]^=P[j]}P=q}
+ const I=x.map(t=>{let q=zero(n);q[n-1]=1;for(let i=n-2;i>=0;i--)q[i]=P[i+1]^m0(t,q[i+1]);let v=0;for(let i=n-1;i>=0;i--)v=m0(v,t)^q[i];const u=i0(v);return q.map(a=>m0(u,a))});
+ return {x,V,I,P:P.slice(0,n)}
+}
+function chart(n){
+ if(!charts.has(n)){let a=nodesChart(n,0),b=nodesChart(n,n);let e=zero(n);e[n-1]=1;
+ charts.set(n,{a,b,e,ae:linear(a.I,e),be:linear(b.I,e),den:a.x.map(x=>b.x.map(y=>i0(x^y))),bIT:tr(b.I),bVT:tr(b.V)})}
+ return charts.get(n);
+}
+
+const symmetricCharts=new Map();
+function symmetricChart(n){
+ if(!symmetricCharts.has(n)){const a=nodesChart(n,0),e=zero(n);e[n-1]=1;
+ symmetricCharts.set(n,{a,b:a,e,ae:linear(a.I,e),be:linear(a.I,e),den:a.x.map(x=>a.x.map(y=>x===y?0:i0(x^y))),bIT:tr(a.I),bVT:tr(a.V)})}
+ return symmetricCharts.get(n);
+}
+function factorH(A){
+ const n=A.length,key=A.map(r=>r.join(",")).join(";");
+ if(factorCache.has(key))return factorCache.get(key);
+ const ch=symmetricChart(n),{a,ae,den}=ch;
+ const u=zero(n);for(let i=0;i<n-1;i++)u[i]=dotFixed(A[i],a.P)^A[i+1][n-1];
+ const gu=linear(a.I,u),G=gu.map((g,i)=>[g,ae[i]]);
+ // K=V^-1 H V^-T: the diagonal is linear in the original Hankel diagonal.
+ const diag=a.I.map(row=>row.reduce((z,c,k)=>z^m0(m0(c,c),A[k][k]),0));
+ let perm=Array.from({length:n},(_,i)=>i),L=eye(n),blocks=[],r=0;
+ function entry(i,j){
+   if(i===j)return diag[i];
+   return m0(mul(G[i][0],G[j][1])^mul(G[i][1],G[j][0]),den[perm[i]][perm[j]])
+ }
+ function swap(i,j,k){
+   if(i===j)return;[G[i],G[j]]=[G[j],G[i]];[diag[i],diag[j]]=[diag[j],diag[i]];[perm[i],perm[j]]=[perm[j],perm[i]];
+   for(let t=0;t<k;t++)[L[i][t],L[j][t]]=[L[j][t],L[i][t]]
+ }
+ for(let k=0;k<n;){
+   let i=k;while(i<n&&!diag[i])i++;
+   if(i<n){
+     swap(i,k,k);const ip=inv(diag[k]);blocks.push({k,size:1,ip});
+     // Share the normalization and exploit symmetry. Only one generator update bank.
+     const g=G[k];for(let j=k+1;j<n;j++){
+       const b=entry(j,k),v=mul(b,ip);L[j][k]=v;
+       stat().sq++;diag[j]^=mul(m0(b,b),ip);
+       G[j][0]^=mul(v,g[0]);G[j][1]^=mul(v,g[1]);
+     }k++;r=k;continue
+   }
+   // The remaining form is alternating. A nonzero off-diagonal implies a 2x2 pivot.
+   let p=-1,q=-1,b=0;
+   for(let j=k;j<n&&p<0;j++)if(G[j][0]||G[j][1])p=j;
+   if(p<0)break;
+   for(let j=k;j<n;j++)if(j!==p&&(b=entry(p,j))){q=j;break}
+   if(q<0)break;
+   swap(p,k,k);if(q===k)q=p;swap(q,k+1,k);
+   const ip=inv(b);blocks.push({k,size:2,ip});const g=G[k],h=G[k+1];
+   for(let j=k+2;j<n;j++){
+     const c=entry(j,k),d=entry(j,k+1),v=mul(d,ip),z=mul(c,ip);
+     L[j][k]=v;L[j][k+1]=z;
+     G[j][0]^=mul(v,g[0])^mul(z,h[0]);G[j][1]^=mul(v,g[1])^mul(z,h[1]);
+   }
+   k+=2;r=k;
+ }
+ function solveK(y){
+   let z=perm.map(i=>y[i]);
+   for(let i=0;i<n;i++)for(let j=0;j<Math.min(i,r);j++)if(L[i][j]&&z[j])z[i]^=mul(L[i][j],z[j]);
+   if(z.slice(r).some(Boolean))throw Error("inconsistent singular pencil");
+   for(const {k,size,ip} of blocks){
+     if(size===1)z[k]=mul(z[k],ip);
+     else {const a=z[k],b=z[k+1];z[k]=mul(b,ip);z[k+1]=mul(a,ip)}
+   }
+   for(let i=r-1;i>=0;i--)for(let j=i+1;j<r;j++)if(L[j][i]&&z[j])z[i]^=mul(L[j][i],z[j]);
+   let out=zero(n);for(let i=0;i<n;i++)out[perm[i]]=z[i];return out
+ }
+ function solveH(y){return linear(ch.bIT,solveK(linear(a.I,y)))}
+ const result={r,solveK,solveH,ch};factorCache.set(key,result);return result
+}
+function structuredRank(A){return factorH(A).r}
+function makePencil(A,B){
+ const n=A.length,{ch,solveK,solveH}=factorH(A);
+ const {a,b,bIT,bVT,be}=ch;
+ // H1 = H0 C_b^T + r e_last^T, hence the Cauchy chart is diagonal + rank 1.
+ // This stores an operator generator, not a separately computed locator polynomial.
+ const r=A.map((row,i)=>B[i][n-1]^dotFixed(row,b.P));
+ const gen=solveK(linear(a.I,r));
+ function x(v){
+   const t=linear(bVT,v),c=v[n-1];
+   return linear(bIT,t.map((z,i)=>m0(z,b.x[i])^mul(gen[i],c)))
+ }
+ function xt(v){
+   const t=linear(b.I,v);
+   let c=0;for(let i=0;i<n;i++)c^=mul(gen[i],t[i]);
+   return linear(b.V,t.map((z,i)=>m0(z,b.x[i])^m0(c,be[i])))
+ }
+ return {x,xt,solveH}
+}
+function triangularConv(a,b){
+ const n=a.length,m=2*n-1,{powers,L}=fixedBasis(m),out=zero(n);
+ for(let t=0;t<m;t++){
+   let v=mul(dotFixed(a,powers[t].slice(0,n)),dotFixed(b,powers[t].slice(0,n)));
+   for(let i=0;i<n;i++)out[i]^=m0(v,L[t][i])
+ }return out
+}
+function structuredInverse(A,solveH){
+ // T=H*J is Toeplitz. B=T^-1=J*H^-1. Its shift commutator has rank <=2.
+ const n=A.length,T=A.map(v=>v.slice().reverse()),rev=v=>v.slice().reverse(),e=zero(n);e[0]=1;
+ const r=zero(n),c=zero(n);for(let j=0;j<n-1;j++)r[j]=T[0][j+1];for(let i=1;i<n;i++)c[i]=T[i-1][n-1];
+ const g0=rev(solveH(e)),g1=rev(solveH(c)),h0=solveH(rev(r)),h1=rev(g0);
+ const h0s=[0,...h0.slice(0,n-1)],h1s=[0,...h1.slice(0,n-1)];
+ const upper=(h,y)=>rev(triangularConv(h,rev(y)));
+ return y=>rev(addv(triangularConv(g0,addv(y,upper(h0s,y))),triangularConv(g1,upper(h1s,y))))
+}
+const dp=new Map();
+function orbitWork(q){
+ let seen=Array(q).fill(false);seen[0]=true;let squares=0,shifts=0;
+ for(let j=1;j<q;j++)if(!seen[j]){
+   const bits=(N/q*j).toString(2);squares+=bits.length;shifts+=bits.split("1").length-1;seen[j]=true;
+   for(let k=2*j%q;!seen[k];k=2*k%q){seen[k]=true;squares++}
+ }return [squares,shifts]
+}
+function exactPlan(w,qs,capacity){
+ if(w<=1)return {cost:BigInt(w)*choose(capacity,w),q:null};
+ if(!qs.length||w>capacity)throw Error("bad planning state");
+ const key=[w,capacity,qs.join(",")].join(":");if(dp.has(key))return dp.get(key);
+ const den=choose(capacity,w);let best=null;
+ for(let q of qs){
+   let [squares,shifts]=orbitWork(q);const mode=w>=16;
+   let local=(mode?12:9)*w*w+squares*(mode?11*w-6:w*w)+shifts*w+2*(2*w-1)*(q-1);
+   let C=BigInt(local)*den,rest=qs.filter(z=>z!==q),c=capacity/q;
+   for(let k=0;k<=Math.min(w,c);k++){
+     const weight=choose(capacity-c,w-k);if(!weight)continue;
+     C+=BigInt(q)*weight*exactPlan(k,rest,c).cost;
+   }
+   if(!best||C<best.cost)best={cost:C,q};
+ }
+ dp.set(key,best);return best
+}
+const fixedCache=new Map();
+function fixedBasis(n){
+ if(fixedCache.has(n))return fixedCache.get(n);
+ const powers=Array.from({length:n},(_,t)=>{const a=zero(n);a[0]=1;for(let j=1;j<n;j++)a[j]=m0(a[j-1],t);return a});
+ let P=[1];for(let t=0;t<n;t++){const b=zero(P.length+1);for(let j=0;j<P.length;j++){b[j]^=m0(t,P[j]);b[j+1]^=P[j]}P=b}
+ const L=Array.from({length:n},(_,t)=>{const a=zero(n);a[n-1]=1;for(let j=n-2;j>=0;j--)a[j]=P[j+1]^m0(t,a[j+1]);let den=0;for(let j=0;j<n;j++)den^=m0(a[j],powers[t][j]);const z=i0(den);return a.map(v=>m0(v,z))});
+ const b={powers,L};fixedCache.set(n,b);return b;
+}
+function guessRank(total,cap,whole){
+ const ub=Math.min(total,cap);if(ub<=1)return ub;
+ const weights=Array.from({length:ub+1},(_,k)=>choose(cap,k)*choose(whole-cap,total-k));
+ let best=1,score=null;
+ for(let g=1;g<=ub;g++){
+   let z=0n;for(let k=1;k<=ub;k++){if(!weights[k])continue;let t=g,c=0;for(;;){c+=t*t*t;if(t>=k||t===ub)break;t=Math.min(ub,2*t)}z+=BigInt(c)*weights[k]}
+   if(score===null||z<score){score=z;best=g}
+ }
+ return best;
+}
+function certifyRanks(ss,total,caps,whole){
+ stage="rank_conservation";
+ const k=ss.length, lo=ss.map(v=>v.some(Boolean)?1:0), hi=ss.map((v,i)=>lo[i]?Math.min(caps[i],total):0),g=lo.map(()=>0);
+ if(lo.reduce((a,b)=>a+b,0)>total)throw Error("too many nonempty classes");
+ for(;;){
+   let sum=lo.reduce((a,b)=>a+b,0);
+   if(sum===total)return lo;
+   for(let i=0;i<k;i++)hi[i]=Math.min(hi[i],total-sum+lo[i]);
+   let pick=-1,score=-1;
+   for(let i=0;i<k;i++)if(hi[i]>lo[i]){
+      let next=Math.min(hi[i],g[i]?Math.max(g[i]+1,2*g[i]):Math.max(2,guessRank(total,caps[i],whole)));
+      // Pick highest uncertainty per cubic arithmetic cost, not dependent on hidden support.
+      let z=(hi[i]-lo[i])/(next*next*next);
+      if(z>score){pick=i;score=z}
+   }
+   if(pick<0)throw Error("conservation failed");
+   let i=pick, size=Math.min(hi[i],g[i]?Math.max(g[i]+1,2*g[i]):Math.max(2,guessRank(total,caps[i],whole)));
+   if(2*size>ss[i].length)throw Error("insufficient moments");
+   const v=size>=7?structuredRank(Array.from({length:size},(_,a)=>Array.from({length:size},(_,b)=>ss[i][a+b]))):rank(Array.from({length:size},(_,a)=>Array.from({length:size},(_,b)=>ss[i][a+b])));rankTests++;
+   g[i]=size;lo[i]=Math.max(lo[i],v);
+   if(size>=hi[i])hi[i]=v;
+ }
+}
+
+
+let publicMask,maskSpectrum,phaseTerms=0,linearClosures=0,blockClosures=0,singleClosures=0;
+function traceGF(x){let z=0;for(let i=0;i<12;i++){z^=x;x=m0(x,x)}if(z>1)throw Error("trace");return z}
+const dualTable=new Uint16Array(4096);
+for(let x=0;x<4096;x++){let v=0;for(let j=0;j<12;j++)v|=traceGF(m0(x,1<<j))<<j;dualTable[v]=x}
+function fft(a,root){
+ const n=a.length;if(n===1)return a.slice();let q=[3,5,7,13].find(p=>n%p===0);if(!q)throw Error("FFT factor");
+ const m=n/q,sub=Array.from({length:q},(_,r)=>fft(Array.from({length:m},(_,k)=>a[r+q*k]),exp[(log[root]*q)%N]));
+ const out=zero(n);let base=1;
+ for(let j=0;j<n;j++){let c=1;for(let r=0;r<q;r++){out[j]^=m0(c,sub[r][j%m]);c=m0(c,base)}base=m0(base,root)}return out
+}
+function setMask(mask){
+ publicMask=mask;const values=mask.map((v,i)=>m0(dualTable[v],exp[(N-i)%N]));maskSpectrum=fft(values,exp[N-1]);
+ for(const i of [0,1,13,315,2047,4094]){let z=0;for(let j=N-1;j>=0;j--)z=m0(z,exp[i])^maskSpectrum[j];if(z!==values[i])throw Error("mask DFT")}
+}
+function localMask(offset,stride){
+ let m=N/stride,ret=zero(m),c=exp[(offset*m)%N],z=1;
+ for(let b=0;b<stride;b++){for(let j=0;j<m;j++)ret[j]^=m0(z,maskSpectrum[b*m+j]);z=m0(z,c)}return ret
+}
+function joinResidue(offset,stride,t,q){for(let k=0;k<q;k++)if((offset+stride*k)%q===t)return offset+stride*k;throw Error("CRT")}
+function blockChoice(w,m){let best=1,cost=Infinity;for(let b=1;b<=m;b++){let j=Math.ceil(m/b),c=b*w+(j-1)*w*w+j*w;if(c<cost){cost=c;best=b}}return {b:best,cost}}
+const phaseDP=new Map();
+function phasePlan(w,qs,cap){
+ if(w<=1||cap<=2*w)return {cost:BigInt(w)*choose(cap,w),q:null};
+ if(w>cap||!qs.length)throw Error("planning state");const key=[w,cap,qs.join(",")].join(":");if(phaseDP.has(key))return phaseDP.get(key);
+ const den=choose(cap,w);let best={cost:BigInt(6*w*w+blockChoice(w,cap).cost)*den,q:null};
+ for(let q of qs){
+   const [squares,shifts]=orbitWork(q),mode=w>=16,local=(mode?12:9)*w*w+squares*(mode?11*w-6:w*w)+shifts*w+2*(2*w-1)*(q-1);
+   let sum=BigInt(local)*den,c=cap/q,rest=qs.filter(z=>z!==q);
+   for(let k=0;k<=Math.min(w,c);k++){let weight=choose(cap-c,w-k);if(weight)sum+=BigInt(q)*weight*(c<=2*w?BigInt(k)*choose(c,k):phasePlan(k,rest,c).cost)}
+   if(sum<best.cost)best={cost:sum,q};
+ }phaseDP.set(key,best);return best
+}
+function phaseBlock(s,w,op,offset,stride){
+ stage="block_transport";const coeff=localMask(offset,stride),m=coeff.length,{b}=blockChoice(w,m);
+ const e0=zero(w);e0[0]=1;const powers=[e0];
+ for(let i=1;i<=b+w-1;i++){if(i<w){let e=zero(w);e[i]=1;powers.push(e)}else powers.push(op.x(powers[i-1]))}
+ const T=powers.slice(b,b+w);let y=s.slice(0,w),phase=0;
+ for(let j=0;j<m;j+=b){
+   const p=zero(w);for(let i=0;i<b&&j+i<m;i++)scaleadd(p,powers[i],coeff[j+i]);
+   let z=0;for(let i=0;i<w;i++){z^=m0(p[i],y[i]);phaseTerms++}phase^=traceGF(z);
+   if(j+b<m)y=mv(T,y)
+ }blockClosures++;return phase
+}
+function linearPhase(s,offset,stride){const c=localMask(offset,stride);if(c.length>s.length)throw Error("linear closure size");let z=0;for(let i=0;i<c.length;i++)z^=m0(c[i],s[i]);linearClosures++;return traceGF(z)}
+function onePhase(s){stage="singleton";if(!s[0]||!s[1])throw Error("rank-one amplitude");const x=mul(s[1],inv(s[0])),e=mul(s[0],inv(x));singleClosures++;return parity(publicMask[log[x]]&e)}
+
+function decode(s,remaining=[13,9,7,5],capacity=N,certifiedRank=null,offset=0,stride=1){
+   nodes++;
+   if(!s.some(Boolean)){if(certifiedRank!==null&&certifiedRank!==0)throw Error("zero rank");return 0}
+   if(capacity<=s.length)return linearPhase(s,offset,stride);
+   const m=s.length>>1;
+   let w=certifiedRank;
+   if(w===null){stage="rank";w=structuredRank(Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>s[i+j])));rankTests++}
+   if(w===1)return onePhase(s);
+   if(w<2||w>m||!remaining.length)throw Error("bad rank");
+   const A=Array.from({length:w},(_,i)=>Array.from({length:w},(_,j)=>s[i+j]));
+   const B=Array.from({length:w},(_,i)=>Array.from({length:w},(_,j)=>s[i+j+1]));
+   stage="pencil";const op=makePencil(A,B);
+   const q=phasePlan(w,remaining,capacity).q;if(q===null)return phaseBlock(s,w,op,offset,stride);
+   const rest=remaining.filter(v=>v!==q),p=q===9?3:q,a=q===9?2:1;
+   splitChoices.push({w,q,capacity});
+   const e0=zero(w);e0[0]=1;
+   const cache=Array(q).fill(null);cache[0]=e0;
+
+   // Extend moments through the transposed diagonal+rank-one pencil.
+   stage="extension";const ext=s.slice(0,2*w);let tail=ext.slice(w);
+   for(let j=0;j<w-2;j++){tail=op.xt(tail);ext.push(tail[w-1])}
+   let square;
+   if(w>=16){
+     stage="inverse_setup";const Hinv=structuredInverse(A,op.solveH),m=3*w-2,{powers,L}=fixedBasis(m);
+     const D=L.map(row=>dotFixed(ext.slice(0,m),row));
+     square=v=>{
+       let y=zero(w);for(let t=0;t<m;t++){const z=dotFixed(v,powers[t].slice(0,w));stat().sq++;const u=mul(D[t],m0(z,z));for(let i=0;i<w;i++)y[i]^=m0(u,powers[t][i])}
+       return Hinv(y);
+     }
+   }else{
+     stage="frobenius_basis";const cols=[e0];for(let i=1;i<w;i++)cols.push(op.x(op.x(cols[i-1])));const F=tr(cols);
+     square=v=>mv(F,v.map(x=>{stat().sq++;return m0(x,x)}));
+   }
+   function xp(k){let v=e0;for(const b of k.toString(2)){v=square(v);if(b==="1")v=op.x(v)}return v}
+   stage="power";
+   for(let j=1;j<q;j++)if(cache[j]===null){let k=j;cache[k]=xp((N/q)*j);for(;;){let t=2*k%q;if(cache[t]!==null)break;cache[t]=square(cache[k]);k=t}}
+   const n=2*w-1;
+   // Fixed Lagrange transposed multiplication: H_{ij}=sum_l d_l*t_l^(i+j).
+   // Every d_l and polynomial value depends on the raw input; 2n products per nontrivial character.
+   const {powers,L}=fixedBasis(n);
+   const dot=(a,b)=>a.reduce((v,x,i)=>v^m0(x,b[i]),0);
+   const d0=L.map(row=>dot(ext.slice(0,n),row)),d1=L.map(row=>dot(ext.slice(w,w+n),row));
+   stage="projection";const rows=[s.slice(0,2*w)];
+   for(let j=1;j<q;j++){
+      const out=zero(2*w);
+      for(let l=0;l<n;l++){const z=dot(cache[j],powers[l].slice(0,w)),u=mul(d0[l],z),v=mul(d1[l],z);for(let i=0;i<w;i++){out[i]^=m0(u,powers[l][i]);out[w+i]^=m0(v,powers[l][i])}}
+      rows.push(out)
+   }
+   const res=Array.from({length:q},(_,t)=>{let y=zero(2*w);for(let j=0;j<q;j++)scaleadd(y,rows[j],exp[(N-((t*j*(N/q))%N))%N]);return y});
+   if(!same(res.reduce((a,b)=>addv(a,b),zero(2*w)),s.slice(0,2*w)))throw Error("projectors don't sum");
+   const cum=Array.from({length:a+1},(_,b)=>res.reduce((z,v,t)=>t%(q/(p**b))===0?addv(z,v):z,zero(2*w)));
+   const classes=Array.from({length:a+1},(_,b)=>Array.from({length:q},(_,i)=>i).filter(i=>q/gcd(q,i)===p**b));
+   const exacts=Array.from({length:a+1},(_,b)=>{const z=zero(2*w);for(let c=0;c<=b;c++)if(mu(p**(b-c)))scaleadd(z,cum[c],1);return z});
+   // Verify Mobius identity independently by grouping character residues.
+   for(let b=0;b<=a;b++)if(!same(exacts[b],classes[b].reduce((z,t)=>addv(z,res[t]),zero(2*w))))throw Error("Mobius mismatch");
+
+   if(capacity/q<=2*w){
+     let phase=0;for(let b=0;b<=a;b++)if(exacts[b].some(Boolean))for(const j of classes[b])if(res[j].some(Boolean))phase^=linearPhase(res[j],joinResidue(offset,stride,j,q),stride*q);
+     return phase
+   }
+   const gr=certifyRanks(exacts,w,classes.map(c=>capacity*c.length/q),capacity);
+   let phase=0;
+   for(let b=0;b<=a;b++){
+     if(!gr[b])continue;
+     if(gr[b]===1){phase^=onePhase(exacts[b]);continue}
+     const labels=classes[b],ss=labels.map(i=>res[i]);
+     const rr=labels.length===1?[gr[b]]:certifyRanks(ss,gr[b],ss.map(()=>capacity/q),capacity*labels.length/q);
+     for(let j=0;j<ss.length;j++)if(rr[j])phase^=decode(ss[j],rest,capacity/q,rr[j],joinResidue(offset,stride,labels[j],q),stride*q);
+   }
+   return phase
+}
+ let state=0x6e624eb7;function rnd(n){state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)%n}
+ function parity(a){let z=0;while(a){z^=1;a&=a-1}return z}
+ function test(w,kind){
+   const pool=Array.from({length:N},(_,i)=>i).filter(i=>kind===1?i%13===7:kind===2?gcd(i,N)===1:kind===3?i>=33:true);
+   const e=[];for(let j=0;j<w;j++){let k=j+rnd(pool.length-j);[pool[j],pool[k]]=[pool[k],pool[j]];e.push([pool[j],1+rnd(N)])}
+   const mask=Array.from({length:N},()=>rnd(4096)),s=zero(70);
+   function moments(e){const y=zero(70);for(const [pos,v] of e){let z=m0(v,exp[pos]);for(let k=0;k<70;k++){y[k]^=z;z=m0(z,exp[pos])}}return y}
+   const raw=moments(e);stage="";cnt={};nodes=0;splitChoices=[];rankTests=0;factorCache=new Map();setMask(mask);phaseTerms=0;linearClosures=0;blockClosures=0;singleClosures=0;
+
+   const got=decode(raw),want=e.reduce((z,[i,v])=>z^parity(mask[i]&v),0);
+   if(got!==want)throw Error("phase mismatch w="+w+" kind="+kind+" got="+got+" want="+want);
+   return {w,kind,phase:got,counts:cnt,total:Object.values(cnt).reduce((a,v)=>a+v.mul,0),inversions:Object.values(cnt).reduce((a,v)=>a+v.inv,0),phaseTerms,linearClosures,blockClosures,singleClosures,nodes,rankTests,choices:splitChoices}
+
+ }
+ const records=[];for(let w=0;w<=35;w++)for(let kind=0;kind<4;kind++)records.push(test(w,kind));
+ return {algorithm:"symmetric rank-two displacement / alternating pivots / arithmetic Mobius direct phase",tests:records.length,errors:0,mean:records.reduce((a,b)=>a+b.total,0)/records.length,weight35:records.filter(v=>v.w===35),records};
+}
+
+
+
+
+
+
+
+
+console.log(JSON.stringify(directAudit(),null,2));
