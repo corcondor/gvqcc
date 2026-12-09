@@ -14,6 +14,12 @@ const Vec borrowed = word(1);
 const Vec leading = word(71);
 const Vec inverse_spare = word(73);
 bool tower_scaling = false;
+bool use_residue_norm = false;
+
+const Tower &gf4096_tower() {
+    static const Tower field = tower(12);
+    return field;
+}
 
 void append_product(const Vec &input, const Vec &other, const Vec &output, bool controlled = false) {
     const auto begin = tape.size();
@@ -216,14 +222,20 @@ Fraction synthesise() {
         const auto alpha = word(3 + 2*i);
         auto &n = fraction.numerator;
         auto &d = fraction.denominator;
-        eqword(gamma, 0, flag, borrowed, false);
+        const auto selector_scratch = share_projected_intermediates ? range(876,10) : borrowed;
+        eqword(gamma, 0, flag, selector_scratch, share_projected_intermediates);
         x(flag);
+        if (share_projected_intermediates)
+            for (int k = 0; k < 12; ++k) cc(flag, alpha[k], inverse_spare[k]);
         for (std::size_t j = 0; j < n.size(); ++j) {
-            append_product(alpha, d[j], n[j], true);
+            if (share_projected_intermediates) append_product(inverse_spare, d[j], n[j]);
+            else append_product(alpha, d[j], n[j], true);
             if (j > 0) for (int k = 0; k < 12; ++k) cc(flag, d[j - 1][k], n[j][k]);
         }
+        if (share_projected_intermediates)
+            for (int k = 0; k < 12; ++k) cc(flag, alpha[k], inverse_spare[k]);
         x(flag);
-        eqword(gamma, 0, flag, borrowed, false);
+        eqword(gamma, 0, flag, selector_scratch, share_projected_intermediates);
         scale_live({alpha}, leading);
         eqword(gamma, 0, flag, borrowed, false);
         x(flag);
@@ -283,12 +295,19 @@ int dual_six(int number) {
     return bits;
 }
 
+const Vec &six_trace_coordinates() {
+    static const Vec coordinates = [] {
+        Vec result(64);
+        for (int i = 0; i < 64; ++i) result[i] = dual_six(i);
+        return result;
+    }();
+    return coordinates;
+}
+
 void field_phase(const Vec &a, const Vec &b) {
     // Convert the right input to the dual coordinates for binary dot.
     const auto begin = tape.size();
-    Vec trace_map(64);
-    for (int i = 0; i < 64; ++i) trace_map[i] = dual_six(i);
-    linear_transform(b, trace_map);
+    linear_transform(b,six_trace_coordinates());
     const auto ready = tape.size();
     for (int j = 0; j < 6; ++j) tape.push_back({48, U(flag), U(a[j]), U(b[j])});
     undo(begin, ready);
@@ -299,10 +318,14 @@ struct MaskProducts {
 };
 
 MaskProducts mask_products(int point) {
-    const Tower field = tower(12);
+    const Tower &field = gf4096_tower();
     const int inv = pw(point, 4094);
-    Vec from_dual(64);
-    for (int i = 0; i < 64; ++i) from_dual[dual_six(i)] = i;
+    static const Vec from_dual = [] {
+        const auto &trace = six_trace_coordinates();
+        Vec result(64);
+        for (int i = 0; i < 64; ++i) result[trace[i]] = i;
+        return result;
+    }();
     MaskProducts result;
     for (int bit = 0; bit < 12; ++bit) {
         int a = 0, b = 0;
@@ -318,9 +341,16 @@ MaskProducts mask_products(int point) {
 
 void mask_field_add(const Vec &input, const Vec &output, int position,
                     const std::array<int,12> &columns) {
+    static const auto image_of_product = [] {
+        std::array<std::array<int,6>,64> images{};
+        for (int a = 0; a < 64; ++a)
+            for (int bit = 0; bit < 6; ++bit)
+                images[a][bit] = multiplyF(a,1<<bit,6);
+        return images;
+    }();
     for (int control = 0; control < 12; ++control)
         for (int i = 0; i < 6; ++i) {
-            const int image = multiplyF(columns[control], 1<<i, 6);
+            const int image = image_of_product[columns[control]][i];
             for (int j = 0; j < 6; ++j)
                 if ((image >> j) & 1)
                     tape.push_back({161, U(input[i]), U(output[j]), 0, U(12*position+control)});
@@ -328,7 +358,7 @@ void mask_field_add(const Vec &input, const Vec &output, int position,
 }
 
 void residue_phase(const Vec &n, const Vec &d, int position, int point) {
-    const Tower field = tower(12);
+    const Tower &field = gf4096_tower();
     const auto init = tape.size();
     linear_transform(n, field.to);
     linear_transform(d, field.to);
@@ -365,6 +395,42 @@ void residue_phase(const Vec &n, const Vec &d, int position, int point) {
     undo(init, prepared);
 }
 
+void residue_norm_phase(const Vec &n, const Vec &d, const Vec &root, int position, int point) {
+    const Tower &field = gf4096_tower();
+    const auto begin = tape.size();
+    linear_transform(n,field.to);
+    linear_transform(d,field.to);
+    const auto a = subvec(d,0,6), b = subvec(d,6,6);
+    const auto c = subvec(n,0,6), e = subvec(n,6,6);
+    const auto numerator = subvec(root,0,6), norm = subvec(root,6,6);
+    const auto temporary = range(877,6);
+    const auto mask = mask_products(point);
+    auto low_b = mask.low, high_b = mask.low;
+    for (int i = 0; i < 12; ++i) {
+        low_b[i] ^= mask.high[i];
+        high_b[i] = multiplyF(high_b[i],field.delta,6);
+    }
+    const auto accumulate = [&](const Vec &factor, const auto &left, const auto &right) {
+        const auto start = tape.size();
+        mask_field_add(c,temporary,position,left);
+        mask_field_add(e,temporary,position,right);
+        const auto masked = tape.size();
+        smul(factor,temporary,numerator,t6);
+        undo(start,masked);
+    };
+    accumulate(a,mask.low,mask.high);
+    accumulate(b,low_b,high_b);
+    anf(a,norm,{},1,[](int z){return multiplyF(z,z,6);});
+    anf(b,norm,{},1,[&](int z){return multiplyF(field.delta,multiplyF(z,z,6),6);});
+    smul(a,b,norm,t6);
+    inplace_inverse64(norm,range(883,3));
+    const auto ready = tape.size();
+    // On the marked subspace, the old D(x) was zero. Its two halves now
+    // hold the mask-weighted conjugate product and the inverse norm.
+    field_phase(numerator,norm);
+    undo(begin,ready);
+}
+
 void mark_root(const Fraction &fraction, int index, int point) {
     const auto begin = tape.size();
     for (int j : {0,1,2}) evaluate_into(fraction.denominator, point, j, true);
@@ -392,14 +458,19 @@ void mark_root_shared(const Fraction &fraction, int index, int point, bool impli
     const auto begin = tape.size();
     for (int j : {0,1,2}) evaluate_into(d, point, j, implicit_lead);
     for (int j : {0,1}) evaluate_into(n, point, j, false);
-    eqword(d[0], 0, flag, borrowed, false);
+    eqword(d[0], 0, flag, use_residue_norm ? range(876,10) : borrowed, use_residue_norm);
     constexpr int double_root = 876;
-    eqword(d[1], 0, double_root, borrowed, false);
+    eqword(d[1], 0, double_root, use_residue_norm ? range(877,10) : borrowed, use_residue_norm);
     for (int bit = 0; bit < 12; ++bit) {
         cswap(double_root, d[1][bit], d[2][bit]);
         cswap(double_root, n[0][bit], n[1][bit]);
     }
     const auto selected = tape.size();
+    if (use_residue_norm) {
+        residue_norm_phase(n[0],d[1],d[0],index,point);
+        undo(begin,selected);
+        return;
+    }
     // D(x) is already zero on the marked subspace. Its register can hold
     // the inverse there; off that subspace all these writes are uncomputed.
     inverse12(d[1], d[0], range(877,9));
@@ -431,10 +502,16 @@ std::vector<int> trace_order() {
     std::vector<int> indices(4095);
     std::iota(indices.begin(), indices.end(), 0);
     std::array<int,4095> labels{};
+    std::array<unsigned,12> trace_masks{};
+    const int scalar = pw(2,371);
+    for (int bit = 0; bit < 12; ++bit)
+        for (int k = 0; k < 12; ++k)
+            trace_masks[bit] |= unsigned(trace_twelve(mul(scalar,mul(1<<bit,1<<k)))) << k;
+    int point=1;
     for (int index : indices) {
-        const int point = pw(2, index);
         for (int bit = 0; bit < 12; ++bit)
-            labels[index] |= trace_twelve(mul(pw(2, 371), mul(1<<bit, point))) << bit;
+            labels[index] |= (std::popcount(trace_masks[bit]&unsigned(point)) & 1) << bit;
+        point=mul(point,2);
     }
     std::sort(indices.begin(), indices.end(),
               [&](int a,int b){return labels[a]<labels[b];});
@@ -466,14 +543,14 @@ void embed_remainder(std::vector<Vec> &words, const Vec &modulus, bool implicit_
             for (std::size_t j = 0; j < length; ++j)
                 if (power[j]) add_constant_product(words[degree],words[j],power[j]);
         } else if (degree == words.size() && implicit_lead) {
-            eqword(leading,0,flag,borrowed,false);
+            eqword(leading,0,flag,use_residue_norm ? range(876,10) : borrowed,use_residue_norm);
             for (std::size_t j = 0; j < length; ++j) {
                 if (!power[j]) continue;
                 add_constant_product(leading,words[j],power[j]);
                 for (int bit = 0; bit < 12; ++bit)
                     if ((power[j] >> bit) & 1) cx(flag,words[j][bit]);
             }
-            eqword(leading,0,flag,borrowed,false);
+            eqword(leading,0,flag,use_residue_norm ? range(876,10) : borrowed,use_residue_norm);
         }
         const int carry = power.back();
         for (std::size_t j = length-1; j > 0; --j) power[j] = power[j-1] ^ mul(carry,modulus[j]);
@@ -524,12 +601,14 @@ Fraction phase_layout() {
 } // namespace
 
 int main(int argc, char **argv) try {
-    if (argc < 3) throw runtime_error("usage: projected_phase_trial decode PATH INVERSE [--tower-scale] | mark PATH START STOP [--shared-inverse|--trace-remainders]");
+    if (argc < 3) throw runtime_error("usage: projected_phase_trial decode PATH INVERSE [--tower-scale|--reuse-intermediates] | mark PATH START STOP [--shared-inverse|--trace-remainders|--trace-norm]");
     const std::string mode = argv[1];
     if (mode == "decode" && (argc == 4 || argc == 5)) {
-        if (argc == 5 && std::string(argv[4]) != "--tower-scale")
+        const std::string variant = argc == 5 ? argv[4] : "";
+        if (!variant.empty() && variant != "--tower-scale" && variant != "--reuse-intermediates")
             throw runtime_error("unknown decoding flag");
         tower_scaling = argc == 5;
+        share_projected_intermediates = variant == "--reuse-intermediates";
         const int a = pw(2,127), b = pw(2,3125);
         project(a,b);
         for (int j = 0; j < 34; ++j) {
@@ -543,13 +622,14 @@ int main(int argc, char **argv) try {
         write_kmb(tape, argv[3]);
     } else if (mode == "mark" && (argc == 5 || argc == 6)) {
         const std::string marker = argc == 6 ? argv[5] : "";
-        if (!marker.empty() && marker != "--shared-inverse" && marker != "--trace-remainders")
+        if (!marker.empty() && marker != "--shared-inverse" && marker != "--trace-remainders" && marker != "--trace-norm")
             throw runtime_error("unknown marker flag");
         const int start = stoi(argv[3]), stop = stoi(argv[4]);
         if (start < 0 || stop <= start || stop > 4095) throw runtime_error("invalid trace range");
         const auto order = trace_order();
         const auto fraction = phase_layout();
-        if (marker == "--trace-remainders") {
+        use_residue_norm = marker == "--trace-norm";
+        if (marker == "--trace-remainders" || use_residue_norm) {
             constexpr int class_width = 8;
             for (int i = start; i < stop; ) {
                 const int base = (i+1) & ~(class_width-1);

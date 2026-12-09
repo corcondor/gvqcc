@@ -16,6 +16,7 @@ const Vec temporary_word = range(852, field_width);
 const Vec inverse_scratch = range(864, 9);
 const Vec zero_scratch = range(873, 10);
 constexpr int zero_flag = 883;
+bool share_projected_intermediates = false;
 
 Vec word(int index) {
     return range(field_width * index, field_width);
@@ -71,47 +72,131 @@ void normalise(int first) {
     inverse12(lead, inverse_word, inverse_scratch);
     eqword(lead, 0, zero_flag, zero_scratch, true);
     cx(zero_flag, inverse_word[0]); // use the unit when the leading coefficient vanishes
+    if (share_projected_intermediates) cx(zero_flag, lead[0]);
     const auto ready = tape.size();
     for (int index = first + 1; index < syndrome_words; ++index) {
         const auto value = word(index);
         bilinear(value, identity, inverse_word, identity, temporary_word);
         swap_value(value, temporary_word);
         bilinear(value, identity, lead, identity, temporary_word);
-        for (int j = 0; j < field_width; ++j) cc(zero_flag, value[j], temporary_word[j]);
+        if (!share_projected_intermediates)
+            for (int j = 0; j < field_width; ++j) cc(zero_flag, value[j], temporary_word[j]);
     }
     undo(setup, ready);
 }
 
-// For a unit power series H of length at most 68, H^256=1 modulo z^68.
-// The exponent 255 factors as 3*5*17. Each factor 1+2^s is a triangular
-// shear of the coefficients. Visit targets high to low so the source
-// coefficients remain in their original state during the sweep.
-void invert_series(int first) {
-    for (int power : {2, 4, 16}) {
-        const auto frobenius = basis_image(power);
-        for (int i = syndrome_words - first - 1; i >= power; --i) {
-            const auto target = word(first + i);
-            for (int j = 1; j <= i / power; ++j) {
-                const int k = i - power * j;
-                const auto source = word(first + j);
-                if (k == 0) {
-                    add_linear(source, target, frobenius);
-                } else if (k == j) {
-                    add_linear(source, temporary_word, identity);
-                    bilinear(temporary_word, frobenius, source, identity, target);
-                    add_linear(source, temporary_word, identity);
+void series_term(int first, int index, int step, int multiplier, const Vec &frobenius) {
+    const int left = index - step * multiplier;
+    const auto target = word(first + index);
+    const auto source = word(first + multiplier);
+    if (left == 0) {
+        add_linear(source, target, frobenius);
+    } else if (left == multiplier) {
+        add_linear(source, temporary_word, identity);
+        bilinear(temporary_word, frobenius, source, identity, target);
+        add_linear(source, temporary_word, identity);
+    } else {
+        bilinear(source, frobenius, word(first + left), identity, target);
+    }
+}
+
+struct PolynomialProductTerm { unsigned left, right, output; };
+
+std::vector<PolynomialProductTerm> karatsuba_terms(int width) {
+    if (width == 1) return {{1,1,1}};
+    const int h = width / 2;
+    std::vector<PolynomialProductTerm> out;
+    for (const auto &t : karatsuba_terms(h)) {
+        const unsigned middle = t.output << h;
+        out.push_back({t.left, t.right, t.output ^ middle});
+        out.push_back({t.left << h, t.right << h, (t.output << width) ^ middle});
+        out.push_back({t.left ^ (t.left << h), t.right ^ (t.right << h), middle});
+    }
+    return out;
+}
+
+void middle_product(int first, int step, int residue, int source_base, int target_base,
+                    int outputs, const Vec &frobenius) {
+    constexpr int width = 8;
+    static const auto terms = karatsuba_terms(width);
+    const int left_control = temporary_word[0], right_control = temporary_word[1];
+    const int right_base = target_base-source_base-width+1;
+    for (const auto &term : terms) {
+        for (const auto &part : product_terms) {
+            Vec target;
+            for (int out = 0; out < outputs; ++out) {
+                if (!(term.right & (1u << (width-1-out)))) continue;
+                const auto dest = word(first + step*(target_base+out)+residue);
+                const auto wires = select_bits(part[2],dest);
+                target.insert(target.end(),wires.begin(),wires.end());
+            }
+            if (target.empty()) continue;
+            const auto right_mask = ::project(part[1],frobenius);
+            const auto begin = tape.size();
+            for (int l = 0; l < width; ++l) {
+                if (!(term.left & (1u << l))) continue;
+                const int pos = step*(source_base+l)+residue;
+                if (pos == 0) {
+                    if (part[0] & 1) x(left_control); // the implicit unit coefficient
                 } else {
-                    bilinear(source, frobenius, word(first + k), identity, target);
+                    for (int wire : select_bits(part[0],word(first+pos))) cx(wire,left_control);
+                }
+            }
+            const auto left_ready = tape.size();
+            for (int j = 0; j < 2*width-1; ++j) {
+                if (!(term.output & (1u << (2*width-2-j)))) continue;
+                const int pos = right_base+j;
+                if (pos > target_base+outputs-1) continue;
+                for (int wire : select_bits(right_mask,word(first+pos))) cx(wire,right_control);
+            }
+            const auto ready = tape.size();
+            if (left_ready != begin && ready != left_ready) multiout({left_control,right_control},target);
+            undo(begin,ready);
+        }
+    }
+}
+
+// H^256=1 modulo z^68 for any unit H. Apply the factors 3, 5 and 17
+// of 255. On a block above the low coefficients, transposed Karatsuba
+// shares products across eight consecutive targets of the same residue.
+void invert_series(int first) {
+    constexpr int width = 8;
+    for (int step : {2, 4, 16}) {
+        const auto frobenius = basis_image(step);
+        const int last = syndrome_words-first-1;
+        if (!share_projected_intermediates) {
+            for (int i = last; i >= step; --i)
+                for (int j = 1; j <= i/step; ++j) series_term(first,i,step,j,frobenius);
+            continue;
+        }
+        for (int block = (last/step/width)*width; block >= width; block -= width) {
+            for (int residue = 0; residue < step; ++residue) {
+                if (step*block+residue > last) break;
+                const int outputs = std::min(width,(last-residue)/step-block+1);
+                for (int index = block+outputs-1; index >= block; --index)
+                    for (int j = 1; j <= index-block; ++j)
+                        series_term(first,step*index+residue,step,j,frobenius);
+                for (int lower = 0; lower < block; lower += width) {
+                    if (outputs >= 5) {
+                        middle_product(first,step,residue,lower,block,outputs,frobenius);
+                    } else {
+                        for (int index = block; index < block+outputs; ++index)
+                            for (int l = lower; l < lower+width; ++l)
+                                series_term(first,step*index+residue,step,index-l,frobenius);
+                    }
                 }
             }
         }
+        for (int i = std::min(last,step*width-1); i >= step; --i)
+            for (int j = 1; j <= i/step; ++j) series_term(first,i,step,j,frobenius);
     }
 }
 
 // Multiply (left,right) by (1/sqrt(scale),sqrt(scale)). The 2x2
 // determinant is one, so the product can be performed without a clean
 // field word for either component. At zero, use the identity.
-void projective_scale(const Vec &left, const Vec &right, const Vec &scale, const Vec &borrow) {
+void projective_scale(const Vec &left, const Vec &right, const Vec &scale, const Vec &borrow,
+                      const Vec *second_left = nullptr, const Vec *second_right = nullptr) {
     const auto reciprocal = word(72);
     const auto inverse_work = range(876, 9);
     const auto root_map = basis_image(2048);
@@ -121,14 +206,18 @@ void projective_scale(const Vec &left, const Vec &right, const Vec &scale, const
     eqword(scale, 0, scale_zero, borrow, false);
     cx(scale_zero, reciprocal[0]);
     const auto ready = tape.size();
-    auto add_right = [&]() {
-        bilinear(right, identity, scale, root_map, left);
-        for (int j = 0; j < field_width; ++j) cc(scale_zero, right[j], left[j]);
+    auto apply = [&](const Vec &lo, const Vec &hi) {
+        const auto add_right = [&]() {
+            bilinear(hi, identity, scale, root_map, lo);
+            for (int j = 0; j < field_width; ++j) cc(scale_zero, hi[j], lo[j]);
+        };
+        add_right();
+        bilinear(lo, identity, reciprocal, root_map, hi);
+        add_right();
+        swap_value(lo, hi);
     };
-    add_right();
-    bilinear(left, identity, reciprocal, root_map, right);
-    add_right();
-    swap_value(left, right);
+    apply(left,right);
+    if (second_left) apply(*second_left,*second_right);
     undo(setup, ready);
 }
 
@@ -142,8 +231,10 @@ void anchor_continuation(int a, int b, bool for_phase = false) {
     x(den_b[0]);
     for (int j = 0; j < 34; ++j) {
         const auto gamma = word(2 + 2 * j), alpha = word(3 + 2 * j);
+        if (share_projected_intermediates)
+            projective_scale(at_a,den_a,gamma,alpha,&at_b,&den_b);
         auto advance = [&](const Vec &numerator, const Vec &denominator, int point) {
-            projective_scale(numerator, denominator, gamma, alpha);
+            if (!share_projected_intermediates) projective_scale(numerator, denominator, gamma, alpha);
             bilinear(alpha, identity, numerator, identity, denominator);
             add_constant_product(numerator, denominator, point);
             swap_value(numerator, denominator);
