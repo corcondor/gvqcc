@@ -1,0 +1,1477 @@
+{
+  "status": "SMOKE_POINTS_ONLY",
+  "input_sha256": "b27f4e78f08990ec7c148c2aab6526b2aea978fea3c8b9a72767a8e9953d0507",
+  "num_points": 4,
+  "smoke_points": [
+    0,
+    1,
+    31,
+    2047
+  ],
+  "seed": 812893,
+  "qubits": 889,
+  "classical_bits": 49153,
+  "assembly_skipped_reason": null,
+  "data_qubits": 840,
+  "scratch_qubits": 49,
+  "official_salts": null,
+  "builder_sha256": "35fe9e7563da071f919e2bc8ed230940659c3d2f85991956377546d640cc7db8",
+  "engine": {
+    "kickmix": "1.0.0",
+    "numpy": "2.5.5",
+    "python": "3.12.10",
+    "module_sha256": "6b0e2ae736832d294e8fe5ca6814aedbf5a0149faeffbee28328c925a58eac36"
+  },
+  "errors": {
+    "phase": 0,
+    "syndrome": 0,
+    "workspace": 0,
+    "public_mask": 0,
+    "private_classical": 0
+  },
+  "shots": 78,
+  "native_total_paid": 671476728,
+  "paid_per_shot": 8608676,
+  "paid_limit": 10000,
+  "meets_paid_limit": false,
+  "segment_sha256_chain": "46eda7e98606e5169451d1851b0c947705475f88e6956222f77e209f8e2fd8d3",
+  "checkpoints": {
+    "point_cleanup_checks": 4
+  },
+  "phases_with_odd_parity": 3,
+  "point_paid_histogram": {
+    "17259": 4
+  },
+  "stages": {
+    "raw_to_chart": {
+      "segments": 70,
+      "operations": 71755618,
+      "paid": 4269820
+    },
+    "residue_phase": {
+      "segments": 4,
+      "operations": 1014078,
+      "paid": 69036
+    },
+    "chart_to_raw": {
+      "segments": 70,
+      "operations": 71755618,
+      "paid": 4269820
+    }
+  },
+  "cases": [
+    {
+      "label": "w0-uniform",
+      "weight": 0,
+      "quotient_degrees": [],
+      "phase": 0
+    },
+    {
+      "label": "w0-max-gap",
+      "weight": 0,
+      "quotient_degrees": [],
+      "phase": 0
+    },
+    {
+      "label": "w1-uniform",
+      "weight": 1,
+      "quotient_degrees": [
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w1-max-gap",
+      "weight": 1,
+      "quotient_degrees": [
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w2-uniform",
+      "weight": 2,
+      "quotient_degrees": [
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w2-max-gap",
+      "weight": 2,
+      "quotient_degrees": [
+        2
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w3-uniform",
+      "weight": 3,
+      "quotient_degrees": [
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w3-max-gap",
+      "weight": 3,
+      "quotient_degrees": [
+        3
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w4-uniform",
+      "weight": 4,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w4-max-gap",
+      "weight": 4,
+      "quotient_degrees": [
+        4
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w5-uniform",
+      "weight": 5,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w5-max-gap",
+      "weight": 5,
+      "quotient_degrees": [
+        5
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w6-uniform",
+      "weight": 6,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w6-max-gap",
+      "weight": 6,
+      "quotient_degrees": [
+        6
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w7-uniform",
+      "weight": 7,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w7-max-gap",
+      "weight": 7,
+      "quotient_degrees": [
+        7
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w8-uniform",
+      "weight": 8,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w8-max-gap",
+      "weight": 8,
+      "quotient_degrees": [
+        8
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w9-uniform",
+      "weight": 9,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w9-max-gap",
+      "weight": 9,
+      "quotient_degrees": [
+        9
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w10-uniform",
+      "weight": 10,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w10-max-gap",
+      "weight": 10,
+      "quotient_degrees": [
+        10
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w11-uniform",
+      "weight": 11,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w11-max-gap",
+      "weight": 11,
+      "quotient_degrees": [
+        11
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w12-uniform",
+      "weight": 12,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w12-max-gap",
+      "weight": 12,
+      "quotient_degrees": [
+        12
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w13-uniform",
+      "weight": 13,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w13-max-gap",
+      "weight": 13,
+      "quotient_degrees": [
+        13
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w14-uniform",
+      "weight": 14,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w14-max-gap",
+      "weight": 14,
+      "quotient_degrees": [
+        14
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w15-uniform",
+      "weight": 15,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w15-max-gap",
+      "weight": 15,
+      "quotient_degrees": [
+        15
+      ],
+      "phase": 1
+    },
+    {
+      "label": "w16-uniform",
+      "weight": 16,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w16-max-gap",
+      "weight": 16,
+      "quotient_degrees": [
+        16
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w17-uniform",
+      "weight": 17,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w17-max-gap",
+      "weight": 17,
+      "quotient_degrees": [
+        17
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w18-uniform",
+      "weight": 18,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w18-max-gap",
+      "weight": 18,
+      "quotient_degrees": [
+        18
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w19-uniform",
+      "weight": 19,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w19-max-gap",
+      "weight": 19,
+      "quotient_degrees": [
+        19
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w20-uniform",
+      "weight": 20,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w20-max-gap",
+      "weight": 20,
+      "quotient_degrees": [
+        20
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w21-uniform",
+      "weight": 21,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w21-max-gap",
+      "weight": 21,
+      "quotient_degrees": [
+        21
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w22-uniform",
+      "weight": 22,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w22-max-gap",
+      "weight": 22,
+      "quotient_degrees": [
+        22
+      ],
+      "phase": 1
+    },
+    {
+      "label": "w23-uniform",
+      "weight": 23,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w23-max-gap",
+      "weight": 23,
+      "quotient_degrees": [
+        23
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w24-uniform",
+      "weight": 24,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w24-max-gap",
+      "weight": 24,
+      "quotient_degrees": [
+        24
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w25-uniform",
+      "weight": 25,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w25-max-gap",
+      "weight": 25,
+      "quotient_degrees": [
+        25
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w26-uniform",
+      "weight": 26,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w26-max-gap",
+      "weight": 26,
+      "quotient_degrees": [
+        26
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w27-uniform",
+      "weight": 27,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w27-max-gap",
+      "weight": 27,
+      "quotient_degrees": [
+        27
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w28-uniform",
+      "weight": 28,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w28-max-gap",
+      "weight": 28,
+      "quotient_degrees": [
+        28
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w29-uniform",
+      "weight": 29,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w29-max-gap",
+      "weight": 29,
+      "quotient_degrees": [
+        29
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w30-uniform",
+      "weight": 30,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w30-max-gap",
+      "weight": 30,
+      "quotient_degrees": [
+        30
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w31-uniform",
+      "weight": 31,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w31-max-gap",
+      "weight": 31,
+      "quotient_degrees": [
+        31
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w32-uniform",
+      "weight": 32,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w32-max-gap",
+      "weight": 32,
+      "quotient_degrees": [
+        32
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w33-uniform",
+      "weight": 33,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w33-max-gap",
+      "weight": 33,
+      "quotient_degrees": [
+        33
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w34-uniform",
+      "weight": 34,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w34-max-gap",
+      "weight": 34,
+      "quotient_degrees": [
+        34
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w35-uniform",
+      "weight": 35,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "w35-max-gap",
+      "weight": 35,
+      "quotient_degrees": [
+        35
+      ],
+      "phase": 0
+    },
+    {
+      "label": "rank-one-support_a",
+      "weight": 35,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "rank-one-support_b",
+      "weight": 35,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "pr678_lane42",
+      "weight": 33,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "notebook_shot59420",
+      "weight": 32,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    },
+    {
+      "label": "rank-one-pair-A-distinguishing-mask",
+      "weight": 35,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 1
+    },
+    {
+      "label": "rank-one-pair-B-distinguishing-mask",
+      "weight": 35,
+      "quotient_degrees": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase": 0
+    }
+  ]
+}

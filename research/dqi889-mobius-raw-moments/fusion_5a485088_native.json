@@ -1,0 +1,289 @@
+{
+  "status": "RESEARCH_ONLY",
+  "scope": "Physical KMB splice and paired 256-lane Native panels",
+  "target_315072_met": false,
+  "official_candidate_salts": null,
+  "width": 900,
+  "parent_compressed_sha256": "0533a5c54958b1cab0c15d4303e1791570faa08bd8f00616e06eff58720f884e",
+  "replay_engine_sha256": "e5359a9435231800f2d61463619e0a148a592946b7caa73ab158648caf07fcbb",
+  "kickmix": "1.0.0",
+  "layout_sha256": "6a5a3915fe8cadbfba585a0d6d8377fba5610cb4d5acf6d5cbb48307906ef314",
+  "anchor": 0,
+  "extra_classical_bits": 12,
+  "parent": {
+    "sha256": "5a4850885ac1a8860de264cc52aaeb4315084fe9e88b4637c609a231882dc831",
+    "raw_bytes": 7360091565,
+    "column_bytes": [
+      853324056,
+      1273828,
+      1273828,
+      1273828,
+      151820976,
+      151820976,
+      2857392,
+      3133918328,
+      3062208620
+    ],
+    "operations": 853324056,
+    "static_paid": 318457
+  },
+  "fused": {
+    "sha256": "98b3a8679a33ab1ee4f3758bb650be5ca5e53e23b4189945253a3c9234d199f8",
+    "raw_bytes": 7361197485,
+    "column_bytes": [
+      853446936,
+      1273828,
+      1273828,
+      1273828,
+      151820976,
+      151820976,
+      2857440,
+      3134409800,
+      3062700140
+    ],
+    "operations": 853446936,
+    "static_paid": 318457
+  },
+  "panels": [
+    {
+      "panel": "matched-ordinary",
+      "sample_seed": 202612070832,
+      "parent": {
+        "shots": 256,
+        "seed": 1230401,
+        "paid": 80835363,
+        "mean_paid": 315763.13671875,
+        "syndrome_errors": [
+          46
+        ],
+        "scratch_errors": [],
+        "public_mask_errors": [],
+        "seam_private_errors": [],
+        "phase_errors_all": [
+          46
+        ],
+        "phase_errors_on_restored": [],
+        "rank_one": [],
+        "paid_breakdown": {
+          "CCX": 79118011,
+          "CCZ": 1689704,
+          "CSWAP": 27648,
+          "HMR": 20436714
+        }
+      },
+      "fused": {
+        "shots": 256,
+        "seed": 1230401,
+        "paid": 80835363,
+        "mean_paid": 315763.13671875,
+        "syndrome_errors": [
+          46
+        ],
+        "scratch_errors": [],
+        "public_mask_errors": [],
+        "seam_private_errors": [],
+        "phase_errors_all": [
+          46
+        ],
+        "phase_errors_on_restored": [],
+        "rank_one": [],
+        "paid_breakdown": {
+          "CCX": 79118011,
+          "CCZ": 1689704,
+          "CSWAP": 27648,
+          "HMR": 20436714
+        }
+      },
+      "input_sha256": "741435f3b826f96dfbe33c48624f7b3d59b64eed309314aa8ffd88f7a9ddd9de",
+      "paid_delta": 0.0,
+      "different_lanes": {
+        "syndrome": [],
+        "workspace": [],
+        "mask": [],
+        "phase": []
+      }
+    },
+    {
+      "panel": "all-weights-and-rank-one",
+      "sample_seed": 202612070933,
+      "parent": {
+        "shots": 256,
+        "seed": 1230401,
+        "paid": 71488386,
+        "mean_paid": 279251.5078125,
+        "syndrome_errors": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          24,
+          25,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33
+        ],
+        "scratch_errors": [],
+        "public_mask_errors": [],
+        "seam_private_errors": [],
+        "phase_errors_all": [
+          0,
+          5,
+          12,
+          13,
+          17,
+          18,
+          24,
+          27,
+          28,
+          32,
+          33
+        ],
+        "phase_errors_on_restored": [
+          0
+        ],
+        "rank_one": [
+          {
+            "label": "rank-one-support_a",
+            "lane": 72,
+            "expected": 0,
+            "observed": 0,
+            "raw_restored": true
+          },
+          {
+            "label": "rank-one-support_b",
+            "lane": 73,
+            "expected": 0,
+            "observed": 0,
+            "raw_restored": true
+          },
+          {
+            "label": "rank-one-pair-A-distinguishing-mask",
+            "lane": 76,
+            "expected": 1,
+            "observed": 1,
+            "raw_restored": true
+          },
+          {
+            "label": "rank-one-pair-B-distinguishing-mask",
+            "lane": 77,
+            "expected": 0,
+            "observed": 0,
+            "raw_restored": true
+          }
+        ],
+        "paid_breakdown": {
+          "CCX": 70092538,
+          "CCZ": 1370792,
+          "CSWAP": 25056,
+          "HMR": 16915350
+        }
+      },
+      "fused": {
+        "shots": 256,
+        "seed": 1230401,
+        "paid": 71488386,
+        "mean_paid": 279251.5078125,
+        "syndrome_errors": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          24,
+          25,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33
+        ],
+        "scratch_errors": [],
+        "public_mask_errors": [],
+        "seam_private_errors": [],
+        "phase_errors_all": [
+          0,
+          5,
+          12,
+          13,
+          17,
+          18,
+          24,
+          27,
+          28,
+          32,
+          33
+        ],
+        "phase_errors_on_restored": [
+          0
+        ],
+        "rank_one": [
+          {
+            "label": "rank-one-support_a",
+            "lane": 72,
+            "expected": 0,
+            "observed": 0,
+            "raw_restored": true
+          },
+          {
+            "label": "rank-one-support_b",
+            "lane": 73,
+            "expected": 0,
+            "observed": 0,
+            "raw_restored": true
+          },
+          {
+            "label": "rank-one-pair-A-distinguishing-mask",
+            "lane": 76,
+            "expected": 1,
+            "observed": 1,
+            "raw_restored": true
+          },
+          {
+            "label": "rank-one-pair-B-distinguishing-mask",
+            "lane": 77,
+            "expected": 0,
+            "observed": 0,
+            "raw_restored": true
+          }
+        ],
+        "paid_breakdown": {
+          "CCX": 70092538,
+          "CCZ": 1370792,
+          "CSWAP": 25056,
+          "HMR": 16915350
+        }
+      },
+      "input_sha256": "28ebedd13c5b117261b57dd166b6b3f85734cb773a20322f03f70b365f34c5a4",
+      "paid_delta": 0.0,
+      "different_lanes": {
+        "syndrome": [],
+        "workspace": [],
+        "mask": [],
+        "phase": []
+      }
+    }
+  ]
+}

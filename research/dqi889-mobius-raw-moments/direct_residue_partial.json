@@ -1,0 +1,42 @@
+{
+  "scope": "889Q standalone Wronskian comparison. Separate from the complete Native replay of the 900Q 5a485088 splice.",
+  "status": "PARTIAL_FULL_POINT_SCAN_AND_BUDGET_FAILURE",
+  "width": 889,
+  "shots": 78,
+  "static_schedule": {
+    "forward_chart_paid": 4269820,
+    "point_paid": 17259,
+    "num_points": 4095,
+    "roundtrip_chart_paid": 8539640,
+    "summed_paid": 79215245,
+    "target": 10000
+  },
+  "native_prefix": {
+    "seed": 812893,
+    "last_logged_points": 640,
+    "point_paid_so_far": 11045760,
+    "entry_chart_matches": 78,
+    "periodic_chart_and_workspace_checks_at": [
+      127,
+      254,
+      381,
+      508,
+      635
+    ],
+    "cleanup_errors_at_these_checkpoints": 0,
+    "terminal_roundtrip_measured": false,
+    "disposition": "Stopped this baseline scan after the budget failure and completed the requested 900Q fusion benchmark."
+  },
+  "independent_point_phase_attempt": {
+    "seed": 812893,
+    "last_logged_points": 384,
+    "exact_comparisons_at": [
+      127,
+      254,
+      381
+    ],
+    "phase_differences_at_these_checkpoints": 0,
+    "disposition": "Native loader was unable to create a temporary file on the full drive."
+  },
+  "official_salts": null
+}

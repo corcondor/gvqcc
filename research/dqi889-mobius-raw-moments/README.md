@@ -37,3 +37,10 @@ The model counts actual field-product calls in its variable polynomial operation
 For even a single unknown root x and arbitrary nonzero e, a fixed GF(4096)-linear map from s0..s69 to the subgroup moment e*x*1[x^d=1] would require a degree<=70 polynomial agreeing on all 4095 nonzero x with x*sum_{j=0}^{4095/d-1}x^(dj). For any proper divisor d this is impossible modulo X^4095-1 (the latter has nonzero monomials of exponents >70). GF(2)-linear maps also fail: express each field-word linear map as a linearized polynomial in e; comparing coefficients of e for all field values gives the same obstruction. This is NOT a general gate lower bound. A genuinely nonlinear initial coordinate transform is still needed. Do not assume the above recurrence is the final desired direct integer-theoretic decoder.
 
 Reproduce: node decoder.js; node joint_residue.js; node certified_occupancy.js; node binomial_occupancy.js. JSON receipts beside each script.
+
+## Reversible residue phase and 900Q integration
+
+The Laurent-quotient circuit reads the mask via a scalar Wronskian and restores
+the raw 70 syndromes. The 900Q splice feeds a residual public mask to the pinned
+5a485088 KMB and applies the syndrome-linear term at its entrance. See the
+[equations, cost, and Native receipts](DIRECT_RESIDUE_FUSION_JA.md).
