@@ -92,33 +92,37 @@ class Tape:
     def square_xor(self,a,b,e=2):
         for i in range(12):
             for j in bits(b,power(1<<i,e)):self.cx(a+i,j)
-    def inverse_xor(self,a,out,t,u):
-        # a^4094: a^3, a^7, a^15, a^63, a^255, a^4095 not used.
-        # Compute using a fixed 3-word clean workspace by recursive exponentiation
-        # with Frobenius powers pulled through multiplier controls.  Instead
-        # construct the inverse as XOR of its 12-bit ANF with clean borrowed
-        # bits; this expensive one-time map is independent of the phase loop.
-        coeff=[inv(x) for x in range(4096)]
-        for j in range(12):
-            for x in range(4096):
-                if x>>j&1: coeff[x]^=coeff[x^(1<<j)]
-        scratch=list(range(t,t+12))+list(range(u,u+12))
-        for mon,p in enumerate(coeff):
-            if not p:continue
-            L=bits(a,mon);T=bits(out,p)
-            if len(L)==0:
-                for q in T:self.gate(17,q)
-            elif len(L)==1:
-                for q in T:self.cx(L[0],q)
-            elif len(L)==2:
-                self.term([L[0]],[L[1]],T)
-            else:
-                # clean ladder, one multi-output AND then exact uncompute
-                self.cc(L[0],L[1],scratch[0])
-                for i in range(2,len(L)-1):self.cc(scratch[i-2],L[i],scratch[i-1])
-                self.term([scratch[len(L)-3]],[L[-1]],T)
-                for i in range(len(L)-2,1,-1):self.cc(scratch[i-2],L[i],scratch[i-1])
-                self.cc(L[0],L[1],scratch[0])
+    def inverse_xor(self,a,out,t,u,v):
+        # Norm to GF64, inversion as a 6-bit Boolean map, multiply by conjugate.
+        # 3 temporary words. The input and all temporaries are restored.
+        import itertools
+        sub=[x for x in range(4096) if power(x,64)==x]
+        sel=next(s for s in itertools.combinations(range(12),6)
+                 if len({sum(((x>>i)&1)<<j for j,i in enumerate(s)) for x in sub})==64)
+        coeff=[0]*64
+        for x in sub:coeff[sum(((x>>i)&1)<<j for j,i in enumerate(sel))]=inv(x)
+        for j in range(6):
+            for x in range(64):
+                if x>>j&1:coeff[x]^=coeff[x^(1<<j)]
+        def norm():
+            self.square_xor(a,u,64);self.mult(a,u,t);self.square_xor(a,u,64)
+        def subinv():
+            for mon,p in enumerate(coeff):
+                if not p:continue
+                L=[t+sel[j] for j in range(6) if mon>>j&1];T=bits(v,p)
+                if not L:
+                    for q in T:self.gate(17,q)
+                elif len(L)==1:
+                    for q in T:self.cx(L[0],q)
+                elif len(L)==2:self.term([L[0]],[L[1]],T)
+                else:
+                    self.cc(L[0],L[1],u)
+                    for i in range(2,len(L)-1):self.cc(u+i-2,L[i],u+i-1)
+                    self.term([u+len(L)-3],[L[-1]],T)
+                    for i in range(len(L)-2,1,-1):self.cc(u+i-2,L[i],u+i-1)
+                    self.cc(L[0],L[1],u)
+        norm();subinv();self.square_xor(a,u,64);self.mult(u,v,out)
+        self.square_xor(a,u,64);subinv();norm()
     def stats(self):
         return dict(Q=889,ops=len(self.ops),paid=len(self.a[2]))
     def write(self,path):
@@ -171,7 +175,7 @@ def lower(t,coef,words,reverse=False,diag=None):
     else:
         lower(t,coef,L,reverse=True);cross_gate(t,coef,L,R);lower(t,coef,R,reverse=True)
 
-def build(t,with_phase=True,with_advance=True):
+def build(t,with_phase=True,with_advance=True,hoisted=False):
     if with_phase:
         # Interface: first 35 public words are the 35 spectral mask coefficients
         # in bitwise dual coordinates. Raw M -> spectral mask is classical,
@@ -179,10 +183,10 @@ def build(t,with_phase=True,with_advance=True):
         for i,q in enumerate(S):
             for j in range(12):t.gate(144,q+j,12*i+j)
     if with_advance:
-        t.inverse_xor(D[-1],ID,A,B)
+        if not hoisted:t.inverse_xor(D[-1],ID,A,B,TMP)
         lower(t,[None]+D[1:][::-1][1:],S[::-1],diag=D[-1])
         lower(t,D,S,reverse=True)
-        t.inverse_xor(D[-1],ID,A,B)
+        if not hoisted:t.inverse_xor(D[-1],ID,A,B,TMP)
 
 # CPU arithmetic model of the same block recurrence (different implementation).
 def advance(D,s):
@@ -222,3 +226,34 @@ if __name__=='__main__':
     if mode=='cpu':print(json.dumps(cpu_audit()))
     elif mode=='build':
         t=Tape();build(t);p=sys.argv[2];t.write(p);print(json.dumps(dict(t.stats(),sha256=hashlib.sha256(open(p,'rb').read()).hexdigest())))
+    elif mode=='native':
+        import kickmix as km
+        from pathlib import Path
+        def emit(name,t):
+            t.write(name);c=km.Circuit.from_file(name,format='kmb')
+            return c,dict(t.stats(),sha256=hashlib.sha256(open(name,'rb').read()).hexdigest(),native_stats=dict(c.operation_statistics()))
+        init=Tape();init.inverse_xor(D[-1],ID,A,B,TMP)
+        step=Tape();build(step,hoisted=True)
+        start,si=emit('cyclic-init.kmb',init);body,sb=emit('cyclic-step.kmb',step)
+        print('serialized',json.dumps({'init':si,'step':sb}),flush=True)
+        # Native full phase replay by 117 invocations of the exact same block KMB.
+        # The raw public mask is Fourier-transformed by the harness, NOT a full physical integration.
+        fs=[fixture(w,6000+w) for w in range(36)];dd=np.array([f[0][1:]+f[1] for f in fs],dtype=np.int64)
+        C=[mask_coeff(f[2]) for f in fs];want=np.array([f[3] for f in fs],dtype=bool)
+        def tobits(a):return ((np.array(a,dtype=np.int64)[:,:,None]>>np.arange(12))&1).transpose(1,2,0).reshape(-1,len(a)).astype(bool)
+        q=km.array([km.q(i) for i in range(840)]);anc=km.array([km.q(i) for i in range(840,889)])
+        mask=km.array([km.b(i) for i in range(420)])
+        sim=km.Simulator(batch_size=len(fs),debug_print=False,counting_operations=True,seed=129773)
+        sim.use_same_registers_as(start);sim.write_across_shots(q,tobits(dd));sim.do(start)
+        for k in range(0,N,W):
+            sim.write_across_shots(mask,tobits([a[k:k+W] for a in C]));sim.do(body)
+        sim.do(start)
+        err=(sim.read_across_shots(q)^tobits(dd)).any(axis=0)
+        junk=sim.read_across_shots(anc).any(axis=0)
+        ph=sim.read_phase_flipped_across_shots()^want
+        stat=sim.operation_statistics()
+        result=dict(cases=len(fs),value_errors=int(err.sum()),ancilla_errors=int(junk.sum()),phase_errors=int(ph.sum()),phase_blocks=N//W,
+                    init=si,step=sb,expected_total_paid_per_shot=2*si['paid']+(N//W)*sb['paid'],
+                    native_paid=int(stat.num_toffoli_like),native_stats=dict(stat))
+        print(json.dumps(result),flush=True);Path('streamed_cyclic_native_receipt.json').write_text(json.dumps(result,indent=2))
+        assert not (err.any() or junk.any() or ph.any())
