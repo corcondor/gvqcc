@@ -1,5 +1,9 @@
 # Raw-syndrome arithmetic Möbius decoder — CPU research, NOT ADOPTED
 
+The Cartier follow-up adds a raw-syndrome CPU round trip, a standalone 889Q phase tail, and Lean proofs.
+See the [design and scope](CARTIER_ABI_NOT_ADOPTED_JA.md), [primary sources](CARTIER_SOURCES_JA.md),
+and [verification receipt](cartier_abi_receipt.json).
+
 Parent research: PR #678 at 58e4e46996cfe1ca4dc5060c2bec58241923b5d3. Target is the short arm of 17085402, not the 316k/334k decoder. No parent KMB was downloaded or modified in this experiment. The container was unavailable, so only JavaScript arithmetic could be executed. No KMB, native KickMix, Lean or official result. No merge/adoption/submission.
 
 ## Exact construction

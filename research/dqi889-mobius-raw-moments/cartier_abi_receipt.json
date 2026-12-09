@@ -1,0 +1,2422 @@
+{
+  "scope": "Research only. The raw-to-frontier and inverse are CPU arithmetic. The KMB is the phase tail only.",
+  "study_input_head": "66c4f8332dc9dbd6e0100e381f0907176a6dec72",
+  "main_agents_commit": "bfc7788a332228aba1127385816d20a42eb28abf",
+  "seed": "0x678889",
+  "cpu_raw": {
+    "cases": [
+      {
+        "weight": 0,
+        "support_kind": "general",
+        "mask_kind": "uniform",
+        "annihilator_rank": 0,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 0,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "zero",
+        "annihilator_rank": 0,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 0,
+        "support_kind": "primitive",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 0,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 0,
+        "support_kind": "outside_first_33",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 0,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 1,
+        "support_kind": "general",
+        "mask_kind": "zero",
+        "annihilator_rank": 1,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 1,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 1,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 1,
+        "support_kind": "primitive",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 1,
+        "frontier_rank": 2,
+        "history_words": 33,
+        "phase": 0
+      },
+      {
+        "weight": 1,
+        "support_kind": "outside_first_33",
+        "mask_kind": "order_13",
+        "annihilator_rank": 1,
+        "frontier_rank": 14,
+        "history_words": 21,
+        "phase": 0
+      },
+      {
+        "weight": 2,
+        "support_kind": "general",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 2,
+        "frontier_rank": 2,
+        "history_words": 33,
+        "phase": 1
+      },
+      {
+        "weight": 2,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 2,
+        "frontier_rank": 3,
+        "history_words": 32,
+        "phase": 0
+      },
+      {
+        "weight": 2,
+        "support_kind": "primitive",
+        "mask_kind": "order_13",
+        "annihilator_rank": 2,
+        "frontier_rank": 15,
+        "history_words": 20,
+        "phase": 0
+      },
+      {
+        "weight": 2,
+        "support_kind": "outside_first_33",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 2,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 3,
+        "support_kind": "general",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 3,
+        "frontier_rank": 4,
+        "history_words": 31,
+        "phase": 0
+      },
+      {
+        "weight": 3,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "order_13",
+        "annihilator_rank": 3,
+        "frontier_rank": 16,
+        "history_words": 19,
+        "phase": 0
+      },
+      {
+        "weight": 3,
+        "support_kind": "primitive",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 3,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 3,
+        "support_kind": "outside_first_33",
+        "mask_kind": "uniform",
+        "annihilator_rank": 3,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 4,
+        "support_kind": "general",
+        "mask_kind": "order_13",
+        "annihilator_rank": 4,
+        "frontier_rank": 17,
+        "history_words": 18,
+        "phase": 0
+      },
+      {
+        "weight": 4,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 4,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 4,
+        "support_kind": "primitive",
+        "mask_kind": "uniform",
+        "annihilator_rank": 4,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 4,
+        "support_kind": "outside_first_33",
+        "mask_kind": "zero",
+        "annihilator_rank": 4,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 5,
+        "support_kind": "general",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 5,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 5,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "uniform",
+        "annihilator_rank": 5,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 5,
+        "support_kind": "primitive",
+        "mask_kind": "zero",
+        "annihilator_rank": 5,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 5,
+        "support_kind": "outside_first_33",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 5,
+        "frontier_rank": 5,
+        "history_words": 30,
+        "phase": 0
+      },
+      {
+        "weight": 6,
+        "support_kind": "general",
+        "mask_kind": "uniform",
+        "annihilator_rank": 6,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 6,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "zero",
+        "annihilator_rank": 6,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 6,
+        "support_kind": "primitive",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 6,
+        "frontier_rank": 6,
+        "history_words": 29,
+        "phase": 0
+      },
+      {
+        "weight": 6,
+        "support_kind": "outside_first_33",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 6,
+        "frontier_rank": 7,
+        "history_words": 28,
+        "phase": 0
+      },
+      {
+        "weight": 7,
+        "support_kind": "general",
+        "mask_kind": "zero",
+        "annihilator_rank": 7,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 7,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 7,
+        "frontier_rank": 7,
+        "history_words": 28,
+        "phase": 0
+      },
+      {
+        "weight": 7,
+        "support_kind": "primitive",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 7,
+        "frontier_rank": 8,
+        "history_words": 27,
+        "phase": 0
+      },
+      {
+        "weight": 7,
+        "support_kind": "outside_first_33",
+        "mask_kind": "order_13",
+        "annihilator_rank": 7,
+        "frontier_rank": 20,
+        "history_words": 15,
+        "phase": 0
+      },
+      {
+        "weight": 8,
+        "support_kind": "general",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 8,
+        "frontier_rank": 8,
+        "history_words": 27,
+        "phase": 0
+      },
+      {
+        "weight": 8,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 8,
+        "frontier_rank": 9,
+        "history_words": 26,
+        "phase": 0
+      },
+      {
+        "weight": 8,
+        "support_kind": "primitive",
+        "mask_kind": "order_13",
+        "annihilator_rank": 8,
+        "frontier_rank": 21,
+        "history_words": 14,
+        "phase": 0
+      },
+      {
+        "weight": 8,
+        "support_kind": "outside_first_33",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 8,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 9,
+        "support_kind": "general",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 9,
+        "frontier_rank": 10,
+        "history_words": 25,
+        "phase": 0
+      },
+      {
+        "weight": 9,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "order_13",
+        "annihilator_rank": 9,
+        "frontier_rank": 22,
+        "history_words": 13,
+        "phase": 0
+      },
+      {
+        "weight": 9,
+        "support_kind": "primitive",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 9,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 9,
+        "support_kind": "outside_first_33",
+        "mask_kind": "uniform",
+        "annihilator_rank": 9,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 10,
+        "support_kind": "general",
+        "mask_kind": "order_13",
+        "annihilator_rank": 10,
+        "frontier_rank": 23,
+        "history_words": 12,
+        "phase": 0
+      },
+      {
+        "weight": 10,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 10,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 10,
+        "support_kind": "primitive",
+        "mask_kind": "uniform",
+        "annihilator_rank": 10,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 10,
+        "support_kind": "outside_first_33",
+        "mask_kind": "zero",
+        "annihilator_rank": 10,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 11,
+        "support_kind": "general",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 11,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 11,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "uniform",
+        "annihilator_rank": 11,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 11,
+        "support_kind": "primitive",
+        "mask_kind": "zero",
+        "annihilator_rank": 11,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 11,
+        "support_kind": "outside_first_33",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 11,
+        "frontier_rank": 11,
+        "history_words": 24,
+        "phase": 1
+      },
+      {
+        "weight": 12,
+        "support_kind": "general",
+        "mask_kind": "uniform",
+        "annihilator_rank": 12,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 12,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "zero",
+        "annihilator_rank": 12,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 12,
+        "support_kind": "primitive",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 12,
+        "frontier_rank": 12,
+        "history_words": 23,
+        "phase": 0
+      },
+      {
+        "weight": 12,
+        "support_kind": "outside_first_33",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 12,
+        "frontier_rank": 13,
+        "history_words": 22,
+        "phase": 0
+      },
+      {
+        "weight": 13,
+        "support_kind": "general",
+        "mask_kind": "zero",
+        "annihilator_rank": 13,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 13,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 13,
+        "frontier_rank": 13,
+        "history_words": 22,
+        "phase": 1
+      },
+      {
+        "weight": 13,
+        "support_kind": "primitive",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 13,
+        "frontier_rank": 14,
+        "history_words": 21,
+        "phase": 0
+      },
+      {
+        "weight": 13,
+        "support_kind": "outside_first_33",
+        "mask_kind": "order_13",
+        "annihilator_rank": 13,
+        "frontier_rank": 26,
+        "history_words": 9,
+        "phase": 0
+      },
+      {
+        "weight": 14,
+        "support_kind": "general",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 14,
+        "frontier_rank": 14,
+        "history_words": 21,
+        "phase": 1
+      },
+      {
+        "weight": 14,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 14,
+        "frontier_rank": 15,
+        "history_words": 20,
+        "phase": 0
+      },
+      {
+        "weight": 14,
+        "support_kind": "primitive",
+        "mask_kind": "order_13",
+        "annihilator_rank": 14,
+        "frontier_rank": 27,
+        "history_words": 8,
+        "phase": 0
+      },
+      {
+        "weight": 14,
+        "support_kind": "outside_first_33",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 14,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 15,
+        "support_kind": "general",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 15,
+        "frontier_rank": 16,
+        "history_words": 19,
+        "phase": 0
+      },
+      {
+        "weight": 15,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "order_13",
+        "annihilator_rank": 15,
+        "frontier_rank": 28,
+        "history_words": 7,
+        "phase": 0
+      },
+      {
+        "weight": 15,
+        "support_kind": "primitive",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 15,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 15,
+        "support_kind": "outside_first_33",
+        "mask_kind": "uniform",
+        "annihilator_rank": 15,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 16,
+        "support_kind": "general",
+        "mask_kind": "order_13",
+        "annihilator_rank": 16,
+        "frontier_rank": 29,
+        "history_words": 6,
+        "phase": 0
+      },
+      {
+        "weight": 16,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 16,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 16,
+        "support_kind": "primitive",
+        "mask_kind": "uniform",
+        "annihilator_rank": 16,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 16,
+        "support_kind": "outside_first_33",
+        "mask_kind": "zero",
+        "annihilator_rank": 16,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 17,
+        "support_kind": "general",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 17,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 17,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "uniform",
+        "annihilator_rank": 17,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 17,
+        "support_kind": "primitive",
+        "mask_kind": "zero",
+        "annihilator_rank": 17,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 17,
+        "support_kind": "outside_first_33",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 17,
+        "frontier_rank": 17,
+        "history_words": 18,
+        "phase": 1
+      },
+      {
+        "weight": 18,
+        "support_kind": "general",
+        "mask_kind": "uniform",
+        "annihilator_rank": 18,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 18,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "zero",
+        "annihilator_rank": 18,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 18,
+        "support_kind": "primitive",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 18,
+        "frontier_rank": 18,
+        "history_words": 17,
+        "phase": 1
+      },
+      {
+        "weight": 18,
+        "support_kind": "outside_first_33",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 18,
+        "frontier_rank": 19,
+        "history_words": 16,
+        "phase": 0
+      },
+      {
+        "weight": 19,
+        "support_kind": "general",
+        "mask_kind": "zero",
+        "annihilator_rank": 19,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 19,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 19,
+        "frontier_rank": 19,
+        "history_words": 16,
+        "phase": 0
+      },
+      {
+        "weight": 19,
+        "support_kind": "primitive",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 19,
+        "frontier_rank": 20,
+        "history_words": 15,
+        "phase": 0
+      },
+      {
+        "weight": 19,
+        "support_kind": "outside_first_33",
+        "mask_kind": "order_13",
+        "annihilator_rank": 19,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 20,
+        "support_kind": "general",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 20,
+        "frontier_rank": 20,
+        "history_words": 15,
+        "phase": 1
+      },
+      {
+        "weight": 20,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 20,
+        "frontier_rank": 21,
+        "history_words": 14,
+        "phase": 0
+      },
+      {
+        "weight": 20,
+        "support_kind": "primitive",
+        "mask_kind": "order_13",
+        "annihilator_rank": 20,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 20,
+        "support_kind": "outside_first_33",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 20,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 21,
+        "support_kind": "general",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 21,
+        "frontier_rank": 22,
+        "history_words": 13,
+        "phase": 0
+      },
+      {
+        "weight": 21,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "order_13",
+        "annihilator_rank": 21,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 21,
+        "support_kind": "primitive",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 21,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 21,
+        "support_kind": "outside_first_33",
+        "mask_kind": "uniform",
+        "annihilator_rank": 21,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 22,
+        "support_kind": "general",
+        "mask_kind": "order_13",
+        "annihilator_rank": 22,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 22,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 22,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 22,
+        "support_kind": "primitive",
+        "mask_kind": "uniform",
+        "annihilator_rank": 22,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 22,
+        "support_kind": "outside_first_33",
+        "mask_kind": "zero",
+        "annihilator_rank": 22,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 23,
+        "support_kind": "general",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 23,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 23,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "uniform",
+        "annihilator_rank": 23,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 23,
+        "support_kind": "primitive",
+        "mask_kind": "zero",
+        "annihilator_rank": 23,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 23,
+        "support_kind": "outside_first_33",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 23,
+        "frontier_rank": 23,
+        "history_words": 12,
+        "phase": 1
+      },
+      {
+        "weight": 24,
+        "support_kind": "general",
+        "mask_kind": "uniform",
+        "annihilator_rank": 24,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 24,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "zero",
+        "annihilator_rank": 24,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 24,
+        "support_kind": "primitive",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 24,
+        "frontier_rank": 24,
+        "history_words": 11,
+        "phase": 1
+      },
+      {
+        "weight": 24,
+        "support_kind": "outside_first_33",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 24,
+        "frontier_rank": 25,
+        "history_words": 10,
+        "phase": 0
+      },
+      {
+        "weight": 25,
+        "support_kind": "general",
+        "mask_kind": "zero",
+        "annihilator_rank": 25,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 25,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 25,
+        "frontier_rank": 25,
+        "history_words": 10,
+        "phase": 0
+      },
+      {
+        "weight": 25,
+        "support_kind": "primitive",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 25,
+        "frontier_rank": 26,
+        "history_words": 9,
+        "phase": 0
+      },
+      {
+        "weight": 25,
+        "support_kind": "outside_first_33",
+        "mask_kind": "order_13",
+        "annihilator_rank": 25,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 26,
+        "support_kind": "general",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 26,
+        "frontier_rank": 26,
+        "history_words": 9,
+        "phase": 1
+      },
+      {
+        "weight": 26,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 26,
+        "frontier_rank": 27,
+        "history_words": 8,
+        "phase": 0
+      },
+      {
+        "weight": 26,
+        "support_kind": "primitive",
+        "mask_kind": "order_13",
+        "annihilator_rank": 26,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 26,
+        "support_kind": "outside_first_33",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 26,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 27,
+        "support_kind": "general",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 27,
+        "frontier_rank": 28,
+        "history_words": 7,
+        "phase": 0
+      },
+      {
+        "weight": 27,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "order_13",
+        "annihilator_rank": 27,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 27,
+        "support_kind": "primitive",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 27,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 27,
+        "support_kind": "outside_first_33",
+        "mask_kind": "uniform",
+        "annihilator_rank": 27,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 28,
+        "support_kind": "general",
+        "mask_kind": "order_13",
+        "annihilator_rank": 28,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 28,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 28,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 28,
+        "support_kind": "primitive",
+        "mask_kind": "uniform",
+        "annihilator_rank": 28,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 28,
+        "support_kind": "outside_first_33",
+        "mask_kind": "zero",
+        "annihilator_rank": 28,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 29,
+        "support_kind": "general",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 29,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 29,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "uniform",
+        "annihilator_rank": 29,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 29,
+        "support_kind": "primitive",
+        "mask_kind": "zero",
+        "annihilator_rank": 29,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 29,
+        "support_kind": "outside_first_33",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 29,
+        "frontier_rank": 29,
+        "history_words": 6,
+        "phase": 0
+      },
+      {
+        "weight": 30,
+        "support_kind": "general",
+        "mask_kind": "uniform",
+        "annihilator_rank": 30,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 30,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "zero",
+        "annihilator_rank": 30,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 30,
+        "support_kind": "primitive",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 30,
+        "frontier_rank": 30,
+        "history_words": 5,
+        "phase": 0
+      },
+      {
+        "weight": 30,
+        "support_kind": "outside_first_33",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 30,
+        "frontier_rank": 31,
+        "history_words": 4,
+        "phase": 0
+      },
+      {
+        "weight": 31,
+        "support_kind": "general",
+        "mask_kind": "zero",
+        "annihilator_rank": 31,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 31,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 31,
+        "frontier_rank": 31,
+        "history_words": 4,
+        "phase": 1
+      },
+      {
+        "weight": 31,
+        "support_kind": "primitive",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 31,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 31,
+        "support_kind": "outside_first_33",
+        "mask_kind": "order_13",
+        "annihilator_rank": 31,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 32,
+        "support_kind": "general",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 32,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 32,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 32,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 32,
+        "support_kind": "primitive",
+        "mask_kind": "order_13",
+        "annihilator_rank": 32,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 32,
+        "support_kind": "outside_first_33",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 32,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 33,
+        "support_kind": "general",
+        "mask_kind": "unit_bit",
+        "annihilator_rank": 33,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 33,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "order_13",
+        "annihilator_rank": 33,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 33,
+        "support_kind": "primitive",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 33,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 1
+      },
+      {
+        "weight": 33,
+        "support_kind": "outside_first_33",
+        "mask_kind": "uniform",
+        "annihilator_rank": 33,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 34,
+        "support_kind": "general",
+        "mask_kind": "order_13",
+        "annihilator_rank": 34,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      },
+      {
+        "weight": 34,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 34,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 34,
+        "support_kind": "primitive",
+        "mask_kind": "uniform",
+        "annihilator_rank": 34,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 34,
+        "support_kind": "outside_first_33",
+        "mask_kind": "zero",
+        "annihilator_rank": 34,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 35,
+        "support_kind": "general",
+        "mask_kind": "linear_s1",
+        "annihilator_rank": 35,
+        "frontier_rank": 1,
+        "history_words": 34,
+        "phase": 0
+      },
+      {
+        "weight": 35,
+        "support_kind": "one_mod_13_class",
+        "mask_kind": "uniform",
+        "annihilator_rank": 35,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 1
+      },
+      {
+        "weight": 35,
+        "support_kind": "primitive",
+        "mask_kind": "zero",
+        "annihilator_rank": 35,
+        "frontier_rank": 0,
+        "history_words": 35,
+        "phase": 0
+      },
+      {
+        "weight": 35,
+        "support_kind": "outside_first_33",
+        "mask_kind": "all_ones",
+        "annihilator_rank": 35,
+        "frontier_rank": 32,
+        "history_words": 3,
+        "phase": 0
+      }
+    ],
+    "phase_errors": 0,
+    "raw_restore_errors": 0,
+    "rank_errors": 0,
+    "additional_rank_one_nonlinear_cases": 2,
+    "legacy_counterexamples": [
+      {
+        "label": "pr678_lane42",
+        "weight": 33,
+        "phase": 0,
+        "history_words": 3
+      },
+      {
+        "label": "notebook_shot59420",
+        "weight": 32,
+        "phase": 0,
+        "history_words": 3
+      }
+    ],
+    "adjoint_and_independent_prefix_checks": 148,
+    "public_order_13_exact_divisor_checks": 24
+  },
+  "counterexamples": {
+    "same_denominator_35_same_frontier_rank_one": {
+      "mask": "M[pos] = bitdual(71*x_pos)",
+      "rank": 1,
+      "support_a": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ]
+      ],
+      "support_b": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2092
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ]
+      ],
+      "differing_raw_one_based": 2,
+      "raw_a_word": 1291,
+      "raw_b_word": 1296
+    },
+    "same_frontier_nonlinear_s71_mask": {
+      "mask": "M[pos] = bitdual(71*x_pos^71)",
+      "rank": 1,
+      "support_a": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ]
+      ],
+      "support_b": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          3978
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ]
+      ],
+      "raw_a_s1": 230,
+      "raw_b_s1": 4010
+    },
+    "same_denominator_35_same_frontier_rank_32": {
+      "mask": "uniform panel mask (seed in receipt)",
+      "rank": 32,
+      "support_a": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ]
+      ],
+      "support_b": [
+        [
+          0,
+          2976
+        ],
+        [
+          1,
+          2581
+        ],
+        [
+          2,
+          3012
+        ],
+        [
+          3,
+          4088
+        ],
+        [
+          4,
+          1753
+        ],
+        [
+          5,
+          97
+        ],
+        [
+          6,
+          4069
+        ],
+        [
+          7,
+          281
+        ],
+        [
+          8,
+          2538
+        ],
+        [
+          9,
+          2324
+        ],
+        [
+          10,
+          866
+        ],
+        [
+          11,
+          3643
+        ],
+        [
+          12,
+          1886
+        ],
+        [
+          13,
+          1073
+        ],
+        [
+          14,
+          515
+        ],
+        [
+          15,
+          2339
+        ],
+        [
+          16,
+          381
+        ],
+        [
+          17,
+          466
+        ],
+        [
+          18,
+          270
+        ],
+        [
+          19,
+          3619
+        ],
+        [
+          20,
+          2046
+        ],
+        [
+          21,
+          2358
+        ],
+        [
+          22,
+          1585
+        ],
+        [
+          23,
+          3155
+        ],
+        [
+          24,
+          1949
+        ],
+        [
+          25,
+          79
+        ],
+        [
+          26,
+          878
+        ],
+        [
+          27,
+          3560
+        ],
+        [
+          28,
+          645
+        ],
+        [
+          29,
+          961
+        ],
+        [
+          30,
+          3007
+        ],
+        [
+          31,
+          2664
+        ],
+        [
+          32,
+          1857
+        ],
+        [
+          33,
+          3145
+        ],
+        [
+          34,
+          245
+        ]
+      ],
+      "history_indices_zero_based": [
+        32,
+        33,
+        34
+      ]
+    },
+    "same_first_35_different_public_phase": {
+      "support_a": [
+        [
+          0,
+          3431
+        ],
+        [
+          1,
+          1382
+        ],
+        [
+          2,
+          1641
+        ],
+        [
+          3,
+          413
+        ],
+        [
+          4,
+          2710
+        ],
+        [
+          5,
+          2340
+        ],
+        [
+          6,
+          1714
+        ],
+        [
+          7,
+          446
+        ],
+        [
+          8,
+          2003
+        ],
+        [
+          9,
+          1470
+        ],
+        [
+          10,
+          1188
+        ],
+        [
+          11,
+          143
+        ],
+        [
+          12,
+          3277
+        ],
+        [
+          13,
+          2012
+        ],
+        [
+          14,
+          3437
+        ],
+        [
+          15,
+          2852
+        ],
+        [
+          16,
+          3961
+        ],
+        [
+          17,
+          3635
+        ]
+      ],
+      "support_b": [
+        [
+          18,
+          3336
+        ],
+        [
+          19,
+          1009
+        ],
+        [
+          20,
+          757
+        ],
+        [
+          21,
+          3812
+        ],
+        [
+          22,
+          1374
+        ],
+        [
+          23,
+          1104
+        ],
+        [
+          24,
+          964
+        ],
+        [
+          25,
+          802
+        ],
+        [
+          26,
+          2383
+        ],
+        [
+          27,
+          3472
+        ],
+        [
+          28,
+          2498
+        ],
+        [
+          29,
+          1961
+        ],
+        [
+          30,
+          1018
+        ],
+        [
+          31,
+          3089
+        ],
+        [
+          32,
+          3202
+        ],
+        [
+          33,
+          4
+        ],
+        [
+          34,
+          1813
+        ],
+        [
+          35,
+          40
+        ]
+      ],
+      "mask_pos0": 1,
+      "weight_a": 18,
+      "weight_b": 18,
+      "s36_xor": 1,
+      "phase_a": 1,
+      "phase_b": 0
+    }
+  },
+  "tail_input_sha256_u16le": "5c00cd69ee1fb9d2766e64dc35480d3631c284a8d097bd29c55ab493fb7f9d66",
+  "tail_symbolic": {
+    "cases": 164,
+    "independent_hmr_bits_per_case": 60,
+    "phase_coefficient_checks": 9840,
+    "errors": 0
+  },
+  "tail_native": {
+    "kmb_sha256": "179a0d88d7af58771c32b53b422293c0599d73a89b8ce845fdd8937bb302e2aa",
+    "kmb_bytes": 11518825,
+    "declared_qubits": 889,
+    "data_and_history_qubits": 840,
+    "max_nontrivial_scratch_qubits": 39,
+    "total_ops": 1252507,
+    "counts": {
+      "0x10": 1,
+      "0x11": 2,
+      "0x20": 576,
+      "0x21": 1239952,
+      "0x22": 176,
+      "0x30": 2058,
+      "0x31": 7098,
+      "0x40": 60,
+      "0x50": 60,
+      "0x90": 130,
+      "0xa0": 2394
+    },
+    "paid_per_shot": 9156,
+    "cases_per_seed": 164,
+    "runs": [
+      {
+        "seed": 129773,
+        "errors": {
+          "phase": 0,
+          "data_and_history": 0,
+          "scratch": 0,
+          "public_mask": 0,
+          "private_classical_bits": 0
+        },
+        "total_paid": 1501584
+      },
+      {
+        "seed": 232836,
+        "errors": {
+          "phase": 0,
+          "data_and_history": 0,
+          "scratch": 0,
+          "public_mask": 0,
+          "private_classical_bits": 0
+        },
+        "total_paid": 1501584
+      }
+    ],
+    "engine": {
+      "kickmix": "1.0.0",
+      "numpy": "2.5.5",
+      "python": "3.12.10",
+      "sha256": "6b0e2ae736832d294e8fe5ca6814aedbf5a0149faeffbee28328c925a58eac36"
+    }
+  },
+  "official_salts": {
+    "default": null,
+    "notebook-verification": null
+  }
+}
