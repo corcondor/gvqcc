@@ -14,10 +14,10 @@ import compact659
 
 BASE = "a067cf516a5398f0a84e989d65da1a45492fb539b8049ca9ade0e773c96bb6fa"
 
-def build(tape, alias, parent, decoder, plan, rank, flag):
+def build(tape, alias, parent, decoder, plan, rank, flag, projection_builder=phases.circuit_with_projection):
     from replay659 import BODY_SHA, Circuit, Ops, Piece, small, tape_digest
 
-    previous, details, patches, geometry = phases.circuit_with_projection(tape, alias, parent, decoder, rank, flag)
+    previous, details, patches, geometry = projection_builder(tape, alias, parent, decoder, rank, flag)
     previous_sha = tape_digest(previous, alias)
     if rank == 10 and flag == 18 and previous_sha != BASE:
         raise ValueError("the 315762.90 baseline was not reproduced")
