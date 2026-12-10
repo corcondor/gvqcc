@@ -44,6 +44,8 @@ python work/fda-paid/compact659.py base $chartSource native-659 $reference `
 
 `7c92559a` の全KMBの非圧縮SHA-256は `7c92559ac62607158deeb4c92766d4eaf6bb28001fa8a74f1c5bda6abdc986bd`。生成器のバイト列をハッシュし、同じ列をNative実行で使う。シミュレータの加速を外した512件で全量子出力・位相・paidを比較する。 [入力ファイルの出典](https://github.com/corcondor/gvqcc/pull/659)
 
+配布する `GVQCC_900Q_7c92559a.kmb.zst` は52,937,885バイト。圧縮SHA-256は `f6e1b0b44179709ebfb8204fc9f66917395a1a7b12f7b072c9861a8104db514d`。圧縮版を再展開し、検証した全KMBの非圧縮SHA-256と一致することを照合した。 [成果物のSHA原票](receipts/compact659-selected/artifact.json)
+
 ## Lean 4.35.0
 
 ```powershell

@@ -100,7 +100,7 @@ def capture(cmd, log, chart_count):
 
 def save_verified(cmd, log, target, expected):
     digest = hashlib.sha256()
-    params = zstd.ZstdCompressionParameters.from_level(5, window_log=29, enable_ldm=True,
+    params = zstd.ZstdCompressionParameters.from_level(9, window_log=29, enable_ldm=True,
                                                         ldm_hash_log=21, ldm_min_match=64, threads=0)
     pending = target.with_suffix(".zst.partial")
     if target.exists() or pending.exists():
