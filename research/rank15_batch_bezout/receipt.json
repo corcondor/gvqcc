@@ -1,0 +1,167 @@
+{
+  "scope": "NOT_ADOPTED; supplied P,V or separately supplied P,E, not raw syndrome",
+  "parent": {
+    "Q": 889,
+    "paid": 456434,
+    "ops": 69737075,
+    "HMR": 208190,
+    "sha256": "3573b75f7834df810f8c09cb423b703fb342c7efa4f080e95ba571b25f560dd3"
+  },
+  "rank15": {
+    "Q": 889,
+    "paid": 337078,
+    "ops": 80842941,
+    "HMR": 146570,
+    "sha256": "20b727b3b35234c1c704e3691ae2a1a2afda00a41cc93c72b069804bdebfa87b",
+    "ordinary_paid": 81,
+    "rank15_tensor": [
+      [
+        25,
+        25,
+        42
+      ],
+      [
+        56,
+        56,
+        9
+      ],
+      [
+        33,
+        33,
+        35
+      ],
+      [
+        23,
+        23,
+        13
+      ],
+      [
+        32,
+        32,
+        14
+      ],
+      [
+        55,
+        55,
+        3
+      ],
+      [
+        29,
+        29,
+        34
+      ],
+      [
+        30,
+        30,
+        16
+      ],
+      [
+        3,
+        3,
+        50
+      ],
+      [
+        19,
+        19,
+        62
+      ],
+      [
+        6,
+        6,
+        22
+      ],
+      [
+        21,
+        21,
+        40
+      ],
+      [
+        28,
+        28,
+        23
+      ],
+      [
+        48,
+        48,
+        18
+      ],
+      [
+        44,
+        44,
+        5
+      ]
+    ],
+    "replay": [
+      {
+        "seed": 17,
+        "shots": 288,
+        "errors": {
+          "P": 0,
+          "V": 0,
+          "workspace": 0,
+          "classical": 0,
+          "phase": 0
+        }
+      },
+      {
+        "seed": 73,
+        "shots": 288,
+        "errors": {
+          "P": 0,
+          "V": 0,
+          "workspace": 0,
+          "classical": 0,
+          "phase": 0
+        }
+      }
+    ]
+  },
+  "batch_cpu": {
+    "cases": 288,
+    "errors": 0,
+    "mean_nontrivial_field_mul": 1376.1493055555557,
+    "mean_nontrivial_field_inverse": 10.635416666666666,
+    "max_nontrivial_field_inverse": 19,
+    "physical_preprocessing": false
+  },
+  "batch_scan": {
+    "Q": 889,
+    "paid": 45045,
+    "ops": 26512014,
+    "HMR": 45045,
+    "sha256": "8db3603958028f8d6049c455ba7476e7014d4578aaf8ffe1e141658756716480",
+    "ABI": "P,E supplied",
+    "replay": [
+      {
+        "seed": 17,
+        "shots": 288,
+        "errors": {
+          "P": 0,
+          "E": 0,
+          "workspace": 0,
+          "classical": 0,
+          "phase": 0
+        }
+      },
+      {
+        "seed": 73,
+        "shots": 288,
+        "errors": {
+          "P": 0,
+          "E": 0,
+          "workspace": 0,
+          "classical": 0,
+          "phase": 0
+        }
+      }
+    ]
+  },
+  "fixture_sha256": "49493030515711a85433bcde1f8f378a6bc4382a6fb417dc4f855ccfcf197bfa",
+  "converted_fixture_sha256": "f627349e5f48fe86bd79cc0eeb4ab216e79ed223945e89dbdcf48bd8e74327a7",
+  "companion_archive_sha256": "16ce2c6c4c4018d101f9b7f5c4e8bd8835b04fcaae9c3edb71cf71a16bf80c83",
+  "native": false,
+  "lean": false,
+  "official": false,
+  "full_DQI": false,
+  "adopted": false
+}
