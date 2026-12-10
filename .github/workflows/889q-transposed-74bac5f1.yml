@@ -1,0 +1,88 @@
+name: Research 889Q transposed full DQI 74bac5f1
+on:
+  push:
+    branches: [research/889q-transposed-74bac5f1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Rebuild exact full tape
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rawwork
+          cd /tmp/rawwork
+          base=https://github.com/corcondor/gvqcc/releases/download/dqi889-rank-completion-20261209
+          curl -fL "$base/GVQCC_889Q_17085402_RESEARCH_ONLY.kmb.zst" -o parent.kmb.zst
+          curl -fL "$base/GVQCC_889Q_000523bf_reproduction.zip" -o fraction.zip
+          echo 'e6479748925c87393ca3fb1ac061b231e63d12b42aba226ce24d323eeab6677a  parent.kmb.zst' | sha256sum -c
+          echo 'cd8dbb009411ac3f5f6d695f2476f1f8ffbb9cacd5265a9cdbac8d043bde47da  fraction.zip' | sha256sum -c
+          unzip -q fraction.zip -d frac
+          cd frac/work/restart/source
+          cp "$GITHUB_WORKSPACE"/research/889q-transposed-74bac5f1/{direct_transpose.inc,patch_direct.py,splice_17085402.py} .
+          python -m pip install numpy scipy zstandard
+          echo '967b27e0617128292f31c9613e5ad60c7e5192b43ac511e2f721494d9f5abd51  direct_transpose.inc' | sha256sum -c
+          echo '688a9e36e7f353d0974a1aaefdc768bbf343e98d5a8ba6b8ccdcced8a6e0b677  patch_direct.py' | sha256sum -c
+          echo '054a94208902e40207791d44797ad168bdd913d6cf162845f57482b7a99fecd7  splice_17085402.py' | sha256sum -c
+          python patch_direct.py
+          g++ -std=c++20 -O3 -I support direct_transposed.cpp -o direct_transposed
+          ./direct_transposed /tmp/rawwork/direct.kmb | tee /tmp/rawwork/direct-build.log
+          echo '6a4378cde283da6a37f75f31250b0037d81bbbf4ba30229334a09e6547238801  /tmp/rawwork/direct.kmb' | sha256sum -c
+          python splice_17085402.py /tmp/rawwork/parent.kmb.zst /tmp/rawwork/direct.kmb /tmp/rawwork/candidate.kmb.zst --decoder-only --expected-sha256 74bac5f1a66e066bc0e2594ac300519010dbc208be30d207683c5280496203e3 | tee /tmp/rawwork/splice.log
+          zstd -dc /tmp/rawwork/candidate.kmb.zst | sha256sum | grep '^74bac5f1a66e066bc0e2594ac300519010dbc208be30d207683c5280496203e3 '
+          cp runtime/verify_submission_dqi.py /tmp/rawwork/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-dqi-74bac5f1
+          compression-level: 0
+          path: |
+            /tmp/rawwork/candidate.kmb.zst
+            /tmp/rawwork/direct-build.log
+            /tmp/rawwork/splice.log
+            /tmp/rawwork/verify_submission_dqi.py
+  official:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        salt: [default, notebook-verification]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-dqi-74bac5f1
+      - name: Official stock verifier 102400 shots
+        shell: bash
+        env:
+          SALT: ${{ matrix.salt }}
+        run: |
+          set -euo pipefail
+          python -m pip install kickmix==1.0.0 numpy scipy
+          echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  verify_submission_dqi.py' | sha256sum -c
+          zstd -d candidate.kmb.zst -o candidate.kmb
+          echo '74bac5f1a66e066bc0e2594ac300519010dbc208be30d207683c5280496203e3  candidate.kmb' | sha256sum -c
+          python -u verify_submission_dqi.py candidate.kmb --format kmb --num-shots 102400 --max-workers 1 --salt "$SALT" | tee official-$SALT.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-${{ matrix.salt }}-74bac5f1
+          path: official-*.log
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" research/889q-transposed-74bac5f1/DirectTranspose.lean
