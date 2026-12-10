@@ -27,3 +27,15 @@
 候補で誤りが出た9バッチ（2,304件）を両回路に同じ入力・初期測定seedで再実行した。復元・位相誤りは親5・4件、候補5・4件。候補で新たに失敗した入力0件、修正0件、全量子出力または生の位相の差が出たバッチ0個。各saltの最初の失敗バッチは、加速なしのNativeでも公式原票と一致した。 [対比較の原票](receipts/phase-loan-45a1eb5f/official-error-pairs.json) · [再生コード](source/work/fda-paid/replay_phase_loan_witnesses.py)
 
 公式の平均実行paidは両saltで減少した。回路ごとに公式入力が変わり、誤り率を含む採点費用は親を上回った。
+
+## 通常入力での再検証（2026-12-11）
+
+900Qの候補回路を差分ZIPから再構築し、非圧縮KMBのSHA-256を照合した。通常回帰では親回路と同じ入力・初期測定seedで実行した。平均paidは親の 315,760.85 から 315,757.26 へ減少し、全量子出力と生の位相ビットが一致した。
+
+| 検証 | 件数 | 平均paid | 復元誤り | 位相誤り | 公式判定 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 通常回帰 | 1,024 | 315,757.26 | 0 | 0 | — |
+| default | 102,400 | 315,815.74 | 1 | 2 | PASS |
+| notebook-verification | 102,400 | 315,816.88 | 4 | 2 | PASS |
+
+公式両saltの全800バッチで、入力・測定seed、実行paid、復元・位相の誤り件数、ゲート数が前回の原票と一致した。 [通常回帰の原票](receipts/phase-loan-45a1eb5f/ordinary-recheck-20261211/paired-ordinary.json) · [公式集計](receipts/phase-loan-45a1eb5f/ordinary-recheck-20261211/official.json) · [公式バッチ原票](receipts/phase-loan-45a1eb5f/ordinary-recheck-20261211/) · [再実行コード](source/work/fda-paid/recheck_phase_loan_ordinary.py)
