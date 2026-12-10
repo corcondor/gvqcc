@@ -17,4 +17,14 @@
 
 強制ストレス512件では親子で全量子出力・位相の差が0件。両方に復元誤り128件、復元成功例の位相誤り35件がある。通常の最初の256件は加速なしのNativeでも全出力とpaidが一致した。親KMBと差分を使って非圧縮バイト列を再生成し、計測時と同じSHA-256を照合した。 [Native原票](receipts/measurement-transfer-6c58e9ba/paired.json) · [生成器](source/work/public-maoxin-chem/measurement_transfer.py) · [全KMBの復元差分](deltas/GVQCC_900Q_exact_transport_delta.zip)
 
-公式両saltは候補自身のSHAで実行中。
+## 公式検証の結果
+
+各salt 102,400件を候補自身のSHA-256で生成し、KickMix 1.0.0と固定版の公式検証器で実行した。位相誤りは復元成功例の中で数えた。
+
+| salt | 平均実行paid | 復元誤り | 位相誤り | 判定 |
+| --- | ---: | ---: | ---: | --- |
+| 既定 | 315,811.22 | 33 | 0 | PASS |
+| notebook-verification | 315,816.69 | 17 | 0 | PASS |
+
+比較基準a067cf51は各回路自身の公式入力で既定315,805.63 paid（復元1・位相122）、notebook315,803.88 paid（復元3・位相148）。 [候補の公式原票](receipts/measurement-transfer-6c58e9ba/) · [基準の公式原票への入口](PHASE_PROJECTION.md)
+
