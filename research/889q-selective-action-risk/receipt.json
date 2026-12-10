@@ -1,0 +1,73 @@
+{
+  "scope": "whole-tape statistical action screen on protected e0eb8c95, NOT ADOPTED; 285k full baseline not modified",
+  "parent_sha256": "e0eb8c955243b230db209d01a0169afd63da78e7cca1c0435288af83d7a5a118",
+  "qubits": 889,
+  "base_ops": 179554814,
+  "base_static_paid": 624309,
+  "train": {
+    "shots": 2048,
+    "seed": 202612110101,
+    "mean_paid": 334134.2275390625
+  },
+  "calibration": {
+    "shots": 2048,
+    "seed": 202612110102,
+    "mean_paid": 334131.80126953125
+  },
+  "v1": {
+    "removed": 1383,
+    "ops": 179553431,
+    "static_paid": 622926,
+    "validation_shots": 4096,
+    "seed": 202612110103,
+    "parent_mean_paid": 334134.1428222656,
+    "child_mean_paid": 332765.3063964844,
+    "parent_raw_phase_errors": 0,
+    "parent_value_errors": 0,
+    "child_raw_phase_errors": 12,
+    "child_value_errors": 4,
+    "child_work_errors": 0,
+    "child_mask_errors": 0,
+    "parent_hazard_union": 19
+  },
+  "v2": {
+    "sha256": "331d1e9d20c7fcaf72d795df08bf51d458ed323fa19fbde60e8bc15e9bfb60aa",
+    "compressed_sha256": "0ac0a239de9d8749376ab0146399c57f512e25b3963b444133418b458a03d406",
+    "compressed_bytes": 209163460,
+    "removed": 1276,
+    "ops": 179553538,
+    "static_paid": 623033,
+    "fresh_shots": 4096,
+    "seed": 202612110105,
+    "parent_mean_paid": 334133.8859863281,
+    "child_mean_paid": 332858.8947753906,
+    "parent_raw_phase_errors": 0,
+    "parent_value_errors": 0,
+    "child_raw_phase_errors": 4,
+    "child_value_errors": 1,
+    "child_work_errors": 0,
+    "child_mask_errors": 0,
+    "parent_hazard_union": 12
+  },
+  "original_reference": {
+    "sha256": "61c7713015369f36f30b464253113cb68a5405c0d5a75efe8926db049ac82f85",
+    "shots": 204800,
+    "mean_paid": 284649.33012695314,
+    "low_cost_shots": 24140,
+    "low_cost_phase_errors": 12001,
+    "mid_cost_shots": 157392,
+    "mid_cost_phase_errors": 2100,
+    "high_cost_shots": 23268,
+    "high_cost_phase_errors": 0,
+    "mean_short_paid": 5176,
+    "raw_binary_recovered": false,
+    "max_short_mean_if_other_arms_unchanged_at_290000": 50570.24979,
+    "max_short_mean_if_other_arms_unchanged_at_295000": 92989.471
+  },
+  "native": false,
+  "official": false,
+  "lean": false,
+  "adopted": false,
+  "submitted": false,
+  "source_archive_sha256": "9cf67ab72e7162c52610cf19f5d6a674b7ae11e210a47487c7cb0f54b3a8ce02"
+}
