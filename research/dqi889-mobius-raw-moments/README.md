@@ -49,3 +49,8 @@ The pinned six-plane count ABI has an exact shared-prefix decoder. An
 integrated quartic component uses its multiplicity guard and evaluates an
 arbitrary mask from eight weighted moments of the selected class. See the
 [norm-class circuits and comparisons](NORM_CLASS_REDUCTION_JA.md).
+
+The `091097cf` portfolio DQI tape also has an experimental connection that
+partitions the public mask, derives one norm class's weighted local moments
+inside the KMB, and restores the original interface. See the
+[full-image connection](NORM_CHART_CONNECTION_JA.md).
