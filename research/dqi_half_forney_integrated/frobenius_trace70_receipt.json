@@ -1,0 +1,64 @@
+{
+  "scope": "45Q local frame only; no full DQI",
+  "parent": {
+    "static_paid": 75,
+    "ops": 3094,
+    "shots": 8192,
+    "errors": 0
+  },
+  "candidate": {
+    "static_paid": 70,
+    "compute_paid": 66,
+    "erase_paid": 4,
+    "qubits": 45,
+    "classical_bits": 164,
+    "ops": 3665,
+    "raw_sha256": "ffbb8b61d7f0768d4ddb019f7265f3319cfab463867a32d27fe2b47bc9878d48",
+    "source_sha256": "e956a07c458d613d8ac12b79e424564dad31ecb4e98639315265d59746a277d0",
+    "serialized_cpp_replay": [
+      {
+        "seed": 17,
+        "shots": 4096,
+        "paid": 286484,
+        "mean": 69.9423828125,
+        "errors": 0
+      },
+      {
+        "seed": 73,
+        "shots": 4096,
+        "paid": 286476,
+        "mean": 69.9404296875,
+        "errors": 0
+      }
+    ],
+    "source_python_replay": {
+      "shots": 8192,
+      "mean": [
+        69.943359375,
+        69.9326171875
+      ],
+      "errors": 0
+    }
+  },
+  "compatibility": {
+    "parent_sha256": "46b36de6fd845dd8975619a9bddc06c538fe04fbaf89578da1de9fb3a9287faa",
+    "ops": 479507824,
+    "paid_hmr_opcodes": 399214,
+    "raw_compute_matches": 0,
+    "raw_erase_matches": 0,
+    "paid_hmr_compute_matches": 0,
+    "paid_hmr_erase_matches": 0
+  },
+  "estimate": {
+    "donor_static": 280539,
+    "pairs": 98,
+    "saved_per_pair": 5,
+    "estimated_donor_static": 280049,
+    "not_measured": true
+  },
+  "native": false,
+  "official": false,
+  "lean": false,
+  "integrated": false,
+  "adopted": false
+}
