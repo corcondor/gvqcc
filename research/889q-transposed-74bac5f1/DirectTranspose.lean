@@ -5,11 +5,11 @@ theorem measuredAndDebt (a b coin : Bool) :
   cases a <;> cases b <;> cases coin <;> decide
 
 theorem transposeScalar (g u v m : Bool) :
-  (u && v) && (g && m) = g && ((u && v) && m) := by
+  ((u && v) && (g && m)) = (g && ((u && v) && m)) := by
   cases g <;> cases u <;> cases v <;> cases m <;> decide
 
 theorem transposeDistributes (u v a b : Bool) :
-  (u && v) && Bool.xor a b =
+  ((u && v) && Bool.xor a b) =
   Bool.xor ((u && v) && a) ((u && v) && b) := by
   cases u <;> cases v <;> cases a <;> cases b <;> decide
 
