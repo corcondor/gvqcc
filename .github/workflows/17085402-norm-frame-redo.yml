@@ -1,0 +1,46 @@
+name: 17085402 norm-frame redo (research)
+on:
+  push:
+    branches: ['research/17085402-norm-frame-redo-20261210']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Rebuild pinned short lineage
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/redo/source
+          cd /tmp/redo
+          u=https://github.com/corcondor/gvqcc/releases/download/dqi889-rank-completion-20261209
+          curl -fsSL "$u/GVQCC_889Q_17085402_reproduction.zip" -o source.zip
+          curl -fsSL "$u/GVQCC_889Q_17085402_RESEARCH_ONLY.kmb.zst" -o parent.kmb.zst
+          echo 'e6479748925c87393ca3fb1ac061b231e63d12b42aba226ce24d323eeab6677a  parent.kmb.zst' | sha256sum -c -
+          unzip -q source.zip -d source
+          pip install --only-binary=:all: 'numpy>=2.3.3' scipy zstandard kickmix==1.0.0
+          cd source/work/restart/source
+          cp "$GITHUB_WORKSPACE/research/17085402_norm_frame_redo/patch_frame.py" .
+          cp "$GITHUB_WORKSPACE/research/17085402_norm_frame_redo/splice_17085402.py" .
+          echo '2c11e5e99e84c4dcdfb40f16d8613d71d681b5236c9322e9ba99cadfe7a41fbc  patch_frame.py' | sha256sum -c -
+          python patch_frame.py
+          g++ -O2 -std=c++20 -Isupport rank_two_frame.cpp -o frame
+          ./frame /tmp/redo/new-short.kmb
+          python splice_17085402.py /tmp/redo/parent.kmb.zst /tmp/redo/new-short.kmb /tmp/redo/new-full.kmb.zst --decoder-only | tee /tmp/redo/splice.log
+          zstd -dc /tmp/redo/new-full.kmb.zst | sha256sum | grep '^9f5f35b781cb097d0363b5257a5c0802951a0509ede00d643939792360decda7 '
+          cp LICENSE NOTICE /tmp/redo/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 17085402-norm-frame-redo-NOT-ADOPTED
+          path: |
+            /tmp/redo/new-full.kmb.zst
+            /tmp/redo/splice.log
+            /tmp/redo/LICENSE
+            /tmp/redo/NOTICE
+          retention-days: 14
