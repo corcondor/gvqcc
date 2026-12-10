@@ -34,7 +34,7 @@ jobs:
           echo '054a94208902e40207791d44797ad168bdd913d6cf162845f57482b7a99fecd7  splice_17085402.py' | sha256sum -c
           python patch_direct.py
           g++ -std=c++20 -O3 -I support direct_transposed.cpp -o direct_transposed
-          ./direct_transposed /tmp/rawwork/direct.kmb | tee /tmp/rawwork/direct-build.log
+          ./direct_transposed /tmp/rawwork/direct.kmb --shared | tee /tmp/rawwork/direct-build.log
           echo '6a4378cde283da6a37f75f31250b0037d81bbbf4ba30229334a09e6547238801  /tmp/rawwork/direct.kmb' | sha256sum -c
           python splice_17085402.py /tmp/rawwork/parent.kmb.zst /tmp/rawwork/direct.kmb /tmp/rawwork/candidate.kmb.zst --decoder-only --expected-sha256 74bac5f1a66e066bc0e2594ac300519010dbc208be30d207683c5280496203e3 | tee /tmp/rawwork/splice.log
           zstd -dc /tmp/rawwork/candidate.kmb.zst | sha256sum | grep '^74bac5f1a66e066bc0e2594ac300519010dbc208be30d207683c5280496203e3 '
@@ -73,7 +73,9 @@ jobs:
           echo 'f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65  verify_submission_dqi.py' | sha256sum -c
           zstd -d candidate.kmb.zst -o candidate.kmb
           echo '74bac5f1a66e066bc0e2594ac300519010dbc208be30d207683c5280496203e3  candidate.kmb' | sha256sum -c
-          python -u verify_submission_dqi.py candidate.kmb --format kmb --num-shots 102400 --max-workers 1 --salt "$SALT" | tee official-$SALT.log
+          salt="$SALT"
+          if [ "$salt" = default ]; then salt=""; fi
+          python -u verify_submission_dqi.py candidate.kmb --format kmb --num-shots 102400 --max-workers 1 --salt "$salt" | tee official-$SALT.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
