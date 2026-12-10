@@ -1,0 +1,13 @@
+# Streaming and direct-residue phase, 889Q — RESEARCH NOT ADOPTED
+
+Two new serialized physical KMBs, both supplied monic degree-35 P and weighted numerator V=sum e*x*P/(X+x), with padding at X=1, and arbitrary original 4095 public masks. Neither is a raw-S decoder. The independent C++ replayer verifies P,V, all scratch, all original/private classical bits and phase on 288 identical inputs x 2 seeds per circuit. All weights 0..35, 136 S1 cancellations, 140 forced support at 1, and zero/uniform/random public masks. Zero errors.
+
+## Periodic streaming
+No reciprocal series is materialized. In-place triangular Toeplitz transforms expose 35 consecutive moments; the classical trace-dual DFT of the original mask supplies Z conditions. Advance V by X^35 mod P. For legal rational states, V contains the padding factor and the squarefree true locator divides X^4095+1. Thus X^4095 V = V mod P, so 117 blocks close without a second inverse traversal. 889Q, 1,617,098 executed paid, 277,198,408 ops. P(0)!=0 assumed. Not a general closure identity on arbitrary V.
+
+## Direct scalar residue
+No moment expansion, inverse series, stored roots, or stored amplitude list. For x!=1, contribute trace(t_x V(x)/(x P'(x))) only when P(x)=0. Stream the 4095 points with a rolling linear coordinate frame, returning the original coefficient bank at the end. For D=x P'(x)=a+b theta and Y=t_x V(x)=c+d theta, choose theta^64+theta=1. Norm N(D)=a²+ab+nu b² and relative trace(Y D^64)=cb+da. The phase uses Tr_GF64/GF2((cb+da)/N(D)). Zero inverse maps to zero. At x=1 use a reversible prefix-nonzero count and Hasse coefficient ratio to handle all padding multiplicities, including support at 1. This handles padding at 1, not arbitrary repeated padding elsewhere.
+
+The 18-product GF64 tensor, #501's 19-paid inverse and a new inverse-output phase-debt pullback give 110 paid per ordinary point: norm 18, two products 36, inverse 19, output debt 9, root flag compute/uncompute 22, phase 6. Special point 6094 paid. Total 456434 paid / 69,737,075 ops / 208,190 HMR / 889Q. Same raw public mask and P,V contract as periodic on the tested domain. Paid reduction 71.77%. No raw-syndrome splice, native, Lean execution, official salt, or score improvement. 456434 exceeds 285000 even before extraction. This is a negative adoption decision.
+
+Full source, exact compressed KMBs and replayer delivered in chat archives named in receipt.json. Archive binaries are not committed here. Upstream Syed Asad Ali, Matt Liston and contributors (Apache-2.0). Preserve LICENSE and NOTICE. No competition submission, merge or promotion.
