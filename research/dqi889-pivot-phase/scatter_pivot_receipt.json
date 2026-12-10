@@ -1,0 +1,89 @@
+{
+  "scope": "padded locator and numerator to phase and restoration",
+  "parent": {
+    "sha256": "0b62707c178f91bf886cbe73f669808f6128fc1bb4a9d9c45cc43584d3e5674d",
+    "q": 889,
+    "ops": 25070268,
+    "static_paid": 287476,
+    "expected_paid": 284539.5,
+    "mean_paid_fixed512": 284550.8359375
+  },
+  "candidates": [
+    {
+      "sha256": "b7a77fa7979cc5aa9b1e46ec5b2c9149d9b45e1735fd1028b67bbd7907dfe411",
+      "q": 889,
+      "pivots": [
+        7,
+        3,
+        2
+      ],
+      "ops": 24484432,
+      "static_paid": 286142,
+      "expected_paid": 283091.5,
+      "mean_paid_fixed512": 283076.615234375,
+      "counts_by_hmr_condition_depth": [
+        280738,
+        4010,
+        1394
+      ],
+      "phase_errors_fixed512": 0,
+      "restore_errors_fixed512": 0
+    },
+    {
+      "sha256": "78c12b367babb51f05ba5282dda35260387f93838e92a3c9c22c96ba847d35bf",
+      "q": 889,
+      "pivots": [
+        7,
+        4,
+        3,
+        2
+      ],
+      "ops": 24512768,
+      "static_paid": 288054,
+      "expected_paid": 284919.5,
+      "mean_paid_fixed512": 284902.8046875,
+      "counts_by_hmr_condition_depth": [
+        282502,
+        4118,
+        1434
+      ],
+      "phase_errors_fixed512": 0,
+      "restore_errors_fixed512": 0
+    }
+  ],
+  "paired_profile_audits": [
+    {
+      "seed": 202612100702,
+      "supports": 65536,
+      "native_cases": 249,
+      "phase_errors_parent": 104,
+      "phase_errors_three": 101,
+      "phase_errors_four": 93,
+      "new_errors_three": 0,
+      "new_errors_four": 0,
+      "restore_errors": 0
+    },
+    {
+      "seed": 202612100821,
+      "supports": 65536,
+      "native_cases": 242,
+      "phase_errors_parent": 96,
+      "phase_errors_three": 89,
+      "phase_errors_four": 85,
+      "new_errors_three": 0,
+      "new_errors_four": 0,
+      "restore_errors": 0
+    }
+  ],
+  "padding_round_trip_paid_saved": 2736,
+  "padding_round_trip_ops_saved": 610204,
+  "cpp": {
+    "assertions_enabled": true,
+    "regular_fixture_cases_per_tape": 64,
+    "reproduced_parent_and_candidates_from_pinned_sources": true
+  },
+  "official": {
+    "shots": 0,
+    "reason": "raw S0 through S69 are not present"
+  }
+}
