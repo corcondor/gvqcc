@@ -1,0 +1,412 @@
+{
+  "baseline": "78c12b367babb51f05ba5282dda35260387f93838e92a3c9c22c96ba847d35bf",
+  "builds": {
+    "padded_five": {
+      "circuit": {
+        "sha256": "d74d72ab8c685dfa970a5c2fdb3e0ee8f19d3111aba1d4beb82c0977ddbd82f3",
+        "Q": 889,
+        "bits": 60511,
+        "ops": 24383560,
+        "paid": 286995,
+        "HMR": 79545,
+        "stages": {
+          "probe_scatter_repad": "783dd6158df25b389bb91723e00e06314e56948f6706d3611c7ed1dd302b046a",
+          "probe_scatter_unrepad": "c906d5b50a1e09df7a9dc198cd00610c24a68d44228b4e81266370e7f33f507e",
+          "shift7_5_4_3_2_lead_inv_mt_fast_linked": "26a2a3a72b0da5595981b7202a80898b2d1517bbd178c6e6b7dc65f33227a3cc"
+        },
+        "bytes_compressed": 4286402,
+        "conditional_paid": true
+      },
+      "executed_paid": {
+        "static_paid": 286995,
+        "counts_by_condition_depth": {
+          "0": 283196,
+          "1": 3001,
+          "2": 798
+        },
+        "hmr_expected_paid_numerator": 284896,
+        "hmr_expected_paid_denominator": 1,
+        "expected_paid": 284896
+      },
+      "fixed_replay": {
+        "circuit": {
+          "sha256": "d74d72ab8c685dfa970a5c2fdb3e0ee8f19d3111aba1d4beb82c0977ddbd82f3",
+          "Q": 889,
+          "bits": 60511,
+          "ops": 24383560,
+          "paid": 286995,
+          "HMR": 79545,
+          "stages": {
+            "probe_scatter_repad": "783dd6158df25b389bb91723e00e06314e56948f6706d3611c7ed1dd302b046a",
+            "probe_scatter_unrepad": "c906d5b50a1e09df7a9dc198cd00610c24a68d44228b4e81266370e7f33f507e",
+            "shift7_5_4_3_2_lead_inv_mt_fast_linked": "26a2a3a72b0da5595981b7202a80898b2d1517bbd178c6e6b7dc65f33227a3cc"
+          },
+          "bytes_compressed": 4286402,
+          "conditional_paid": true
+        },
+        "cases": {
+          "archived_512": {
+            "stats": {
+              "adapter_clean": 512,
+              "cases": 512,
+              "regular_profile": 511,
+              "original_phase_failures": 26,
+              "original_phase_failures_regular": 26,
+              "data_mismatches_regular": 0,
+              "data_mismatches_off_profile": 0,
+              "work_mismatches_regular": 0,
+              "work_mismatches_off_profile": 0,
+              "public_mask_mismatches_regular": 0,
+              "public_mask_mismatches_off_profile": 0,
+              "private_mismatches_regular": 0,
+              "private_mismatches_off_profile": 0,
+              "phase_mismatches_regular": 0,
+              "phase_mismatches_off_profile": 0,
+              "executed_paid": 145865645,
+              "mean_paid": 284893.837890625
+            },
+            "off_profile": [
+              {
+                "label": "batch_0",
+                "lane": 33,
+                "weight": 32,
+                "profile": [
+                  16,
+                  15,
+                  14,
+                  13,
+                  12,
+                  11,
+                  10,
+                  9,
+                  8,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                "original_failure": false,
+                "mismatches": []
+              }
+            ]
+          },
+          "anchor_all_weights": {
+            "stats": {
+              "adapter_clean": 71,
+              "cases": 71,
+              "regular_profile": 70,
+              "original_phase_failures": 0,
+              "original_phase_failures_regular": 0,
+              "data_mismatches_regular": 0,
+              "data_mismatches_off_profile": 0,
+              "work_mismatches_regular": 0,
+              "work_mismatches_off_profile": 0,
+              "public_mask_mismatches_regular": 0,
+              "public_mask_mismatches_off_profile": 0,
+              "private_mismatches_regular": 0,
+              "private_mismatches_off_profile": 0,
+              "phase_mismatches_regular": 0,
+              "phase_mismatches_off_profile": 0,
+              "executed_paid": 20226659,
+              "mean_paid": 284882.5211267606
+            },
+            "off_profile": [
+              {
+                "label": "anchor_is_root_1",
+                "lane": 25,
+                "weight": 25,
+                "profile": [
+                  15,
+                  14,
+                  13,
+                  12,
+                  11,
+                  10,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                "original_failure": false,
+                "mismatches": []
+              }
+            ]
+          }
+        },
+        "panel_sha256": "bb9a6f5fcd7adbc2f4aa809d2601c34ff803abd3d5bae0d340dc0653d8350992",
+        "host_prefix": "Berlekamp-Massey and numerator from 70 moments; repeated X=1 padding",
+        "official": false
+      }
+    },
+    "normalized_eight": {
+      "circuit": {
+        "bytes": 219508591,
+        "sha256": "f5f8f0435207d85e7005a3fe8cd3746c81fc1bbe16f3b9c13d21425845632def",
+        "directions": {
+          "forward": "13555c7408eace3eae9d792dea6a002489e5a4662ff396f5e469f1043bfac847",
+          "reverse": "a4b2c974c048228d848f6f035bd507900bc2fc177615858849742dda6645fe6f"
+        },
+        "seed": 772113,
+        "Q": 889,
+        "bits": 61700,
+        "ops": 24102592,
+        "paid": 283623,
+        "conditional_paid": true,
+        "shared_inverse_across_phase": true
+      },
+      "executed_paid": {
+        "static_paid": 283623,
+        "counts_by_condition_depth": {
+          "0": 282822,
+          "1": 801
+        },
+        "hmr_expected_paid_numerator": 566445,
+        "hmr_expected_paid_denominator": 2,
+        "expected_paid": 283222.5
+      },
+      "fixed_replay": {
+        "sha256": "f5f8f0435207d85e7005a3fe8cd3746c81fc1bbe16f3b9c13d21425845632def",
+        "fixture_sha256": "042a6f23aa60157dba557e6896c81a8e57ba05c421d51916641da7cd44f87a76",
+        "width": 889,
+        "bits": 61700,
+        "instructions": 24102592,
+        "kickmix": "1.0.0",
+        "rows": [
+          {
+            "seed": 37,
+            "shots": 64,
+            "mismatches": {
+              "data": 0,
+              "workspace": 0,
+              "phase": 0,
+              "public_mask": 0,
+              "private_bits": 0
+            }
+          },
+          {
+            "seed": 217,
+            "shots": 64,
+            "mismatches": {
+              "data": 0,
+              "workspace": 0,
+              "phase": 0,
+              "public_mask": 0,
+              "private_bits": 0
+            }
+          }
+        ]
+      }
+    },
+    "normalized_all": {
+      "circuit": {
+        "bytes": 222792099,
+        "sha256": "14f3129ac2acbf9a1fbeb0b57c8942ce46345c77c536b482291a9f9e7c474802",
+        "directions": {
+          "forward": "0a100a258213d9325272aec7ba99522a6a92508f9a0ccdf9f54131f79e585f0d",
+          "reverse": "37772a9dfb731b9dbd2319e801f5c648aad7d7a0da74c7463b47b00414d9d69d"
+        },
+        "seed": 772113,
+        "Q": 889,
+        "bits": 64404,
+        "ops": 24449668,
+        "paid": 313117,
+        "conditional_paid": true,
+        "shared_inverse_across_phase": true
+      },
+      "executed_paid": {
+        "static_paid": 313117,
+        "counts_by_condition_depth": {
+          "0": 311666,
+          "1": 1451
+        },
+        "hmr_expected_paid_numerator": 624783,
+        "hmr_expected_paid_denominator": 2,
+        "expected_paid": 312391.5
+      },
+      "fixed_replay": {
+        "sha256": "14f3129ac2acbf9a1fbeb0b57c8942ce46345c77c536b482291a9f9e7c474802",
+        "fixture_sha256": "828dd731cda2e4665cfe9f4725b78594c929a418c52febf065f6938a73d6936c",
+        "width": 889,
+        "bits": 64404,
+        "instructions": 24449668,
+        "kickmix": "1.0.0",
+        "rows": [
+          {
+            "seed": 37,
+            "shots": 64,
+            "mismatches": {
+              "data": 0,
+              "workspace": 0,
+              "phase": 0,
+              "public_mask": 0,
+              "private_bits": 0
+            }
+          },
+          {
+            "seed": 217,
+            "shots": 64,
+            "mismatches": {
+              "data": 0,
+              "workspace": 0,
+              "phase": 0,
+              "public_mask": 0,
+              "private_bits": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "normalized_comparisons": [
+    {
+      "seed": 202612110776,
+      "supports": 131072,
+      "irregular_replayed": 516,
+      "terminal_drop": 27,
+      "earlier_drop": 489,
+      "prior_input": "anchor padded P,N",
+      "trial_input": "square-free normalized P,N from identical support and numerator",
+      "official": false,
+      "results": {
+        "prior": {
+          "sha256": "78c12b367babb51f05ba5282dda35260387f93838e92a3c9c22c96ba847d35bf",
+          "phase_errors": 174,
+          "new_errors": 0,
+          "restoration_errors": 0,
+          "mean_paid": 284920.06976744183
+        },
+        "eight": {
+          "sha256": "f5f8f0435207d85e7005a3fe8cd3746c81fc1bbe16f3b9c13d21425845632def",
+          "phase_errors": 116,
+          "new_errors": 0,
+          "restoration_errors": 0,
+          "mean_paid": 283222.83720930235
+        },
+        "all": {
+          "sha256": "14f3129ac2acbf9a1fbeb0b57c8942ce46345c77c536b482291a9f9e7c474802",
+          "phase_errors": 0,
+          "new_errors": 0,
+          "restoration_errors": 0,
+          "mean_paid": 312389.98062015505
+        }
+      }
+    },
+    {
+      "seed": 202612111302,
+      "supports": 131072,
+      "irregular_replayed": 466,
+      "terminal_drop": 30,
+      "earlier_drop": 436,
+      "prior_input": "anchor padded P,N",
+      "trial_input": "square-free normalized P,N from identical support and numerator",
+      "official": false,
+      "results": {
+        "prior": {
+          "sha256": "78c12b367babb51f05ba5282dda35260387f93838e92a3c9c22c96ba847d35bf",
+          "phase_errors": 158,
+          "new_errors": 0,
+          "restoration_errors": 0,
+          "mean_paid": 284918.14377682406
+        },
+        "eight": {
+          "sha256": "f5f8f0435207d85e7005a3fe8cd3746c81fc1bbe16f3b9c13d21425845632def",
+          "phase_errors": 108,
+          "new_errors": 0,
+          "restoration_errors": 0,
+          "mean_paid": 283222.8583690987
+        },
+        "all": {
+          "sha256": "14f3129ac2acbf9a1fbeb0b57c8942ce46345c77c536b482291a9f9e7c474802",
+          "phase_errors": 0,
+          "new_errors": 0,
+          "restoration_errors": 0,
+          "mean_paid": 312390.1716738197
+        }
+      }
+    }
+  ],
+  "padded_comparisons": [
+    {
+      "seed": 202612100821,
+      "supports": 65536,
+      "irregular_replayed": 242,
+      "official": false,
+      "prior_errors": 85,
+      "trial_errors": 73,
+      "restoration_errors": 0,
+      "new_errors": 0
+    },
+    {
+      "seed": 202612110776,
+      "supports": 131072,
+      "irregular_replayed": 516,
+      "official": false,
+      "prior_errors": 174,
+      "trial_errors": 160,
+      "restoration_errors": 0,
+      "new_errors": 0
+    }
+  ],
+  "fixed_profile_assertion_fixture": {
+    "all_weight_cases_per_build": 64,
+    "checks": [
+      "numerator_congruence",
+      "phase",
+      "state_restoration"
+    ]
+  },
+  "diagnosis": {
+    "seed": 202612110776,
+    "lane": 494,
+    "weight": 34,
+    "pivots_lost_during_repair": [
+      7,
+      3
+    ],
+    "single_selector_trial_sha256": "7e8dec96a281997eb39142a4e484c6ddeda6a756c28e6911ab5a642cd034cae9",
+    "final_phase_error": false
+  },
+  "pad_membership": {
+    "cases": 216,
+    "prior_adapter_expected_paid": 11615.5,
+    "trial_adapter_expected_paid": 10172.5
+  },
+  "lean": {
+    "version": "4.35.0",
+    "theorems": [
+      "gateCoordinates",
+      "restored",
+      "otherChart"
+    ],
+    "passed": true
+  },
+  "official_preflight": {
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "candidates": [
+      {
+        "sha256": "d74d72ab8c685dfa970a5c2fdb3e0ee8f19d3111aba1d4beb82c0977ddbd82f3",
+        "validator_error": "Registers must be exactly S0..S{n-1} and E0..E{m-1}.",
+        "official_shots": 0
+      },
+      {
+        "sha256": "f5f8f0435207d85e7005a3fe8cd3746c81fc1bbe16f3b9c13d21425845632def",
+        "validator_error": "Registers must be exactly S0..S{n-1} and E0..E{m-1}.",
+        "official_shots": 0
+      },
+      {
+        "sha256": "14f3129ac2acbf9a1fbeb0b57c8942ce46345c77c536b482291a9f9e7c474802",
+        "validator_error": "Registers must be exactly S0..S{n-1} and E0..E{m-1}.",
+        "official_shots": 0
+      }
+    ]
+  }
+}
