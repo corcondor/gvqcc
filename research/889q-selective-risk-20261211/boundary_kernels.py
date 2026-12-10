@@ -34,7 +34,7 @@ def guard():
     zero.extend((49,841+i,829+i,842+i) for i in range(1,10))
     zero.append((49,851,839,888))
     flag=zero+zero[12:-1][::-1]+zero[:12][::-1]+[(17,888)]
-    return g+flag+g[::-1],g+zero+[(17,888),(18,888),(17,888)]+zero[::-1]+g[::-1]
+    return g+flag+g[::-1],g+zero+[(17,888),(16,888),(17,888)]+zero[::-1]+g[::-1]
 def lift():
     g=[]
     for j in range(34):
@@ -42,10 +42,10 @@ def lift():
         muladd(g,12*j,816,out,852,853)
         muladd(g,408+12*j,828,out,852,853)
     g.extend((33,816+i,396+i) for i in range(12))
-    return g,g+[(18,q) for q in [840,0,13,95,396]]+g[::-1]
+    return g,g+[(16,q) for q in [840,0,13,95,396]]+g[::-1]
 def write(path,g):
     q3=[x for x in g if len(x)==4];q2=[x for x in g if len(x)==3];q1=[x for x in g if len(x)==2]
-    h=bytes.fromhex('d750c7d5c329d326e3cc9f6834f2b8bf')+struct.pack('<4I9Q',2,889,0,0,len(g),len(q3),len(q2),len(q1),0,0,0,0,0)
+    h=bytes.fromhex('d750c7d5c329d326e3cc9f6834f2b8bf')+struct.pack('<4I9Q',2,1+max(max(gate[1:]) for gate in g),0,0,len(g),len(q3),len(q2),len(q1),0,0,0,0,0)
     def packet(t,b):return struct.pack('<QQ',t,len(b))+b
     def plane(arr,i):return b''.join(struct.pack('<I',x[i]) for x in arr)
     b=h+packet(1,bytes(x[0] for x in g))
@@ -56,6 +56,6 @@ def write(path,g):
     return hashlib.sha256(b).hexdigest(),len(q3),len(g)
 def main():
     check()
-    for name,g,expected in zip(('boundary_flag','boundary_phase','degree35_lift','degree35_lift_roundtrip'),guard()+lift(),('f83699b0d97cb7bec637ec6e32ea17d25bee54009f0da82f5dd74abcb17b60a4','2ed8a9f00544e8c598ade506c33452446c044555017ffe47cd76bde4c89443d0','64150a71e339811733891911e64b587fcada6cb101f9a88718ce9537ab881830','a4273d6a9393babeee12713581c014fc8915ef76e6a8e874fcc401b671b341f3')):
+    for name,g,expected in zip(('boundary_flag','boundary_phase','degree35_lift','degree35_lift_roundtrip'),guard()+lift(),('f83699b0d97cb7bec637ec6e32ea17d25bee54009f0da82f5dd74abcb17b60a4','22bad9c712cb98cc5b9994f105de10629e589a1557dfdee5c76ecbe7ed59d78b','ad565e5673d330b82c27080d6d81156c90039903c6e7066f5d1a491a3ba16611','61c7a2eac2dfa93f3204cc1a5abcd1782c9878e0f28007473f9ab59216853475')):
         r=write(Path(name+'.kmb'),g);assert r[0]==expected,(name,r);print(name,*r)
 if __name__=='__main__':main()
