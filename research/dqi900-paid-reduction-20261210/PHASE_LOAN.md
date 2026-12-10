@@ -8,4 +8,16 @@
 
 900Q全回路の非圧縮SHA-256は 45a1eb5f0ab4a0a06a324fe0af56eca14c920fe7993445ddd9c16db6fdea2d78。250,789,555命令、317,587古典ビット。静的paidは318,421から318,394へ。通常の同一入力・同じ初期測定seedの1,024件で **315,760.84570 → 315,757.26367 paid**、復元・位相誤りは0件。強制ストレス512件も含めて、親子の全量子出力、公開マスク、生の位相ビットが一致した。加速なしの最初の256件も照合した。 [Native原票](receipts/phase-loan-45a1eb5f/paired.json) · [全KMBのSHA照合済み復元差分](deltas/GVQCC_900Q_phase_loan_17_delta.zip)
 
-公式両saltは新候補のSHAで実行中。
+## 公式両salt
+
+各回路の非圧縮SHAを使い、各saltで102,400件を固定版の公式検証器に通した。位相誤りは復元成功例で数えた。
+
+| salt | 親の平均paid | 候補の平均paid | 平均paid差 | 候補の復元・位相誤り | 判定 |
+| --- | ---: | ---: | ---: | --- | --- |
+| 既定 | 315,822.43 | 315,815.74 | -6.68 | 1・2 | PASS |
+| notebook-verification | 315,822.35 | 315,816.88 | -5.47 | 4・2 | PASS |
+
+[候補の公式原票](receipts/phase-loan-45a1eb5f/) · [親の公式原票](receipts/guarded-projection-17/)
+
+
+測定スロットの交換が自己逆であることと、独立な位相寄与の交換をLean 4.35.0で確認した。 [Leanの局所補題](source/work/public-maoxin-chem/PhaseLoan.lean)
