@@ -2,6 +2,7 @@
 // Stores ONLY ONE Gray-converted seam array (~1.2 GB) and skips dropped sort intervals on the fly per chart!
 #include "kmb.hpp"
 #include "hmr_transfer.hpp"
+#include "mask_paid_projection.hpp"
 #include <cstdio>
 #include <cstdint>
 #include <vector>
@@ -19,6 +20,65 @@ struct Chart {
     std::vector<QOp> qops;
 };
 struct Range { U a, z, count; I flag, words, lo, hi; };
+
+// Each retained key receives the same multiplicity after sorting. The rest
+// of the decoder consumes the usual number of sorted slots.
+static std::vector<SOp> sampled_sort(const Range& range, const std::vector<I>& bits,
+                                     unsigned stride, unsigned residue) {
+    std::vector<SOp> ops;
+    const auto wire = [&](I index, I bit) { return bits.at(range.lo + 12*index + bit); };
+    const I flag = bits.at(range.flag);
+    const I n = range.words / stride;
+    const auto copy_word = [&](I from, I to) {
+        if (from == to) return;
+        for (I bit = 0; bit < 12; ++bit) {
+            ops.push_back({64, wire(to, bit), 0});
+            ops.push_back({194, wire(to, bit), wire(from, bit)});
+        }
+    };
+    const auto exchange = [&](I lhs, I rhs) {
+        if (rhs >= n) return;
+        ops.push_back({64, flag, 0});
+        for (I bit = 0; bit < 12; ++bit) {
+            const I a = wire(lhs, bit), b = wire(rhs, bit);
+            ops.push_back({194, b, a});
+            ops.push_back({192, flag, b});
+            ops.push_back({194, flag, a});
+        }
+        ops.push_back({129, 0, flag});
+        for (I bit = 0; bit < 12; ++bit) ops.push_back({194, wire(lhs, bit), wire(rhs, bit)});
+        ops.push_back({1, 0, 0});
+        for (I bit = 0; bit < 12; ++bit) ops.push_back({194, wire(rhs, bit), wire(lhs, bit)});
+    };
+    const auto merge = [&](auto& self, I start, I length, I step) -> void {
+        if (2*step >= length) {
+            exchange(start, start+step);
+            return;
+        }
+        self(self, start, length, 2*step);
+        self(self, start+step, length, 2*step);
+        for (I i = start+step; i+step < start+length; i += 2*step) exchange(i, i+step);
+    };
+    const auto sort = [&](auto& self, I start, I length) -> void {
+        if (length <= 1 || start >= n) return;
+        const I half = length/2;
+        self(self, start, half);
+        self(self, start+half, half);
+        merge(merge, start, length, 1);
+    };
+
+    for (I i = 0; i < n; ++i) copy_word(stride*i+residue, i);
+    for (I i = 0; i < n; ++i)
+        for (I bit = 0; bit < 11; ++bit) ops.push_back({194, wire(i, bit), wire(i, bit+1)});
+    I padded = 1;
+    while (padded < n) padded *= 2;
+    sort(sort, 0, padded);
+    for (I i = 0; i < n; ++i)
+        for (I bit = 11; bit; --bit) ops.push_back({194, wire(i, bit-1), wire(i, bit)});
+    for (I i = n; i-- > 0;)
+        for (I j = stride; j-- > 0;) copy_word(i, stride*i+j);
+    return ops;
+}
 
 static std::vector<Chart> load_charts(const char* path) {
     FILE* f = fopen(path, "rb");
@@ -68,10 +128,19 @@ int main(int argc, char** argv) {
         fprintf(stderr, "Usage: build_dqi_stream_gray <seam_exact.kmb> <sorts.tsv> <parent_ledger_alias.kmb> <charts_plan.bin> <n_A> <drop_mask_A_hex> <drop_mask_B_hex> [--dry]\n");
         return 1;
     }
-    bool dry = false, transfer = false;
+    bool dry = false, transfer = false, rank_paid = false;
+    unsigned sample_a = 1, sample_b = 1, coin_cases = 0;
     for (int i = 8; i < argc; ++i) {
         if (!strcmp(argv[i], "--dry")) dry = true;
         else if (!strcmp(argv[i], "--hmr-transfer")) transfer = true;
+        else if (!strcmp(argv[i], "--mask-paid")) rank_paid = true;
+        else if (!strncmp(argv[i], "--paid-traces=", 14)) {
+            coin_cases = std::stoul(argv[i]+14);
+            if (coin_cases < 1 || coin_cases > 2) throw std::invalid_argument("paid traces must be 1 or 2");
+            rank_paid = true;
+        }
+        else if (!strncmp(argv[i], "--sample-a=", 11)) sample_a = std::stoul(argv[i]+11);
+        else if (!strncmp(argv[i], "--sample-b=", 11)) sample_b = std::stoul(argv[i]+11);
         else throw std::invalid_argument("unknown generator option");
     }
     if (!dry) _setmode(_fileno(stdout), _O_BINARY);
@@ -96,6 +165,9 @@ int main(int argc, char** argv) {
     uint32_t n_A = (uint32_t)strtoul(argv[5], nullptr, 10);
     uint32_t mask_A = (uint32_t)strtoul(argv[6], nullptr, 0);
     uint32_t mask_B = (uint32_t)strtoul(argv[7], nullptr, 0);
+    if ((sample_a != 1 && sample_a != 2 && sample_a != 4 && sample_a != 8) ||
+        (sample_b != 1 && sample_b != 2 && sample_b != 4 && sample_b != 8))
+        throw std::invalid_argument("sample stride must be 1, 2, 4 or 8");
     uint32_t always_drop = (n_A == 0) ? mask_B : ((n_A >= K) ? mask_A : (mask_A & mask_B));
 
     const uint32_t E_ORIG_BASE = 49140;
@@ -200,6 +272,14 @@ int main(int argc, char** argv) {
     }
 
 
+    std::array<std::vector<SOp>,9> sampled_a, sampled_b;
+    for (I r = 0; r < ranges.size(); ++r) {
+        if (sample_a != 1 && n_A && !(mask_A >> r & 1))
+            sampled_a[r] = sampled_sort(ranges[r], seam_map, sample_a, r % sample_a);
+        if (sample_b != 1 && n_A < K && !(mask_B >> r & 1))
+            sampled_b[r] = sampled_sort(ranges[r], seam_map, sample_b, r % sample_b);
+    }
+
     uint32_t seam_cnt[12];
     for (int b = 0; b < 12; ++b) {
         seam_cnt[b] = seam_map[694204 + b];
@@ -211,12 +291,42 @@ int main(int argc, char** argv) {
         if (win_b[j] != UINT32_MAX && seam_cache[j] == UINT32_MAX) { fprintf(stderr, "Missing seam_cache[%d]\n", j); return 3; }
     }
 
-    const uint32_t CTRL_BASE = nxt_seam;
-    uint32_t best_cnt[12];
-    for (int b = 0; b < 12; ++b) best_cnt[b] = CTRL_BASE + b;
+    const auto price = rank_paid ? mask_paid_projection(alias,coin_cases != 0) : std::vector<MaskPaidStep>{};
+    const uint32_t bit_count = rank_paid ? (coin_cases == 2 ? 20 : 19) : 12;
+    const uint32_t PROBE_BASE = nxt_seam;
+    uint32_t next = PROBE_BASE;
+    std::vector<I> probe_map(rank_paid ? alias.B : 0, UINT32_MAX);
+    const auto use_probe = [&](I b) { if (probe_map.at(b) == UINT32_MAX) probe_map[b] = next++; };
+    for (const auto& step : price) {
+        const auto& op = step.gate;
+        if (!step.charge && (op.raw & 64)) use_probe(op.m);
+        if (op.cond()) use_probe(op.c & 0x7fffffff);
+    }
+    // Run the deterministic prefix once when the two trials have identical
+    // entry state. The split is at a balanced scope boundary.
+    size_t shared_price = 0, price_depth = 0;
+    if (coin_cases == 2) {
+        for (size_t i = 0; i < price.size() && !price[i].measurement; ++i) {
+            if (price[i].gate.code() == 1) {
+                if (price[i].gate.cond()) ++price_depth;
+                else --price_depth;
+            }
+            if (!price_depth) shared_price = i+1;
+        }
+    }
+    const uint32_t PRICE_SNAPSHOT = next;
+    if (shared_price) next += PRICE_SNAPSHOT-PROBE_BASE;
+    const uint32_t PRICE_COUNT = next;
+    if (rank_paid) next += bit_count;
+    const uint32_t CTRL_BASE = next;
+    std::vector<I> best_cnt(bit_count), test_cnt(bit_count);
+    for (I b = 0; b < bit_count; ++b) {
+        best_cnt[b] = CTRL_BASE + b;
+        test_cnt[b] = rank_paid ? PRICE_COUNT+b : seam_cnt[b];
+    }
     std::vector<uint32_t> flags(K);
-    for (uint32_t c = 0; c < K; ++c) flags[c] = CTRL_BASE + 12 + c;
-    const uint32_t CMP_LT = CTRL_BASE + 12 + K;
+    for (uint32_t c = 0; c < K; ++c) flags[c] = CTRL_BASE + bit_count + c;
+    const uint32_t CMP_LT = CTRL_BASE + bit_count + K;
     const uint32_t CMP_EQ = CMP_LT + 1;
     const uint32_t TMP_DIFF = CMP_EQ + 1;
     const uint32_t B_TOTAL = TMP_DIFF + 1;
@@ -272,9 +382,48 @@ int main(int argc, char** argv) {
         auto q_cx = [&](uint32_t a, uint32_t b) { emit(0x21, a, b, 0, 0, 0); };
         auto q_swap = [&](uint32_t a, uint32_t b) { emit(0x22, a, b, 0, 0, 0); };
 
+        auto add_price = [&](I count) {
+            for (I shift = 0; shift < bit_count; ++shift) {
+                if (!(count >> shift & 1)) continue;
+                for (I b = shift; b+1 < bit_count; ++b) push_c(PRICE_COUNT+b);
+                for (I b = bit_count; b-- > shift;) {
+                    emit(66,0,0,0,PRICE_COUNT+b,0);
+                    if (b != shift) pop_c();
+                }
+            }
+        };
+        auto start_mask = [&]() {
+            for (I b = PROBE_BASE; b < PRICE_SNAPSHOT; ++b) clr(b);
+            for (I b = 0; b < 49140; ++b)
+                if (probe_map[b] != UINT32_MAX) not_if(probe_map[b],b);
+            for (I b = 0; b < 8292; ++b)
+                if (probe_map[1396713+b] != UINT32_MAX) not_if(probe_map[1396713+b],seam_cache[b]);
+        };
+        auto score_mask = [&](size_t begin, size_t end, unsigned outcome_case, I repeats) {
+            for (size_t i = begin; i < end; ++i) {
+                const auto& step = price[i];
+                const auto& op = step.gate;
+                const I condition = op.cond() ? probe_map[op.c & 0x7fffffff] | (op.c & 0x80000000u) : 0;
+                if (step.charge) {
+                    if (op.cond()) push_c(condition);
+                    add_price(step.charge*repeats);
+                    if (op.cond()) pop_c();
+                } else {
+                    uint8_t raw = static_cast<uint8_t>(op.raw);
+                    if (step.measurement && coin_cases) {
+                        U value = (step.measurement ^ 0x243f6a8885a308d3ULL) * 0x9e3779b97f4a7c15ULL;
+                        value ^= value >> 29;
+                        value *= 0xbf58476d1ce4e5b9ULL;
+                        raw ^= ((value >> 63) ^ outcome_case) & 1;
+                    }
+                    emit(raw,0,0,0,(op.raw & 64) ? probe_map[op.m] : 0,condition);
+                }
+            }
+        };
+
         for (uint32_t j = 0; j < 49140; ++j) not_if(E_ORIG_BASE + j, j);
         for (uint32_t c = 0; c < K; ++c) {
-            if (c >= 1) for (uint32_t b = SEAM_BASE; b < CTRL_BASE; ++b) clr(b);
+            if (c >= 1) for (uint32_t b = SEAM_BASE; b < PROBE_BASE; ++b) clr(b);
             for (uint32_t dst = 0; dst < 49140; ++dst) {
                 clr(dst);
                 for (uint32_t src : charts[c].e_src[dst]) not_if(dst, E_ORIG_BASE + src);
@@ -288,7 +437,11 @@ int main(int argc, char** argv) {
                     const auto& o = seam_ops[pos];
                     emit(o.op, 0,0,0, o.m, o.c);
                 }
-                if ((cmask >> r) & 1u) {
+                const auto& sampled = c < n_A ? sampled_a[r] : sampled_b[r];
+                if (!sampled.empty()) {
+                    for (const auto& o : sampled) emit(o.op, 0,0,0, o.m, o.c);
+                    pos = re;
+                } else if ((cmask >> r) & 1u) {
                     pos = re; // skip dropped sort cleanly in O(1)!
                 } else {
                     for (; pos < re; ++pos) {
@@ -302,14 +455,40 @@ int main(int argc, char** argv) {
                 emit(o.op, 0,0,0, o.m, o.c);
             }
             mark_seam(c, true);
+            if (rank_paid) {
+                for (I bit = 0; bit < bit_count; ++bit) clr(PRICE_COUNT+bit);
+                const I cases = std::max(1u,coin_cases);
+                if (shared_price) {
+                    start_mask();
+                    score_mask(0,shared_price,0,cases);
+                    for (I b = PROBE_BASE; b < PRICE_SNAPSHOT; ++b) {
+                        const I saved = PRICE_SNAPSHOT+b-PROBE_BASE;
+                        clr(saved);
+                        not_if(saved,b);
+                    }
+                }
+                for (I trial = 0; trial < cases; ++trial) {
+                    if (!shared_price) start_mask();
+                    else if (trial) for (I b = PROBE_BASE; b < PRICE_SNAPSHOT; ++b) {
+                        clr(b);
+                        not_if(b,PRICE_SNAPSHOT+b-PROBE_BASE);
+                    }
+                    score_mask(shared_price,price.size(),trial,1);
+                }
+                for (I bit = 0; bit < 12; ++bit) {
+                    push_c(seam_cnt[bit]);
+                    add_price((11u*cases) << bit);
+                    pop_c();
+                }
+            }
             if (c == 0) {
                 setb(flags[0]);
-                for (int b = 0; b < 12; ++b) not_if(best_cnt[b], seam_cnt[b]);
+                for (I b = 0; b < bit_count; ++b) not_if(best_cnt[b], test_cnt[b]);
                 for (int j = 0; j < 8292; ++j) if (win_b[j] != UINT32_MAX) not_if(win_b[j], seam_cache[j]);
             } else {
                 clr(CMP_LT); setb(CMP_EQ);
-                for (int j = 11; j >= 0; --j) {
-                    clr(TMP_DIFF); not_if(TMP_DIFF, seam_cnt[j]); not_if(TMP_DIFF, best_cnt[j]);
+                for (int j = bit_count-1; j >= 0; --j) {
+                    clr(TMP_DIFF); not_if(TMP_DIFF, test_cnt[j]); not_if(TMP_DIFF, best_cnt[j]);
                     push_c(CMP_EQ); push_c(TMP_DIFF);
                     set_if(CMP_LT, best_cnt[j]);
                     clr(CMP_EQ);
@@ -318,7 +497,7 @@ int main(int argc, char** argv) {
                 push_c(CMP_LT);
                 for (uint32_t p = 0; p < c; ++p) clr(flags[p]);
                 setb(flags[c]);
-                for (int b = 0; b < 12; ++b) { clr(best_cnt[b]); not_if(best_cnt[b], seam_cnt[b]); }
+                for (I b = 0; b < bit_count; ++b) { clr(best_cnt[b]); not_if(best_cnt[b], test_cnt[b]); }
                 for (int j = 0; j < 8292; ++j) if (win_b[j] != UINT32_MAX) { clr(win_b[j]); not_if(win_b[j], seam_cache[j]); }
                 pop_c();
             }

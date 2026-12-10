@@ -28,6 +28,11 @@ POLICIES = (
     ("four", (0, 1, -1, 137), 0, 0, 0x16d),
     ("three-compact", (0, 1, -1), 1, 0, 0x155),
     ("four-14", (0, 1, -1, 137), 2, 0x155, 0x16d),
+    ("sample-three", (0, -1, 1), 1, 0, 0),
+    ("sample-four", (0, -1, 1, 137), 2, 0, 0),
+    ("sample-six", (0, -1, 1, 137, 7, -2), 2, 0, 0),
+    ("two-frobenius", (-2, -1), 2, 0, 0),
+    ("two-shift", (1, -1), 2, 0, 0),
 )
 
 
@@ -59,8 +64,6 @@ def write_plan(path, body, coordinates):
 
 
 def capture(cmd, log, chart_count):
-    from replay659 import Circuit, Piece
-
     tape = None
     size = 0
     digest = hashlib.sha256()
@@ -82,6 +85,13 @@ def capture(cmd, log, chart_count):
                             raise ValueError(f"outside limits: width {width}, bits {bits}, instructions {ops}")
                 if proc.stdout.read(1) or proc.wait():
                     raise ValueError(f"streaming generation failed; inspect {log.name}")
+    tape, circuit = circuit_from_memory(memory, size, log, chart_count)
+    return tape, circuit, digest.hexdigest()
+
+
+def circuit_from_memory(memory, size, log, chart_count):
+    from replay659 import Circuit, Piece
+
     tape = Tape(memory, size)
     tape.h, tape.m = tape.header[1:], memory
     marks = re.findall(r"^seam (\d+) ([BE]) ([ \d]+)$", log.read_text(encoding="ascii"), re.M)
@@ -95,7 +105,7 @@ def capture(cmd, log, chart_count):
         if index % 2:
             name = "seam" if index == 1 else "seam-part-" + str(index // 2)
         pieces.append(Piece(name, tuple(tape.planes[tag][a[tag-1]:b[tag-1]] for tag in range(1,10)), bool(index % 2)))
-    return tape, Circuit(tape, pieces, {}, tape.num_bits), digest.hexdigest()
+    return tape, Circuit(tape, pieces, {}, tape.num_bits)
 
 
 def save_verified(cmd, log, target, expected):
@@ -172,6 +182,12 @@ def main(args):
         write_plan(plan, body, charts)
         cmd = [str(args.compiler.resolve()), str(seam), str(source / "sorts.tsv"), str(body), str(plan),
                str(exact_count), hex(drop_a), hex(drop_b)]
+        if args.sample_a != 1 or args.sample_b != 1:
+            cmd.extend([f"--sample-a={args.sample_a}", f"--sample-b={args.sample_b}"])
+        if args.mask_paid:
+            cmd.append("--mask-paid")
+        if args.paid_traces:
+            cmd.append(f"--paid-traces={args.paid_traces}")
         log = args.out / f"{name}.log"
         if args.pack:
             compressed = save_verified(cmd, args.out / f"{name}-pack.log", args.output, measured["sha256"])
@@ -200,7 +216,8 @@ def main(args):
                       static_paid=circuit.counts.num_toffoli_like, reference512=sum(r["paid"] for r in refs)/512,
                       matched512=sum(r["paid"] for r in result[:2])/512,
                       value=sum(r["value"] for r in result[:2]), phase=sum(r["phase"] for r in result[:2]),
-                      measurement_rng=coins)
+                      measurement_rng=coins, sample_strides=(args.sample_a,args.sample_b),
+                      mask_paid=args.mask_paid, paid_traces=args.paid_traces)
         measure.json_write(args.out / f"{name}-paired.json", dict(reference=refs, observed=result, unfused=stock))
         screen.append(report)
         measure.json_write(args.out / "screen.json", screen)
@@ -226,7 +243,11 @@ if __name__ == "__main__":
     cli.add_argument("--workers", type=int, default=8)
     cli.add_argument("--select", choices=[p[0] for p in POLICIES])
     cli.add_argument("--policy", action="append", choices=[p[0] for p in POLICIES])
+    for option in ("--sample-a", "--sample-b"):
+        cli.add_argument(option, type=int, choices=(1,2,4,8), default=1)
     cli.add_argument("--output", type=Path)
     cli.add_argument("--official", action="store_true")
+    cli.add_argument("--mask-paid", action="store_true")
+    cli.add_argument("--paid-traces", type=int, choices=(1,2), default=0)
     cli.add_argument("--pack", action="store_true", help="serialize and SHA-check a previously measured policy")
     main(cli.parse_args())
