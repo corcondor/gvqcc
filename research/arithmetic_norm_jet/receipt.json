@@ -1,0 +1,152 @@
+{
+  "status": "NOT_ADOPTED_COMPONENT_ONLY",
+  "scope": "63 norm-class saturated multiplicity XOR classifier; monic degree35 GF64 norm polynomial supplied, not raw syndrome",
+  "candidate_sha256": "0e407211f422717d110a80d352eb52e6b41da7d5098acea24531a123da902458",
+  "qubits": 889,
+  "ops": 959282,
+  "mean_paid": 1071,
+  "mean_hmr": 1071,
+  "projection": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "kickmix": "1.0.0",
+  "native": [
+    {
+      "shots": 144,
+      "seed": 17,
+      "errors": {
+        "data": 0,
+        "targets": 0,
+        "untouched": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "private": 0,
+        "phase": 0
+      },
+      "stats": {
+        "BIT_STORE0": 9072,
+        "X": 638496,
+        "HMR": 154224,
+        "CX": 137026368,
+        "CZ": 77199,
+        "CCX": 154224
+      }
+    },
+    {
+      "shots": 144,
+      "seed": 73,
+      "errors": {
+        "data": 0,
+        "targets": 0,
+        "untouched": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "private": 0,
+        "phase": 0
+      },
+      "stats": {
+        "BIT_STORE0": 9072,
+        "X": 638496,
+        "HMR": 154224,
+        "CX": 137026368,
+        "CZ": 77353,
+        "CCX": 154224
+      }
+    }
+  ],
+  "independent_cpu_gate_replay": {
+    "shots": 288,
+    "errors": 0
+  },
+  "lean": {
+    "version": "4.35.0",
+    "arithmetic_norm_jet_exit": 0,
+    "norm_triple_exit": 0,
+    "theorems": 11,
+    "scope": "local integer, Boolean, commutative-ring and jet identities; not whole decoder proof"
+  },
+  "cpu": {
+    "prefix_panel": 144,
+    "gcd_comparator_mean_products": 4939.909722222223,
+    "prefix_mean_products": 4639.756944444444,
+    "heldout_panel": 576,
+    "heldout_mean_products": 4692.970486111111,
+    "phase_errors": 0,
+    "support_errors": 0,
+    "amplitude_errors": 0,
+    "full_field_scan_points": 0,
+    "notes": "BM reference front end; adaptive CPU branches, dynamic evaluation products included, inversions separate; not paid or a width certificate"
+  },
+  "pair_exhaustive": {
+    "pairs": 131040,
+    "errors": 0
+  },
+  "triple_exhaustive": {
+    "triples": 2751840,
+    "denominator_zeros": 0,
+    "coefficient_errors": 0
+  },
+  "triple_variant": {
+    "panel": 144,
+    "errors": 0,
+    "mean_products": 5179.145833333333,
+    "adopt": false
+  },
+  "learning": {
+    "initial_soft_mask_exact": 0,
+    "restarts_mask": 12,
+    "soft_categorical_exact": 0,
+    "restarts_soft_categorical": 20,
+    "exact_expectation_unbalanced_exact": 0,
+    "restarts_unbalanced": 12,
+    "balanced_expectation_exact": 12,
+    "restarts_balanced": 12,
+    "truth_table_rows": 8,
+    "outputs": 3,
+    "AND_nodes": 2,
+    "first": [
+      0,
+      1
+    ],
+    "second": [
+      2,
+      3
+    ],
+    "output_masks": [
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "scope": "toy exact subcircuit synthesis; not learning DQI supports"
+  },
+  "full_kmb": false,
+  "official": false,
+  "adopt": false,
+  "session_stopped": true
+}
