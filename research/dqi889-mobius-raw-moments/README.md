@@ -54,3 +54,7 @@ The `091097cf` portfolio DQI tape also has an experimental connection that
 partitions the public mask, derives one norm class's weighted local moments
 inside the KMB, and restores the original interface. See the
 [full-image connection](NORM_CHART_CONNECTION_JA.md).
+
+A syndrome-linear lift now performs the norm-class mask split without
+recomputing the rational function. See the
+[full KMB, cost, and official verifier results](NORM_DUAL_MASK_JA.md).
