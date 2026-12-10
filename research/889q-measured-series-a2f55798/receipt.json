@@ -1,0 +1,44 @@
+{
+  "status": "REJECTED_NOT_OFFICIALLY_VERIFIED",
+  "parent": "1708540260",
+  "comparison": "74bac5f1",
+  "candidate_raw_sha256": "a2f55798b5d8322f4b201433cb1b9d8163f3dcd9e17cd893633973c0781ddbbe",
+  "candidate_zst_sha256": "a8b22012d68b8c33c8558aa8e22fd0e2b130ca6426cc36084f3a8d1930282310",
+  "qubits": 889,
+  "operations": 351413661,
+  "classical_bits": 272563,
+  "kernel_paid_static": 5981259,
+  "series_old_paid_per_direction": 1438356,
+  "series_new_paid_per_direction": 937716,
+  "paired": {
+    "shots": 1024,
+    "paid": 1160986286,
+    "mean_paid": 1133775.669921875,
+    "errors": 0
+  },
+  "broad": {
+    "shots": 144,
+    "errors": 0
+  },
+  "partial_official_sampling": [
+    {
+      "salt": "default",
+      "shots": 13056,
+      "paid": 15780921272,
+      "mean_paid": 1208710.268995098,
+      "errors": 0
+    },
+    {
+      "salt": "notebook-verification",
+      "shots": 3072,
+      "paid": 3612837698,
+      "mean_paid": 1176053.9381510417,
+      "errors": 0
+    }
+  ],
+  "official_cli_completed": false,
+  "lean_completed": false,
+  "binary_archived": false,
+  "source_note": "Patch reconstructed from the executed command after ephemeral sandbox stop; exact byte identity not rechecked. Original measured patch SHA256 1a500b8dc1b87b9c334fdda8164b4c13dd4243ede8128ac41c73ca96afda948a. Collision witness is a portable reconstruction of executed arithmetic.",
+  "outside_short_decoder_bytes": 1532104034
+}
