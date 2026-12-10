@@ -1,0 +1,12 @@
+# #663の測定対象移送で残すCNOT
+
+#663のC++には、測定対象の移送と同時に二つのCNOTの片方を消す箇所がある。公開の条件式と境界チェックに合わせるには、後段の座標 $z$ を制御とするCNOTを残す。移送先の直前値を $x$、元の測定対象を $y$、後段で更新された座標を $z'$ とする。対象分岐では $x=(1\oplus f)z$ と $fy=fz$ を用いる。
+
+\[
+ x\oplus z=fz=fy,\qquad
+ r(x\oplus z)\oplus rfz'=rf(y\oplus z').
+\]
+
+右辺が元の測定と位相補償に相当する。公開の変更コードのように $y$ からのCNOTを残すと、測定対象は $x\oplus y$ になる。例えば $f=0,\ y=1,\ z=0,\ r=1$ は公開の条件を満たすが、この局所置換では位相が異なる。この組の全回路内での到達可能性は検査していない。局所恒等式と反例はLean 4.35.0で確認済み。 [元の変更コード](https://github.com/corcondor/gvqcc/blob/0d50dda246/research/dqi_hmr_transfer24/hmr_swap.cpp) · [元の独立境界チェック](https://github.com/corcondor/gvqcc/blob/0d50dda246/research/dqi_hmr_transfer24/boundary_check.py) · [Lean](source/work/public-maoxin-chem/CorrectedTransfer.lean)
+
+正規化済みの復号本体 a7aa01c6 では、二つの12-CCX列の間で対象12線に触れる操作は条件付きCZ12個だけだった。旗の反転を物理命令から照合した。後段の646命令は $Y$ と補助列の線形座標を保ち、42個のCCXは $Z$ のみを標的にする。編成済みの900Qの古典ビット割当で測定結果を保持した候補 6c58e9ba は、250,789,471命令、317,479古典ビット。生成時に親KMBと復号本体のSHAを照合した。全回路のNativeと公式採点の値は原票がそろった段階で記録する。
