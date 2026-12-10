@@ -21,3 +21,9 @@
 
 
 測定スロットの交換が自己逆であることと、独立な位相寄与の交換をLean 4.35.0で確認した。 [Leanの局所補題](source/work/public-maoxin-chem/PhaseLoan.lean)
+
+## 公式の誤りの対比較
+
+候補で誤りが出た9バッチ（2,304件）を両回路に同じ入力・初期測定seedで再実行した。復元・位相誤りは親5・4件、候補5・4件。候補で新たに失敗した入力0件、修正0件、全量子出力または生の位相の差が出たバッチ0個。各saltの最初の失敗バッチは、加速なしのNativeでも公式原票と一致した。 [対比較の原票](receipts/phase-loan-45a1eb5f/official-error-pairs.json) · [再生コード](source/work/fda-paid/replay_phase_loan_witnesses.py)
+
+公式の平均実行paidは両saltで減少した。回路ごとに公式入力が変わり、誤り率を含む採点費用は親を上回った。

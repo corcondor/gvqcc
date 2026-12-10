@@ -15,7 +15,7 @@ HERE=Path("work/fda-paid").resolve()
 sys.path.insert(0,str(HERE))
 import phase_projection as phases
 import compact659
-from publish_projection import BRANCH,REPO,gh,publish
+from publish_projection import BRANCH,gh
 
 PREVIOUS="1b924188b2df2eb8de5707c3bb4c6a88d752a1a352d828597fcc2d04487eac3b"
 NEW="45a1eb5f0ab4a0a06a324fe0af56eca14c920fe7993445ddd9c16db6fdea2d78"
@@ -137,10 +137,17 @@ def run(project):
                 introduced=sum(r["new_errors"] for r in full),fixed=sum(r["fixed"] for r in full),
                 raw_batch_mismatches=sum(not r["raw_match"] for r in full)),rows=full,unfused=stock)
     print("LOAN_WITNESSES",json.dumps(report["comparison"]),flush=True)
-    output=publish({f"{PATH}/official-error-pairs.json":(json.dumps(report,indent=2)+"\n").encode("utf-8"),
-                    "source/work/fda-paid/replay_phase_loan_witnesses.py":__WITNESS_SOURCE__.encode("utf-8")})
-    print("LOAN_WITNESSES_PUBLISHED",json.dumps(dict(commit=output["commit"],stats=report["comparison"])),flush=True)
+    return report
 
 if __name__=="__main__":
-    import sys
-    run(Path(sys.argv[1]))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project",type=Path)
+    parser.add_argument("--output",type=Path)
+    args=parser.parse_args()
+    report=run(args.project)
+    data=json.dumps(report,indent=2)+"\n"
+    if args.output is None:
+        print(data,end="")
+    else:
+        with args.output.open("x",encoding="utf-8") as f:
+            f.write(data)
