@@ -1,0 +1,67 @@
+{
+  "status": "RESEARCH_NOT_ADOPTED",
+  "abi": "Supplied monic P degree 35, weighted numerator V, padding at X=1, arbitrary original 4095 public mask words; not raw syndrome DQI",
+  "panel": {
+    "inputs": 288,
+    "weights": "0..35 each 8",
+    "forced_S1_zero": 136,
+    "forced_support_one": 140,
+    "seeds": [
+      17,
+      73
+    ]
+  },
+  "components": [
+    {
+      "file": "periodic_phase_889.kmb",
+      "sha256": "ed12d96626ff79e89ff3d41101348f9160662c79844dee72051296867bf3b744",
+      "Q": 889,
+      "ops": 277198408,
+      "paid": 1617098,
+      "HMR": 49388,
+      "bits": 393132,
+      "shots_per_seed": 288,
+      "errors": {
+        "P": 0,
+        "V": 0,
+        "workspace": 0,
+        "classical": 0,
+        "phase": 0
+      }
+    },
+    {
+      "file": "local_residue_phase_889.kmb",
+      "sha256": "3573b75f7834df810f8c09cb423b703fb342c7efa4f080e95ba571b25f560dd3",
+      "Q": 889,
+      "ops": 69737075,
+      "paid": 456434,
+      "HMR": 208190,
+      "bits": 49177,
+      "shots_per_seed": 288,
+      "errors": {
+        "P": 0,
+        "V": 0,
+        "workspace": 0,
+        "classical": 0,
+        "phase": 0
+      }
+    }
+  ],
+  "archives": {
+    "source": {
+      "name": "GVQCC_889Q_streamed_residue_SOURCE.zip",
+      "sha256": "f180c05446480d7b7ddcfb565af6d2e75a19448aebeb72c2137ac66304c551d5",
+      "bytes": 40867
+    },
+    "research": {
+      "name": "GVQCC_889Q_streamed_residue_RESEARCH.zip",
+      "sha256": "5537009d08cde2bc5b6248b3ab5c20616e72412c6103da8ac355db18330eca01",
+      "bytes": 15873307
+    }
+  },
+  "verification": "independent C++ serialized KMB replay, not Native KickMix",
+  "Lean_executed": false,
+  "official_salts_executed": false,
+  "full_raw_S_KMB": false,
+  "score_update": false
+}
