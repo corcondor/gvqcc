@@ -7,9 +7,12 @@ import json
 import mmap
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
+
+import zstandard as zstd
 
 from audit_basis import Tape
 from coin_check import check as check_coins
@@ -23,6 +26,8 @@ POLICIES = (
     ("two", (0, -1), 2, 0, 0),
     ("three", (0, 1, -1), 1, 0, 0x124),
     ("four", (0, 1, -1, 137), 0, 0, 0x16d),
+    ("three-compact", (0, 1, -1), 1, 0, 0x155),
+    ("four-14", (0, 1, -1, 137), 2, 0x155, 0x16d),
 )
 
 
@@ -93,6 +98,42 @@ def capture(cmd, log, chart_count):
     return tape, Circuit(tape, pieces, {}, tape.num_bits), digest.hexdigest()
 
 
+def save_verified(cmd, log, target, expected):
+    digest = hashlib.sha256()
+    params = zstd.ZstdCompressionParameters.from_level(5, window_log=29, enable_ldm=True,
+                                                        ldm_hash_log=21, ldm_min_match=64, threads=0)
+    pending = target.with_suffix(".zst.partial")
+    if target.exists() or pending.exists():
+        raise FileExistsError(target)
+    try:
+        with log.open("wb") as stderr, pending.open("xb") as handle:
+            with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=stderr) as proc:
+                try:
+                    with zstd.ZstdCompressor(compression_params=params).stream_writer(handle, closefd=False) as writer:
+                        while chunk := proc.stdout.read(4 << 20):
+                            if shutil.disk_usage(target.parent).free < 12 << 20:
+                                raise OSError("insufficient disk space for the complete KMB")
+                            digest.update(chunk)
+                            writer.write(chunk)
+                    if proc.wait() or digest.hexdigest() != expected:
+                        raise ValueError("serialized artifact differs from the measured full KMB")
+                finally:
+                    if proc.poll() is None:
+                        proc.terminate()
+        with pending.open("rb") as handle, zstd.ZstdDecompressor(max_window_size=1 << 30).stream_reader(handle) as reader:
+            restored = hashlib.file_digest(reader, "sha256").hexdigest()
+        if restored != expected:
+            raise ValueError("decompressing reproduces a different SHA")
+        pending.rename(target)
+    finally:
+        if pending.is_file():
+            pending.unlink()
+    with target.open("rb") as handle:
+        compressed = hashlib.file_digest(handle, "sha256").hexdigest()
+    print(json.dumps(dict(sha256=expected, compressed_sha256=compressed, compressed_bytes=target.stat().st_size)), flush=True)
+    return compressed
+
+
 def main(args):
     project = args.project.resolve()
     sys.path[:0] = [str(REPLAY), str(WORK / "dqi-315072"), str(project / "work/900q-score/reuse"),
@@ -110,19 +151,33 @@ def main(args):
     body, seam = source / "reuse_build/parent_ledger_alias.kmb", source / "seam_exact.kmb"
     if sha(body) != BODY_SHA or sha(seam) != SEAM_SHA:
         raise ValueError("the #659 decoder or its mask projection differs")
-    coins = check_coins(args.stock, args.engine)
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.pack:
+        if not args.select or not args.output:
+            raise ValueError("packing needs a selected measured policy and output path")
+        measured = json.loads((args.out / "build.json").read_text(encoding="utf-8"))
+        if measured["name"] != args.select:
+            raise ValueError("packing requested for a different measured circuit")
+    else:
+        coins = check_coins(args.stock, args.engine)
     refs = measure.read_lines(args.reference)[:2]
     paired = [(dict(panel="315.792k shared input", sample_seed=r["sample_seed"]),
                measure.ordinary(int(r["sample_seed"])), int(r["measurement_seed"])) for r in refs]
     panels = paired + list(comparisons())
     screen = []
     for name, charts, exact_count, drop_a, drop_b in POLICIES:
+        if (args.select and name != args.select) or (args.policy and name not in args.policy):
+            continue
         plan = args.out / f"{name}.bin"
         write_plan(plan, body, charts)
         cmd = [str(args.compiler.resolve()), str(seam), str(source / "sorts.tsv"), str(body), str(plan),
                str(exact_count), hex(drop_a), hex(drop_b)]
         log = args.out / f"{name}.log"
+        if args.pack:
+            compressed = save_verified(cmd, args.out / f"{name}-pack.log", args.output, measured["sha256"])
+            measure.json_write(args.out / "artifact.json", dict(sha256=measured["sha256"], compressed_sha256=compressed,
+                               compressed_bytes=args.output.stat().st_size, file=args.output.name))
+            return
         try:
             tape, circuit, digest = capture(cmd, log, len(charts))
         except ValueError as err:
@@ -170,6 +225,8 @@ if __name__ == "__main__":
     cli.add_argument("--witnesses", type=Path)
     cli.add_argument("--workers", type=int, default=8)
     cli.add_argument("--select", choices=[p[0] for p in POLICIES])
+    cli.add_argument("--policy", action="append", choices=[p[0] for p in POLICIES])
     cli.add_argument("--output", type=Path)
     cli.add_argument("--official", action="store_true")
+    cli.add_argument("--pack", action="store_true", help="serialize and SHA-check a previously measured policy")
     main(cli.parse_args())

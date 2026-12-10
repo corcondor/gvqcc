@@ -30,6 +30,20 @@ python work/fda-paid/alternate_coordinates.py base native-three --witnesses fixt
 
 `2f09ae73` の非圧縮SHA-256は `2f09ae73e50ab5418bb9febdd6e87da249af620837f37bd75c9064b8abfb748b`。圧縮版のSHA-256は `87db59a4c8de8a86280574d07017167c84ec2cf99e53d96a15e7e91a9a4b9a18`。`fda70a92` は `fda70a921ab68e0fab06348d504b0e2c4d0ed922a83bce7b894356644811ef8c` 。上の比較は `7c819f9f` 自身の既存原票を対照とし、`2f09ae73` を同じ入力・測定seedで実行する。
 
+## 315,792 paid版の復号本体から作った900Q全回路
+
+`$chartSource` はPR #659の再構築資料を展開した `chart_seam` の絶対パス。生成前に `seam_exact.kmb` の非圧縮SHA-256 `a2975df1f7f53303ed4001f97cc1119ec803ac61f736acf714061ee3961f8abe` と `reuse_build/parent_ledger_alias.kmb` の `a7aa01c6ec22b118ea73612180eb0bfb271d39fe9e0463e8f64d13738e66c571` を照合する。`sorts.tsv` から整列の境界を読み取り、グループ内の接続を保ってGray比較交換へ置き換える。二座標は恒等と逆数写像で、それぞれ九つの整列を使う。
+
+```powershell
+& $zig c++ -O3 -std=c++20 -target x86_64-windows-gnu work/dqi-315072/compile_chart_kmb.cpp -o work/dqi-315072/compile_chart_kmb.exe
+python work/fda-paid/compact659.py base $chartSource native-659 $reference `
+  --select two --witnesses fixtures/official-error-pairs.json --official
+python work/fda-paid/compact659.py base $chartSource native-659 $reference `
+  --select two --pack --output dqi-7c92559a.kmb.zst
+```
+
+`7c92559a` の全KMBの非圧縮SHA-256は `7c92559ac62607158deeb4c92766d4eaf6bb28001fa8a74f1c5bda6abdc986bd`。生成器のバイト列をハッシュし、同じ列をNative実行で使う。シミュレータの加速を外した512件で全量子出力・位相・paidを比較する。 [入力ファイルの出典](https://github.com/corcondor/gvqcc/pull/659)
+
 ## Lean 4.35.0
 
 ```powershell

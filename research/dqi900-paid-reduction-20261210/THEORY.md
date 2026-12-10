@@ -9,7 +9,7 @@ S_k=\sum_{j\in J}a_j\alpha^{jk}\quad(1\leq k\leq 70),\qquad
 \Phi(S,m)=\sum_{j\in J} m_j^\mathsf T[a_j]\in\mathbb F_2
 $$
 
-である。復号器は症候から疎な振幅列を求め、位相 $(-1)^\Phi$ を付けた後に仕事レジスタを戻す。DQIでの症候復号と位相付与の位置づけは Jordan らの §8.1–8.2 と §9.1 に従う。以下の座標選択はこのKMBのための実装である。 [Jordan et al., *Optimization by Decoded Quantum Interferometry*, Nature 646, 831–836 (2025), DOI 10.1038/s41586-025-09527-5](https://arxiv.org/html/2408.08292v5)
+である。復号器は症候から疎な振幅列を求め、位相 $(-1)^\Phi$ を付けた後に仕事レジスタを戻す。DQIでの症候復号と位相付与の位置づけは Jordan らの §8.1–8.2 に従う。以下の座標選択はこのKMBのための実装である。 [Jordan et al., *Optimization by Decoded Quantum Interferometry*, Nature 646, 831–836 (2025), DOI 10.1038/s41586-025-09527-5](https://arxiv.org/html/2408.08292v5)
 
 ## Frobenius・平行移動・逆数座標
 
@@ -21,7 +21,7 @@ S'_k=\sum_j a_j^{2^h}\alpha^{(uj+t)k}
      =\alpha^{tk}S_k^{2^h}
 $$
 
-が成り立つ。$h=6,t=0$ では $64^2=4096\equiv 1\pmod{4095}$ で、$x\mapsto x^{4096}$ は $K$ 上の恒等写像である。$h=0$ では位置を $t$ だけ平行移動する。各症候の固定体定数倍とFrobeniusは $\mathbb F_2$ 線形なので、CNOTとSWAPで実行できる。 [Keith Conrad, *Finite Fields*, §5–6](https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf)
+が成り立つ。$h=6,t=0$ では $64^2=4096\equiv 1\pmod{4095}$ で、$x\mapsto x^{4096}$ は $K$ 上の恒等写像である。$h=0$ では位置を $t$ だけ平行移動する。各症候の固定体定数倍とFrobeniusは $\mathbb F_2$ 線形なので、CNOTとSWAPで実行できる。 [Keith Conrad, *Finite Fields*](https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf)
 
 逆数座標では $j'=-j$、$a'_{j'}=\alpha^{71j}a_j$ と置く。このとき
 
@@ -62,3 +62,5 @@ $$
 射影の加算器は、元の下位桁がすべて1のときだけ各桁を反転する。下位11桁を順に条件スタックへ積み、最上位から1桁ずつ反転できる。反転する桁自身の条件は、反転の前に取り除かれている。幅12では $12+2\sum_{i=1}^{11}i=144$ 命令が $12+2\cdot 11=34$ 命令になり、4,026箇所で射影1本あたり442,860命令を削減する。局所証明の対象は桁上げの数値的な意味と座標選択フラグの排他性である。
 
 三座標の実験は、整列群を後続の座標にも配分してKMBの命令上限内に収める。元の二座標と共通の比較集合を保てない場合、推定値の最小値も実行paidも入力ごとの単調性は保証されない。採用条件には同一入力・測定seedでの全KMBの費用比較と、別の入力集合での確認を使う。誤り数は復元と復元成功時の位相を別々に集計する。
+
+315,792 paidの4座標版から作った二座標版は、恒等と逆数の射影に同じ古典作業ビットを順に使う。比較の勝者のマスクは、保存した元の公開マスクに対応する逆転置を適用して生成する。復号後は症候に逆変換を実行し、元の公開マスクを復元する。`7c92559a` は両座標の整列をすべて行う。候補の集合を減らすので、元の4座標と比べた実行paidは実測で判定する。
