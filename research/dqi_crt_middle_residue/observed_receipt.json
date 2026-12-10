@@ -1,0 +1,72 @@
+{
+  "status": "RESEARCH_NOT_ADOPTED",
+  "date": "2026-12-10",
+  "scope": "standalone decoder body, not parent DQI splice; original public mask semantics for rawphase only",
+  "observed_session": "sbx_1ERMWegToThVJWA0YLiVf6KyIu9G",
+  "norm_count": {
+    "sha256": "bc4f2a20aa1968dbf522c6bd722f2dc590a5330c74f62a8b428ca2b36a023a73",
+    "bytes": 1833973190,
+    "Q": 889,
+    "static_ops": 202253397,
+    "paid": 4654596,
+    "transform_paid": 4523556,
+    "native_shots": 144,
+    "errors": 0,
+    "scope": "norm multiplicity digit parity research query, not DQI phase"
+  },
+  "rawphase_v1": {
+    "sha256": "90dfbc65196896eed097c4c0d46bcd9f57667ee6a08a4583d6209eb52f7f5dd3",
+    "Q": 889,
+    "bytes": 1940432624,
+    "static_ops": 211048283,
+    "static_paid": 5383506,
+    "mean_paid_seeds": [
+      5362984.75,
+      5363045.444444444
+    ],
+    "shots_per_seed": 72,
+    "errors": 0
+  },
+  "rawphase_v2": {
+    "sha256": "a7b6874c1dc4f5cae25910e387610a5d7010ab3179d592a89df50d83ed9c7317",
+    "Q": 889,
+    "bytes": 1951046864,
+    "static_ops": 212686283,
+    "static_paid": 4974006,
+    "mean_paid_seeds": [
+      4953520.444444444,
+      4953485.305555556
+    ],
+    "shots_per_seed": 72,
+    "errors": 0,
+    "native": "KickMix distribution 1.0.0"
+  },
+  "lean": {
+    "version": "4.35.0",
+    "exit": 0,
+    "theorems": 6,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "scope": "local middle-product index theorem, Boolean identities and root orders"
+  },
+  "wide_window_static_counts": {
+    "3": 4523556,
+    "5": 4534656,
+    "7": 4548492,
+    "9": 4550772
+  },
+  "source_archive": {
+    "sha256": "8cebbc487a10823d3bb03ff1a1f052d708f90d504b2b8125dc0d29731329a1bf",
+    "size": 56528,
+    "exported_bytes": 28800,
+    "complete": false
+  },
+  "parent_splice": false,
+  "official_salts": false,
+  "score_update": false,
+  "merge": false,
+  "submission": false
+}
