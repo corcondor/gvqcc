@@ -1,7 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 // Exact live-wire reuse. No probabilistic fingerprints in acceptance decisions.
 // Unknown expressions are forgotten conservatively at guards and window boundaries.
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cassert>
+#include <cstdint>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+#include <utility>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <fcntl.h>
