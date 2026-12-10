@@ -1,0 +1,41 @@
+# 900Q全回路の再生成と検証
+
+`source/` を作業ディレクトリにする。Python 3.12、NumPy、zstandard、KickMix 1.0.0、AVX2を使う。採点版の `submission.zip` を `base/outputs/submission.zip` に置く。ZIP内の `dqi.kmb` の非圧縮SHA-256は `1a854030307cec0b0df744ad4be285ca61dac6a7fb8ad0bdea4a8466d4f760c5`。生成器はそこから `fda70a92` を再構成し、全命令のSHA-256を照合する。入力KMBと中間KMBは物理回路のバイト列であり、検証側が事前計算した復号結果を供給することはない。
+
+## Windowsでビルドする
+
+`$kickmixSource` を KickMix 1.0.0 の C++ `src`、`$zig` を Zig 実行ファイルの絶対パスに設定する。Microsoft C++ Build Tools が利用可能なら `build_projector.cmd` でも `project_mask.dll` を生成できる。
+
+```powershell
+& $zig c++ -O3 -std=c++20 -target x86_64-windows-gnu -shared work/fda-paid/project_mask.cpp -o work/fda-paid/project_mask.dll
+python work/fda-paid/build_native.py $kickmixSource $zig work/fda-paid/native_multichart_gray.dll
+```
+
+`stock` は標準のカウンターでビルドした Native アダプタ。旧成果物の `work/dqi-315072/native_gray.dll` か、以下の手順で元のAVX測定順に固定した全カウンター版を用意する。
+
+```powershell
+python work/fda-paid/build_native.py $kickmixSource $zig work/dqi-315072/native_gray.dll --all-counters
+```
+
+回路の実行前に両エンジンで2,097,664ビットの測定乱数を照合する。最適化した古典区間と本体の量子操作を同じNative状態で実行し、区間の切れ目で測定器やキックバック位相を初期化しない。
+
+## 315,792 paid比較、`2f09ae73`と三座標の再現
+
+```powershell
+$reference = '../receipts/7c819f9f-paired.jsonl'
+python work/fda-paid/paired_projection.py base native-compare --mode frobenius --witnesses fixtures/official-error-pairs.json --engine work/fda-paid/native_multichart_gray.dll --compare-reference $reference
+python work/fda-paid/paired_projection.py base native-2f09 --mode frobenius --witnesses fixtures/official-error-pairs.json --engine work/fda-paid/native_multichart_gray.dll --official --output dqi-2f09ae73.kmb.zst
+python work/fda-paid/alternate_coordinates.py base native-three --witnesses fixtures/official-error-pairs.json --reference $reference
+```
+
+`2f09ae73` の非圧縮SHA-256は `2f09ae73e50ab5418bb9febdd6e87da249af620837f37bd75c9064b8abfb748b`。圧縮版のSHA-256は `87db59a4c8de8a86280574d07017167c84ec2cf99e53d96a15e7e91a9a4b9a18`。`fda70a92` は `fda70a921ab68e0fab06348d504b0e2c4d0ed922a83bce7b894356644811ef8c` 。上の比較は `7c819f9f` 自身の既存原票を対照とし、`2f09ae73` を同じ入力・測定seedで実行する。
+
+## Lean 4.35.0
+
+```powershell
+lean -DwarningAsError=true work/fda-paid/Shift.lean
+lean -DwarningAsError=true work/paid315778/ChartPhase.lean
+lean -DwarningAsError=true work/fda-paid/NestedCarry.lean
+```
+
+元の回路の作成者は Syed Asad Ali。Apache-2.0 の [LICENSE](source/work/dqi-315072/LICENSE.txt) と [NOTICE](source/work/dqi-315072/NOTICE) を同梱する。親の復元手順はPR #659を参照する。 [原典の再現情報](https://github.com/corcondor/gvqcc/pull/659)
