@@ -1,0 +1,159 @@
+{
+  "source_commit": "6a42938bbb8b7894fd7803ae3d829ab76398afa1",
+  "scope": "multiplicity from supplied polynomials",
+  "circuits": {
+    "baseline": {
+      "sha256": "0d9a21d806841fe0957dc69329dc12a4fe8e04d67eac3b8f7b9a6a0fe86b6cf4",
+      "qubits": 889,
+      "operations": 366186,
+      "static_paid": 1890,
+      "input": "six bitplanes",
+      "native": [
+        {
+          "shots": 144,
+          "seed": 17,
+          "mean_paid": 1890.0,
+          "totals": {
+            "BIT_STORE0": 54432,
+            "X": 1040400,
+            "HMR": 272160,
+            "CX": 50819472,
+            "CZ": 136628,
+            "CCX": 272160
+          },
+          "errors": {
+            "input_or_untouched": 0,
+            "count": 0,
+            "ancilla": 0,
+            "mask": 0,
+            "phase": 0,
+            "private": 0
+          }
+        },
+        {
+          "shots": 144,
+          "seed": 73,
+          "mean_paid": 1890.0,
+          "totals": {
+            "BIT_STORE0": 54432,
+            "X": 1040400,
+            "HMR": 272160,
+            "CX": 50819472,
+            "CZ": 136048,
+            "CCX": 272160
+          },
+          "errors": {
+            "input_or_untouched": 0,
+            "count": 0,
+            "ancilla": 0,
+            "mask": 0,
+            "phase": 0,
+            "private": 0
+          }
+        }
+      ]
+    },
+    "shared": {
+      "sha256": "a4cbc682821f2543889762862e8e7d47d90a4053fb55ff8c6f84c2a22c3d9e48",
+      "qubits": 889,
+      "operations": 80667,
+      "static_paid": 1637,
+      "input": "six bitplanes",
+      "native": [
+        {
+          "shots": 144,
+          "seed": 17,
+          "mean_paid": 1637.0,
+          "totals": {
+            "BIT_STORE0": 45504,
+            "X": 684288,
+            "HMR": 235728,
+            "CX": 10179072,
+            "CZ": 118241,
+            "CCX": 235728
+          },
+          "errors": {
+            "input_or_untouched": 0,
+            "count": 0,
+            "ancilla": 0,
+            "mask": 0,
+            "phase": 0,
+            "private": 0
+          }
+        },
+        {
+          "shots": 144,
+          "seed": 73,
+          "mean_paid": 1637.0,
+          "totals": {
+            "BIT_STORE0": 45504,
+            "X": 684288,
+            "HMR": 235728,
+            "CX": 10179072,
+            "CZ": 117969,
+            "CCX": 235728
+          },
+          "errors": {
+            "input_or_untouched": 0,
+            "count": 0,
+            "ancilla": 0,
+            "mask": 0,
+            "phase": 0,
+            "private": 0
+          }
+        }
+      ]
+    },
+    "norm": {
+      "sha256": "5d01716d127766a1cb7c7628e51703adc585e6abac1c7ed5c7ab7716c0098526",
+      "qubits": 889,
+      "operations": 320716,
+      "static_paid": 13167,
+      "input": "G monic padded GF(64) polynomial in 12-bit words",
+      "native": [
+        {
+          "shots": 144,
+          "seed": 17,
+          "mean_paid": 13167.0,
+          "totals": {
+            "BIT_STORE0": 9072,
+            "X": 4003344,
+            "HMR": 1896048,
+            "CX": 36482544,
+            "CZ": 948179,
+            "CCX": 1896048
+          },
+          "errors": {
+            "input_or_untouched": 0,
+            "count": 0,
+            "ancilla": 0,
+            "mask": 0,
+            "phase": 0,
+            "private": 0
+          }
+        },
+        {
+          "shots": 144,
+          "seed": 73,
+          "mean_paid": 13167.0,
+          "totals": {
+            "BIT_STORE0": 9072,
+            "X": 4003344,
+            "HMR": 1896048,
+            "CX": 36482544,
+            "CZ": 947703,
+            "CCX": 1896048
+          },
+          "errors": {
+            "input_or_untouched": 0,
+            "count": 0,
+            "ancilla": 0,
+            "mask": 0,
+            "phase": 0,
+            "private": 0
+          }
+        }
+      ]
+    }
+  }
+}

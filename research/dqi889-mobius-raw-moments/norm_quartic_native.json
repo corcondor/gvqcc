@@ -1,0 +1,1616 @@
+{
+  "scope": "One public norm class. Exact multiplicity guard from supplied bitplanes or G. Either eight weighted local moments or p1,p3 and four weighted local moments. Arbitrary mask phase for multiplicity four, identity on other counts.",
+  "num_classes_replayed": 3,
+  "circuits": [
+    {
+      "class_index": 0,
+      "family": "bitplanes",
+      "variant": "full",
+      "sha256": "bfa1e578398109a22d877aac71af879e70ab10780ba262276ef465034af332c4",
+      "qubits": 889,
+      "operations": 382084,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 28037,
+      "static_paid": 28097,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28097.0,
+          "input_sha256": "af4d978588c8ddf13d057d7ba6b84c6217bd6705c7ef354042cc6b5f722717fe",
+          "native_stats": {
+            "BIT_INVERT": 669713,
+            "BIT_STORE0": 343800,
+            "X": 799200,
+            "HMR": 120456,
+            "CX": 22443408,
+            "CZ": 164200,
+            "CCX": 2022984
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28097.0,
+          "input_sha256": "1ca009b7a7f56b71a35dc37a70b09699b99cbbcc8fa5592162205b808eeb7c1d",
+          "native_stats": {
+            "BIT_INVERT": 665677,
+            "BIT_STORE0": 343800,
+            "X": 799200,
+            "HMR": 120456,
+            "CX": 22443408,
+            "CZ": 163622,
+            "CCX": 2022984
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 0,
+      "family": "bitplanes",
+      "variant": "subfield",
+      "sha256": "b74caaff5f55ef7c8b6c31ac5a6b66addb2fd1db0c0ec7ac4615c54c7dbc3a29",
+      "qubits": 889,
+      "operations": 198517,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 4442,
+      "static_paid": 4502,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4502.0,
+          "input_sha256": "af4d978588c8ddf13d057d7ba6b84c6217bd6705c7ef354042cc6b5f722717fe",
+          "native_stats": {
+            "BIT_INVERT": 742574,
+            "BIT_STORE0": 526320,
+            "X": 69120,
+            "HMR": 148536,
+            "CX": 11243664,
+            "CZ": 215991,
+            "CCX": 324144
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4502.0,
+          "input_sha256": "1ca009b7a7f56b71a35dc37a70b09699b99cbbcc8fa5592162205b808eeb7c1d",
+          "native_stats": {
+            "BIT_INVERT": 738543,
+            "BIT_STORE0": 526320,
+            "X": 69120,
+            "HMR": 148536,
+            "CX": 11243664,
+            "CZ": 215187,
+            "CCX": 324144
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 0,
+      "family": "bitplanes",
+      "variant": "weighted-full",
+      "sha256": "4a929c56c4380f386d9a51c67a6e6c9f6d3ed95e0cb0b08b6d5c56926e660f75",
+      "qubits": 889,
+      "operations": 578741,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 31163,
+      "static_paid": 31223,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31223.0,
+          "input_sha256": "91aee7bd1e4bd4c617c67a9034f7efbe3d8d9580c3a4ab6b17e84431987c5879",
+          "native_stats": {
+            "BIT_INVERT": 1473842,
+            "BIT_STORE0": 639288,
+            "X": 799200,
+            "Z": 6051,
+            "HMR": 156312,
+            "CX": 34194240,
+            "CZ": 287282,
+            "CCX": 2248056
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31223.0,
+          "input_sha256": "fcfd01761cfb58e5646a6835687ca77719c591e4c651f1ee3210dcbc677e1adb",
+          "native_stats": {
+            "BIT_INVERT": 1458123,
+            "BIT_STORE0": 639288,
+            "X": 799200,
+            "Z": 5899,
+            "HMR": 156312,
+            "CX": 34194240,
+            "CZ": 287514,
+            "CCX": 2248056
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 0,
+      "family": "bitplanes",
+      "variant": "weighted-subfield",
+      "sha256": "b2c87245cba183a6dc4a042bc4a336a00779ed45806b6350535dfda4c75f7750",
+      "qubits": 889,
+      "operations": 395174,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 7568,
+      "static_paid": 7628,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7628.0,
+          "input_sha256": "91aee7bd1e4bd4c617c67a9034f7efbe3d8d9580c3a4ab6b17e84431987c5879",
+          "native_stats": {
+            "BIT_INVERT": 1533657,
+            "BIT_STORE0": 821808,
+            "X": 69120,
+            "Z": 6044,
+            "HMR": 184392,
+            "CX": 22994496,
+            "CZ": 339874,
+            "CCX": 549216
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7628.0,
+          "input_sha256": "fcfd01761cfb58e5646a6835687ca77719c591e4c651f1ee3210dcbc677e1adb",
+          "native_stats": {
+            "BIT_INVERT": 1536866,
+            "BIT_STORE0": 821808,
+            "X": 69120,
+            "Z": 5964,
+            "HMR": 184392,
+            "CX": 22994496,
+            "CZ": 338407,
+            "CCX": 549216
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 0,
+      "family": "G",
+      "variant": "full",
+      "sha256": "c70c80d2e2ac1659abbdec498149c89c029831dcd8110ae95c75093bf6e878dd",
+      "qubits": 889,
+      "operations": 389558,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 28037,
+      "static_paid": 28455,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28455.0,
+          "input_sha256": "be2b0bc9fc2f318949daddb058f7fd413715fedd7aa723c3fc6ffbf3f9041d9c",
+          "native_stats": {
+            "BIT_INVERT": 670881,
+            "BIT_STORE0": 343080,
+            "X": 849600,
+            "HMR": 146232,
+            "CX": 22854528,
+            "CZ": 177147,
+            "CCX": 2048760
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28455.0,
+          "input_sha256": "c38612d09bbf75e43f315246d39747ac5dcf0171bf5038ccbc2aefb1aea23d76",
+          "native_stats": {
+            "BIT_INVERT": 663620,
+            "BIT_STORE0": 343080,
+            "X": 849600,
+            "HMR": 146232,
+            "CX": 22854528,
+            "CZ": 176685,
+            "CCX": 2048760
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 0,
+      "family": "G",
+      "variant": "subfield",
+      "sha256": "369aa54f5c662a0e8ece9b05a7bd2fe3f121a01a34013858f1fe814c49d347a8",
+      "qubits": 889,
+      "operations": 205991,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 4442,
+      "static_paid": 4860,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4860.0,
+          "input_sha256": "be2b0bc9fc2f318949daddb058f7fd413715fedd7aa723c3fc6ffbf3f9041d9c",
+          "native_stats": {
+            "BIT_INVERT": 741617,
+            "BIT_STORE0": 525600,
+            "X": 119520,
+            "HMR": 174312,
+            "CX": 11654784,
+            "CZ": 228174,
+            "CCX": 349920
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4860.0,
+          "input_sha256": "c38612d09bbf75e43f315246d39747ac5dcf0171bf5038ccbc2aefb1aea23d76",
+          "native_stats": {
+            "BIT_INVERT": 734759,
+            "BIT_STORE0": 525600,
+            "X": 119520,
+            "HMR": 174312,
+            "CX": 11654784,
+            "CZ": 227863,
+            "CCX": 349920
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 0,
+      "family": "G",
+      "variant": "weighted-full",
+      "sha256": "9accfd6cccd6d429f1b96e2728b16b86d798b3438317a08d4eb380468e42d271",
+      "qubits": 889,
+      "operations": 586215,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 31163,
+      "static_paid": 31581,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31581.0,
+          "input_sha256": "b2bd1897b08537b2f127194469b65892f9c4dc799b0310d5e164c68eb3bf5157",
+          "native_stats": {
+            "BIT_INVERT": 1470158,
+            "BIT_STORE0": 638568,
+            "X": 849600,
+            "Z": 6045,
+            "HMR": 182088,
+            "CX": 34605360,
+            "CZ": 301372,
+            "CCX": 2273832
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31581.0,
+          "input_sha256": "40a158fb9b4683094d12e4e88e9f3d4f12ba7bafe74ea84e53bfa2fce48aaf38",
+          "native_stats": {
+            "BIT_INVERT": 1458350,
+            "BIT_STORE0": 638568,
+            "X": 849600,
+            "Z": 6117,
+            "HMR": 182088,
+            "CX": 34605360,
+            "CZ": 300807,
+            "CCX": 2273832
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 0,
+      "family": "G",
+      "variant": "weighted-subfield",
+      "sha256": "660ce4ff30a90d9c4b5e12a3346127c74fb5c4b6b578462776e8d748efad99d0",
+      "qubits": 889,
+      "operations": 402648,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 7568,
+      "static_paid": 7986,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 14,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7986.0,
+          "input_sha256": "b2bd1897b08537b2f127194469b65892f9c4dc799b0310d5e164c68eb3bf5157",
+          "native_stats": {
+            "BIT_INVERT": 1533441,
+            "BIT_STORE0": 821088,
+            "X": 119520,
+            "Z": 6012,
+            "HMR": 210168,
+            "CX": 23405616,
+            "CZ": 352635,
+            "CCX": 574992
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 15,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7986.0,
+          "input_sha256": "40a158fb9b4683094d12e4e88e9f3d4f12ba7bafe74ea84e53bfa2fce48aaf38",
+          "native_stats": {
+            "BIT_INVERT": 1524061,
+            "BIT_STORE0": 821088,
+            "X": 119520,
+            "Z": 6113,
+            "HMR": 210168,
+            "CX": 23405616,
+            "CZ": 351190,
+            "CCX": 574992
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "bitplanes",
+      "variant": "full",
+      "sha256": "ed2a5968223fb9cc266b0b30d183608bbb34435da71324b36c5ec6a042b78895",
+      "qubits": 889,
+      "operations": 385696,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 28037,
+      "static_paid": 28097,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28097.0,
+          "input_sha256": "a3193af99ab77b87cb2177996c3c43902ca6e7d11311f13e4dbcf199100cbaca",
+          "native_stats": {
+            "BIT_INVERT": 665448,
+            "BIT_STORE0": 343800,
+            "X": 801504,
+            "HMR": 120456,
+            "CX": 22701168,
+            "CZ": 164111,
+            "CCX": 2022984
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28097.0,
+          "input_sha256": "480780f40753c39fed88ca0fde94ad3f927b20630e6733405a8685c16f63a621",
+          "native_stats": {
+            "BIT_INVERT": 667002,
+            "BIT_STORE0": 343800,
+            "X": 801504,
+            "HMR": 120456,
+            "CX": 22701168,
+            "CZ": 163385,
+            "CCX": 2022984
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "bitplanes",
+      "variant": "subfield",
+      "sha256": "f1b7331add830b70055956035b417d370dcaeeb87b577c31915b8d206bd620f1",
+      "qubits": 889,
+      "operations": 202129,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 4442,
+      "static_paid": 4502,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4502.0,
+          "input_sha256": "a3193af99ab77b87cb2177996c3c43902ca6e7d11311f13e4dbcf199100cbaca",
+          "native_stats": {
+            "BIT_INVERT": 738902,
+            "BIT_STORE0": 526320,
+            "X": 71424,
+            "HMR": 148536,
+            "CX": 11501424,
+            "CZ": 216603,
+            "CCX": 324144
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4502.0,
+          "input_sha256": "480780f40753c39fed88ca0fde94ad3f927b20630e6733405a8685c16f63a621",
+          "native_stats": {
+            "BIT_INVERT": 737845,
+            "BIT_STORE0": 526320,
+            "X": 71424,
+            "HMR": 148536,
+            "CX": 11501424,
+            "CZ": 215211,
+            "CCX": 324144
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "bitplanes",
+      "variant": "weighted-full",
+      "sha256": "40bb0fb4e98393ddbc80d34f11627ea3300997e78c94cf8f606cf71c1fdc0f15",
+      "qubits": 889,
+      "operations": 582548,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 31163,
+      "static_paid": 31223,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31223.0,
+          "input_sha256": "2da97b2d7b336e0e2a54cbca4206011fb1db43436613e7d70c0aa878ff62faec",
+          "native_stats": {
+            "BIT_INVERT": 1469577,
+            "BIT_STORE0": 639288,
+            "X": 801504,
+            "Z": 6051,
+            "HMR": 156312,
+            "CX": 34466040,
+            "CZ": 287193,
+            "CCX": 2248056
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31223.0,
+          "input_sha256": "6d00f3e8db6887d4cc3766808987c240e3b6037b55788519ec579bbad7690981",
+          "native_stats": {
+            "BIT_INVERT": 1459448,
+            "BIT_STORE0": 639288,
+            "X": 801504,
+            "Z": 5899,
+            "HMR": 156312,
+            "CX": 34466040,
+            "CZ": 287277,
+            "CCX": 2248056
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "bitplanes",
+      "variant": "weighted-subfield",
+      "sha256": "aa29e5b821223f340dc4d3c95120416b729223c6dd4b35811f9c7df7bc82d8d7",
+      "qubits": 889,
+      "operations": 398981,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 7568,
+      "static_paid": 7628,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7628.0,
+          "input_sha256": "2da97b2d7b336e0e2a54cbca4206011fb1db43436613e7d70c0aa878ff62faec",
+          "native_stats": {
+            "BIT_INVERT": 1529985,
+            "BIT_STORE0": 821808,
+            "X": 71424,
+            "Z": 6044,
+            "HMR": 184392,
+            "CX": 23266296,
+            "CZ": 340486,
+            "CCX": 549216
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7628.0,
+          "input_sha256": "6d00f3e8db6887d4cc3766808987c240e3b6037b55788519ec579bbad7690981",
+          "native_stats": {
+            "BIT_INVERT": 1536168,
+            "BIT_STORE0": 821808,
+            "X": 71424,
+            "Z": 5964,
+            "HMR": 184392,
+            "CX": 23266296,
+            "CZ": 338431,
+            "CCX": 549216
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "G",
+      "variant": "full",
+      "sha256": "f3c781f897f0943a466bb45e5ba647b8578ef69f11389c0826338d1509a7d4e0",
+      "qubits": 889,
+      "operations": 399442,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 28037,
+      "static_paid": 28455,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28455.0,
+          "input_sha256": "c719b173607480ce1516b03a51c2a0c1983138bd1eeb6e58ef5971081549c58a",
+          "native_stats": {
+            "BIT_INVERT": 666616,
+            "BIT_STORE0": 343080,
+            "X": 853632,
+            "HMR": 146232,
+            "CX": 23562144,
+            "CZ": 177058,
+            "CCX": 2048760
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28455.0,
+          "input_sha256": "c958902dc0e3918024c97b4430766dcd200e9fbb5a4777c8035949097108ca57",
+          "native_stats": {
+            "BIT_INVERT": 664945,
+            "BIT_STORE0": 343080,
+            "X": 853632,
+            "HMR": 146232,
+            "CX": 23562144,
+            "CZ": 176448,
+            "CCX": 2048760
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "G",
+      "variant": "subfield",
+      "sha256": "231ba97021ad35f88f418d1e267a679c26a88855857dd0978ea10a898227dde5",
+      "qubits": 889,
+      "operations": 215875,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 4442,
+      "static_paid": 4860,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4860.0,
+          "input_sha256": "c719b173607480ce1516b03a51c2a0c1983138bd1eeb6e58ef5971081549c58a",
+          "native_stats": {
+            "BIT_INVERT": 737945,
+            "BIT_STORE0": 525600,
+            "X": 123552,
+            "HMR": 174312,
+            "CX": 12362400,
+            "CZ": 228786,
+            "CCX": 349920
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4860.0,
+          "input_sha256": "c958902dc0e3918024c97b4430766dcd200e9fbb5a4777c8035949097108ca57",
+          "native_stats": {
+            "BIT_INVERT": 734061,
+            "BIT_STORE0": 525600,
+            "X": 123552,
+            "HMR": 174312,
+            "CX": 12362400,
+            "CZ": 227887,
+            "CCX": 349920
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "G",
+      "variant": "weighted-full",
+      "sha256": "c400ad143c53bfe0e819f51c4245b3585d83dc72ba14147ce2cd186ddf8708c3",
+      "qubits": 889,
+      "operations": 596294,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 31163,
+      "static_paid": 31581,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31581.0,
+          "input_sha256": "175d1713df7d107f3f230a25f124f83d14de5580c3abfd55d818ab69aa0023db",
+          "native_stats": {
+            "BIT_INVERT": 1465893,
+            "BIT_STORE0": 638568,
+            "X": 853632,
+            "Z": 6045,
+            "HMR": 182088,
+            "CX": 35327016,
+            "CZ": 301283,
+            "CCX": 2273832
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31581.0,
+          "input_sha256": "cb9969a91ab596455a6f159ed1d9045e97b828a2a34ce43681e6e6833fd47db4",
+          "native_stats": {
+            "BIT_INVERT": 1459675,
+            "BIT_STORE0": 638568,
+            "X": 853632,
+            "Z": 6117,
+            "HMR": 182088,
+            "CX": 35327016,
+            "CZ": 300570,
+            "CCX": 2273832
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 7,
+      "family": "G",
+      "variant": "weighted-subfield",
+      "sha256": "4bacf484f6f06b48a72e7f9097f148e9e2e3beb3ee794fd57cb3fe7cf842b61c",
+      "qubits": 889,
+      "operations": 412727,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 7568,
+      "static_paid": 7986,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 16,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7986.0,
+          "input_sha256": "175d1713df7d107f3f230a25f124f83d14de5580c3abfd55d818ab69aa0023db",
+          "native_stats": {
+            "BIT_INVERT": 1529769,
+            "BIT_STORE0": 821088,
+            "X": 123552,
+            "Z": 6012,
+            "HMR": 210168,
+            "CX": 24127272,
+            "CZ": 353247,
+            "CCX": 574992
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 20,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7986.0,
+          "input_sha256": "cb9969a91ab596455a6f159ed1d9045e97b828a2a34ce43681e6e6833fd47db4",
+          "native_stats": {
+            "BIT_INVERT": 1523363,
+            "BIT_STORE0": 821088,
+            "X": 123552,
+            "Z": 6113,
+            "HMR": 210168,
+            "CX": 24127272,
+            "CZ": 351214,
+            "CCX": 574992
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "bitplanes",
+      "variant": "full",
+      "sha256": "4f9b56775445bdc28ca75c3af3518f6dfb9e67b5028ab6583ce951a78df589a3",
+      "qubits": 889,
+      "operations": 386044,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 28037,
+      "static_paid": 28097,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28097.0,
+          "input_sha256": "231e182b940336cdd1b9b7edec103671a76cc78ae00e1347e4bb2b6495389985",
+          "native_stats": {
+            "BIT_INVERT": 665229,
+            "BIT_STORE0": 343800,
+            "X": 802656,
+            "HMR": 120456,
+            "CX": 22725072,
+            "CZ": 163938,
+            "CCX": 2022984
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28097.0,
+          "input_sha256": "240db47087e345fdef9275c6b0e721bb7952e3e6964fabb23ddbfc4a9be62406",
+          "native_stats": {
+            "BIT_INVERT": 667386,
+            "BIT_STORE0": 343800,
+            "X": 802656,
+            "HMR": 120456,
+            "CX": 22725072,
+            "CZ": 163201,
+            "CCX": 2022984
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "bitplanes",
+      "variant": "subfield",
+      "sha256": "bbc7f4d4901ddc9633c1131e31cbee9b1e6f3b22ca51b635733f665164bb7d9d",
+      "qubits": 889,
+      "operations": 202477,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 4442,
+      "static_paid": 4502,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4502.0,
+          "input_sha256": "231e182b940336cdd1b9b7edec103671a76cc78ae00e1347e4bb2b6495389985",
+          "native_stats": {
+            "BIT_INVERT": 739574,
+            "BIT_STORE0": 526320,
+            "X": 72576,
+            "HMR": 148536,
+            "CX": 11525328,
+            "CZ": 215983,
+            "CCX": 324144
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4502.0,
+          "input_sha256": "240db47087e345fdef9275c6b0e721bb7952e3e6964fabb23ddbfc4a9be62406",
+          "native_stats": {
+            "BIT_INVERT": 739057,
+            "BIT_STORE0": 526320,
+            "X": 72576,
+            "HMR": 148536,
+            "CX": 11525328,
+            "CZ": 215345,
+            "CCX": 324144
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "bitplanes",
+      "variant": "weighted-full",
+      "sha256": "71b9bc04dde6d52dbfdeb6d472dba4a6508213c52cfd4a3f932c1165f67d40bd",
+      "qubits": 889,
+      "operations": 582854,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 31163,
+      "static_paid": 31223,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31223.0,
+          "input_sha256": "f0782e367770bb53ecce7572b800c0cbbedf50ce9d95df01051a9cf81e26777f",
+          "native_stats": {
+            "BIT_INVERT": 1469358,
+            "BIT_STORE0": 639288,
+            "X": 802656,
+            "Z": 6051,
+            "HMR": 156312,
+            "CX": 34486920,
+            "CZ": 287020,
+            "CCX": 2248056
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31223.0,
+          "input_sha256": "1b91c7a370969b33fdbde00ca2fba8b81d88030da40c0b030b30a7279486755a",
+          "native_stats": {
+            "BIT_INVERT": 1459832,
+            "BIT_STORE0": 639288,
+            "X": 802656,
+            "Z": 5899,
+            "HMR": 156312,
+            "CX": 34486920,
+            "CZ": 287093,
+            "CCX": 2248056
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "bitplanes",
+      "variant": "weighted-subfield",
+      "sha256": "17a00f36e25b2bfb5bb3b49378fe1609ee08cf01d887d0c26a165c0413196fe1",
+      "qubits": 889,
+      "operations": 399287,
+      "count_roundtrip_paid": 60,
+      "phase_paid": 7568,
+      "static_paid": 7628,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7628.0,
+          "input_sha256": "f0782e367770bb53ecce7572b800c0cbbedf50ce9d95df01051a9cf81e26777f",
+          "native_stats": {
+            "BIT_INVERT": 1530657,
+            "BIT_STORE0": 821808,
+            "X": 72576,
+            "Z": 6044,
+            "HMR": 184392,
+            "CX": 23287176,
+            "CZ": 339866,
+            "CCX": 549216
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7628.0,
+          "input_sha256": "1b91c7a370969b33fdbde00ca2fba8b81d88030da40c0b030b30a7279486755a",
+          "native_stats": {
+            "BIT_INVERT": 1537380,
+            "BIT_STORE0": 821808,
+            "X": 72576,
+            "Z": 5964,
+            "HMR": 184392,
+            "CX": 23287176,
+            "CZ": 338565,
+            "CCX": 549216
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "G",
+      "variant": "full",
+      "sha256": "fab73669afb4024c64bc97a80075df2520078e81aee889285be5b843bc837e11",
+      "qubits": 889,
+      "operations": 401210,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 28037,
+      "static_paid": 28455,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28455.0,
+          "input_sha256": "dc3d038a8745576f2e996d0ecac9ffe901acd3b231a2991951b13d68c5472a0d",
+          "native_stats": {
+            "BIT_INVERT": 666397,
+            "BIT_STORE0": 343080,
+            "X": 854208,
+            "HMR": 146232,
+            "CX": 23688864,
+            "CZ": 176885,
+            "CCX": 2048760
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 28455.0,
+          "input_sha256": "c296f092bbbd11de75e167caa04b5816fbcd6d8e2638531acd7649f9285757d8",
+          "native_stats": {
+            "BIT_INVERT": 665329,
+            "BIT_STORE0": 343080,
+            "X": 854208,
+            "HMR": 146232,
+            "CX": 23688864,
+            "CZ": 176264,
+            "CCX": 2048760
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "G",
+      "variant": "subfield",
+      "sha256": "360d2b19cfe5a61c4854bb90279e9d98627a34dec42517cf14a3a6523e859d0d",
+      "qubits": 889,
+      "operations": 217643,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 4442,
+      "static_paid": 4860,
+      "phase_work_bits": 190,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4860.0,
+          "input_sha256": "dc3d038a8745576f2e996d0ecac9ffe901acd3b231a2991951b13d68c5472a0d",
+          "native_stats": {
+            "BIT_INVERT": 738617,
+            "BIT_STORE0": 525600,
+            "X": 124128,
+            "HMR": 174312,
+            "CX": 12489120,
+            "CZ": 228166,
+            "CCX": 349920
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 4860.0,
+          "input_sha256": "c296f092bbbd11de75e167caa04b5816fbcd6d8e2638531acd7649f9285757d8",
+          "native_stats": {
+            "BIT_INVERT": 735273,
+            "BIT_STORE0": 525600,
+            "X": 124128,
+            "HMR": 174312,
+            "CX": 12489120,
+            "CZ": 228021,
+            "CCX": 349920
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "G",
+      "variant": "weighted-full",
+      "sha256": "800e389023e233e8070deb32efa6f9b7977bed0b2fc16e2eb8be15cdc7d4b602",
+      "qubits": 889,
+      "operations": 598020,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 31163,
+      "static_paid": 31581,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31581.0,
+          "input_sha256": "48bc672b75737dbe59bb2545299664735255081d463433ad42b6342f211817fa",
+          "native_stats": {
+            "BIT_INVERT": 1465674,
+            "BIT_STORE0": 638568,
+            "X": 854208,
+            "Z": 6045,
+            "HMR": 182088,
+            "CX": 35450712,
+            "CZ": 301110,
+            "CCX": 2273832
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 31581.0,
+          "input_sha256": "ecc73cf1996ad0bd2c0f7f14cdbfe92521c2f6d1e1c649b834659389f355065d",
+          "native_stats": {
+            "BIT_INVERT": 1460059,
+            "BIT_STORE0": 638568,
+            "X": 854208,
+            "Z": 6117,
+            "HMR": 182088,
+            "CX": 35450712,
+            "CZ": 300386,
+            "CCX": 2273832
+          }
+        }
+      ]
+    },
+    {
+      "class_index": 62,
+      "family": "G",
+      "variant": "weighted-subfield",
+      "sha256": "76baddb446e0ed875b1f5f30be8ba77983f02dd39e50b489aefb9a8bbb6b67f7",
+      "qubits": 889,
+      "operations": 414453,
+      "count_roundtrip_paid": 418,
+      "phase_paid": 7568,
+      "static_paid": 7986,
+      "phase_work_bits": 367,
+      "native": [
+        {
+          "seed": 17,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 21,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7986.0,
+          "input_sha256": "48bc672b75737dbe59bb2545299664735255081d463433ad42b6342f211817fa",
+          "native_stats": {
+            "BIT_INVERT": 1530441,
+            "BIT_STORE0": 821088,
+            "X": 124128,
+            "Z": 6012,
+            "HMR": 210168,
+            "CX": 24250968,
+            "CZ": 352627,
+            "CCX": 574992
+          }
+        },
+        {
+          "seed": 73,
+          "shots": 72,
+          "enabled_four": 37,
+          "zero_three_leading_moments": 19,
+          "phase_ones": 18,
+          "errors": {
+            "phase": 0,
+            "input_and_untouched": 0,
+            "count_restoration": 0,
+            "work": 0,
+            "public_mask": 0,
+            "private_classical": 0
+          },
+          "mean_paid": 7986.0,
+          "input_sha256": "ecc73cf1996ad0bd2c0f7f14cdbfe92521c2f6d1e1c649b834659389f355065d",
+          "native_stats": {
+            "BIT_INVERT": 1524575,
+            "BIT_STORE0": 821088,
+            "X": 124128,
+            "Z": 6113,
+            "HMR": 210168,
+            "CX": 24250968,
+            "CZ": 351348,
+            "CCX": 574992
+          }
+        }
+      ]
+    }
+  ],
+  "official_salts": null,
+  "supplied_inputs_include_local_moments": true
+}

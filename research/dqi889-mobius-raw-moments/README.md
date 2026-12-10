@@ -44,3 +44,8 @@ The Laurent-quotient circuit reads the mask via a scalar Wronskian and restores
 the raw 70 syndromes. The 900Q splice feeds a residual public mask to the pinned
 5a485088 KMB and applies the syndrome-linear term at its entrance. See the
 [equations, cost, and Native receipts](DIRECT_RESIDUE_FUSION_JA.md).
+
+The pinned six-plane count ABI has an exact shared-prefix decoder. An
+integrated quartic component uses its multiplicity guard and evaluates an
+arbitrary mask from eight weighted moments of the selected class. See the
+[norm-class circuits and comparisons](NORM_CLASS_REDUCTION_JA.md).
