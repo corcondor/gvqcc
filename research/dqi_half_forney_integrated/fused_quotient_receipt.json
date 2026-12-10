@@ -1,0 +1,62 @@
+{
+  "status": "RESEARCH_NOT_ADOPTED",
+  "scope": "P,N -> phase -> P,N only; squarefree monic degree35, fixed descending Euclidean profile 16..0; physical weights 0..35 with ghost irreducible quadratic padding and optional zero root",
+  "parent": "632077517d077ae282a6392acf093cb91a8eee44",
+  "parent_paid": 280539,
+  "parent_Q_declared": 889,
+  "parent_physical_max": 887,
+  "Q": 888,
+  "paid": 265923,
+  "CCX": 265923,
+  "CCZ": 0,
+  "ops": 29833316,
+  "HMR": 64419,
+  "forward_paid": 110439,
+  "scan_paid": 45045,
+  "reverse_paid": 110439,
+  "delta_paid": -14616,
+  "delta_ops": 108264,
+  "ordinary_CCX_per_direction_before": 99204,
+  "ordinary_CCX_per_direction_after": 91896,
+  "scales": 354,
+  "reciprocals": 98,
+  "raw_sha256": "f1900f6ff95ca1ecbb4319853ddec09778bf2cdb5ee53b8e7504bf7d16ed17d7",
+  "zstd_sha256": "316142013e5ad1908a970e29d2fb213eb5de82560051e93f717e3dadb6179350",
+  "forward_sha256": "527bd439ef212cb1b3417a48eef9bc24addd5eead4a39b8ecb2dcf387a55f7fe",
+  "reverse_sha256": "4739a1dd27b57f484d1eb28756fc37c57d56592bda5175cca2135f131e86edf6",
+  "source_sha256": "393ca8936df16685a57f0aab1481c031fd94ed8dd1d572f7ca51aa83502c0930",
+  "native_source_sha256": "7613fa587b9b4eb8f8011b4ed696055123a978a51d916f0b87493af0c1cb6434",
+  "lean_source_sha256": "916fe96b59a063fc91e9742b44a40f09180be2b106bfd7537690ad5d8b616c14",
+  "independent": {
+    "inputs": 64,
+    "seeds": [
+      772113,
+      99173
+    ],
+    "shots": 128,
+    "errors": 0
+  },
+  "native": {
+    "kickmix": "1.0.0",
+    "numpy": "2.5.5",
+    "inputs": 64,
+    "seeds": [
+      37,
+      217
+    ],
+    "shots": 128,
+    "errors": 0,
+    "scope": "state/scratch/public and private bits/phase"
+  },
+  "lean": {
+    "version": "4.35.0",
+    "theorems": 5,
+    "pass": true,
+    "scope": "local index, algebra, paid identities; not whole circuit"
+  },
+  "full_raw_S": false,
+  "official": false,
+  "score_update": false,
+  "adopted": false,
+  "artifact_retrieval": "Vercel measured binary lost after ephemeral session expiry; exact patch source reconstructed and checked against measured SHA256 in local container. CI rebuild requested."
+}

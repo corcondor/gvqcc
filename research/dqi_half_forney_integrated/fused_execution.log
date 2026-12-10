@@ -1,0 +1,11 @@
+Vercel execution evidence captured in tool output (not original log files):
+{"base":{"ordinary_CCX":99204,"scales":354,"inverse_calls":98,"macro_ops":2808016},"fused":{"ordinary_CCX":91896,"scales":354,"inverse_calls":98,"macro_ops":2862148},"delta_CCX":-7308}
+serialized actual KMB 64 shots, seed 772113, Q=888, paid=265923, ops=29833316, errors=0, fixture attempts=64
+serialized actual KMB 64 shots, seed 99173, Q=888, paid=265923, ops=29833316, errors=0, fixture attempts=64
+Native KickMix full fixed-profile P,N phase stage 64 shots PASS seed 37
+Native KickMix full fixed-profile P,N phase stage 64 shots PASS seed 217
+'FusedQuotient.shiftedIndex' depends on axioms: [propext, Quot.sound]
+'FusedQuotient.quotientHeadIndex' depends on axioms: [propext, Quot.sound]
+'FusedQuotient.sharedOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusedQuotient.removeLeadingTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusedQuotient.paidBudget' does not depend on any axioms

@@ -1,0 +1,58 @@
+name: 888Q fused quotient physical stage
+on:
+  push:
+    branches: ['research/888q-fused-quotient-return-20261210']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Rebuild and replay
+        working-directory: research/dqi_half_forney_integrated
+        run: |
+          set -euo pipefail
+          python -u fused_quotient.py | tee build_fused.log
+          g++ -O3 -std=c++17 integrated_shared.cpp -o integrated_shared
+          ./integrated_shared forward.kmb reverse.kmb fused.kmb fixtures.bin | tee stage_fused.log
+          echo 'f1900f6ff95ca1ecbb4319853ddec09778bf2cdb5ee53b8e7504bf7d16ed17d7  fused.kmb' | sha256sum -c -
+          python build_replay.py
+          g++ -O3 -std=c++17 replay_shared.cpp -o replay_shared
+          ./replay_shared fused.kmb 772113 | tee replay_fused_1.log
+          ./replay_shared fused.kmb 99173 | tee replay_fused_2.log
+          zstd -T2 -6 -f fused.kmb -o fused.kmb.zst
+      - name: Native
+        working-directory: research/dqi_half_forney_integrated
+        run: |
+          set -euo pipefail
+          pip install kickmix==1.0.0 numpy==2.5.5
+          python -u native_fused.py fused.kmb fixtures.bin | tee native_fused_ci.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fused-quotient-888q-265923
+          path: |
+            research/dqi_half_forney_integrated/fused.kmb.zst
+            research/dqi_half_forney_integrated/fixtures.bin
+            research/dqi_half_forney_integrated/*fused*.log
+            research/dqi_half_forney_integrated/replay_fused_*.log
+            research/dqi_half_forney_integrated/*receipt.json
+          retention-days: 14
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean local identities
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_half_forney_integrated/FusedQuotient.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 5
