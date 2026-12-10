@@ -71,7 +71,7 @@ struct Writer {
 };
 struct Opt {
     U Q,B,next=1;L epoch=0;Stats st;vector<E> q;vector<L> qsig;
-    vector<U> cls,stamp;unordered_map<P,U,PH> prod;
+    vector<U> cls,stamp;unordered_map<P,U,PH> prod; bool stale=false;
     vector<U> fastsig_keys; // classical conditions are fresh opaque variables on writes
     Opt(U n,U b):Q(n),B(b),q(n),qsig(n),cls(2*b),stamp(2*b){prod.reserve(10000);reset();}
     E fresh(){return single(next++);}
@@ -145,15 +145,15 @@ struct Opt {
     }
     void step(Writer&w,G g,L pc,ofstream&log){
         uint8_t op=g.op&127;bool c=g.op&128;
-        if(op==1){w.emit(g);reset();return;}
+        if(op==1){w.emit(g);stale=true;return;}
         if(((g.op>>4)&3)==0){
             // Includes classical push/pop and all classical writes.
-            if(g.op==129){w.emit(g);reset();return;}
+            if(g.op==129){w.emit(g);stale=true;return;}
             if(g.op&64)invalidate(g.m);
             w.emit(g);return;
         }
         // Limit symbolic lifetime; opaque entry values are treated as independent.
-        if((pc&65535)==0||next>1800000)reset();
+        if(stale||(pc&65535)==0||next>1800000){reset();stale=false;}
         E co=c?cond(g.k):one();
         auto conditional=[&](E e){return c?mul(e,co):e;};
         bool written=false;
