@@ -6,6 +6,8 @@
 #include <bit>
 #include <cassert>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <iostream>
@@ -37,7 +39,7 @@ struct Circuit {
     array<const uint8_t*,12> ptr{};array<L,12> len{};L tail;
     template<class T>T get(L p){T x;assert(p+sizeof(T)<=size);memcpy(&x,data+p,sizeof(T));return x;}
     Circuit(const char*name){
-        fd=open(name,O_RDONLY);assert(fd>=0);struct stat st{};assert(fstat(fd,&st)==0);size=st.st_size;
+        fd=open(name,O_RDONLY);assert(fd>=0);struct stat st{};if(fstat(fd,&st)!=0){perror("fstat");exit(2);}size=st.st_size;
         data=(uint8_t*)mmap(nullptr,size,PROT_READ,MAP_PRIVATE,fd,0);assert(data!=MAP_FAILED);
         assert(get<U>(16)==2);Q=get<U>(20);B=get<U>(24);R=get<U>(28);
         for(int j=0;j<9;++j)dims[j]=get<L>(32+8*j);
@@ -195,7 +197,7 @@ struct Opt {
     }
 };
 int main(int argc,char**argv){
-    assert(argc==4);Circuit c(argv[1]);Opt opt(c.Q,c.B);Writer out(c,opt.st);
+    assert(argc==4);cerr<<"read header\n";Circuit c(argv[1]);cerr<<"Q="<<c.Q<<" B="<<c.B<<" ops="<<c.dims[0]<<"\n";Opt opt(c.Q,c.B);cerr<<"reserve output\n";Writer out(c,opt.st);cerr<<"begin scan\n";
     ofstream log(argv[3]);log<<"pc,opcode,a,b,c,condition,target,source1,source2,complement\n";
     L i3=0,i2=0,i1=0,ib=0,ic=0;
     for(L pc=0;pc<c.dims[0];++pc){
