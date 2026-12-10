@@ -1,20 +1,24 @@
 # DQI研究の必須方針 — 285k短縮デコーダーの全実装と公式検証
 
-## 最新GPTセッションの実装・実測（2026-12-09 JST）
+## 最新GPTセッションの実装・実測
 
 GPT（ChatGPT）の実測報告を新しい順に記載する。新しい実測を確認したら、対象・検証範囲・原票を添えてこの節の先頭を更新する。
 
-### 21:02 — 位相計算部品のNative実測とCPU復号試作
+### 2026-12-10 JST — 次数7・2の欠落を補正した位相計算部品 `0b62707c`
+
+- **889Q、25,070,268命令、静的287,476 paid。** 固定512件で平均実行284,550.84 paid。比較親 `e36b8491` から命令数は19.1%減り、位相誤りは1件から0件、復元誤りは0件。独立支持65,536件のうち次数列外249件のNative対比較では位相誤り120件から104件、新規0件。入力はパディング済みロケータと分子。生の70症候への接続と公式両saltは未実施。 [実測と検証範囲](research/dqi889-pivot-phase/RESULT.md)
+
+### 2026-12-09 21:02 JST — 位相計算部品のNative実測とCPU復号試作
 
 - **位相計算部品をNative KickMix 1.0.0で検証。** 889Q、重み0〜35を各1件ずつ試した36件で位相・モーメント復元・補助線の誤りは各0件。中間状態の比較は4,212件すべて一致した。1ショットあたり1,789,716 paidで、費用超過により不採用。検証時はロケータ多項式と35個のモーメントを与え、公開マスクの変換を検証側で行った。70症候からの復号を含む全KMBへの統合、公式両salt、Leanは未実施。同セッションでは低費用親回路 `17085402` の非圧縮SHA-256も照合した。 [Native実測原票](https://github.com/corcondor/gvqcc/blob/cd1c84ec86dac5a6cde2c6f802ee5815e6e54261/research/dqi889-mobius-raw-moments/streamed_cyclic_native_receipt.json) · [検証範囲](https://github.com/corcondor/gvqcc/blob/cd1c84ec86dac5a6cde2c6f802ee5815e6e54261/research/dqi889-mobius-raw-moments/RHS_GAUGE_STREAMED_NATIVE_NOT_ADOPTED.md)
 - **CPU復号試作。** 同じ144入力で平均有限体乗算回数が2,860.3472回から2,580.125回に減り、位相誤りは0件。全KMBでの実行paidは未計測。公式両saltとLeanは未実施。 [CPU実測原票](https://github.com/corcondor/gvqcc/blob/cd1c84ec86dac5a6cde2c6f802ee5815e6e54261/research/dqi889-mobius-raw-moments/rhs_gauge_radix_phase_receipt.json)
 
-### 21:01 — 全KMB `da44e560` の独立C++実測
+### 2026-12-09 21:01 JST — 全KMB `da44e560` の独立C++実測
 
 - 比較対象 `2abc4bb8` と同じ889Q。公開マスク参照に7+5ビットの部分集合メビウス反転を用い、短縮経路1回あたりのpaidを8,394から8,060に削減した（334 paid減）。全命令数は179,493,552から179,321,490に減少。候補の非圧縮SHA-256は `da44e5600d2cc79fc386edea3e1a991177b4c54167232841742fe8646ae38cec`。
 - 独立C++ KMBインタープリタで同一の512ショットを比較し、平均paidは288,327.5625から288,280.59375に減少した。この比較では平均285,000 paid以下の条件は未達。位相誤りは26件のままで、新規位相誤りは0件。復元・補助線・公開マスクの誤りは各0件。一般の未知支持復号器は未実装。Native KickMix・公式両salt・Leanは未実施で、回路は未採用。 [全KMBの実測記録](https://github.com/corcondor/gvqcc/blob/0c517ec6c519edfbdc55d9f724812eda99dc8a22/research/889q-short-rank35-20261209/short-mobius-da44e560/RESULT.md)
 
-### 16:42 — 先行するCPU復号試作
+### 2026-12-09 16:42 JST — 先行するCPU復号試作
 
 - 共通の144件と追加の631件で位相誤り0件（計775件）。この追加検証の対象は先行版。 [先行版の比較と追加検証](https://github.com/corcondor/gvqcc/blob/0cd7059cfa5973be6ec471e89fe4e5866ee2e21e/research/dqi889-mobius-raw-moments/JOINT_SCHUR_DIVISOR_REDUCTION_NOT_ADOPTED.md)
 
