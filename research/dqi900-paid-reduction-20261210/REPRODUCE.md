@@ -46,6 +46,24 @@ python work/fda-paid/compact659.py base $chartSource native-659 $reference `
 
 配布する `GVQCC_900Q_7c92559a.kmb.zst` は52,937,885バイト。圧縮SHA-256は `f6e1b0b44179709ebfb8204fc9f66917395a1a7b12f7b072c9861a8104db514d`。圧縮版を再展開し、検証した全KMBの非圧縮SHA-256と一致することを照合した。 [成果物のSHA原票](receipts/compact659-selected/artifact.json)
 
+## 315,763.57 paid版とのNative比較
+
+`$nineEvidence` に元の `GVQCC_900Q_315778_chart_extension_source.zip` を指定する。4バッチのシードとCCX・CCZ・CSWAP・HMRの実行原票を読み、`7c92559a` を加速なしのNativeで再実行する。
+
+```powershell
+python work/fda-paid/compare_nine.py base dqi-7c92559a.kmb.zst `
+  ../receipts/compact659-selected/two.log $nineEvidence nine-chart-comparison.json
+```
+
+追加の座標と条件付き費用の試作は、WindowsのC++コンパイラで `work/fda-paid/build_sampled.cmd` を起動する。`compact659.py` で `--compiler work/fda-paid/compile_chart_sampled.exe` を指定し、`--policy two --mask-paid`、`--policy two --paid-traces 2`、`--policy sample-three --sample-b 2`、`--policy sample-four --sample-a 2 --sample-b 4` をそれぞれ別の出力ディレクトリに実行する。 [試作の測定結果と導出](THEORY.md#実行費用の予測を広げた実験)
+
+64乗Frobeniusと逆数を使った試作 `bc1a3013` は次のコマンドで再生成する。通常のコンパイラと整列を標本化できる版は、この構成で同じバイト列を生成するように既定値をそろえている。
+
+```powershell
+python work/fda-paid/compact659.py base $chartSource native-bc1a $reference `
+  --select two-frobenius --historical-nine $nineEvidence --witnesses fixtures/official-error-pairs.json --official
+```
+
 ## Lean 4.35.0
 
 ```powershell

@@ -143,6 +143,7 @@ int main(int argc, char** argv) {
         else if (!strncmp(argv[i], "--sample-b=", 11)) sample_b = std::stoul(argv[i]+11);
         else throw std::invalid_argument("unknown generator option");
     }
+    if (rank_paid && transfer) throw std::invalid_argument("paid predictions require the unmodified quantum body");
     if (!dry) _setmode(_fileno(stdout), _O_BINARY);
 
     auto ranges = load_sorts(argv[2]);

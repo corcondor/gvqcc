@@ -8,6 +8,7 @@ struct MaskPaidStep { Op gate; I charge = 0; U measurement = 0; };
 inline std::vector<MaskPaidStep> mask_paid_projection(KMB &body, bool include_coins) {
     constexpr uint8_t mask = 1, coin = 2;
     std::unordered_map<U,I> charges;
+    if (body.B < 1396713+8292) throw std::invalid_argument("missing original mask-cache indices");
     std::vector<uint8_t> bits(body.B);
     std::fill_n(bits.begin(),49140,mask);
     std::fill_n(bits.begin()+1396713,8292,mask);

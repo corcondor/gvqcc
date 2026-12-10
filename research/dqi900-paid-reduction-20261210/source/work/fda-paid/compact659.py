@@ -11,6 +11,7 @@ import shutil
 import struct
 import subprocess
 import sys
+from zipfile import ZipFile
 
 import zstandard as zstd
 
@@ -30,7 +31,6 @@ POLICIES = (
     ("four-14", (0, 1, -1, 137), 2, 0x155, 0x16d),
     ("sample-three", (0, -1, 1), 1, 0, 0),
     ("sample-four", (0, -1, 1, 137), 2, 0, 0),
-    ("sample-six", (0, -1, 1, 137, 7, -2), 2, 0, 0),
     ("two-frobenius", (-2, -1), 2, 0, 0),
     ("two-shift", (1, -1), 2, 0, 0),
 )
@@ -64,7 +64,6 @@ def write_plan(path, body, coordinates):
 
 
 def capture(cmd, log, chart_count):
-    tape = None
     size = 0
     digest = hashlib.sha256()
     memory = mmap.mmap(-1, 2_650_000_000)
@@ -174,6 +173,16 @@ def main(args):
     paired = [(dict(panel="315.792k shared input", sample_seed=r["sample_seed"]),
                measure.ordinary(int(r["sample_seed"])), int(r["measurement_seed"])) for r in refs]
     panels = paired + list(comparisons())
+    if args.historical_nine:
+        with ZipFile(args.historical_nine) as archive:
+            original = json.loads(archive.read("receipts/paired_unfused.json"))
+        if len(original) != 4 or any(str(r["sample_seed"]) != old["sample_seed"] or
+                                    str(r["measurement_seed"]) != old["measurement_seed"]
+                                    for r,old in zip(original[:2],refs,strict=True)):
+            raise ValueError("the earlier 1,024-shot comparison does not match #659's first 512")
+        for row in original[2:]:
+            panels.append((dict(panel="additional 315763 comparison", sample_seed=str(row["sample_seed"])),
+                           measure.ordinary(int(row["sample_seed"])),int(row["measurement_seed"])))
     screen = []
     for name, charts, exact_count, drop_a, drop_b in POLICIES:
         if (args.select and name != args.select) or (args.policy and name not in args.policy):
@@ -207,6 +216,10 @@ def main(args):
         for old,new in zip(refs,result[:2],strict=True):
             if any(old[key] != new[key] for key in ("input_sha256", "measurement_seed")):
                 raise ValueError("the #659 samples did not match")
+        if args.historical_nine:
+            old_panels = result[:2]+result[-2:]
+            if any(row["after"]["input_sha256"] != new["input_sha256"] for row,new in zip(original,old_panels,strict=True)):
+                raise ValueError("the earlier nine-chart inputs differ")
         stock = evaluate(circuit, FoldedRuntime(args.stock, circuit, scored_only=False, fuse_gray=False),
                          panels[:2], measure, 2)
         if any(any(a[k] != b[k] for k in (*KEYS, "paid")) for a,b in zip(stock,result[:2],strict=True)):
@@ -218,6 +231,8 @@ def main(args):
                       value=sum(r["value"] for r in result[:2]), phase=sum(r["phase"] for r in result[:2]),
                       measurement_rng=coins, sample_strides=(args.sample_a,args.sample_b),
                       mask_paid=args.mask_paid, paid_traces=args.paid_traces)
+        if args.historical_nine:
+            report["historical1024"] = sum(r["paid"] for r in old_panels)/1024
         measure.json_write(args.out / f"{name}-paired.json", dict(reference=refs, observed=result, unfused=stock))
         screen.append(report)
         measure.json_write(args.out / "screen.json", screen)
@@ -248,6 +263,7 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path)
     cli.add_argument("--official", action="store_true")
     cli.add_argument("--mask-paid", action="store_true")
+    cli.add_argument("--historical-nine", type=Path)
     cli.add_argument("--paid-traces", type=int, choices=(1,2), default=0)
     cli.add_argument("--pack", action="store_true", help="serialize and SHA-check a previously measured policy")
     main(cli.parse_args())

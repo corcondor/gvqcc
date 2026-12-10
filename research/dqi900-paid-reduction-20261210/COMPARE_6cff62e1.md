@@ -13,6 +13,8 @@
 
 3回路ともこの1,024件の復元・位相・補助線・公開マスクの誤りは各0件。実行paidはCCX、CCZ、CSWAPの実行回数の和である。HMRは別に集計する。 [再比較の原票](receipts/nine-chart-comparison.json) · [検証器の費用計算](source/base/work/guarded-uncompute/prior/verify_submission_dqi.py)
 
+両方の圧縮KMBを展開して全バイトのSHA-256を照合し、命令列も数えた。静的CCXは9座標版311,630個、2座標版311,654個。静的CCZはともに6,719個、HMRはともに80,757個だった。 [全KMBの静的ゲート原票](receipts/nine-chart-static.json)
+
 ## 31.79883 paidの内訳
 
 1,024件の差は、HMRの測定対象を移していた箇所の24 CCX/ショットと、位相判定の実行個数の差726回で説明できる。位相判定1回はCCX 10回、CCZ 1回、HMR 10回。4バッチのそれぞれで、CCZの差を `d` とすると、CCXの差は `24×256+10d`、HMRの差は `10d` と一致した。全体平均では $24 + 11\cdot726/1024=31.798828125$ paidである。4座標から9座標に増やした当時の改善も、位相判定391回、CCX 3,910回、CCZ 391回、HMR 3,910回の削減として確認できる。 [測定値](receipts/nine-chart-comparison.json) · [位相ブロックの構造](THEORY.md#位相ブロック数の推定と命令予算)
@@ -31,3 +33,7 @@ HMRはX基底で測定して作業量子ビットを戻す操作で、測定結�
 | `7c92559a` | Notebook | 315,837.39 | 1 | 0 | 306,157,772,091 |
 
 9座標版は実行paidが低い一方、復元誤りの増加が再試行係数 $R$ に反映される。検証器が返すDQIの費用は2座標版が小さい。これは各SHAで生成した別々の公式入力での測定であり、上段の1,024件の対照実験とは集計が異なる。 [9座標版の公式原票](receipts/315763-official.json) · [2座標版の公式原票](receipts/compact659-selected/official.json) · [評価式](source/base/work/guarded-uncompute/prior/verify_submission_dqi.py)
+
+## 追加試作の全回路検証
+
+64乗Frobeniusと逆数の二座標を使う `bc1a3013` を、900Q・251,156,383命令で生成した。#659と共通の512件では315,796.00977から315,795.96680 paidへ下がった。9座標版と共通の1,024件では315,795.36523から315,795.48340 paidへ増えた。候補自身のSHAを使った公式両saltの平均は315,838.27178と315,838.95528 paidで、復元誤り各2件、位相誤り各0件だった。候補の採用は見送った。 [同一入力の原票](receipts/frobenius-vs-reciprocal/two-frobenius-paired.json) · [公式両saltの原票](receipts/frobenius-vs-reciprocal/official.json)

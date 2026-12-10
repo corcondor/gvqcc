@@ -4,12 +4,14 @@ import hashlib
 import json
 import mmap
 from pathlib import Path
+import struct
 import sys
 from zipfile import ZipFile
 
+import numpy as np
 import zstandard as zstd
 
-from compact659 import HERE, WORK, REPLAY, circuit_from_memory
+from compact659 import WORK, REPLAY, circuit_from_memory
 from paired_projection import evaluate
 
 
@@ -43,6 +45,38 @@ def mean(rows):
                 counts={c: sum(row["counts"][c] for row in rows)/n for c in COUNTERS},
                 value=sum(r["value"] for r in rows), phase=sum(r["phase"] for r in rows),
                 mask=sum(r["mask"] for r in rows), ancilla=sum(r["ancilla"] for r in rows))
+
+
+def static_counts(path, expected):
+    digest = hashlib.sha256()
+    histogram = np.zeros(128, dtype=np.int64)
+    with path.open("rb") as file, zstd.ZstdDecompressor(max_window_size=1 << 30).stream_reader(file) as reader:
+        def read(n):
+            block = reader.read(n)
+            if len(block) != n:
+                raise ValueError("truncated KMB while reading static counts")
+            digest.update(block)
+            return block
+
+        _, version, qubits, bits, registers, ops, *_ = struct.unpack("<16s4I9Q", read(104))
+        if version != 2 or qubits != 900:
+            raise ValueError("unexpected KMB header for static counts")
+        for _ in range(registers):
+            tag, size = struct.unpack("<2Q", read(16))
+            if tag:
+                raise ValueError("register count and KMB packets differ")
+            read(size)
+        if struct.unpack("<2Q", read(16)) != (1, ops):
+            raise ValueError("missing opcode packet in KMB")
+        for pc in range(0, ops, 4 << 20):
+            block = read(min(ops-pc,4 << 20))
+            histogram += np.bincount(np.frombuffer(block,dtype=np.uint8) & 127,minlength=128)
+        while block := reader.read(4 << 20):
+            digest.update(block)
+    if digest.hexdigest() != expected:
+        raise ValueError("static-count stream SHA-256 differs from the pinned circuit")
+    return dict(sha256=expected, instructions=ops, width=qubits, bits=bits,
+                counts={label:int(histogram[code]) for label,code in zip(COUNTERS,(49,48,50,80),strict=True)})
 
 
 def main(args):
