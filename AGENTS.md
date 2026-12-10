@@ -4,6 +4,11 @@
 
 GPT（ChatGPT）の実測報告を新しい順に記載する。新しい実測を確認したら、対象・検証範囲・原票を添えてこの節の先頭を更新する。
 
+### 2026-12-11 JST — 既存積の物理線キャッシュ（未採用）
+
+- 親は回収できた歴史的短縮版 `2abc4bb8`、現行61c77130ではない。新規全KMB `de9f096e` は889Q、静的625,893→625,875 paid。既存CCXの前後からCXで積を保持し18箇所のCCXをCXに置換、CCZの直接再利用は0。追加HMRで乱数消費順が変わる。Native同一1,536件の親子4軸出力差0、自然位相誤り88→88、重み別46→46。公式salt先頭512件ずつは位相誤り32/34、全公式・Lean未実施。48項追跡は10静的paid減のみ、直接線・時間移送だけの走査は0減。再試行の代替成果としない。
+- [生成器・18接続CSV・Native原票](https://github.com/corcondor/gvqcc/tree/aa63928e8bcb36184eec77800b466972f61b9e34/research/dqi-live-wire-affine-reuse-20261211)。実KMBの圧縮版はVercelの永続スナップショット `snap_TZEonbWuVqx6bt9SuxnLb7DgbB2H`（`dqi-live-wires-20261211`、`/tmp/live-wires/cached.kmb.zst`、保存期限7日）に生成済みファイルを含む。停止時スナップショット作成を確認、再開・再読取は未実施。GitHubへの実バイナリ収録はしていない。生SHA・圧縮SHA・固定親からの再現手順はREADME。要求された大規模な位相直接接続と285k修復は未達。
+
 ### 2026-12-11 JST — 61c77130の誤り集中、局所HMR、独立全回路の不採用・保存失敗
 
 - **現行短縮版 `61c77130` は未修復。** 保存原票204,800件では位相誤り14,101件（最短経路12,001、通常経路重み35で2,100）。最短経路は全位相誤りの85.11%。費用帯は事後分類であり物理的分岐条件ではない。 [二重Hankelの研究記録](https://github.com/corcondor/gvqcc/blob/research/889q-selective-risk-two-hankel-20261211/research/889q-selective-risk-20261211/RESULT.md)
