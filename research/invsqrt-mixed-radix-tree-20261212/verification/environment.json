@@ -1,0 +1,17 @@
+{
+  "task": "InvSqrt",
+  "input_min": 1,
+  "input_max": 3133452,
+  "parent": "corcondor/gvqcc@1a06e4adf1c79ccb8c8328e3d1fad5f5867bde99",
+  "parent_kmb_sha256": "3cfc8aa775f7d42501d851d8b02b7da5b41073b05ae793623ece5ec8150707da",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "kickmix_distribution": "1.0.0",
+  "compiler": "g++ 14.2.0 (x86_64 Linux)",
+  "fit_flags": "-O3 -march=native -ffp-contract=off -std=c++17",
+  "verifier": "https://github.com/Inzainos/quantum-circuit-compilation/blob/4277c767440df9efb8a90860ae2ce47028e46ba9/verifiers/invsqrt/verify_submission_invsqrt.py",
+  "verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+  "one_shot_parameters": {"shots_per_x": 1, "salt": "", "batch_size": 2044},
+  "full_parameters": {"shots_per_x": 64, "salts": ["", "notebook"], "batch_size": 2044, "max_workers_per_salt": 4},
+  "submitted": false
+}
