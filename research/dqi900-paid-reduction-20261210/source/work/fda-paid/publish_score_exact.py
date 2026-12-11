@@ -123,7 +123,11 @@ def make_document(run, prior, candidates, pair, portfolio, own_portfolio, artifa
     exact_delta = panel_paid(ordinary, "full_test") - panel_paid(ordinary, "base_exact")
     content += ["", f"別の通常1,024件で、全幅の6判定と25ビット判定を使う `a2e4bb40` は、同じ全幅判定を使う親 `7c92559a` より平均 {abs(exact_delta):.5f} paid低く、復元・位相の誤りは0件でした。過去の通常分布で生じた誤りも、実行時のseedを保持して確認しました。 [固定入力の原票](receipts/score-exact/common-b484-salts/) · [通常回帰と過去の誤り](receipts/score-exact/counterfactuals.json)", "",
                 "## 復元誤りと合成スコア", "",
-                "`a2e4bb40` のNotebookで出た復元誤り3件を同じseedで再生すると、3件とも親 `7c92559a` に再現しました。うち2件は889Qの旧復号モデルで第17段のピボットが0になりました。恒等・逆数・64乗・平方根の4座標で同じモデル上の停止を確認しました。これは旧モデルによる診断です。900Qの物理回路上で当該命令の修正は実施していません。 [旧モデルの診断原票](receipts/score-exact/crt-model-failures.json)", "",
+                "`a2e4bb40` のNotebookで出た復元誤り3件を同じseedで再生すると、3件とも親 `7c92559a` に再現しました。うち2件は889Qの旧復号モデルで第17段のピボットが0になりました。恒等・逆数・64乗・平方根の4座標で同じモデル上の停止を確認しました。これは旧モデルによる診断です。900Qの物理回路上で当該命令の修正は実施していません。 [旧モデルの診断原票](receipts/score-exact/crt-model-failures.json)", ""]
+    observed = load(run / "own-sha-residuals.json")["witnesses"]
+    assert len(observed) == 3 and sum(r["agrees_with_full_flag"] for r in observed) == 2
+    assert all(r["quadratic_irreducible"] and r["quadratic"][1] == 2089 for r in observed)
+    content += [r"`4795d053` 自身の公式実行で残った復元誤りも、同じ入力・初期測定seedで全3件を再現しました。別判定を25ビットに戻すと既定の1件が解消し、残り2件は親回路にも同じ症候差分で再現しました。3件とも、差分症候の最小漸化式の特性多項式は \(\mathrm{GF}(4096)\) 上の既約二次式の平方です。3個の二次式の1次係数は同じで、定数項は異なります。 [全回路の再実行と差分症候](receipts/score-exact/own-sha-residuals.json)", "",
                 "化学と逆平方根の採点費用を `v2 fusion` の実測値で固定し、DQIだけを `4795d053` の公式費用に置き換えて合成スコアを再計算しました。提出物全体の再採点は行っていません。", "",
                 "| salt | `v2 fusion` の合成スコア | `4795d053` の公式DQI費用で再計算 | 差 |",
                 "| --- | ---: | ---: | ---: |"]
@@ -172,7 +176,8 @@ def prepare(run):
             assert not archive.testzip() and pin in {b["sha256"] for b, _ in candidates}
         files[f"deltas/{delta.name}"] = delta.read_bytes()
     for filename in ("score_exact_predicates.py", "score_error_controls.py", "score_square_root_chart.py",
-                     "score_crt_failure_diagnosis.py", "compose_signed_delta.py", "publish_score_exact.py"):
+                     "score_crt_failure_diagnosis.py", "score_replay_residual.py", "compose_signed_delta.py",
+                     "publish_score_exact.py"):
         files[f"source/work/fda-paid/{filename}"] = (HERE / filename).read_bytes()
     files["source/work/fda-paid/compact659-selected/two.log"] = (HERE / "compact659-selected/two.log").read_bytes()
     files["source/work/dqi-315072/replay_full.py"] = (ROOT / "work/dqi-315072/replay_full.py").read_bytes()
