@@ -25,7 +25,7 @@ Independent serialized KMB replay, fixture seed 202612111257:
 Phase interval restores the prefix state in every case. Native KickMix, official verification and new Lean execution NOT performed. Official KMB acceptance is unverified. Do not report the restricted clean panel as a general decoder or competitive improvement.
 
 ## Reproduction archive
-GVQCC_889Q_PACKED_SYNDROME_RESEARCH_NOT_ADOPTED.zip, SHA256 a12e496ed072fd9959df001a1e5bbbe2ed35417e5dc722c67e773ec509fb9b86, 71,868,998 bytes. Delivered in conversation, not a GitHub binary asset. Includes compressed full KMB, Python coefficient/macro compiler, C++ emitter and independent byte-stream replay, exact fixtures, manifests, LICENSE/NOTICE, all receipts incl failures.
+GVQCC_889Q_PACKED_SYNDROME_RESEARCH_NOT_ADOPTED.zip, SHA256 1145d89555b9d1e63628f87e8ff89063ae1e98a3b3667b7fc8060307fc39ce12, 71,869,003 bytes. Delivered in conversation, not a GitHub binary asset. Includes compressed full KMB, Python coefficient/macro compiler, C++ emitter and independent byte-stream replay, exact fixtures, manifests, LICENSE/NOTICE, all receipts incl failures.
 Commands: python packed.py --random 72 --out smoke.json; python quotient_reverse.py --cases 2048 --out euclid_receipt.json; python fast_packed.py --cases 8 --cutoff 6 --out half_receipt.json; python macro.py --cutoff 20 --cases 64 --out normal20.mac; g++ -O3 -std=c++20 emit.cpp -o emit; ./emit normal20.mac regular_full.kmb; python fixtures.py; g++ -O3 -std=c++20 replay_physical.cpp -o replay_physical; ./replay_physical regular_full.kmb fixture.bin 18648827 79994248
 
 ## References and research decisions
