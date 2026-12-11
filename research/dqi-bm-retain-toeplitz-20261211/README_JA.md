@@ -1,6 +1,6 @@
 # BMの連続 retain：34段の回帰と履歴が消える条件
 
-[Guらの論文 §F（式33）](https://arxiv.org/html/2610.22367v1)の隣接更新を、GF(4096)、多項式基底 0x1053 で検査した。上流の[Lean](https://github.com/andigu/uncompute/blob/64b5a13aa249f1360846657392e6c66817b26d0f/lean/dqi/README.md)は失敗確率を前提とする目的値の誤差評価で、この履歴復元の証明ではない。
+[Guらの論文 SI I.1（式33）](https://arxiv.org/html/2610.22367v1)の隣接更新を、GF(4096)、多項式基底 0x1053 で検査した。上流の[Lean](https://github.com/andigu/uncompute/blob/64b5a13aa249f1360846657392e6c66817b26d0f/lean/dqi/README.md)は失敗確率を前提とする目的値の誤差評価で、この履歴復元の証明ではない。
 
 ## 連続ブロックの式
 
