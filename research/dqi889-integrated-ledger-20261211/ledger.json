@@ -1,0 +1,2961 @@
+{
+  "schema_version": 1,
+  "as_of_jst": "2026-12-11",
+  "repository": "corcondor/gvqcc",
+  "policy": {
+    "base_ref": "main",
+    "commit": "e8c0efccc5161a2bd80edd72807e845f06bdb637",
+    "url": "https://github.com/corcondor/gvqcc/blob/e8c0efccc5161a2bd80edd72807e845f06bdb637/AGENTS.md"
+  },
+  "field": {
+    "degree": 12,
+    "modulus_hex": "0x1053",
+    "primitive_element": 2,
+    "raw_syndrome_words": 70,
+    "public_mask_words": 4095,
+    "legal_weight_range": [
+      0,
+      35
+    ]
+  },
+  "measurement_rules": {
+    "github.comparison_base_commit": "GitのPR比較対象。回路バイナリのSHA-256ではない。",
+    "parent_circuits": "計測に用いた親KMB、比較・監査のみの回路、独立ドナーをroleで明示。SHAは非圧縮KMB。",
+    "null": "一次資料に値がないか対象外。エラー0と区別する。物理入力の絶対線が不明な場合はabi.wiresの条件までを確認値とする。",
+    "static_paid": "静的なToffoli相当命令数（当該実装の定義）。",
+    "executed_paid_per_shot": "当該ABI・検証群の1ショット当たり平均実行費。",
+    "ccx": "静的CCX個数。古典の有限体積数、静的paid、実行paidは同じ項目にしない。",
+    "scope": "異なる入出力、幅、パネル、測定履歴の数値は加減算しない。ローカル・Native・Lean・公式の適用範囲を各記録で明示する。",
+    "dependencies": "pr:番号はGitHub PR。記録済みIDと異なる識別子は上流の出典か歴史的な回路名。proposal:はこのDraftの設計項目。"
+  },
+  "acceptance": {
+    "same_candidate_sha_required": true,
+    "max_qubits": 889,
+    "per_salt": [
+      {
+        "salt": "",
+        "label": "default",
+        "shots": 102400,
+        "mean_executed_paid_lt": 315000
+      },
+      {
+        "salt": "notebook-verification",
+        "label": "notebook-verification",
+        "shots": 102400,
+        "mean_executed_paid_lt": 315000
+      }
+    ],
+    "all_error_counts_zero": [
+      "syndrome_restore",
+      "phase",
+      "workspace",
+      "public_mask",
+      "private_classical_if_used"
+    ],
+    "follow_up_per_salt_mean_executed_paid_lte": 285000,
+    "candidate_sha256": null,
+    "new_full_kmb_generated": false,
+    "new_candidate_native_shots": 0,
+    "new_candidate_official_shots": 0,
+    "actual_kmb_persisted_for_new_candidate": false
+  },
+  "workflows_pr672": {
+    "pull_request": 672,
+    "head_sha": "6483963a8f3d709504de4e7828683c8d4bdddaf8",
+    "tested_merge_sha": "f071455baf058bb2c4d2abf7fb27d8c8da594c6c",
+    "raw_job_logs_read": true,
+    "zip_bytes_and_reported_digest_compared": true,
+    "reexecution_performed": false,
+    "runs": [
+      {
+        "run": 47848975380,
+        "name": "Deferred projective Euclid stage",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 146732261590,
+            "type": "lean"
+          },
+          {
+            "id": 146732262275,
+            "type": "emission_independent_replay_native"
+          }
+        ],
+        "artifact": {
+          "id": 16074010149,
+          "zip_sha256": "e5b2027b335758cc3124c5b4471ce748004e7a9b42adabda0dcfac6fe83a5bce",
+          "bytes": 8614734,
+          "kmb_file": "deferred_stage.kmb",
+          "kmb_sha256": "81810f1d0b58fda73389ce03ae221a1654cc2b5342a76128a34421ce6e180d88",
+          "native_receipt": "deferred_native.log",
+          "stage_receipt": "deferred_stage.log",
+          "tested_fixture_file": "deferred_fixture.bin",
+          "tested_fixture_sha256": "8bb3cc2590aaeba5fbe4dff97e440b9db0d342127e4f8620d75e50447db20ca6",
+          "expires_utc": "2027-03-07T15:01:52Z",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/47848975380/artifacts/16074010149"
+        },
+        "url": "https://github.com/corcondor/gvqcc/actions/runs/47848975380"
+      },
+      {
+        "run": 47848974970,
+        "name": "Validate DQI analysis tools",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 146732261344,
+            "type": "cpu_arithmetic_tools"
+          }
+        ],
+        "artifact": {
+          "id": 16071863644,
+          "zip_sha256": "1266393c701f0e5b36b60feee7c825573ba3604f5fb970bc5279340081f7f58b",
+          "bytes": 11538,
+          "receipt_files": [
+            "inverse_specialized_results.json",
+            "pebble_results.json",
+            "full_inverse_verify_results.json"
+          ],
+          "expires_utc": "2026-12-21T15:02:21Z",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/47848974970/artifacts/16071863644"
+        },
+        "url": "https://github.com/corcondor/gvqcc/actions/runs/47848974970"
+      },
+      {
+        "run": 47848975199,
+        "name": "Integrated half-degree Forney phase stage",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 146732261563,
+            "type": "lean"
+          },
+          {
+            "id": 146732262314,
+            "type": "emission_independent_replay_native"
+          }
+        ],
+        "artifact": {
+          "id": 16072768663,
+          "zip_sha256": "d9cd0c7f8a8e562c95eb633a737a4c73be40bf254fa4ea3c01c7f66be713f4c0",
+          "bytes": 8902662,
+          "kmb_file": "stage.kmb",
+          "kmb_sha256": "9f19a54695dd9225b9a5e6e23b06f0549e3fa080515dbd0e6269608e08bac3ec",
+          "native_receipt": "native.log",
+          "stage_receipt": "stage.log",
+          "tested_fixture_file": "fixture.bin",
+          "tested_fixture_sha256": "8bb3cc2590aaeba5fbe4dff97e440b9db0d342127e4f8620d75e50447db20ca6",
+          "expires_utc": "2027-03-07T15:01:52Z",
+          "url": "https://github.com/corcondor/gvqcc/actions/runs/47848975199/artifacts/16072768663"
+        },
+        "url": "https://github.com/corcondor/gvqcc/actions/runs/47848975199"
+      }
+    ]
+  },
+  "pull_request_components": [
+    {
+      "id": "pr:213",
+      "pr": 213,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/213",
+        "head_ref": "research/v128-transposed-tensor-transfer-20261128",
+        "head_commit": "4218534c2ce88a6d9b5533c31ffd01a628bf623f",
+        "base_ref": "research/dqi316k-affine-padding-20261128",
+        "comparison_base_commit": "3c3ed573c995d280a2dc54b20b5e0c6a9644824b"
+      },
+      "topic": "転置テンソルとモニック鍵方程式",
+      "status": "native_component",
+      "abi": {
+        "input": "#187と同じモニック鍵方程式の840データ線。鍵方程式の係数フレーム。",
+        "output": "消去対象を転置積で更新。逆方向で元の語を復元。",
+        "wires": "840Q、追加線0。別ABIのV129逆級数は842Q。元KMBの絶対線マップは配布ZIPで照合する。"
+      },
+      "parent_circuits": [
+        {
+          "role": "same_shear_pr187",
+          "sha256": null,
+          "note": "同じシアの18,060 CCX版はPRに記載。KMBの生SHAは確認した記録に記載なし。"
+        },
+        {
+          "role": "v126_parent_for_separate_phase_pooling",
+          "sha256": "a7994046062a3d86007a92537a0eb02b4ed8c41fa76279c2c8ff1d199450f347",
+          "note": "転置シアとは別の全回路の位相集約。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "monic_shear_paid_priority_parent",
+          "qubits": 840,
+          "sha256": null,
+          "ccx": 18060,
+          "instructions": 198508
+        },
+        {
+          "id": "v128_transposed_shear",
+          "qubits": 840,
+          "sha256": null,
+          "ccx": 6174,
+          "instructions": 302898
+        },
+        {
+          "id": "v129_reciprocal",
+          "qubits": 842,
+          "sha256": "c90850ca242ef94a23548864ac2cd75e493e6cc0af6cc8f8b724e2493f8dbb1d",
+          "static_paid": 54325,
+          "instructions": 1778134
+        },
+        {
+          "id": "v129_separate_phase_pooling",
+          "qubits": 898,
+          "sha256": "6d07ea347b1e49b804f811b92beac8134189219b6ea8b2e3b03be7602f27172b",
+          "static_paid": 470439,
+          "executed_paid_per_shot": 411607.3603515625,
+          "instructions": 50653486
+        }
+      ],
+      "verification": [
+        {
+          "method": "native_kickmix",
+          "scope": "モニックシアの順・逆、PR報告",
+          "count": 1024,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "ci_lean",
+          "scope": "転置と塔の局所証明。Actions実行46039469114",
+          "count": null,
+          "errors": null
+        }
+      ],
+      "failure_or_gap": "絶対線の対応と可変次数制御が未確立。別の全回路での位相集約はpaidを変えなかった。",
+      "depends_on": [
+        "pr:187",
+        "V126",
+        "V127"
+      ],
+      "successors": [
+        "pr:394",
+        "proposal:triangular"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/213",
+        "https://github.com/corcondor/gvqcc/blob/4218534c2ce88a6d9b5533c31ffd01a628bf623f/research/dqi_cutoff18_strict/TransposeTransfer.lean",
+        "https://github.com/corcondor/gvqcc/blob/4218534c2ce88a6d9b5533c31ffd01a628bf623f/research/dqi_cutoff18_strict/TowerPhase.lean",
+        "https://github.com/corcondor/gvqcc/actions/runs/46039469114"
+      ]
+    },
+    {
+      "id": "pr:246",
+      "pr": 246,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/246",
+        "head_ref": "research/dqi316k-half-bezout-magnitude-20261128",
+        "head_commit": "f88814465d71ec05d9585efb78a7da1aca560e8d",
+        "base_ref": "research/dqi316k-general-rational-scan-20261128",
+        "comparison_base_commit": "756605477e736183a041d43e91a3606c2ea2c854"
+      },
+      "topic": "半次数Bézoutの座標と加法FFT走査",
+      "status": "native_fixed_abi_component",
+      "abi": {
+        "input": "平方因子なしにパディングしたD、古典側で構築したH=(先頭係数,T,U)、E。",
+        "output": "HからVを形成し位相に用いる。往復版はD,Hを復元。",
+        "wires": "D/Hの係数70語で840線。位相用11線を加えて851Q。"
+      },
+      "parent_circuits": [
+        {
+          "role": "method_pr244",
+          "sha256": null,
+          "note": "先行する一般有理座標の部品。部品接続時の親KMB生SHA記載なし。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "forward",
+          "qubits": 840,
+          "sha256": "d26b9bab24c355d27c951e9339f0575a350d645e5d336d7d9cd17580e53d007e",
+          "static_paid": 24486,
+          "executed_paid_per_shot": 24486,
+          "instructions": 313767
+        },
+        {
+          "id": "phase_roundtrip",
+          "qubits": 851,
+          "sha256": "72676a49be105adc303d0c4541b1beba09665aa9421c41f67649d4c064e5c6fa",
+          "static_paid": 94017,
+          "executed_paid_per_shot": 75816.71428571429,
+          "instructions": 3900081
+        }
+      ],
+      "verification": [
+        {
+          "method": "native_kickmix",
+          "scope": "各変種、重み0–35。203入力を2初期測定seedで測定",
+          "count": 406,
+          "errors": {
+            "counters": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "failure_or_gap": "症候からHを作る回路と次数17の可逆剰余積2本が欠ける。実行平均と静的paidの差は診断パネルのもの。",
+      "depends_on": [
+        "pr:171",
+        "pr:237",
+        "pr:244"
+      ],
+      "successors": [
+        "pr:326",
+        "pr:655"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/246",
+        "https://github.com/corcondor/gvqcc/blob/f88814465d71ec05d9585efb78a7da1aca560e8d/research/dqi316k_half_bezout/README.md",
+        "https://github.com/corcondor/gvqcc/blob/f88814465d71ec05d9585efb78a7da1aca560e8d/research/dqi316k_half_bezout/half_receipt.json",
+        "https://github.com/corcondor/gvqcc/actions/runs/46080796114"
+      ]
+    },
+    {
+      "id": "pr:303",
+      "pr": 303,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/303",
+        "head_ref": "research/dqi-adaptive-halfgcd-inplace-20261128",
+        "head_commit": "c427a0bc4361bf558edff8cab6696f04a04f5d11",
+        "base_ref": "research/dqi-packed-halfgcd-20261128",
+        "comparison_base_commit": "5304b347556d3bd917df58c92aca2ac2b214bda4"
+      },
+      "topic": "可変付値の詰め込み半GCD・Padé",
+      "status": "native_components_and_cpu_decoder",
+      "abi": {
+        "input": "除算には被除多項式・可変次数の除数。逆級数・抽出には70語の係数。",
+        "output": "既存線に商と剰余を分け、逆方向で両多項式を復元。逆級数ではゼロ定数を全域化。",
+        "wires": "(35,33)除算899Q、70語逆級数889Q、抽出第一段900Q。142語の古典行列案は物理枠外。"
+      },
+      "parent_circuits": [
+        {
+          "role": "previous_division_and_reciprocal",
+          "sha256": null,
+          "note": "対応する静的比較値37,710、82,908を原票の説明で確認。比較KMBの生SHA記載なし。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "division_35_33",
+          "qubits": 899,
+          "sha256": "ccdf45f5fff9b64c1bca818a0cb3ab1334bd4247e8997f5895a7711fa6215e8a",
+          "static_paid": 23828,
+          "instructions": 614918
+        },
+        {
+          "id": "reciprocal_70",
+          "qubits": 889,
+          "sha256": "3fdaab78fa454f2a7b25103a811679f8de982968fc048370cf565d99454016b7",
+          "ccx": 55836,
+          "instructions": 1809412
+        },
+        {
+          "id": "extract_first_70",
+          "qubits": 900,
+          "sha256": "a57cd0d225cc7f62f7315ba60c6dc3f85d2b09bb16a3abc378063bc9b29cf653",
+          "static_paid": 102180,
+          "instructions": 3358582
+        }
+      ],
+      "classical_metrics": {
+        "balanced_pade_mean_field_products": {
+          "previous": 2822.0229167,
+          "batched": 1987.7326389,
+          "count": 1440
+        }
+      },
+      "verification": [
+        {
+          "method": "native_kickmix",
+          "scope": "(35,33)除算の対応入力",
+          "count": 1120,
+          "errors": {
+            "six_counters_zero": true
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "逆級数",
+          "count": 384,
+          "errors": {
+            "six_counters_zero": true
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "第一段、順・逆",
+          "count": 3472,
+          "errors": {
+            "six_counters_zero": true
+          }
+        },
+        {
+          "method": "ci_lean",
+          "scope": "新規38と既存100の監査",
+          "count": 138,
+          "errors": {
+            "failed": 0
+          }
+        }
+      ],
+      "failure_or_gap": "明示的な行列の142語と、可変付値の制御・全回路の復路が未解決。素朴な定数1係数の連分数は付値が高い入力で不成立。",
+      "depends_on": [
+        "pr:300",
+        "可変Schur・転置Lagrange"
+      ],
+      "successors": [
+        "pr:308",
+        "pr:326",
+        "latest:packed_syndrome",
+        "latest:bm_history"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/303",
+        "https://github.com/corcondor/gvqcc/blob/c427a0bc4361bf558edff8cab6696f04a04f5d11/research/dqi_adaptive_halfgcd/RESULTS.md",
+        "https://github.com/corcondor/gvqcc/blob/c427a0bc4361bf558edff8cab6696f04a04f5d11/research/dqi_adaptive_halfgcd/balanced_pade_reference.py",
+        "https://github.com/corcondor/gvqcc/actions/runs/46141514596",
+        "https://github.com/corcondor/gvqcc/actions/runs/46141821179"
+      ]
+    },
+    {
+      "id": "pr:308",
+      "pr": 308,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/308",
+        "head_ref": "research/dqi-halfpade-mask-adjoint-20261128",
+        "head_commit": "4504c563799b2337b0d28f1dffd9b0a8b09f5bd6",
+        "base_ref": "research/dqi-adaptive-halfgcd-inplace-20261128",
+        "comparison_base_commit": "c427a0bc4361bf558edff8cab6696f04a04f5d11"
+      },
+      "topic": "公開共変ベクトルによる位相だけの積",
+      "status": "native_phase_component_and_cpu",
+      "abi": {
+        "input": "#300の2組の多項式積と古典双対係数。次数上限形(2,9,3,8,k=6)/(4,18,5,17,k=13)。",
+        "output": "積を量子出力に書かず位相に作用し、両入力・マスク・作業線を戻す。",
+        "wires": "264Q/528Q。比較版は積出力を保持し360Q/708Q。"
+      },
+      "parent_circuits": [
+        {
+          "role": "full_audited_only_pr306",
+          "sha256": "a8b5c62e24e7e44818bd46d75f8fa00a2bb9de64965c8c07912637dd58d7ebea",
+          "note": "900Q、317,996静的paid。新しい全回路は未発行。"
+        },
+        {
+          "role": "captured_pr300_shapes",
+          "sha256": null,
+          "note": "局所比較の親バイナリSHA記載なし。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "phase_k6",
+          "qubits": 264,
+          "sha256": "65e8415060fc28ef7a2d09af0cfd42a4af00fa919a0388f89296488ccb3f55df",
+          "static_paid": 0,
+          "instructions": 11817,
+          "compatible_comparison_static_paid": 1008
+        },
+        {
+          "id": "phase_k13",
+          "qubits": 528,
+          "sha256": "b083101c628c6e4dabf56dbd978dc5e91a955e20eab93f684e850eb356ecae1a",
+          "static_paid": 0,
+          "instructions": 53061,
+          "compatible_comparison_static_paid": 2184
+        }
+      ],
+      "verification": [
+        {
+          "method": "native_kickmix",
+          "scope": "各比較・候補、固定shapeで64採取＋128新規を各2 seed",
+          "count": 384,
+          "errors": {
+            "value": 0,
+            "phase": 0,
+            "scratch": 0,
+            "mask": 0
+          }
+        },
+        {
+          "method": "cpu",
+          "scope": "生症候と任意マスク。根列挙・補間は古典側",
+          "count": 1440,
+          "errors": {
+            "phase": 0
+          }
+        },
+        {
+          "method": "ci_lean",
+          "scope": "局所恒等式",
+          "count": 14,
+          "errors": {
+            "failed": 0
+          }
+        }
+      ],
+      "failure_or_gap": "量子ロケータから公開マスクの剰余を生成する接続がない。全体走査で有効な命令差分は0。監査した親の保存パネルでは225/256、密パネルで70/144のunion誤りが残る。",
+      "depends_on": [
+        "pr:300",
+        "pr:301",
+        "pr:303",
+        "pr:306"
+      ],
+      "successors": [
+        "pr:438",
+        "pr:444",
+        "proposal:phase"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/308",
+        "https://github.com/corcondor/gvqcc/blob/4504c563799b2337b0d28f1dffd9b0a8b09f5bd6/research/dqi_direct_mask_adjoint/RESULTS.md",
+        "https://github.com/corcondor/gvqcc/actions/runs/46144556053",
+        "https://github.com/corcondor/gvqcc/actions/runs/46144805336"
+      ]
+    },
+    {
+      "id": "pr:326",
+      "pr": 326,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/326",
+        "head_ref": "research/dqi-frobenius-packed-transpose-return-20261128",
+        "head_commit": "606bdddbd4cd3f7b5604341fde90252581e426ec",
+        "base_ref": "research/dqi316094-rank97-coset-audit-20261128",
+        "comparison_base_commit": "b1b16dfe06535b99a85a69d04fb2ba6f92f9297e"
+      },
+      "topic": "Frobenius分割と詰め込んだ2右辺の戻し",
+      "status": "native_fixed_degree_component",
+      "abi": {
+        "input": "A(m+1語),B(m語、先頭暗黙),G(m),J(m),c(1)。任意値の係数。",
+        "output": "E,FをG/J/c線に転置加算。A,B保持。",
+        "wires": "m17は70語840Q。追加補助線・HMRなし。"
+      },
+      "parent_circuits": [
+        {
+          "role": "historical_pr323_reference",
+          "sha256": "54817e9385f24940585f5a391025152d4a65a36381887ca77b7bab61413ea2ec",
+          "note": "後続#333に記録された歴史的比較KMB。局所比較バイナリとは別。"
+        },
+        {
+          "role": "scalar_m17_ci",
+          "sha256": "f970ee37555980853766a15fce106c43192580d7d95d3bb116b6edeef59d99fd",
+          "note": "m=17のスカラー戻し。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "scalar_m17",
+          "qubits": 840,
+          "sha256": "f970ee37555980853766a15fce106c43192580d7d95d3bb116b6edeef59d99fd",
+          "ccx": 24276,
+          "instructions": 294780
+        },
+        {
+          "id": "blocked_m17",
+          "qubits": 840,
+          "sha256": "7f3f0cd5f16907c5af19364e768d202c74a069356eae0cd96b8f4b6ab1ee8acb",
+          "ccx": 10500,
+          "instructions": 453732
+        }
+      ],
+      "verification": [
+        {
+          "method": "ci_native_kickmix",
+          "scope": "m=4/8/17の各方式・形状ごと。m=17の数値は実ログ",
+          "count": 512,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "cpu",
+          "scope": "各重み、通常・単純/反復ゴースト。18,900根で振幅を照合",
+          "count": 1080,
+          "errors": {
+            "mismatch": 0
+          }
+        }
+      ],
+      "failure_or_gap": "G,Jを作る逆元、真の根が欠けた場合、現行短縮親への接続は未実装。",
+      "depends_on": [
+        "pr:284",
+        "pr:287",
+        "pr:296",
+        "pr:299",
+        "pr:300",
+        "pr:303",
+        "pr:309"
+      ],
+      "successors": [
+        "pr:329",
+        "pr:333",
+        "pr:335",
+        "pr:655"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/326",
+        "https://github.com/corcondor/gvqcc/blob/606bdddbd4cd3f7b5604341fde90252581e426ec/research/dqi_frobenius_packed_return/README.md",
+        "https://github.com/corcondor/gvqcc/blob/606bdddbd4cd3f7b5604341fde90252581e426ec/research/dqi_frobenius_packed_return/packed_return.py",
+        "https://github.com/corcondor/gvqcc/actions/runs/46153227120",
+        "https://github.com/corcondor/gvqcc/actions/runs/46153227120/job/141004181322"
+      ]
+    },
+    {
+      "id": "pr:329",
+      "pr": 329,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/329",
+        "head_ref": "research/dqi-frobenius-native-quotient-phase-20261128",
+        "head_commit": "3de79debaa6c77cc21fa4a82bf16d06398cc9a74",
+        "base_ref": "research/dqi-frobenius-packed-transpose-return-20261128",
+        "comparison_base_commit": "606bdddbd4cd3f7b5604341fde90252581e426ec"
+      },
+      "topic": "可逆商列と2右辺の多項式逆元",
+      "status": "native_fixed_euclid_profiles",
+      "abi": {
+        "input": "固定mのA,B、C,Dの2右辺、定数c。別のcontinuant部品はB,A。",
+        "output": "詰め込み商列から2右辺と逆を復元。測定した旧値は積と保有逆元から位相補償。",
+        "wires": "m17の2右辺は70語＋作業5語=900Q。continuantは468Q。"
+      },
+      "parent_circuits": [
+        {
+          "role": "pr326_algorithm",
+          "sha256": null,
+          "note": "840Qの#326の戻しに除算・逆元を加える。2右辺一式は新規。"
+        },
+        {
+          "role": "same_profile_unmeasured_blocked",
+          "sha256": "ae113373404445f7d9d20e0a89cd21076fc8e6d6c68a253c175439bc48179fbc",
+          "note": "測定消去前の同次数列同ABI。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "quotient_regular_blocked_unmeasured",
+          "qubits": 900,
+          "sha256": "ae113373404445f7d9d20e0a89cd21076fc8e6d6c68a253c175439bc48179fbc",
+          "static_paid": 178794,
+          "instructions": 4202354
+        },
+        {
+          "id": "quotient_regular_blocked_measured",
+          "qubits": 900,
+          "sha256": "bfe76a35244d642947daec876879bcf9ad4af36be02064c42c7385f9bd21ff94",
+          "static_paid": 154518,
+          "instructions": 4298302
+        },
+        {
+          "id": "quotient_gapped_measured",
+          "qubits": 900,
+          "sha256": "0324d6b1f508e746e68f43436613685a9317d39eb1a6a3fc6fbcfdad7a892fe5",
+          "static_paid": 60774,
+          "instructions": 1751942
+        },
+        {
+          "id": "continuant_regular_measured",
+          "qubits": 468,
+          "sha256": "eaa8de7d005657ba16f8a406146dd5d799516e6d94df1897427dec75d76cbeb4",
+          "static_paid": 60396,
+          "instructions": 1294976
+        }
+      ],
+      "verification": [
+        {
+          "method": "ci_native_kickmix",
+          "scope": "5固定次数列の各変種別。代表 m17=[16,…,0]/[14,9,5,2,0]",
+          "count": 128,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "cpu",
+          "scope": "商列逆順のcontinuant",
+          "count": 1024,
+          "errors": {
+            "mismatch": 0
+          }
+        }
+      ],
+      "failure_or_gap": "ゼロ先頭・任意次数列の選択は対象外。実行費の条件付き平均や生症候接続の測定なし。",
+      "depends_on": [
+        "pr:326",
+        "pr:303",
+        "pr:284",
+        "pr:287",
+        "pr:293",
+        "pr:302"
+      ],
+      "successors": [
+        "pr:333",
+        "pr:335",
+        "pr:655",
+        "latest:packed_syndrome"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/329",
+        "https://github.com/corcondor/gvqcc/blob/3de79debaa6c77cc21fa4a82bf16d06398cc9a74/research/dqi_frobenius_packed_return/PACKED_CONTINUANT.md",
+        "https://github.com/corcondor/gvqcc/blob/3de79debaa6c77cc21fa4a82bf16d06398cc9a74/research/dqi_frobenius_packed_return/packed_quotient.py",
+        "https://github.com/corcondor/gvqcc/actions/runs/46154930333",
+        "https://github.com/corcondor/gvqcc/actions/runs/46154930333/job/141009393777",
+        "https://github.com/corcondor/gvqcc/actions/runs/46154930333/job/141009393783"
+      ]
+    },
+    {
+      "id": "pr:333",
+      "pr": 333,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/333",
+        "head_ref": "research/dqi316089-odd-toeplitz-return-20261129",
+        "head_commit": "f3a8ee75aa207e0f41d836085b18ed7f64367eff",
+        "base_ref": "research/dqi-frobenius-native-quotient-phase-20261128",
+        "comparison_base_commit": "3de79debaa6c77cc21fa4a82bf16d06398cc9a74"
+      },
+      "topic": "交互係数の奇数Toeplitz戻し",
+      "status": "native_fixed_degree_component",
+      "abi": {
+        "input": "#326のA,Bと交互列(c,G0,J0,G1,J1,…)。",
+        "output": "同一線へ奇数差の三角更新。A,Bは逆級数整形を打ち消して保存。",
+        "wires": "m=17は70語840Q。追加線なし。"
+      },
+      "parent_circuits": [
+        {
+          "role": "latest_historical_full_tape",
+          "sha256": "e8a7ab1fe7132ecc7ecda70e33347e511eea5b4a386433ccbad844e8084e11c8",
+          "note": "900Q、matched mean 316089.673828125、保存入力で位相195→200。"
+        },
+        {
+          "role": "pr326_m17_ci",
+          "sha256": "7f3f0cd5f16907c5af19364e768d202c74a069356eae0cd96b8f4b6ab1ee8acb",
+          "note": "m=17の同ABI比較。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "m17_ci",
+          "qubits": 840,
+          "sha256": "8b9105aeb5f3d144126de901c16b8509279e38be53433bf1059186cd5471d89c",
+          "ccx": 9954,
+          "instructions": 475862,
+          "compatible_comparison_ccx": 10500
+        },
+        {
+          "id": "m17_independent_serializer",
+          "qubits": 840,
+          "sha256": null,
+          "ccx": 9954,
+          "instructions": 558338,
+          "compatible_comparison_instructions": 540732
+        }
+      ],
+      "verification": [
+        {
+          "method": "ci_native_kickmix",
+          "scope": "m17ブロック比較および候補の各実行",
+          "count": 512,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "independent_kmb_replay",
+          "scope": "m1..17で128行ずつ、モード・順逆ごと",
+          "count": 2176,
+          "errors": {
+            "mismatch": 0
+          }
+        }
+      ],
+      "failure_or_gap": "全回路の45,933,225命令の末尾一致は線拘束を証明しない。生存係数の絶対切断面なし。全体の位相退行が残る。",
+      "depends_on": [
+        "pr:326",
+        "pr:329",
+        "pr:284",
+        "pr:323"
+      ],
+      "successors": [
+        "pr:335",
+        "pr:655"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/333",
+        "https://github.com/corcondor/gvqcc/blob/f3a8ee75aa207e0f41d836085b18ed7f64367eff/research/dqi_frobenius_packed_return/ODD_RETURN.md",
+        "https://github.com/corcondor/gvqcc/blob/f3a8ee75aa207e0f41d836085b18ed7f64367eff/research/dqi_frobenius_packed_return/odd_return.py",
+        "https://github.com/corcondor/gvqcc/actions/runs/46164355831",
+        "https://github.com/corcondor/gvqcc/actions/runs/46164355831/job/141038478357"
+      ]
+    },
+    {
+      "id": "pr:335",
+      "pr": 335,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/335",
+        "head_ref": "research/dqi316089-singular-gcd-rational-atlas-20261129",
+        "head_commit": "83032947133ae3bf79eb869d3a880509b763f65b",
+        "base_ref": "research/dqi316089-odd-toeplitz-return-20261129",
+        "comparison_base_commit": "f3a8ee75aa207e0f41d836085b18ed7f64367eff"
+      },
+      "topic": "非単位GCD・次数落ち・残差を保つ有理戻し",
+      "status": "native_fixed_profiles_and_local_symbolic",
+      "abi": {
+        "input": "EuclidのA,Bと2右辺p、退役係数に商列。三角戻しでは分母・分子・更新先。",
+        "output": "rho=p mod H、縮約した解と元の側情報を同じ容量に保つ。HMRごとの位相補償。",
+        "wires": "局所系列最大858Q・30作業ビット。SDK系列最大888Q・#329の5語。偶数a17,b13例は768Q。"
+      },
+      "parent_circuits": [
+        {
+          "role": "unchanged_full_tape",
+          "sha256": "e8a7ab1fe7132ecc7ecda70e33347e511eea5b4a386433ccbad844e8084e11c8",
+          "note": "同じ歴史的900Q、全回路は変更なし。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "even_a17_b13_replay",
+          "qubits": 768,
+          "sha256": null,
+          "ccx": 8568,
+          "compatible_comparison_ccx": 12096
+        },
+        {
+          "id": "sdk_profile_17_13_7_3",
+          "qubits": 852,
+          "sha256": "55c6addbf56f84dab199c39809d9b02b15d35fc723c3a601f0c7500fd94b9681",
+          "static_paid": 45780,
+          "instructions": 760548
+        },
+        {
+          "id": "sdk_profile_17_16_12_8_4_0",
+          "qubits": 888,
+          "sha256": "e2a0c9ee1b087fbfdeca04454850d33c6bc544ae0d15cfaf862fa5be182c5c52",
+          "static_paid": 90468,
+          "instructions": 1488580
+        }
+      ],
+      "verification": [
+        {
+          "method": "cpu",
+          "scope": "853次数列うち571非互いに素、2右辺の検査",
+          "count": 6824,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "independent_kmb_replay",
+          "scope": "12固定次数列、往復・測定位相係数39,264個",
+          "count": 384,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "ci_native_kickmix",
+          "scope": "各SDK固定次数列。上記の代表2件はログで確認",
+          "count": 128,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "independent_gate_coefficient_audit",
+          "scope": "2,292積候補のうちGF4096と照合した区間",
+          "count": 2254,
+          "errors": {
+            "certified": 2254
+          }
+        }
+      ],
+      "failure_or_gap": "各次数列を作る可逆制御、元ロケータの欠落根、全回路の誤りと費用は未解決。2,254区間の積認定は回路の意味全体の証明ではない。",
+      "depends_on": [
+        "pr:329",
+        "pr:333",
+        "pr:323"
+      ],
+      "successors": [
+        "pr:338",
+        "pr:676",
+        "proposal:singular_profiles"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/335",
+        "https://github.com/corcondor/gvqcc/blob/83032947133ae3bf79eb869d3a880509b763f65b/research/dqi_frobenius_packed_return/SINGULAR_GCD.md",
+        "https://github.com/corcondor/gvqcc/blob/83032947133ae3bf79eb869d3a880509b763f65b/research/dqi_frobenius_packed_return/residue_gcd.py",
+        "https://github.com/corcondor/gvqcc/actions/runs/46166301261",
+        "https://github.com/corcondor/gvqcc/actions/runs/46166301261/job/141044479206",
+        "https://github.com/corcondor/gvqcc/actions/runs/46166301261/job/141044479252"
+      ]
+    },
+    {
+      "id": "pr:338",
+      "pr": 338,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/338",
+        "head_ref": "research/dqi-multiscale-hankel-residual-20261129",
+        "head_commit": "85f2a95488511555104ccdd83b1ac3f8dfa2264b",
+        "base_ref": "research/dqi-multiscale40-degree70-dual-20261129",
+        "comparison_base_commit": "fdd8f0e6130f71f6663c701f3ecf064c38e554e2"
+      },
+      "topic": "特異Hankelでの残差とFrobenius位相検査",
+      "status": "cpu_and_native_supplied_words",
+      "abi": {
+        "input": "Hankelの残差r=b+Hp。局所双対位相は量子のPとS/ODDの各d語、公開12ビット係数。",
+        "output": "H t=rの任意解でS71の恒等式。局所回路は位相を作用し、入力保持。",
+        "wires": "局所Q=24d、最大d35で840Q。非公開の23古典ビットを使用。"
+      },
+      "parent_circuits": [
+        {
+          "role": "unchanged_pr337",
+          "sha256": "e267c8cc9681a59b5f0e5678f4178a5b2cffe5f30e143652eb6f12687d664c04",
+          "note": "#337の次数70の全KMB。900Q、328,507,114命令、317,994静的paid、matched mean 316085.95703125。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "dual71_d35",
+          "qubits": 840,
+          "sha256": "5c44a6ac447ba624b1f4179e0ee695ac47c227421da1fbbd39db916e63885994",
+          "static_paid": 0,
+          "instructions": 5149
+        }
+      ],
+      "verification": [
+        {
+          "method": "cpu",
+          "scope": "1,152 Hankel例、うち1,120特異。欠根・余分な根を含む",
+          "count": 1152,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "ci_native_kickmix",
+          "scope": "d35で支給された係数語の局所位相",
+          "count": 256,
+          "errors": {
+            "mismatch": 0
+          }
+        }
+      ],
+      "failure_or_gap": "#337の条件付きCZ SDK使用を修正。密Hankel検査は量子復号器になっていない。保存位相誤り202件を修復していない。",
+      "depends_on": [
+        "pr:334",
+        "pr:335",
+        "pr:336",
+        "pr:337",
+        "pr:308",
+        "pr:332"
+      ],
+      "successors": [
+        "latest:short_61c",
+        "proposal:singular_profiles"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/338",
+        "https://github.com/corcondor/gvqcc/blob/85f2a95488511555104ccdd83b1ac3f8dfa2264b/research/dqi_multiscale_dual/hankel_s71.py",
+        "https://github.com/corcondor/gvqcc/blob/85f2a95488511555104ccdd83b1ac3f8dfa2264b/research/dqi_multiscale_dual/dual71_sdk.py",
+        "https://github.com/corcondor/gvqcc/blob/85f2a95488511555104ccdd83b1ac3f8dfa2264b/research/dqi_cutoff18_strict/HankelResidual.lean",
+        "https://github.com/corcondor/gvqcc/actions/runs/46173221503",
+        "https://github.com/corcondor/gvqcc/actions/runs/46173221503/job/141066090944",
+        "https://github.com/corcondor/gvqcc/blob/fdd8f0e6130f71f6663c701f3ecf064c38e554e2/research/dqi_multiscale_dual/RESULTS.md"
+      ]
+    },
+    {
+      "id": "pr:394",
+      "pr": 394,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/394",
+        "head_ref": "research/upa35-balanced-elliptic-20261130",
+        "head_commit": "09c4ae1cfaf848cc511f387ba22447b1724fe668",
+        "base_ref": "main",
+        "comparison_base_commit": "7e4c8d8987e236d70f61e237baea5e59cd252368"
+      },
+      "topic": "平衡型の三角シアと42-CCX有限体積",
+      "status": "independent_serialized_component",
+      "abi": {
+        "input": "AとB各35語、A0未使用、Bは任意の汚れた入力。",
+        "output": "B_i += sum_{j<i} A_(i-j) B_j。Aと範囲外を保持し、逆でBを復元。",
+        "wires": "840データ＋2クリーンパリティ補助=842Q。HMRなし。"
+      },
+      "parent_circuits": [
+        {
+          "role": "316k_target_pr392",
+          "sha256": null,
+          "note": "参照する全回路の実SHAはこのドナーの測定契約に含まれない。"
+        },
+        {
+          "role": "blocked_n35_actual",
+          "sha256": "24defe7b3333528c06be95a411ac2788a34ad0469e32387784f237557a676b2a",
+          "note": "比較用生成器の同ABI（842Q）。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "blocked_n35",
+          "qubits": 842,
+          "sha256": "24defe7b3333528c06be95a411ac2788a34ad0469e32387784f237557a676b2a",
+          "static_paid": 10206,
+          "instructions": 1191738
+        },
+        {
+          "id": "balanced_n35",
+          "qubits": 842,
+          "sha256": "5b73f2f7f08b20a330f4a480cd5af4734db7e15d267a5861d2b73490431c3e4e",
+          "static_paid": 6174,
+          "instructions": 485470
+        },
+        {
+          "id": "plain_n35",
+          "qubits": 842,
+          "sha256": "a283ef8ab0adc58e6e73abb620a35fdc50c9cc3aadae6e23419e6b12e7b31aed",
+          "static_paid": 24990,
+          "instructions": 384370
+        }
+      ],
+      "verification": [
+        {
+          "method": "independent_kmb_replay",
+          "scope": "C++とPythonの各12バイナリ×512レーン",
+          "count": 6144,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "tensor_basis",
+          "scope": "有限体の基底積",
+          "count": 144,
+          "errors": {
+            "mismatch": 0
+          }
+        }
+      ],
+      "failure_or_gap": "測定は固定次数シア。442等のバンク分解や全回路の線にそのまま接続できない。KickMix Native/Lean/公式はこの測定に含まれない。",
+      "depends_on": [
+        "pr:303",
+        "pr:326",
+        "pr:329",
+        "pr:333",
+        "pr:387",
+        "pr:392"
+      ],
+      "successors": [
+        "pr:676",
+        "latest:packed_syndrome",
+        "proposal:triangular"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/394",
+        "https://github.com/corcondor/gvqcc/blob/09c4ae1cfaf848cc511f387ba22447b1724fe668/research/dqi316k_balanced_elliptic/README.md",
+        "https://github.com/corcondor/gvqcc/blob/09c4ae1cfaf848cc511f387ba22447b1724fe668/research/dqi316k_balanced_elliptic/local_receipt.json",
+        "https://github.com/corcondor/gvqcc/actions/runs/46387078170"
+      ]
+    },
+    {
+      "id": "pr:438",
+      "pr": 438,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/438",
+        "head_ref": "research/dqi-weighted-dirty-quotient-20261201",
+        "head_commit": "84d778e57b3d9213cf32cf5e91d0ffc491a4f838",
+        "base_ref": "research/v5-weighted-deferred-phase-20261201",
+        "comparison_base_commit": "0a5391355d3b5b3bcbea391a04cc6acda757aa18"
+      },
+      "topic": "重み付きCRTと借りた量子線での位相",
+      "status": "native_component_and_verified_cpu_remainder",
+      "abi": {
+        "input": "CRT因子スロット内の重み・根の座標、既に変換したマスク。別の剰余参照は生症候と正しいP。",
+        "output": "位相を作用して重みと借りた線、公開マスクを復元。剰余参照はTr(剰余とモーメントの内積)。",
+        "wires": "895Q、スロットごとの作業60線、単独スロットは72線（借用を含む）。v6.2のロケータ切断面で保証されたクリーン線は10。"
+      },
+      "parent_circuits": [
+        {
+          "role": "v6_2_pr428_audited",
+          "sha256": "8fee4d46e66eff350209c9f47d9189ef16cc6fe757ea0b54132be27387755fa7",
+          "note": "900Qの別ABI全回路、498,903,339命令、監査のみ。"
+        },
+        {
+          "role": "pr435_weighted_component",
+          "sha256": null,
+          "note": "37,913 paidの同重み付きCRTフレーム。確認範囲で親の生SHA記載なし。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "weighted_borrowed",
+          "qubits": 895,
+          "sha256": "b157f4b9b0fde03571300f2add2abfefece0f56193822ecc1d1073f724182856",
+          "static_paid": 35109,
+          "executed_paid_per_shot": 35109,
+          "instructions": 5089710,
+          "hmr": 16612,
+          "ccz": 0,
+          "compatible_comparison_static_paid": 37913
+        }
+      ],
+      "verification": [
+        {
+          "method": "independent_kmb_replay",
+          "scope": "6,144 CRT入力×3測定履歴、5軸",
+          "count": 18432,
+          "errors": {
+            "five_counters_zero": true
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "512入力×2×3履歴、5軸",
+          "count": 3072,
+          "errors": {
+            "five_counters_zero": true
+          }
+        },
+        {
+          "method": "cpu",
+          "scope": "単項・逆数座標ごとの剰余位相",
+          "count": 240,
+          "errors": {
+            "phase": 0
+          }
+        },
+        {
+          "method": "ci_lean",
+          "scope": "トレース縮約など",
+          "count": 17,
+          "errors": {
+            "failed": 0
+          }
+        }
+      ],
+      "failure_or_gap": "剰余参照の正しさと低費用の可逆実装は別。物理CRT部品は根を一時生成する。v6.2の接続費と命令上限を越える試算、密入力の既知誤り未修復。",
+      "depends_on": [
+        "pr:428",
+        "pr:432",
+        "pr:433",
+        "pr:435",
+        "pr:436",
+        "pr:425"
+      ],
+      "successors": [
+        "pr:444",
+        "proposal:phase"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/438",
+        "https://github.com/corcondor/gvqcc/blob/84d778e57b3d9213cf32cf5e91d0ffc491a4f838/research/dqi_weighted_dirty_quotient/README.md",
+        "https://github.com/corcondor/gvqcc/blob/84d778e57b3d9213cf32cf5e91d0ffc491a4f838/research/dqi_weighted_dirty_quotient/QuotientMoment.lean",
+        "https://github.com/corcondor/gvqcc/actions/runs/46544359116",
+        "https://github.com/corcondor/gvqcc/actions/runs/46544784826"
+      ]
+    },
+    {
+      "id": "pr:444",
+      "pr": 444,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/444",
+        "head_ref": "research/dqi-direct-residue-echo-20261201",
+        "head_commit": "b9959eac69ac12c03cdfac7cebdd884cabb2a99a",
+        "base_ref": "research/dqi-weighted-dirty-quotient-20261201",
+        "comparison_base_commit": "84d778e57b3d9213cf32cf5e91d0ffc491a4f838"
+      },
+      "topic": "汚れた係数に直接作用する剰余エコー",
+      "status": "independent_serialized_changed_abi",
+      "abi": {
+        "input": "分解済み一次・二次因子。非零の異なる二根を持つX²+bX+cに対しH mod factor=h0+h1X。位相用のスケール変換済み公開マスク。",
+        "output": "h0を一時変更して2根に直接作用し、3積でh0と作業線を復元。",
+        "wires": "895Q/900Qの変種。借用線の集合を活性因子・h0/h1と静的に非交差と検査。"
+      },
+      "parent_circuits": [
+        {
+          "role": "pr438_same_semantics_different_encoding",
+          "sha256": "b157f4b9b0fde03571300f2add2abfefece0f56193822ecc1d1073f724182856",
+          "note": "比較元の重み付きCRT。各fixtureの位相契約は共通、量子入力符号化は相違。"
+        },
+        {
+          "role": "full_target_pr428",
+          "sha256": "8fee4d46e66eff350209c9f47d9189ef16cc6fe757ea0b54132be27387755fa7",
+          "note": "全体の仮接続予算だけ。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "direct_895",
+          "qubits": 895,
+          "sha256": "fb8fc1a600407a8159c2b6734d667c27420cf7113fd20d450b0c9cc7c2af24e9",
+          "static_paid": 34429,
+          "executed_paid_per_shot": 34429,
+          "instructions": 3826096,
+          "hmr": 16204
+        },
+        {
+          "id": "direct_900",
+          "qubits": 900,
+          "sha256": "f7d9409f193e4d76f5a1d22b0440d690b9b35cf235762d7330b791a6c04f68ba",
+          "static_paid": 34254,
+          "executed_paid_per_shot": 34254,
+          "instructions": 3792671
+        }
+      ],
+      "verification": [
+        {
+          "method": "independent_kmb_replay",
+          "scope": "比較元・各変種で同じ4,096 fixture ×3 HMR履歴、各5軸",
+          "count": 12288,
+          "errors": {
+            "five_counters_zero": true
+          }
+        },
+        {
+          "method": "ci_lean",
+          "scope": "局所剰余伝播と予算式",
+          "count": null,
+          "errors": null
+        }
+      ],
+      "failure_or_gap": "#442のクリーン線は10、Hの一般スケール・因数分解・ゴースト保存が未確定。異なる符号化間の差を全回路paidに加減算できない。",
+      "depends_on": [
+        "pr:438",
+        "pr:442",
+        "pr:443",
+        "pr:428"
+      ],
+      "successors": [
+        "proposal:phase"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/444",
+        "https://github.com/corcondor/gvqcc/blob/b9959eac69ac12c03cdfac7cebdd884cabb2a99a/research/dqi_direct_residue_echo/README.md",
+        "https://github.com/corcondor/gvqcc/blob/b9959eac69ac12c03cdfac7cebdd884cabb2a99a/research/dqi_direct_residue_echo/make_direct.py",
+        "https://github.com/corcondor/gvqcc/actions/runs/46553189045"
+      ]
+    },
+    {
+      "id": "pr:655",
+      "pr": 655,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/655",
+        "head_ref": "research/dqi-half-forney-integrated-20261207",
+        "head_commit": "e56029ffbfd56d24cd727bd56c76089d41415082",
+        "base_ref": "main",
+        "comparison_base_commit": "7e4c8d8987e236d70f61e237baea5e59cd252368"
+      },
+      "topic": "半次数Forneyの固定次数列と逆元なし走査",
+      "status": "ci_native_fixed_post_locator",
+      "abi": {
+        "input": "モニック平方因子なし次数35 PとNを各35語、E0..E4094を公開マスク。固定Euclid列[16,…,0]。",
+        "output": "P,N→P,V=N/(P') mod P→位相→P,N。",
+        "wires": "q0..419=P、q420..839=N、q840..899=作業60線。局所逆元XORは作業21クリーン線、66 paid。"
+      },
+      "parent_circuits": [
+        {
+          "role": "source_component_pr653",
+          "sha256": null,
+          "note": "同じP,N走査の親費用319,410、原票に生SHAが未記載。#326/#329/#333の部品合成。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "fixed_stage_ci_on_pr672",
+          "qubits": 900,
+          "sha256": "9f19a54695dd9225b9a5e6e23b06f0549e3fa080515dbd0e6269608e08bac3ec",
+          "static_paid": 300717,
+          "executed_paid_per_shot": 300717,
+          "instructions": 30049443,
+          "hmr": 70005,
+          "segments_paid": [
+            127836,
+            45045,
+            127836
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "method": "independent_kmb_replay",
+          "scope": "固定次数列に適合させた重み0–35、C++変換と往復",
+          "count": 64,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "ci_native_kickmix",
+          "scope": "同じ固定fixtureを2 seed、PR672上の比較成果物を照合",
+          "count": 128,
+          "errors": {
+            "reported_counters_zero": true
+          }
+        },
+        {
+          "method": "cpu",
+          "scope": "逆元の汚れたターゲット、全GF4096",
+          "count": 4096,
+          "errors": {
+            "mismatch": 0
+          }
+        }
+      ],
+      "failure_or_gap": "#661の合法な次数列[0]を包含しない。一般のパディング、raw-S、公式費用・誤りは未実装。",
+      "depends_on": [
+        "pr:326",
+        "pr:329",
+        "pr:333",
+        "pr:653"
+      ],
+      "successors": [
+        "pr:661",
+        "pr:665",
+        "pr:672"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/655",
+        "https://github.com/corcondor/gvqcc/blob/e56029ffbfd56d24cd727bd56c76089d41415082/research/dqi_half_forney_integrated/README.md",
+        "https://github.com/corcondor/gvqcc/blob/e56029ffbfd56d24cd727bd56c76089d41415082/research/dqi_half_forney_integrated/integrated.cpp",
+        "https://github.com/corcondor/gvqcc/blob/e56029ffbfd56d24cd727bd56c76089d41415082/research/dqi_half_forney_integrated/receipt.json",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975199",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975199/job/146732262314"
+      ]
+    },
+    {
+      "id": "pr:661",
+      "pr": 661,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/661",
+        "head_ref": "research/dqi-general-interface-formalization-20261207",
+        "head_commit": "b392e79c1c4b937180acad5435cd16e3a6f5db3b",
+        "base_ref": "main",
+        "comparison_base_commit": "7e4c8d8987e236d70f61e237baea5e59cd252368"
+      },
+      "topic": "一般入力の衝突証明と高費用の900Q全域試行",
+      "status": "ci_lean_obstruction_and_rejected_full_kmb",
+      "abi": {
+        "input": "生Sの70語／#647の40語射影／#655の位相ABIをそれぞれ監査。別実験は70 Sと4095 E。",
+        "output": "固定射影の衝突、合法な固定次数列外の証明。別実験では全回路で位相を作用し、全線復元。",
+        "wires": "証明単体は物理幅なし。別実験の全回路は840データ＋35境界フラグ＋25作業で900Q。"
+      },
+      "parent_circuits": [
+        {
+          "role": "pr655_fixed_stage_checked",
+          "sha256": "9f19a54695dd9225b9a5e6e23b06f0549e3fa080515dbd0e6269608e08bac3ec",
+          "note": "#672で再出力された比較段を紐付け。全域試行における親KMBではない。"
+        },
+        {
+          "role": "new_independent_900q",
+          "sha256": null,
+          "note": "全域試行は自前の固定条件なし継続法。315072回路の差し替えではない。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "general_input_900q_not_adopted",
+          "qubits": 900,
+          "sha256": "551a513569e5d2786f2b30c5ddd046acc79d979f6661e46ac9cf21fb64024a84",
+          "executed_paid_per_shot": 219673180.0859375,
+          "instructions": 261753462,
+          "ccx": 219378142,
+          "hmr": 0
+        }
+      ],
+      "verification": [
+        {
+          "method": "ci_lean",
+          "scope": "40語が衝突する重み35のペア、X^35+1の次数列[0]、条件付き合成",
+          "count": 12,
+          "errors": {
+            "failed": 0
+          }
+        },
+        {
+          "method": "native_kickmix_streaming",
+          "scope": "全回路を分割して同一シミュレータで実行、各重みと反例",
+          "count": 128,
+          "errors": {
+            "restore": 0,
+            "scratch": 0,
+            "phase": 0,
+            "mask": 0
+          }
+        }
+      ],
+      "failure_or_gap": "射影が一般入力に対して情報を落とす。固定次数列[16,…,0]には厳密な反例。別の900Q全回路は幅と実行費超過で不採用。",
+      "depends_on": [
+        "pr:646",
+        "pr:647",
+        "pr:655"
+      ],
+      "successors": [
+        "pr:676",
+        "latest:packed_syndrome",
+        "proposal:singular_profiles"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/661",
+        "https://github.com/corcondor/gvqcc/blob/b392e79c1c4b937180acad5435cd16e3a6f5db3b/research/dqi_general_interface/README.md",
+        "https://github.com/corcondor/gvqcc/blob/b392e79c1c4b937180acad5435cd16e3a6f5db3b/research/dqi_general_interface/Proof.lean",
+        "https://github.com/corcondor/gvqcc/blob/b392e79c1c4b937180acad5435cd16e3a6f5db3b/research/dqi_general_interface/Full900_receipt.md",
+        "https://github.com/corcondor/gvqcc/actions/runs/47796833509",
+        "https://github.com/corcondor/gvqcc/actions/runs/47801734708"
+      ]
+    },
+    {
+      "id": "pr:665",
+      "pr": 665,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/665",
+        "head_ref": "research/schur-raws-terminal-897q-20261207",
+        "head_commit": "4499472b3cb360868a1e417163f1c694047eae1c",
+        "base_ref": "main",
+        "comparison_base_commit": "7e4c8d8987e236d70f61e237baea5e59cd252368"
+      },
+      "topic": "生症候へのSchur/Forney接続と終端ピボット",
+      "status": "native_full_high_cost_with_errors",
+      "abi": {
+        "input": "S0..S69、E0..E4094。中央はモニックPとxG(x)で重み付きのN。",
+        "output": "P,Nの中央段で位相。終端行列式を使いP,NからSへ戻す。",
+        "wires": "897Q。中央P_iは物理語2i、N_iは2i+1。前進切断9,245,732、逆側46,622,967（親側PC）。"
+      },
+      "parent_circuits": [
+        {
+          "role": "experimental_thiele",
+          "sha256": "21c0341ad693bf054089408682018dac04015e7be90d191aed789f3e10ba3a7b",
+          "note": "742,216 paidの実験親。所有者の315072版とは別。"
+        },
+        {
+          "role": "initial_raw_splice",
+          "sha256": "e0bc74d965717b8dabd6c31cc69044788ed96f39a57c00c854724dbb078e4b0c",
+          "note": "625,991 paidの同配線先行試作。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "terminal_pn_stage",
+          "qubits": 897,
+          "sha256": "db2076fd301dc6cf6396b4e5942017855052567f89416a0a135ef2360452a98d",
+          "executed_paid_per_shot": 202043,
+          "instructions": 29645180,
+          "hmr": 85559,
+          "segments_paid": [
+            78499,
+            45045,
+            78499
+          ]
+        },
+        {
+          "id": "terminal_raw_s",
+          "qubits": 897,
+          "sha256": "30fbe71eb4fba6d28a2f2b82b6c9dc2fe299defcc176facf7d40646e0ae92ded",
+          "executed_paid_per_shot": 624299,
+          "instructions": 48381432,
+          "compatible_comparison_executed_paid_per_shot": 625991
+        }
+      ],
+      "verification": [
+        {
+          "method": "native_kickmix",
+          "scope": "選別regular 64＋broad 64、seed37/217",
+          "count": 256,
+          "errors": {
+            "regular_phase": 0,
+            "broad_phase": 50,
+            "restore": 0,
+            "scratch": 0,
+            "mask": 0,
+            "private": 0
+          }
+        }
+      ],
+      "failure_or_gap": "終端の正則例lane58は修復。根が固定ノードに重なる場合のマスク補正と、broad 25/64/seedの位相誤りが残る。幅と費用超過。",
+      "depends_on": [
+        "pr:655",
+        "experimental_projective_thiele"
+      ],
+      "successors": [
+        "pr:669",
+        "pr:671"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/665",
+        "https://github.com/corcondor/gvqcc/blob/4499472b3cb360868a1e417163f1c694047eae1c/research/dqi_schur_raws_terminal_897q/README.md",
+        "https://github.com/corcondor/gvqcc/blob/4499472b3cb360868a1e417163f1c694047eae1c/research/dqi_schur_raws_terminal_897q/receipt.json",
+        "https://github.com/corcondor/gvqcc/blob/4499472b3cb360868a1e417163f1c694047eae1c/research/dqi_schur_raws_terminal_897q/splice.py"
+      ]
+    },
+    {
+      "id": "pr:669",
+      "pr": 669,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/669",
+        "head_ref": "research/dqi-mixed-gauge-phase-block-20261207",
+        "head_commit": "d3e9fbc483aad0326399d4638b641c5ddb89f9ff",
+        "base_ref": "main",
+        "comparison_base_commit": "7e4c8d8987e236d70f61e237baea5e59cd252368"
+      },
+      "topic": "混合射影座標と2×2終端を共有する双対位相",
+      "status": "native_component_requiring_two_rhs",
+      "abi": {
+        "input": "A,Bの各18評価語、U,V各17語。Vはマスク双対側の独立した右辺。",
+        "output": "Tr(U^T H^-1 V) を作用し、A,B,U,Vと補助・私用線を復元。v/aを消去済みVの語に保持。",
+        "wires": "840データ＋57作業=897Q。局所のピボットと逆元を共有。"
+      },
+      "parent_circuits": [
+        {
+          "role": "same_two_rhs_reference42",
+          "sha256": "87f0bc2aaa4db624120acc7c69074bfd1eac3241223407b4e2ee8fd16face8d5",
+          "note": "64,362実行paidの同ABI、同rank42演算。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "reference42",
+          "qubits": 897,
+          "sha256": "87f0bc2aaa4db624120acc7c69074bfd1eac3241223407b4e2ee8fd16face8d5",
+          "executed_paid_per_shot": 64362,
+          "ccz": 714,
+          "hmr": 14586
+        },
+        {
+          "id": "mixed42",
+          "qubits": 897,
+          "sha256": "171d9bf8632fbd0fad32e8b85c96d594b5de77198c77b0174200ee301dcaa0f2",
+          "executed_paid_per_shot": 61860
+        },
+        {
+          "id": "block42",
+          "qubits": 897,
+          "sha256": "12a27c56d915661d7804899d654e3819d4be6ca5398282ddf348199093d1ee3c",
+          "executed_paid_per_shot": 61368,
+          "ccz": 0,
+          "hmr": 11142
+        }
+      ],
+      "verification": [
+        {
+          "method": "native_kickmix",
+          "scope": "同じ128入力×2 seed、変種ごと",
+          "count": 256,
+          "errors": {
+            "restore": 0,
+            "scratch": 0,
+            "private": 0,
+            "phase": 0
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "交代する2×2終端を強制、128×2 seed。両旧方式142位相誤り",
+          "count": 256,
+          "errors": {
+            "block42_phase": 0,
+            "reference42_phase": 142,
+            "mixed42_phase": 142
+          }
+        }
+      ],
+      "failure_or_gap": "早い段の特異ピボットと任意マスク双対ベクトルの物理生成が未実装。Bézoutianの入力契約を分子の偶奇2右辺と混同しない。",
+      "depends_on": [
+        "pr:665",
+        "pr:655",
+        "pr:309",
+        "pr:187"
+      ],
+      "successors": [
+        "pr:673",
+        "proposal:two_rhs"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/669",
+        "https://github.com/corcondor/gvqcc/blob/d3e9fbc483aad0326399d4638b641c5ddb89f9ff/research/dqi_mixed_gauge_phase_block/README.md",
+        "https://github.com/corcondor/gvqcc/blob/d3e9fbc483aad0326399d4638b641c5ddb89f9ff/research/dqi_mixed_gauge_phase_block/receipt.json",
+        "https://github.com/corcondor/gvqcc/actions/runs/47830188973"
+      ]
+    },
+    {
+      "id": "pr:671",
+      "pr": 671,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/671",
+        "head_ref": "research/dqi-joint-dual-convolution-20261207",
+        "head_commit": "23cbd176bd7f65232ddf4bf4ba3c5914429101a6",
+        "base_ref": "main",
+        "comparison_base_commit": "7e4c8d8987e236d70f61e237baea5e59cd252368"
+      },
+      "topic": "3積による係数と双対畳み込みの融合",
+      "status": "native_component_and_high_cost_splice",
+      "abi": {
+        "input": "#665のP,N（元のE4095語）。ホストが双対マスクを供給しない。",
+        "output": "係数の偶奇更新とLaurent復路を一つの畳み込みで置換し、位相と同じP,Nへの復元。",
+        "wires": "897Q。840データ＋57作業線。比較も同じ物理配置。"
+      },
+      "parent_circuits": [
+        {
+          "role": "pr665_pn_stage",
+          "sha256": "db2076fd301dc6cf6396b4e5942017855052567f89416a0a135ef2360452a98d",
+          "note": "202,043 paid"
+        },
+        {
+          "role": "pr665_raw_s",
+          "sha256": "30fbe71eb4fba6d28a2f2b82b6c9dc2fe299defcc176facf7d40646e0ae92ded",
+          "note": "624,299 paid。実験用raw-S接続。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "direct_stage",
+          "qubits": 897,
+          "sha256": "8101ffd0a2a00a31b624bd25db6965b781a4d03848fc91df68c9fc289b5ceb58",
+          "executed_paid_per_shot": 190871,
+          "instructions": 28410322,
+          "hmr": 83087
+        },
+        {
+          "id": "direct_raw_s_high_cost",
+          "qubits": 897,
+          "sha256": "c925539d10842e9bf362e59523df45e5d387f8f66c8f59450b56479d81c4b7e1",
+          "executed_paid_per_shot": 613127,
+          "instructions": 47146574,
+          "hmr": 650183
+        },
+        {
+          "id": "fusedback_rejected",
+          "qubits": 897,
+          "sha256": "2013ef939070bbd8617b92332a2de8549c45849a8606be4deaad2b9862a050f7",
+          "executed_paid_per_shot": 186039,
+          "instructions": 28069094,
+          "hmr": 74223
+        }
+      ],
+      "verification": [
+        {
+          "method": "native_kickmix",
+          "scope": "P,Nの128通常＋128 stressを2 seed、Directは#665と一致",
+          "count": 512,
+          "errors": {
+            "direct_ordinary_phase": 0,
+            "direct_stress_phase": 38,
+            "fusedback_stress_phase": 40,
+            "fusedback_new_per_seed": 7,
+            "fusedback_fixed_per_seed": 6
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "高費用のraw-S、先行と同一の失敗位置",
+          "count": 256,
+          "errors": {
+            "broad_phase": 50,
+            "regular_phase": 0,
+            "restore": 0,
+            "scratch": 0,
+            "mask": 0,
+            "private": 0
+          }
+        },
+        {
+          "method": "cpu",
+          "scope": "3積恒等式、ほかに11,664テンソル係数",
+          "count": 4096,
+          "errors": {
+            "mismatch": 0
+          }
+        }
+      ],
+      "failure_or_gap": "FusedBackの零全域化を一般入力に使うと新規誤りが出る。Directは#665の広い入力の誤りを引き継ぐ。公式やLean全体検証なし。",
+      "depends_on": [
+        "pr:665"
+      ],
+      "successors": [
+        "proposal:two_rhs"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/671",
+        "https://github.com/corcondor/gvqcc/blob/23cbd176bd7f65232ddf4bf4ba3c5914429101a6/research/dqi_joint_dual_convolution/README.md",
+        "https://github.com/corcondor/gvqcc/blob/23cbd176bd7f65232ddf4bf4ba3c5914429101a6/research/dqi_joint_dual_convolution/direct_dual_convolution.py",
+        "https://github.com/corcondor/gvqcc/blob/23cbd176bd7f65232ddf4bf4ba3c5914429101a6/research/dqi_joint_dual_convolution/fused_back.py"
+      ]
+    },
+    {
+      "id": "pr:672",
+      "pr": 672,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/672",
+        "head_ref": "research/deferred-projective-euclid-20261207",
+        "head_commit": "6483963a8f3d709504de4e7828683c8d4bdddaf8",
+        "base_ref": "research/dqi-half-forney-integrated-20261207",
+        "comparison_base_commit": "e56029ffbfd56d24cd727bd56c76089d41415082"
+      },
+      "topic": "射影正規化を遅延し逆元を共用",
+      "status": "audit_confirmed_ci_native_fixed_profile",
+      "abi": {
+        "input": "#655のモニックP,N＋公開マスク、固定[16,…,0]。",
+        "output": "P,Vと射影係数gを保持して位相作用、厳密な逆でP,Nと補助を復元。",
+        "wires": "900Q。P q0..419、N q420..839。g=work[3] q876..887、走査840..850。逆元21クリーン線と作業語work[4]は別寿命。"
+      },
+      "parent_circuits": [
+        {
+          "role": "pr655_ci_reemitted",
+          "sha256": "9f19a54695dd9225b9a5e6e23b06f0549e3fa080515dbd0e6269608e08bac3ec",
+          "note": "同一fixtureで300,717 paid、900Q。#655の実測バイナリをActionsから確認。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "deferred_fixed_pn_stage",
+          "qubits": 900,
+          "sha256": "81810f1d0b58fda73389ce03ae221a1654cc2b5342a76128a34421ce6e180d88",
+          "static_paid": 286125,
+          "executed_paid_per_shot": 286125,
+          "instructions": 29783035,
+          "ccx": 286125,
+          "ccz": 0,
+          "hmr": 70005,
+          "segments_paid": [
+            120540,
+            45045,
+            120540
+          ],
+          "scales_per_direction": 354,
+          "reciprocals_per_direction": 98
+        },
+        {
+          "id": "conversion_forward",
+          "qubits": 900,
+          "sha256": "50bbaa8a9834f496cc321638745d80c231053925449b70f7c437f4ad2d8677a5",
+          "static_paid": 120540,
+          "instructions": 3332470
+        },
+        {
+          "id": "conversion_reverse",
+          "qubits": 900,
+          "sha256": "726b7b8b8ccedd3be2f9bc983d48627c1dd684a5b681edbdc34da5e39fffca69",
+          "static_paid": 120540,
+          "instructions": 3332470
+        }
+      ],
+      "verification": [
+        {
+          "method": "cpu",
+          "scope": "640ケース、5次数列、両右辺",
+          "count": 1280,
+          "errors": {
+            "congruence": 0
+          }
+        },
+        {
+          "method": "ci_independent_kmb_replay",
+          "scope": "C++、固定チャート、係数と復元、64 fixture",
+          "count": 64,
+          "errors": {
+            "reported_counters_zero": true
+          }
+        },
+        {
+          "method": "ci_native_kickmix",
+          "scope": "64 fixtureをseed37/217で実行",
+          "count": 128,
+          "errors": {
+            "reported_counters_zero": true
+          }
+        },
+        {
+          "method": "ci_lean",
+          "scope": "合同式と予算等、厳格Lean 4.35.0",
+          "count": null,
+          "errors": null
+        }
+      ],
+      "failure_or_gap": "固定次数列の900Q後処理。#676で未選別パネルに非零誤り。可変次数・生症候への接続なし。公式検証なし。",
+      "source_pin": "2bd63f078025552dbb4209dc6b2f27dec50f334e",
+      "depends_on": [
+        "pr:655"
+      ],
+      "successors": [
+        "pr:676",
+        "proposal:two_rhs"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/672",
+        "https://github.com/corcondor/gvqcc/blob/6483963a8f3d709504de4e7828683c8d4bdddaf8/research/dqi_half_forney_integrated/DEFERRED.md",
+        "https://github.com/corcondor/gvqcc/blob/6483963a8f3d709504de4e7828683c8d4bdddaf8/research/dqi_half_forney_integrated/Deferred.lean",
+        "https://github.com/corcondor/gvqcc/blob/6483963a8f3d709504de4e7828683c8d4bdddaf8/research/dqi_half_forney_integrated/deferred.py",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975380",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848974970",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975199",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975380/job/146732261590",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975380/job/146732262275",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848974970/job/146732261344",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975199/job/146732261563",
+        "https://github.com/corcondor/gvqcc/actions/runs/47848975199/job/146732262314"
+      ]
+    },
+    {
+      "id": "pr:673",
+      "pr": 673,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/673",
+        "head_ref": "research/dqi-dirty-moment-polarization-897q",
+        "head_commit": "a9a53b53f543e047d394b784076b77c09be38981",
+        "base_ref": "main",
+        "comparison_base_commit": "7e4c8d8987e236d70f61e237baea5e59cd252368"
+      },
+      "topic": "汚れたモーメントによる偏極位相",
+      "status": "independent_kmb_component_not_adopted",
+      "abi": {
+        "input": "#655/#665型P,Nと公開マスク。外から量子的な第二右辺は供給しない。",
+        "output": "Nをモーメントに変換、公開マスクによる平行移動と逆ベズー行列位相を偏極で合成、P,Nを復元。",
+        "wires": "840データ＋57補助線=897Q。二回の根走査が残る。"
+      },
+      "parent_circuits": [
+        {
+          "role": "pr665_pn_stage",
+          "sha256": "db2076fd301dc6cf6396b4e5942017855052567f89416a0a135ef2360452a98d",
+          "note": "契約が同じ中央段の202,043 paid。#669の混合座標を継承。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "dirty_moment",
+          "qubits": 897,
+          "sha256": "e18fd102f7277afae12a30e0be9908eb746b7ac7eda8a11588d07de98067b438",
+          "static_paid": 239378,
+          "executed_paid_per_shot": 239378,
+          "instructions": 50831560,
+          "hmr": 120974,
+          "ccz": 0
+        }
+      ],
+      "verification": [
+        {
+          "method": "cpu",
+          "scope": "896多項式例、別に13,440座標照合、560単点",
+          "count": 896,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "independent_kmb_replay",
+          "scope": "128入力×2測定履歴",
+          "count": 256,
+          "errors": {
+            "phase": 2,
+            "off_chart_shots": 4,
+            "restore": 0,
+            "scratch": 0,
+            "mask": 0,
+            "private": 0
+          }
+        }
+      ],
+      "failure_or_gap": "#665より同契約で37,335 paid高い。2走査のうち一方を消すには新規の可逆設計が必要。Native・Lean・公式は未実施。",
+      "depends_on": [
+        "pr:665",
+        "pr:669"
+      ],
+      "successors": [
+        "proposal:phase"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/673",
+        "https://github.com/corcondor/gvqcc/blob/a9a53b53f543e047d394b784076b77c09be38981/research/dqi_dirty_moment_polarization/README.md",
+        "https://github.com/corcondor/gvqcc/blob/a9a53b53f543e047d394b784076b77c09be38981/research/dqi_dirty_moment_polarization/receipt.json"
+      ]
+    },
+    {
+      "id": "pr:676",
+      "pr": 676,
+      "github": {
+        "url": "https://github.com/corcondor/gvqcc/pull/676",
+        "head_ref": "research/weighted-moment-seam-672-20261208",
+        "head_commit": "b2d3220577357a0dd34c44ab5a41dbdb9a6e3fa9",
+        "base_ref": "research/deferred-projective-euclid-20261207",
+        "comparison_base_commit": "6483963a8f3d709504de4e7828683c8d4bdddaf8"
+      },
+      "topic": "35モーメントの物理接続と固定次数列の反例",
+      "status": "native_changed_abi_and_guarded_experiment",
+      "abi": {
+        "input": "Pと保持した最初の35生モーメント。別変種は生の70症候で単一部分群ガード。",
+        "output": "前者は重み付きNに変換しx^-1を公開マスク側に合成、逆方向でモーメントへ。後者はガード内だけ位相。",
+        "wires": "P+35モーメント840線。分子生成は842Q、接続は900Q。部分群は881Q。"
+      },
+      "parent_circuits": [
+        {
+          "role": "pr672_fixed_pn",
+          "sha256": "81810f1d0b58fda73389ce03ae221a1654cc2b5342a76128a34421ce6e180d88",
+          "note": "異なる入力ABIの固定チャート、Actions ZIPを利用。"
+        }
+      ],
+      "circuits": [
+        {
+          "id": "numerator_forward",
+          "qubits": 842,
+          "sha256": "043314e165095229aaa27be1337a1fc17af22ff0f955060f7d84cb953f345a07",
+          "static_paid": 6174,
+          "instructions": 556722
+        },
+        {
+          "id": "numerator_reverse",
+          "qubits": 842,
+          "sha256": "ab950a8e1a9fe0f39569c04d94f6f00f70a952072ca855aa4e4656f8b6d94de4",
+          "static_paid": 6174,
+          "instructions": 556722
+        },
+        {
+          "id": "weighted_moment_stage",
+          "qubits": 900,
+          "sha256": "f8167c30dcdef695fc5afc59f6d2083a3ad9ea43b7cfe158f3b0ce155c8ab905",
+          "executed_paid_per_shot": 298473,
+          "instructions": 31142251,
+          "hmr": 70005
+        },
+        {
+          "id": "subgroup_only",
+          "qubits": 881,
+          "sha256": "0ba8df861254118e40691867853c910f1b0c9d264d7de03ab71b16ce2c49c04e",
+          "static_paid": 3186,
+          "instructions": 88536,
+          "hmr": 0
+        }
+      ],
+      "verification": [
+        {
+          "method": "independent_kmb_replay",
+          "scope": "分子の各重みとゼロ詰め、8,883マスク照合",
+          "count": 512,
+          "errors": {
+            "mismatch": 0
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "元の固定チャートの入力2 seed",
+          "count": 128,
+          "errors": {
+            "restore": 0,
+            "phase": 0,
+            "scratch": 0,
+            "mask": 0
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "各重みの64×2パネルを2 seed、事前の次数列選別なし",
+          "count": 256,
+          "errors": {
+            "union": 66,
+            "restore": 66,
+            "phase": 35,
+            "scratch": 2,
+            "mask": 0
+          }
+        },
+        {
+          "method": "native_kickmix",
+          "scope": "部分群、128内＋128外を2 seed",
+          "count": 512,
+          "errors": {
+            "guarded_contract": 0,
+            "full_oracle_phase_on_complement": 122
+          }
+        }
+      ],
+      "failure_or_gap": "Möbiusで補正できない#661の次数列（16,384変換を追加照合）。部分群の恒等補集合に誤りがある。Pの生成と全域の候補は未実装。",
+      "depends_on": [
+        "pr:672",
+        "pr:394",
+        "pr:661",
+        "pr:275"
+      ],
+      "successors": [
+        "proposal:singular_profiles",
+        "proposal:phase"
+      ],
+      "sources": [
+        "https://github.com/corcondor/gvqcc/pull/676",
+        "https://github.com/corcondor/gvqcc/blob/b2d3220577357a0dd34c44ab5a41dbdb9a6e3fa9/research/dqi_weighted_moment_seam/README.md",
+        "https://github.com/corcondor/gvqcc/blob/b2d3220577357a0dd34c44ab5a41dbdb9a6e3fa9/research/dqi_weighted_moment_seam/Seam.lean",
+        "https://github.com/corcondor/gvqcc/actions/runs/47884423806"
+      ]
+    }
+  ],
+  "research_heads": [
+    {
+      "id": "latest:short_61c",
+      "branch": "research/889q-selective-risk-two-hankel-20261211",
+      "head_sha": "239c92347299a5fc270383a253d7c5d6023ae86b",
+      "topic": "889Q短縮親と2種類のHankelの誤り監査",
+      "status": "selected_lineage_unrepaired",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/239c92347299a5fc270383a253d7c5d6023ae86b/research/889q-selective-risk-20261211/RESULT.md",
+        "https://github.com/corcondor/gvqcc/blob/239c92347299a5fc270383a253d7c5d6023ae86b/research/889q-selective-risk-20261211/two_shift_repair.log"
+      ],
+      "parent_circuits": [
+        {
+          "role": "combined_0414",
+          "sha256": "0414dcc9078cdc7b6b23304e23301f66af470e91ca0eda8053d13c9a0c2ea7a9"
+        },
+        {
+          "role": "d35_donor",
+          "sha256": "d5ede4446f77330ee5306a26193a44b2dc65662d7234126e2ab2b16a32aceca9"
+        }
+      ],
+      "circuit": {
+        "sha256": "61c7713015369f36f30b464253113cb68a5405c0d5a75efe8926db049ac82f85",
+        "qubits": 889,
+        "instructions": 213813910,
+        "classical_bits": 320570
+      },
+      "abi": {
+        "input": "70生症候と4095公開マスク",
+        "output": "位相と症候・作業線・マスクの復元",
+        "wires": "現行短縮系統。命令と条件スタックは再構築アーカイブのphysical-seams.json。"
+      },
+      "archive": {
+        "url": "https://github.com/corcondor/gvqcc/releases/download/dqi889-rank-completion-20261209/GVQCC_10db553c_rebuild_chain.zip",
+        "sha256": "c9fd62269a0c95edecbc8edf8e5f311e1efa859160fcb0c7d384237206fdfec5",
+        "download_and_sha256_verified": true,
+        "receipt_path": "rebuild-official/baseline61/official-61c.json",
+        "receipt_sha256": "d1562a9856473cd6c02c91b44efd6742abca5887cd39c9e95ffe5550788f0b71",
+        "raw_kmb_retrieved_in_this_review": false,
+        "rebuild_required_input_sha256": "0414dcc9078cdc7b6b23304e23301f66af470e91ca0eda8053d13c9a0c2ea7a9",
+        "rebuild_script": "rebuild-parent61/d34guard/rebuild_reference.py"
+      },
+      "official_archived": [
+        {
+          "salt": "",
+          "shots": 102400,
+          "executed_paid_per_shot": 284658.62703125,
+          "total_paid": 29149043408,
+          "errors": {
+            "syndrome": 0,
+            "workspace": 0,
+            "mask": 0,
+            "value": 0,
+            "raw_phase": 7034,
+            "scored_phase": 7034
+          }
+        },
+        {
+          "salt": "notebook-verification",
+          "shots": 102400,
+          "executed_paid_per_shot": 284640.03322265623,
+          "total_paid": 29147139402,
+          "errors": {
+            "syndrome": 0,
+            "workspace": 0,
+            "mask": 0,
+            "value": 0,
+            "raw_phase": 7067,
+            "scored_phase": 7067
+          }
+        }
+      ],
+      "diagnostic_bands": [
+        {
+          "band": "paid_lt_10000",
+          "shots": 24140,
+          "phase_errors": 12001
+        },
+        {
+          "band": "paid_10000_lt_330000",
+          "shots": 157392,
+          "phase_errors": 2100
+        },
+        {
+          "band": "paid_ge_330000",
+          "shots": 23268,
+          "phase_errors": 0
+        }
+      ],
+      "cpu_only_locator_checks": {
+        "cases": 140288,
+        "mismatches": 0,
+        "forced_both_singular": 512
+      },
+      "failure_or_gap": "帯は物理述語ではない。2種のHankelが共に特異な場合を含む全段の可逆接続がない。",
+      "depends_on": [
+        "pr:335",
+        "pr:338"
+      ],
+      "successors": [
+        "proposal:extract",
+        "proposal:singular_profiles"
+      ]
+    },
+    {
+      "id": "latest:packed_syndrome",
+      "branch": "research/dqi889-packed-syndrome-20261211",
+      "head_sha": "0255e6aa0c0ea6027902d5b3d6133221011fa15c",
+      "topic": "70語を詰め込んだ可変付値Padéの参照と固定列KMB",
+      "status": "cpu_variable_degree_fixed_physical_rejected",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/0255e6aa0c0ea6027902d5b3d6133221011fa15c/research/dqi889-packed-syndrome-20261211/RESULT.md"
+      ],
+      "parent_circuits": [
+        {
+          "role": "independent_research_generator",
+          "sha256": null,
+          "note": "#303等の方法を再実装、新規全KMB"
+        }
+      ],
+      "circuit": {
+        "sha256": "18087805f6ab0cd2c2a88b817bb0a34b72c20859e3707197cadc345cb45b9579",
+        "qubits": 889,
+        "instructions": 98643075,
+        "static_unconditional_paid": 3313740,
+        "hmr": 0
+      },
+      "abi": {
+        "input": "raw-S70語/E4095語、固定規則の回路",
+        "output": "同じ70語へ復元。検証された次数列のみ位相正しい",
+        "wires": "840データ＋49作業"
+      },
+      "verification": [
+        {
+          "method": "cpu",
+          "cases": 702,
+          "profile_count": 663,
+          "largest_valuation": 34,
+          "errors": 0
+        },
+        {
+          "method": "independent_kmb_replay",
+          "shots_per_panel": 64,
+          "panels": [
+            {
+              "name": "regular",
+              "phase_errors": 0,
+              "executed_paid_per_shot": 3399728.28125
+            },
+            {
+              "name": "all_weights",
+              "phase_errors": 15,
+              "executed_paid_per_shot": 3399743.125
+            },
+            {
+              "name": "forced_gaps",
+              "phase_errors": 32,
+              "executed_paid_per_shot": 3399682
+            }
+          ]
+        }
+      ],
+      "failure_or_gap": "抽出往復で1,151,580 paid。固定次数列での強制落ち入力に失敗。",
+      "depends_on": [
+        "pr:303",
+        "pr:394",
+        "pr:655"
+      ],
+      "successors": [
+        "latest:packed_dual_v2",
+        "proposal:extract"
+      ]
+    },
+    {
+      "id": "latest:packed_dual_v2",
+      "branch": "research/dqi889-packed-dual-v2-20261211",
+      "head_sha": "479045b1305a7d078c02d87d922925f3a2bc8a03",
+      "topic": "889Q固定プロファイルの双対再帰",
+      "status": "independent_replay_rejected",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/479045b1305a7d078c02d87d922925f3a2bc8a03/research/dqi889-packed-dual-v2-20261211/RESULT.md",
+        "https://github.com/corcondor/gvqcc/blob/479045b1305a7d078c02d87d922925f3a2bc8a03/research/dqi889-packed-dual-v2-20261211/PackedDual.lean"
+      ],
+      "parent_circuits": [
+        {
+          "role": "packed_v1",
+          "sha256": "18087805f6ab0cd2c2a88b817bb0a34b72c20859e3707197cadc345cb45b9579"
+        }
+      ],
+      "circuit": {
+        "sha256": "bdbf9eb3a3bb5fc6ca41ae451ca9435f8cd6500ccb108274c5f447d4b94ba0a2",
+        "qubits": 889,
+        "instructions": 60601561,
+        "executed_paid_per_shot": 920529,
+        "hmr": 157314,
+        "segments_paid": [
+          367952,
+          69790,
+          45045,
+          69790,
+          367952
+        ]
+      },
+      "abi": {
+        "input": "70生症候、公開マスク。固定列でP,N→半次数",
+        "output": "位相後に同じ症候を復元、全域位相は不成立",
+        "wires": "840データ、12退役前縁、12仮出力、12作業、12射影、1フラグ。コンパクト逆元87 paid/12作業ビット。"
+      },
+      "verification": [
+        {
+          "method": "independent_kmb_replay",
+          "total_executions": 2432,
+          "holdout_unique": 1024,
+          "phase_errors_by_holdout_per_seed": {
+            "regular_cf": 1,
+            "all_weights": 104,
+            "forced_drop": 142
+          }
+        }
+      ],
+      "failure_or_gap": "退役前縁を上書きした初期試行は棄却。固定列の最終版にも位相退行。幅は889Qだが抽出・商が予算超過。",
+      "depends_on": [
+        "latest:packed_syndrome",
+        "pr:394",
+        "pr:655",
+        "pr:671",
+        "pr:672"
+      ],
+      "successors": [
+        "latest:loewner_physical",
+        "proposal:two_rhs"
+      ]
+    },
+    {
+      "id": "latest:bm_history",
+      "branch": "research/dqi889-bm-block-history-20261211",
+      "head_sha": "7c1d91ce10bacd38e8db039a7002379f086def66",
+      "topic": "BMの負カウンタ区間を係数から復元",
+      "status": "ci_local_kmb",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/7c1d91ce10bacd38e8db039a7002379f086def66/research/dqi889-bm-block-history-20261211/README.md",
+        "https://github.com/corcondor/gvqcc/blob/7c1d91ce10bacd38e8db039a7002379f086def66/research/dqi889-bm-block-history-20261211/CI_RESULT.md"
+      ],
+      "parent_circuits": [
+        {
+          "role": "scalar_local_comparator",
+          "sha256": "02853fdce14c2556b46ae85d42cfc2ad2014a7d7d068b0eddb9f6244de4a6f24"
+        }
+      ],
+      "circuit": {
+        "sha256": "1f650c62371d9df27c9c55970ee6c3435e14583940e722fae1128924b248f8c6",
+        "qubits": 889,
+        "static_paid": 19054,
+        "instructions": 1493374,
+        "hmr": 0
+      },
+      "abi": {
+        "input": "2×35係数語、6ビットの差と420ビット公開係数マスク",
+        "output": "ブロック商の位相作用・入力復元",
+        "wires": "889Q。Q0=0は除算の定義域外"
+      },
+      "verification": [
+        {
+          "method": "ci_independent_kmb",
+          "executions": 7936,
+          "valid_quotients": 7679,
+          "restore_only": 257,
+          "errors": 0
+        },
+        {
+          "method": "ci_lean",
+          "lemmas": 10,
+          "run": 48698933323
+        }
+      ],
+      "failure_or_gap": "19,054は局所の固定実行費。生症候の制御履歴・全DQI未接続。",
+      "depends_on": [
+        "pr:303",
+        "pr:394",
+        "pr:496",
+        "pr:671",
+        "pr:672"
+      ],
+      "successors": [
+        "proposal:extract"
+      ]
+    },
+    {
+      "id": "latest:loewner_cpu",
+      "branch": "research/dqi889-loewner-chart-20261211",
+      "head_sha": "ba403e56fd10ba6f2edc76077a619e28fbf62b2c",
+      "topic": "35症候を保護する二剰余類Loewner",
+      "status": "cpu_width_model",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/ba403e56fd10ba6f2edc76077a619e28fbf62b2c/research/dqi889-loewner-chart-20261211/RESULT_JA.md",
+        "https://github.com/corcondor/gvqcc/blob/ba403e56fd10ba6f2edc76077a619e28fbf62b2c/research/dqi889-loewner-chart-20261211/protected_chart_receipt.json"
+      ],
+      "parent_circuits": [
+        {
+          "role": "budget_reference_dual_v2",
+          "sha256": "bdbf9eb3a3bb5fc6ca41ae451ca9435f8cd6500ccb108274c5f447d4b94ba0a2"
+        }
+      ],
+      "abi": {
+        "input": "生70語、2つの固定35点剰余類",
+        "output": "先頭35症候と評価値の可逆基底、独立のP,N参照",
+        "wires": "CPU表現で70語。一般行列マージは289語まで要求。"
+      },
+      "verification": [
+        {
+          "method": "cpu",
+          "cases": 288,
+          "forced_valuation": 140,
+          "intersections_protected_case": 175,
+          "errors": 0
+        }
+      ],
+      "failure_or_gap": "一般2×2マージの算定は平均約2938体積で立たない。射影の無限遠値もあるので指数の1語化は要証明。",
+      "depends_on": [
+        "pr:213",
+        "pr:394",
+        "latest:packed_dual_v2"
+      ],
+      "successors": [
+        "latest:loewner_physical"
+      ]
+    },
+    {
+      "id": "latest:loewner_physical",
+      "branch": "research/dqi889-loewner-kmb-20261211",
+      "head_sha": "d401946066b99b20e537c170ed5dcd654a9b8a0b",
+      "topic": "階数1の右側係数からロケータ・分子を物理生成",
+      "status": "native_partial_components",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/d401946066b99b20e537c170ed5dcd654a9b8a0b/research/dqi889-loewner-chart-20261211/physical/RESULT_PHYSICAL_JA.md",
+        "https://github.com/corcondor/gvqcc/blob/d401946066b99b20e537c170ed5dcd654a9b8a0b/research/dqi889-loewner-chart-20261211/physical/evidence/build.json",
+        "https://github.com/corcondor/gvqcc/blob/d401946066b99b20e537c170ed5dcd654a9b8a0b/research/dqi889-loewner-chart-20261211/physical/evidence/summary.json",
+        "https://github.com/corcondor/gvqcc/blob/d401946066b99b20e537c170ed5dcd654a9b8a0b/research/dqi889-loewner-chart-20261211/physical/evidence/kmbs.zip"
+      ],
+      "parent_circuits": [
+        {
+          "role": "budget_reference_only",
+          "sha256": "bdbf9eb3a3bb5fc6ca41ae451ca9435f8cd6500ccb108274c5f447d4b94ba0a2"
+        }
+      ],
+      "abi": {
+        "input": "先頭35症候、右側35係数と次数。最初のピボット部品だけは生70語。",
+        "output": "パディング済みの分子・ロケータ、係数マスク位相、復元。競技マスクを用いる物理位相とは別。",
+        "wires": "q0..419に逆順分子、q420..839に逆順ロケータ、q840..888全て0（位相入口）。"
+      },
+      "circuits": [
+        {
+          "id": "carrier_to_clean_locator",
+          "sha256": "dc7f3e9a77eb1408bc51d166dfab82dc75ece6e91f3b417088364955ea678f8e",
+          "qubits": 889,
+          "executed_paid_per_shot": 4142,
+          "instructions": 101261
+        },
+        {
+          "id": "numerator",
+          "sha256": "995ebd4719675e3c1097b65e1962a6948fb9b8ca69a44657647d3b020865d210",
+          "qubits": 840,
+          "executed_paid_per_shot": 6174,
+          "instructions": 1947646
+        },
+        {
+          "id": "clean_locator_phase",
+          "sha256": "1fa0a7d0f5a695d22fd3a0eb206ffc09a583c84b15126740e2d26e3016c1ce00",
+          "qubits": 889,
+          "executed_paid_per_shot": 20632,
+          "instructions": 4098654,
+          "segments_paid": [
+            10316,
+            0,
+            10316
+          ]
+        },
+        {
+          "id": "leaf_forward",
+          "sha256": "8dfdf601f3c0ea91c304535eecff17e6ffba411d7d7d0f7bd84de07d2e7f85c6",
+          "qubits": 889,
+          "executed_paid_per_shot": 631,
+          "instructions": 272925
+        }
+      ],
+      "archive_sha256": "8bc277ba437c354b376f9bbb88ebe0ecc27b02231c91fd78e5f38d40dfc23197",
+      "verification": [
+        {
+          "method": "independent_kmb",
+          "executions": 10616,
+          "errors": 0
+        },
+        {
+          "method": "native_kickmix",
+          "executions_per_seed": 10616,
+          "seeds": [
+            37,
+            217
+          ],
+          "errors": 0
+        },
+        {
+          "method": "ci_lean",
+          "lemmas": 23,
+          "run": 48752497188
+        }
+      ],
+      "failure_or_gap": "最初の段と最後の側は物理化。間の一般再帰、競技マスク位相、全KMB、公式は未実装。",
+      "depends_on": [
+        "latest:loewner_cpu",
+        "pr:213",
+        "pr:676"
+      ],
+      "successors": [
+        "proposal:extract"
+      ]
+    },
+    {
+      "id": "latest:short_hmr_variant",
+      "branch": "research/889q-def25a7d-native-replay-20261211",
+      "head_sha": "277a2ed3b838e76f5eeebe1b31073f7fa0be40ca",
+      "topic": "別系統の889Q短縮KMBを同一SHAで再構築",
+      "status": "native_official_seed_spot_only",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/277a2ed3b838e76f5eeebe1b31073f7fa0be40ca/research/889q-def25a7d-measurement-transport-20261211/REBUILD_AND_NATIVE_SPOT_JA.md",
+        "https://github.com/corcondor/gvqcc/blob/277a2ed3b838e76f5eeebe1b31073f7fa0be40ca/research/889q-def25a7d-measurement-transport-20261211/native-spot.jsonl"
+      ],
+      "parent_circuits": [
+        {
+          "role": "4e7b92e7",
+          "sha256": "4e7b92e7e19cd8d2c64481462dbfd917a857f0d02f13955b32ecd7f9b0dc6831"
+        }
+      ],
+      "circuit": {
+        "sha256": "def25a7d4151738846b8aeacdb1adc38e45a93cc7567f29286af9a3f62f058cd",
+        "qubits": 889,
+        "instructions": 183349190
+      },
+      "abi": {
+        "input": "生症候・公開マスクを保持",
+        "output": "既存短縮KMBのHMR消去・搬送。位相誤りを保持",
+        "wires": "889Q、親と同じ幅。"
+      },
+      "spot": [
+        {
+          "salt": "",
+          "shots": 256,
+          "executed_paid_per_shot": 297291.84375,
+          "errors": {
+            "phase": 12,
+            "syndrome": 0,
+            "workspace": 0,
+            "mask": 0
+          }
+        },
+        {
+          "salt": "notebook-verification",
+          "shots": 256,
+          "executed_paid_per_shot": 289666.93359375,
+          "errors": {
+            "phase": 15,
+            "syndrome": 0,
+            "workspace": 0,
+            "mask": 0
+          }
+        }
+      ],
+      "failure_or_gap": "費用の小さな置換は復号誤りの修復ではない。公式全数なし。",
+      "depends_on": [
+        "4e7b92e7 recovery"
+      ],
+      "successors": [
+        "latest:normal_dummy_audit"
+      ]
+    },
+    {
+      "id": "latest:normal_dummy_audit",
+      "branch": "research/889q-normal-dummy-scan-audit-20261211",
+      "head_sha": "afbca1e79dfea874e2cc82efee520cdfadf7a668",
+      "topic": "NORMAL枝の物理ダミー走査の診断",
+      "status": "audit_not_a_new_kmb",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/afbca1e79dfea874e2cc82efee520cdfadf7a668/research/889q-normal-dummy-scan-audit-20261211/RESULT.md"
+      ],
+      "parent_circuits": [
+        {
+          "role": "audited_def25a7d",
+          "sha256": "def25a7d4151738846b8aeacdb1adc38e45a93cc7567f29286af9a3f62f058cd"
+        }
+      ],
+      "abi": {
+        "input": "別系統の生症候と公開マスク、NORMALを診断時に強制",
+        "output": "診断の位相と復元カウンタ",
+        "wires": "既存889Q、NORMALのPC [96976237,101386463) の監査"
+      },
+      "verification": [
+        {
+          "method": "independent_forced_path_replay",
+          "executions": 512,
+          "phase_errors": 254,
+          "executed_paid_per_shot": 282463.21484375
+        }
+      ],
+      "failure_or_gap": "4,026中4,025のダミー連鎖はNORMALの実装診断。現行61cの全誤りの原因へ一般化しない。",
+      "depends_on": [
+        "latest:short_hmr_variant"
+      ],
+      "successors": [
+        "proposal:phase"
+      ]
+    },
+    {
+      "id": "latest:high_cost_correct_reference",
+      "branch": "research/dqi-6ebfd9a4-reference-audit-20261211",
+      "head_sha": "6967ca4bf4277c1a37a27ed5837f2f1a7c882307",
+      "topic": "889Qで全誤りゼロの高費用比較点",
+      "status": "official_archived_high_cost_reference",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/6967ca4bf4277c1a37a27ed5837f2f1a7c882307/research/dqi-6ebfd9a4-reference-audit-20261211/README.md"
+      ],
+      "parent_circuits": [
+        {
+          "role": "historical_full_arm_of_17085402",
+          "sha256": null,
+          "note": "完全復号枝を抽出。親の全SHAはreleaseのSHA256SUMSで別管理。"
+        }
+      ],
+      "circuit": {
+        "sha256": "6ebfd9a48438f19712e4b011278666033b11d7a5ab7f2fc77c7fe5c92a96e98e",
+        "qubits": 889,
+        "instructions": 52038015,
+        "static_paid": 334919
+      },
+      "abi": {
+        "input": "70生症候と4095マスク",
+        "output": "正確な位相と復元、照合専用",
+        "wires": "889Q"
+      },
+      "official_archived": [
+        {
+          "salt": "",
+          "shots": 102400,
+          "executed_paid_per_shot": 334133.8899804687,
+          "errors": {
+            "six_counters_zero": true
+          }
+        },
+        {
+          "salt": "notebook-verification",
+          "shots": 102400,
+          "executed_paid_per_shot": 334133.55809570313,
+          "errors": {
+            "six_counters_zero": true
+          }
+        }
+      ],
+      "failure_or_gap": "両saltで315kを超過。元の保存先は期限つきで、現行短縮系統の代替不可。",
+      "depends_on": [
+        "17085402 historical"
+      ],
+      "successors": []
+    },
+    {
+      "id": "latest:wronskian_full",
+      "branch": "research/dqi900-paid-reduction-20261210",
+      "head_sha": "80a63939e5dcae6b731d20e4f00600e607930069",
+      "topic": "平方根留数の全900Q接続",
+      "status": "official_measured_with_restore_failures",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/WRONSKIAN_FULL_RESIDUE.md",
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/receipts/wronskian-full/build.json",
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/receipts/wronskian-full/official.json"
+      ],
+      "parent_circuits": [
+        {
+          "role": "rebuild_base",
+          "sha256": "7c92559ac62607158deeb4c92766d4eaf6bb28001fa8a74f1c5bda6abdc986bd"
+        },
+        {
+          "role": "same_input_comparison",
+          "sha256": "4795d0536811e452c1f962d500a7efdab9e0a812eaf035aa7a48c815d8c7cfcd"
+        }
+      ],
+      "circuit": {
+        "sha256": "cb13a9caba60bd178b172f94bd326c375cdd31f4afd5bf8a7b7928c4f13896a0",
+        "qubits": 900,
+        "instructions": 252350817,
+        "static_paid": 318475,
+        "phase_sites": 4026
+      },
+      "abi": {
+        "input": "70症候と公開マスク。回路内部の物理座標で振幅を保持",
+        "output": "同じ情報の平方根留数で位相、元の座標と症候に復元",
+        "wires": "900Q、元の位相点ごとの線形変換"
+      },
+      "verification": [
+        {
+          "method": "paired_native",
+          "shots": 1024,
+          "executed_paid_per_shot": 315770.99414,
+          "mismatch": 0,
+          "parent_delta_paid": 0
+        }
+      ],
+      "official_archived": [
+        {
+          "salt": "",
+          "shots": 102400,
+          "executed_paid_per_shot": 315833.07759,
+          "errors": {
+            "restore": 3,
+            "scored_phase": 0
+          }
+        },
+        {
+          "salt": "notebook-verification",
+          "shots": 102400,
+          "executed_paid_per_shot": 315833.30223,
+          "errors": {
+            "restore": 0,
+            "scored_phase": 0
+          }
+        }
+      ],
+      "failure_or_gap": "親の3復元誤りを同じ入力とseedで再生。根走査・正規化・幅・費用の問題は残る。",
+      "depends_on": [
+        "900Q CRT donor"
+      ],
+      "successors": [
+        "latest:phase_reduction_study",
+        "latest:half_bezout_karatsuba"
+      ]
+    },
+    {
+      "id": "latest:phase_reduction_study",
+      "branch": "research/dqi900-paid-reduction-20261210",
+      "head_sha": "80a63939e5dcae6b731d20e4f00600e607930069",
+      "topic": "半次数Bézoutと剰余最高係数への位相縮約",
+      "status": "cpu_and_estimate",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/PHASE_REDUCTION_STUDY.md",
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/receipts/wronskian-phase-reduction/study.json",
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/receipts/wronskian-phase-reduction/baseline-budget.json"
+      ],
+      "parent_circuits": [
+        {
+          "role": "phase_algebra_comparison",
+          "sha256": "cb13a9caba60bd178b172f94bd326c375cdd31f4afd5bf8a7b7928c4f13896a0"
+        },
+        {
+          "role": "phase_window_budget",
+          "sha256": "091097cf3e3817009474ae3d5dbf742a3227e050d1deacef1a690989fa63fa6c"
+        }
+      ],
+      "circuit": null,
+      "abi": {
+        "input": "保存済みのD,Nまたは独立合成された合法D,N、公開多項式",
+        "output": "局所の平方根振幅・無限遠の剰余係数による位相",
+        "wires": "900Qドナーの4,026点区間を参照。一般の新規物理割付なし。"
+      },
+      "verification": [
+        {
+          "method": "cpu",
+          "cases": 480,
+          "replayed_state_masks": 192,
+          "synthetic_cases": 288,
+          "phase_errors": 0
+        }
+      ],
+      "estimate_not_measured": {
+        "field_product_slots": {
+          "ordinary": 1190,
+          "karatsuba": 901,
+          "fixed_point": 68
+        },
+        "historical_phase_cells_static_paid": 44286
+      },
+      "failure_or_gap": "共通因子は古典参照で約分。量子的な密マスク作用、CNOT、線保持、逆計算、元の復元誤りは未処理。",
+      "depends_on": [
+        "latest:wronskian_full",
+        "pr:308",
+        "pr:438"
+      ],
+      "successors": [
+        "proposal:phase"
+      ]
+    },
+    {
+      "id": "latest:half_bezout_karatsuba",
+      "branch": "research/dqi900-paid-reduction-20261210",
+      "head_sha": "80a63939e5dcae6b731d20e4f00600e607930069",
+      "topic": "半次数部の42-CCX積を13箇所置換",
+      "status": "official_measured_no_paired_paid_gain",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/HALF_BEZOUT_KARATSUBA.md",
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/receipts/half-bezout-karatsuba/build.json",
+        "https://github.com/corcondor/gvqcc/blob/80a63939e5dcae6b731d20e4f00600e607930069/research/dqi900-paid-reduction-20261210/receipts/half-bezout-karatsuba/official.json"
+      ],
+      "parent_circuits": [
+        {
+          "role": "cb13a9ca",
+          "sha256": "cb13a9caba60bd178b172f94bd326c375cdd31f4afd5bf8a7b7928c4f13896a0"
+        }
+      ],
+      "circuit": {
+        "sha256": "a88fc6e22a4822d79b0d6401e2f356b042896821bf95d15175bdf153112a112f",
+        "qubits": 900,
+        "instructions": 252367373,
+        "static_paid": 318475
+      },
+      "abi": {
+        "input": "cb13a9caと同じ症候・マスク、内部13積の基底変換",
+        "output": "同じ入出力と位相",
+        "wires": "900Q、旧乗算と新乗算とも42 CCX"
+      },
+      "verification": [
+        {
+          "method": "paired_native",
+          "shots": 1024,
+          "executed_paid_per_shot": 315770.99414,
+          "mismatch": 0,
+          "parent_delta_paid": 0
+        }
+      ],
+      "official_archived": [
+        {
+          "salt": "",
+          "shots": 102400,
+          "executed_paid_per_shot": 315833.59092,
+          "errors": {
+            "restore": 1,
+            "scored_phase": 0
+          }
+        },
+        {
+          "salt": "notebook-verification",
+          "shots": 102400,
+          "executed_paid_per_shot": 315832.97855,
+          "errors": {
+            "restore": 0,
+            "scored_phase": 1
+          }
+        }
+      ],
+      "failure_or_gap": "公式PASS表示に非零誤りを含む。推定の68積は物理未接続。",
+      "depends_on": [
+        "latest:wronskian_full",
+        "latest:phase_reduction_study"
+      ],
+      "successors": []
+    },
+    {
+      "id": "latest:residual_phase",
+      "branch": "research/889q-residual-phase-reuse-20261211",
+      "head_sha": "ae037a350e5c9046b7010cfdc0c8613acd2d7e2c",
+      "topic": "既存の系統射影と残差による差分位相",
+      "status": "independent_kmb_singleton_component",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/ae037a350e5c9046b7010cfdc0c8613acd2d7e2c/research/dqi889-residual-phase-reuse/RESULT.md"
+      ],
+      "parent_circuits": [
+        {
+          "role": "historical_source_2abc4bb8",
+          "sha256": "2abc4bb871ce5c1ddf97d0ea63971e613e138728b83a52e0671f196ea409384e"
+        }
+      ],
+      "circuit": {
+        "sha256": "dec13b649c678fc464f58fbdbc43867c9762002553ff22d1041cb132a23fd8d1",
+        "qubits": 889,
+        "static_paid": 1020,
+        "instructions": 3616375
+      },
+      "abi": {
+        "input": "固定消去多項式の局所単点残差と公開商K、付与済みの系統射影位相",
+        "output": "残差へ差分位相、状態復元",
+        "wires": "889Q。102,337古典ビット"
+      },
+      "verification": [
+        {
+          "method": "cpu",
+          "cases": 1152,
+          "raw_bm_fallback": 282,
+          "errors": 0
+        },
+        {
+          "method": "independent_kmb_replay",
+          "cases": 256,
+          "errors": 0
+        }
+      ],
+      "failure_or_gap": "8,394→6,390 paidは旧ソースの静的試算。現行の最短経路の実測差ではない。",
+      "depends_on": [
+        "2abc4bb8",
+        "pr:438"
+      ],
+      "successors": [
+        "proposal:phase"
+      ]
+    },
+    {
+      "id": "latest:time_space",
+      "branch": "research/dqi889-time-space-20261211",
+      "head_sha": "e664a78becdb90c8ec11170744294f12e67fabbe",
+      "topic": "詰め込みPadéの時間・空間と次数2の全オラクル",
+      "status": "ci_reduced_size_kmb_and_lean",
+      "sources": [
+        "https://github.com/corcondor/gvqcc/blob/e664a78becdb90c8ec11170744294f12e67fabbe/research/dqi889-time-space/cost_model.py",
+        "https://github.com/corcondor/gvqcc/blob/e664a78becdb90c8ec11170744294f12e67fabbe/research/dqi889-time-space/TimeSpace.lean",
+        "https://github.com/corcondor/gvqcc/actions/runs/48752985013"
+      ],
+      "parent_circuits": [
+        {
+          "role": "independent_reduced_generator",
+          "sha256": null,
+          "note": "新規縮小ABIの比較で既存KMBを差し替えない。"
+        }
+      ],
+      "abi": {
+        "input": "縮小nの2n症候語。全オラクル実証はn=2と4095公開マスク。",
+        "output": "詰め込みの1段または小さい全オラクル。位相後の入力復元。",
+        "wires": "CIのn5局所は153Q。n2の全オラクルは97Q。"
+      },
+      "circuits": [
+        {
+          "id": "n5_clean_phase",
+          "sha256": "3bf2a431dc6759e4048c4c6611631edc39dc742b3af9dcd00a86086c2beda232",
+          "qubits": 153,
+          "static_paid": 9628,
+          "instructions": 210700
+        },
+        {
+          "id": "n5_blocked_forward",
+          "sha256": "aa4c843f8eb3ed5482ecfa8fed01fa3e06d5b72c3d2d07a976b0ed65c6e4ba14",
+          "qubits": 153,
+          "static_paid": 6944,
+          "instructions": 142870
+        },
+        {
+          "id": "n2_decoder",
+          "sha256": "9c22a53381025c66f65e87739603538e7f477d3eca6c5c0ed97b823f80fad80a",
+          "qubits": 97,
+          "static_paid": 1110308,
+          "instructions": 4448586
+        }
+      ],
+      "verification": [
+        {
+          "method": "ci_lean_and_two_replay_engines",
+          "run": 48752985013,
+          "conclusion": "success",
+          "shots_per_engine": {
+            "n2_decoder": 12,
+            "n5_blocked_forward": 32,
+            "n5_clean_phase": 32
+          },
+          "reported_error_counters_zero": true
+        }
+      ],
+      "failure_or_gap": "物理で確認したのは縮小サイズ。一般の70語、889Q、315kの実測はない。",
+      "depends_on": [
+        "pr:303",
+        "latest:packed_syndrome"
+      ],
+      "successors": [
+        "proposal:extract"
+      ]
+    }
+  ],
+  "proposal": {
+    "status": "design_only",
+    "target_parent_id": "latest:short_61c",
+    "design_doc": "DESIGN.md",
+    "steps": [
+      {
+        "id": "proposal:extract",
+        "label": "70語の詰め込みPadé、可逆な境界とLoewner末尾の比較"
+      },
+      {
+        "id": "proposal:singular_profiles",
+        "label": "非単位GCD、次数落ちと二重特異性の全域化"
+      },
+      {
+        "id": "proposal:triangular",
+        "label": "転置と三角積を負荷・基底の一致で選択"
+      },
+      {
+        "id": "proposal:two_rhs",
+        "label": "分子2右辺の同一商と逆元・遅延射影・HMRの共有"
+      },
+      {
+        "id": "proposal:phase",
+        "label": "走査または剰余、公開マスクと分子の直接作用"
+      },
+      {
+        "id": "proposal:uncompute",
+        "label": "同一中間状態から位相補償付き逆計算"
+      }
+    ],
+    "planned_wire_map": {
+      "locator_bits": [
+        0,
+        419
+      ],
+      "numerator_bits": [
+        420,
+        839
+      ],
+      "gauge_bits": [
+        840,
+        851
+      ],
+      "inverse_bits": [
+        852,
+        863
+      ],
+      "product_bits": [
+        864,
+        875
+      ],
+      "degree_bits": [
+        876,
+        881
+      ],
+      "gap_bits": [
+        882,
+        887
+      ],
+      "predicate_bit": 888,
+      "public_mask_bits": [
+        0,
+        49139
+      ]
+    },
+    "budgets_executed_paid_per_shot": [
+      {
+        "stage": "first",
+        "extract_forward_and_reverse": 128000,
+        "joint_forward_and_reverse": 132000,
+        "phase": 46000,
+        "routing_and_hmr": 5000,
+        "glue_and_slack": 3000,
+        "total": 314000
+      },
+      {
+        "stage": "follow_up",
+        "extract_forward_and_reverse": 108000,
+        "joint_forward_and_reverse": 124000,
+        "phase": 45000,
+        "routing_and_hmr": 5000,
+        "glue_and_slack": 3000,
+        "total": 285000
+      }
+    ],
+    "proposal_arithmetic_check": {
+      "method": "independent_cpu_only",
+      "seed": 2026121101,
+      "cases": 73,
+      "weight_range": [
+        0,
+        35
+      ],
+      "maximum_valuation": 34,
+      "mismatches": 0,
+      "scope": "三角更新と逆、密な公開多項式の逐次位相、4,095更新後の係数復元。"
+    },
+    "qualifying_open_obligations": [
+      "61c77130実バイナリの再構築と同一SHA照合",
+      "一般可変長制御とHMR位相差分を889Qでコンパイル",
+      "密マスクを含む同一ABIの実行paid",
+      "反例ごとの親子遷移とゼロ誤りの公式800バッチ",
+      "保存した新規実KMBの再取得とSHA照合"
+    ]
+  }
+}
