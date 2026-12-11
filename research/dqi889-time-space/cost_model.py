@@ -58,9 +58,18 @@ def selector_paid(spent, trailing_zero_words=0):
                for entries in range(1, spent + 1) for include in range(entries + 1))
 
 
+def selector_dp_paid(spent):
+    """Alternative clean admission: compute all flags, copy the last, undo."""
+    return 2 * sum(
+        mcx_paid(int(u > 0) + BITS * (v - u - 1))
+        + mcx_paid(int(u > 0) + BITS * (v - u))
+        for v in range(1, spent + 1) for u in range(v)
+    )
+
+
 def expansion_upper(w):
     # Sum d_i = w; sum w'_i <= binom(w,2); sum d_i*w'_i <= binom(w,2).
-    return 2 * INVERSE_PAID * w + 2 * MU * (w + 2 * comb(w, 2)) + MU * comb(w, 2)
+    return 2 * (INVERSE_PAID + mcx_paid(BITS)) * w + 2 * MU * (w + 2 * comb(w, 2)) + MU * comb(w, 2)
 
 
 def full_phase_upper(n, controlled_first_bounds):
@@ -94,6 +103,8 @@ def main():
         check_manifest(args.check_manifests)
     print(json.dumps(first_paid(args.n, args.s), indent=2))
     print("One prefix-admission computation at r=n-1:", selector_paid(args.n - 1))
+    if args.s >= args.n:
+        print("Same admission with prefix flags and uncomputation:", selector_dp_paid(args.n - 1))
     print("Full construction mask-phase bound without packing:",
           full_phase_upper(args.n, [0] * args.n)
           - 4 * sum(selector_paid(r) for r in range(args.n)))

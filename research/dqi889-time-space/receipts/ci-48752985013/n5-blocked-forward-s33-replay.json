@@ -1,0 +1,120 @@
+{
+  "n": 5,
+  "b": 12,
+  "s": 33,
+  "s_cap": 33,
+  "checkpoints": [
+    2,
+    3,
+    4
+  ],
+  "valuation_paid": 520,
+  "method": "blocked",
+  "mode": "forward",
+  "qubits": 153,
+  "bits": 13,
+  "paid": 6944,
+  "instructions": 142870,
+  "bytes": 1310178,
+  "sha256": "aa4c843f8eb3ed5482ecfa8fed01fa3e06d5b72c3d2d07a976b0ed65c6e4ba14",
+  "operations": {
+    "X": 866,
+    "CCX": 6944,
+    "CX": 127509,
+    "SWAP": 216,
+    "HMR": 240,
+    "BIT_STORE0": 1100,
+    "BIT_INVERT": 5120,
+    "CZ": 840,
+    "Z": 35
+  },
+  "first": {
+    "make_checkpoints": {
+      "X": 96,
+      "CCX": 176
+    },
+    "read_valuation": {
+      "X": 49,
+      "CCX": 84,
+      "CX": 11
+    },
+    "align": {
+      "CCX": 300,
+      "CX": 600
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 378,
+      "CX": 17676,
+      "SWAP": 108,
+      "HMR": 108,
+      "BIT_STORE0": 495,
+      "BIT_INVERT": 2304,
+      "CZ": 378
+    },
+    "stride_2": {
+      "X": 324,
+      "CCX": 2496,
+      "CX": 71111,
+      "HMR": 24,
+      "BIT_STORE0": 110,
+      "BIT_INVERT": 512,
+      "CZ": 84,
+      "Z": 35
+    },
+    "stride_4": {
+      "X": 248,
+      "CCX": 1080,
+      "CX": 15678
+    },
+    "denormalize": {
+      "CCX": 378,
+      "CX": 17676,
+      "SWAP": 108,
+      "HMR": 108,
+      "BIT_STORE0": 495,
+      "BIT_INVERT": 2304,
+      "CZ": 378
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 300,
+      "CX": 600
+    },
+    "erase_valuation": {
+      "X": 49,
+      "CCX": 84,
+      "CX": 11
+    },
+    "erase_checkpoints": {
+      "X": 96,
+      "CCX": 176
+    }
+  },
+  "native_seconds": 0.008240570000012326,
+  "independent_seconds": 0.030371111000008,
+  "case_seed": 20261211,
+  "shots": 32,
+  "legal": 24,
+  "off_promise": 8,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "native_restore": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}

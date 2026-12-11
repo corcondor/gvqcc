@@ -1,0 +1,138 @@
+{
+  "n": 35,
+  "b": 12,
+  "s": 49,
+  "s_cap": 49,
+  "checkpoints": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33
+  ],
+  "valuation_paid": 4880,
+  "method": "blocked",
+  "mode": "forward",
+  "qubits": 889,
+  "bits": 13,
+  "paid": 225476,
+  "instructions": 21540186,
+  "bytes": 194603110,
+  "sha256": "b9e40a2f903d8b9c928192b3ac7b191b925e29006e8065a63cf7101b586a16b5",
+  "operations": {
+    "X": 38990,
+    "CCX": 225476,
+    "CX": 21214509,
+    "SWAP": 1656,
+    "HMR": 1968,
+    "BIT_STORE0": 8978,
+    "BIT_INVERT": 41728,
+    "CZ": 6846,
+    "Z": 35
+  },
+  "first": {
+    "make_checkpoints": {
+      "X": 792,
+      "CCX": 1516
+    },
+    "read_valuation": {
+      "X": 505,
+      "CCX": 924,
+      "CX": 84
+    },
+    "align": {
+      "CCX": 4908,
+      "CX": 9816
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 2898,
+      "CX": 135516,
+      "SWAP": 828,
+      "HMR": 828,
+      "BIT_STORE0": 3795,
+      "BIT_INVERT": 17664,
+      "CZ": 2898
+    },
+    "stride_2": {
+      "X": 13912,
+      "CCX": 92544,
+      "CX": 14509603,
+      "HMR": 312,
+      "BIT_STORE0": 1388,
+      "BIT_INVERT": 6400,
+      "CZ": 1050,
+      "Z": 35
+    },
+    "stride_4": {
+      "X": 12532,
+      "CCX": 72640,
+      "CX": 5821138
+    },
+    "stride_16": {
+      "X": 9948,
+      "CCX": 38308,
+      "CX": 588790
+    },
+    "denormalize": {
+      "CCX": 2898,
+      "CX": 135516,
+      "SWAP": 828,
+      "HMR": 828,
+      "BIT_STORE0": 3795,
+      "BIT_INVERT": 17664,
+      "CZ": 2898
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 4908,
+      "CX": 9816
+    },
+    "erase_valuation": {
+      "X": 505,
+      "CCX": 924,
+      "CX": 84
+    },
+    "erase_checkpoints": {
+      "X": 792,
+      "CCX": 1516
+    }
+  },
+  "native_seconds": 31.436560099999042,
+  "independent_seconds": 47.04434819999733,
+  "case_seed": 20261211,
+  "shots": 337,
+  "legal": 289,
+  "off_promise": 48,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "native_restore": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}

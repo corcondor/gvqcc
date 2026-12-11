@@ -1,0 +1,109 @@
+{
+  "n": 4,
+  "b": 12,
+  "s": 29,
+  "method": "clean",
+  "mode": "phase",
+  "qubits": 125,
+  "bits": 109,
+  "paid": 7960,
+  "instructions": 141984,
+  "bytes": 1304212,
+  "sha256": "a931da4a6b4bc20cae8545ec25cad10c643206ae4dd8bb0d8860e6fe9446ee51",
+  "operations": {
+    "X": 1084,
+    "CCX": 7960,
+    "CX": 113308,
+    "SWAP": 336,
+    "HMR": 576,
+    "BIT_STORE0": 2808,
+    "BIT_INVERT": 13312,
+    "CZ": 2184,
+    "Z": 416
+  },
+  "first": {
+    "read_valuation": {
+      "X": 241,
+      "CCX": 448,
+      "CX": 6
+    },
+    "align": {
+      "CCX": 156,
+      "CX": 312
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 294,
+      "CX": 13748,
+      "SWAP": 84,
+      "HMR": 84,
+      "BIT_STORE0": 385,
+      "BIT_INVERT": 1792,
+      "CZ": 294
+    },
+    "stride_2": {
+      "X": 28,
+      "CCX": 484,
+      "CX": 18187,
+      "HMR": 72,
+      "BIT_STORE0": 456,
+      "BIT_INVERT": 2304,
+      "CZ": 378,
+      "Z": 105
+    },
+    "stride_4": {
+      "X": 28,
+      "CCX": 208,
+      "CX": 6189,
+      "HMR": 48,
+      "BIT_STORE0": 178,
+      "BIT_INVERT": 768,
+      "CZ": 126,
+      "Z": 55
+    },
+    "denormalize": {
+      "CCX": 294,
+      "CX": 13748,
+      "SWAP": 84,
+      "HMR": 84,
+      "BIT_STORE0": 385,
+      "BIT_INVERT": 1792,
+      "CZ": 294
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 156,
+      "CX": 312
+    },
+    "erase_valuation": {
+      "X": 241,
+      "CCX": 448,
+      "CX": 6
+    }
+  },
+  "native_seconds": 2.4031405999994604,
+  "independent_seconds": 0.25563039999906323,
+  "case_seed": 20261211,
+  "shots": 48,
+  "legal": 40,
+  "off_promise": 8,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}

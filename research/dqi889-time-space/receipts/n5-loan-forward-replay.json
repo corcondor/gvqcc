@@ -1,0 +1,96 @@
+{
+  "n": 5,
+  "b": 12,
+  "s": 30,
+  "method": "loan",
+  "mode": "forward",
+  "qubits": 150,
+  "bits": 1,
+  "paid": 7514,
+  "instructions": 103964,
+  "bytes": 963028,
+  "sha256": "394bab72683f242051822780e0133f4d803af3123dcef2d584ae3c2b609d7d2e",
+  "operations": {
+    "X": 930,
+    "CCX": 7514,
+    "CX": 94476,
+    "SWAP": 216,
+    "HMR": 276,
+    "CZ": 276,
+    "BIT_STORE0": 276
+  },
+  "first": {
+    "read_valuation": {
+      "X": 361,
+      "CCX": 680,
+      "CX": 8
+    },
+    "align": {
+      "CCX": 300,
+      "CX": 600
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 756,
+      "CX": 21528,
+      "SWAP": 108
+    },
+    "stride_2": {
+      "X": 108,
+      "CCX": 1762,
+      "CX": 33590,
+      "HMR": 192,
+      "CZ": 192,
+      "BIT_STORE0": 192
+    },
+    "stride_4": {
+      "X": 96,
+      "CCX": 788,
+      "CX": 12468,
+      "HMR": 84,
+      "CZ": 84,
+      "BIT_STORE0": 84
+    },
+    "denormalize": {
+      "CCX": 756,
+      "CX": 21528,
+      "SWAP": 108
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 300,
+      "CX": 600
+    },
+    "erase_valuation": {
+      "X": 361,
+      "CCX": 680,
+      "CX": 8
+    }
+  },
+  "native_seconds": 0.1015951999979734,
+  "independent_seconds": 0.12385139999969397,
+  "case_seed": 20261211,
+  "shots": 56,
+  "legal": 48,
+  "off_promise": 8,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "native_restore": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}

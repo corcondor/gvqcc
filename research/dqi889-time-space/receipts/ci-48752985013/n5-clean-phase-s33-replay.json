@@ -1,0 +1,124 @@
+{
+  "n": 5,
+  "b": 12,
+  "s": 33,
+  "s_cap": 33,
+  "checkpoints": [
+    2,
+    3,
+    4
+  ],
+  "valuation_paid": 520,
+  "method": "clean",
+  "mode": "phase",
+  "qubits": 153,
+  "bits": 133,
+  "paid": 9628,
+  "instructions": 210700,
+  "bytes": 1929056,
+  "sha256": "3bf2a431dc6759e4048c4c6611631edc39dc742b3af9dcd00a86086c2beda232",
+  "operations": {
+    "X": 996,
+    "CCX": 9628,
+    "CX": 170224,
+    "SWAP": 432,
+    "HMR": 768,
+    "BIT_STORE0": 4192,
+    "BIT_INVERT": 20480,
+    "CZ": 3360,
+    "Z": 620
+  },
+  "first": {
+    "make_checkpoints": {
+      "X": 96,
+      "CCX": 176
+    },
+    "read_valuation": {
+      "X": 49,
+      "CCX": 84,
+      "CX": 11
+    },
+    "align": {
+      "CCX": 300,
+      "CX": 600
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 378,
+      "CX": 17676,
+      "SWAP": 108,
+      "HMR": 108,
+      "BIT_STORE0": 495,
+      "BIT_INVERT": 2304,
+      "CZ": 378
+    },
+    "stride_2": {
+      "X": 108,
+      "CCX": 958,
+      "CX": 32186,
+      "HMR": 96,
+      "BIT_STORE0": 776,
+      "BIT_INVERT": 4096,
+      "CZ": 672,
+      "Z": 140
+    },
+    "stride_4": {
+      "X": 96,
+      "CCX": 488,
+      "CX": 12206,
+      "HMR": 72,
+      "BIT_STORE0": 330,
+      "BIT_INVERT": 1536,
+      "CZ": 252,
+      "Z": 110
+    },
+    "denormalize": {
+      "CCX": 378,
+      "CX": 17676,
+      "SWAP": 108,
+      "HMR": 108,
+      "BIT_STORE0": 495,
+      "BIT_INVERT": 2304,
+      "CZ": 378
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 300,
+      "CX": 600
+    },
+    "erase_valuation": {
+      "X": 49,
+      "CCX": 84,
+      "CX": 11
+    },
+    "erase_checkpoints": {
+      "X": 96,
+      "CCX": 176
+    }
+  },
+  "native_seconds": 0.008101956000004407,
+  "independent_seconds": 0.04685567700001059,
+  "case_seed": 20261211,
+  "shots": 32,
+  "legal": 24,
+  "off_promise": 8,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}

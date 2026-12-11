@@ -1,0 +1,148 @@
+{
+  "n": 35,
+  "b": 12,
+  "s": 49,
+  "s_cap": 49,
+  "checkpoints": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33
+  ],
+  "valuation_paid": 4880,
+  "method": "clean",
+  "mode": "forward",
+  "qubits": 889,
+  "bits": 13,
+  "paid": 119130,
+  "instructions": 4744370,
+  "bytes": 43123902,
+  "sha256": "144061d6defe887d7a34f79d7d64b34c38e4135ba2b7c992f06cd9bfcf03d44e",
+  "operations": {
+    "X": 9754,
+    "CCX": 119130,
+    "CX": 3933175,
+    "SWAP": 1656,
+    "HMR": 3912,
+    "BIT_STORE0": 87020,
+    "BIT_INVERT": 504576,
+    "CZ": 82782,
+    "Z": 2365
+  },
+  "first": {
+    "make_checkpoints": {
+      "X": 792,
+      "CCX": 1516
+    },
+    "read_valuation": {
+      "X": 505,
+      "CCX": 924,
+      "CX": 84
+    },
+    "align": {
+      "CCX": 4908,
+      "CX": 9816
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 2898,
+      "CX": 135516,
+      "SWAP": 828,
+      "HMR": 828,
+      "BIT_STORE0": 3795,
+      "BIT_INVERT": 17664,
+      "CZ": 2898
+    },
+    "stride_2": {
+      "X": 2472,
+      "CCX": 55670,
+      "CX": 2284604,
+      "HMR": 816,
+      "BIT_STORE0": 49436,
+      "BIT_INVERT": 295936,
+      "CZ": 48552,
+      "Z": 1190
+    },
+    "stride_4": {
+      "X": 2472,
+      "CCX": 30656,
+      "CX": 1118393,
+      "HMR": 792,
+      "BIT_STORE0": 24420,
+      "BIT_INVERT": 143616,
+      "CZ": 23562,
+      "Z": 935
+    },
+    "stride_16": {
+      "X": 2212,
+      "CCX": 10820,
+      "CX": 235200,
+      "HMR": 648,
+      "BIT_STORE0": 5574,
+      "BIT_INVERT": 29696,
+      "CZ": 4872,
+      "Z": 240
+    },
+    "denormalize": {
+      "CCX": 2898,
+      "CX": 135516,
+      "SWAP": 828,
+      "HMR": 828,
+      "BIT_STORE0": 3795,
+      "BIT_INVERT": 17664,
+      "CZ": 2898
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 4908,
+      "CX": 9816
+    },
+    "erase_valuation": {
+      "X": 505,
+      "CCX": 924,
+      "CX": 84
+    },
+    "erase_checkpoints": {
+      "X": 792,
+      "CCX": 1516
+    }
+  },
+  "native_seconds": 7.247571299998526,
+  "independent_seconds": 6.201352100000804,
+  "case_seed": 20261211,
+  "shots": 337,
+  "legal": 289,
+  "off_promise": 48,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "native_restore": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}

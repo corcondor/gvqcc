@@ -1,0 +1,138 @@
+{
+  "n": 12,
+  "b": 12,
+  "s": 37,
+  "s_cap": 37,
+  "checkpoints": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    10
+  ],
+  "valuation_paid": 1520,
+  "method": "hybrid",
+  "mode": "forward",
+  "qubits": 325,
+  "bits": 13,
+  "paid": 16322,
+  "instructions": 514451,
+  "bytes": 4686991,
+  "sha256": "2fdebabb45080633e1b3cf5df7eb6a93f0837383e22de93dda49ea63d83817ea",
+  "operations": {
+    "X": 1542,
+    "CCX": 16322,
+    "CX": 430210,
+    "SWAP": 552,
+    "HMR": 912,
+    "BIT_STORE0": 8842,
+    "BIT_INVERT": 47872,
+    "CZ": 7854,
+    "Z": 345
+  },
+  "first": {
+    "make_checkpoints": {
+      "X": 240,
+      "CCX": 452
+    },
+    "read_valuation": {
+      "X": 169,
+      "CCX": 308,
+      "CX": 28
+    },
+    "align": {
+      "CCX": 972,
+      "CX": 1944
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 966,
+      "CX": 45172,
+      "SWAP": 276,
+      "HMR": 276,
+      "BIT_STORE0": 1265,
+      "BIT_INVERT": 5888,
+      "CZ": 966
+    },
+    "stride_2": {
+      "X": 260,
+      "CCX": 5716,
+      "CX": 216657,
+      "HMR": 132,
+      "BIT_STORE0": 3965,
+      "BIT_INVERT": 23296,
+      "CZ": 3822,
+      "Z": 175
+    },
+    "stride_4": {
+      "X": 260,
+      "CCX": 2944,
+      "CX": 100759,
+      "HMR": 132,
+      "BIT_STORE0": 1949,
+      "BIT_INVERT": 11008,
+      "CZ": 1806,
+      "Z": 110
+    },
+    "stride_16": {
+      "X": 200,
+      "CCX": 774,
+      "CX": 14360,
+      "HMR": 96,
+      "BIT_STORE0": 398,
+      "BIT_INVERT": 1792,
+      "CZ": 294,
+      "Z": 60
+    },
+    "denormalize": {
+      "CCX": 966,
+      "CX": 45172,
+      "SWAP": 276,
+      "HMR": 276,
+      "BIT_STORE0": 1265,
+      "BIT_INVERT": 5888,
+      "CZ": 966
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 972,
+      "CX": 1944
+    },
+    "erase_valuation": {
+      "X": 169,
+      "CCX": 308,
+      "CX": 28
+    },
+    "erase_checkpoints": {
+      "X": 240,
+      "CCX": 452
+    }
+  },
+  "native_seconds": 7.572798699999112,
+  "independent_seconds": 0.2405207000010705,
+  "case_seed": 20261211,
+  "shots": 121,
+  "legal": 104,
+  "off_promise": 17,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "native_restore": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}

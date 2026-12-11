@@ -1,0 +1,85 @@
+{
+  "n": 2,
+  "b": 12,
+  "s": 49,
+  "n_phase_points": 4095,
+  "method": "three-profiles",
+  "mode": "decoder",
+  "qubits": 97,
+  "bits": 49140,
+  "paid": 1110308,
+  "instructions": 4448586,
+  "bytes": 45654279,
+  "sha256": "9c22a53381025c66f65e87739603538e7f477d3eca6c5c0ed97b823f80fad80a",
+  "operations": {
+    "X": 738406,
+    "CCX": 1110308,
+    "CX": 1616544,
+    "SWAP": 312,
+    "CZ": 983016
+  },
+  "first": {
+    "make_checkpoints": {},
+    "read_valuation": {
+      "X": 73,
+      "CCX": 128,
+      "CX": 2
+    },
+    "align": {
+      "CCX": 36,
+      "CX": 72
+    },
+    "inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "normalize": {
+      "CCX": 252,
+      "CX": 7176,
+      "SWAP": 36
+    },
+    "stride_2": {
+      "X": 4,
+      "CCX": 224,
+      "CX": 628
+    },
+    "denormalize": {
+      "CCX": 252,
+      "CX": 7176,
+      "SWAP": 36
+    },
+    "erase_inverse": {
+      "CCX": 746,
+      "CX": 2072
+    },
+    "unalign": {
+      "CCX": 36,
+      "CX": 72
+    },
+    "erase_valuation": {
+      "X": 73,
+      "CCX": 128,
+      "CX": 2
+    },
+    "erase_checkpoints": {}
+  },
+  "native_seconds": 6.57616760000019,
+  "independent_seconds": 3.3052972000004956,
+  "case_seed": 20261211,
+  "shots": 144,
+  "legal": 144,
+  "off_promise": 0,
+  "error_counts": {
+    "native_value": 0,
+    "native_phase": 0,
+    "native_scratch": 0,
+    "native_mask": 0,
+    "native_private": 0,
+    "independent_value": 0,
+    "independent_phase": 0,
+    "independent_scratch": 0,
+    "independent_mask": 0,
+    "independent_private": 0
+  },
+  "native_distribution": "1.0.0"
+}
