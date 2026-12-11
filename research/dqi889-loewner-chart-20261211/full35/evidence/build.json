@@ -1,0 +1,135 @@
+{
+  "tapes": {
+    "tower_reciprocal": {
+      "sha256": "52ffea674c53f631699ca5b2330e1a7e00579d06c20a8af5f297a5711c416c1a",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 998,
+      "instructions": 5485,
+      "bytes": 55277,
+      "operations": {
+        "CCX": 998
+      }
+    },
+    "a_pair_to_b_projective": {
+      "sha256": "1993875d7286df902be44cf88b93d4ee6e351dfa8de5cb7759be047b3469735d",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 50954,
+      "instructions": 498145,
+      "bytes": 4595697,
+      "operations": {
+        "CCX": 50954
+      }
+    },
+    "raw_to_all_b_history": {
+      "sha256": "44f7408e08b3ab06b63cda1715575a648c93ca8ad9c0d632a31ee2aa3fd3e020",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 807364,
+      "instructions": 4328787,
+      "bytes": 40043187,
+      "operations": {
+        "CCX": 807364
+      }
+    },
+    "all_b_history_to_raw": {
+      "sha256": "6d3866399e8f02f86c25f8538089141b083c19d407cbd1fd2d2b74a8149ba762",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 807364,
+      "instructions": 4328787,
+      "bytes": 40043187,
+      "operations": {
+        "CCX": 807364
+      }
+    },
+    "raw_through_b35_to_a02": {
+      "sha256": "6132a33b84715eb9a8235a98217df96fa9f9e90bc7c78dd4af1eb2800e28c688",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 810750,
+      "instructions": 4381444,
+      "bytes": 40528532,
+      "operations": {
+        "CCX": 810750
+      }
+    },
+    "a02_through_b35_to_raw": {
+      "sha256": "ec16f29de18353c1f60e96e3d40675f8753fafc4a3a7c5acc035a69e4192d95c",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 810750,
+      "instructions": 4381444,
+      "bytes": 40528532,
+      "operations": {
+        "CCX": 810750
+      }
+    },
+    "raw_to_packed_b_history": {
+      "sha256": "99dfde61809f89d3ca461c1fd41e1dd9164a2db6fd8457598b25bbe5bd60d73c",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 1103370,
+      "instructions": 5114073,
+      "bytes": 46480257,
+      "operations": {
+        "CCX": 1103370
+      }
+    },
+    "packed_b_history_to_raw": {
+      "sha256": "3b296fdcd173a7e9cf017e9cf45a1ecddea125093ebd5e9fd5a8cb8c752fcd15",
+      "qubits": 889,
+      "classical_bits": 0,
+      "paid": 1103370,
+      "instructions": 5114073,
+      "bytes": 46480257,
+      "operations": {
+        "CCX": 1103370
+      }
+    }
+  },
+  "breakdown": {
+    "tower_reciprocal": 998,
+    "projective_boundary": 50954,
+    "b_stages": [
+      36298,
+      35100,
+      34286,
+      33440,
+      32586,
+      31740,
+      30926,
+      30080,
+      29194,
+      28348,
+      27534,
+      26688,
+      25834,
+      24988,
+      24174,
+      23328,
+      22418,
+      21572,
+      20758,
+      19912,
+      19058,
+      18212,
+      17398,
+      16552,
+      15666,
+      14820,
+      14006,
+      13160,
+      12306,
+      11460,
+      10646,
+      9800,
+      8876,
+      8030,
+      7216
+    ],
+    "all_b_transport_into_a02": 3386,
+    "history_compaction": 296006
+  }
+}

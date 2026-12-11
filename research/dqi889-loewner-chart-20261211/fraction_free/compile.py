@@ -119,7 +119,11 @@ def exact_zero(tape, sources, flag):
 
 def one_word_query(index, target, workspace=CONSTANT_ETA, flag=888):
     """XOR the second homogeneous coordinate using one *dirty* field word."""
-    y, r = g.B[index], RIGHT[index]
+    return one_word_query_at(g.B[index], RIGHT[index], target, workspace, flag)
+
+
+def one_word_query_at(y, r, target, workspace, flag):
+    """The same affine residual formula at any node distinct from the pair."""
     modulus = g.mul(y ^ FIRST, y ^ SECOND)
     zeros_slope, zeros_both = [], []
     exact_zero(zeros_slope, [SLOPE], flag)

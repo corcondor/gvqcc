@@ -1,0 +1,103 @@
+name: Loewner full B recursion
+on:
+  push:
+    branches: [research/dqi889-loewner-full35-20261212]
+    paths:
+      - '.github/workflows/dqi889-loewner-full35.yml'
+      - 'research/dqi889-loewner-chart-20261211/full35/**'
+      - 'research/dqi889-loewner-chart-20261211/fraction_free/compile.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/physical/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and mathlib cache
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lake" exe cache get Mathlib.Algebra.Field.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check residual transport and pivot arithmetic in Lean
+        run: |
+          set -euo pipefail
+          lean --version > full35-lean.log
+          lake env lean -DwarningAsError=true ../../full35/Full35.lean | tee -a full35-lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('full35-lean.log').read_text()
+          claims = re.findall(r'depends on axioms: \[([^\]]+)\]', log)
+          assert len(claims) + log.count('does not depend on any axioms') == 9
+          for row in claims:
+              assert {x.strip() for x in row.split(',')} <= {'propext', 'Classical.choice', 'Quot.sound'}, row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full35-lean
+          path: research/dqi889-loewner-chart-20261211/physical/lean/full35-lean.log
+
+  replay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/full35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate KMB and verify the stored bytes
+        run: |
+          python -m pip install kickmix==1.0.0 numpy==2.4.1
+          python build.py run/kmb
+          diff -u evidence/build.json run/kmb/build.json
+          python cases.py run/fixtures
+          diff -u evidence/fixture_summary.json run/fixtures/fixture_summary.json
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib
+          import json
+          seal = json.loads(Path('evidence/archive.json').read_text())
+          tapes = json.loads(Path('evidence/build.json').read_text())['tapes']
+          archive = Path('evidence') / seal['name']
+          assert archive.stat().st_size == seal['bytes']
+          with archive.open('rb') as blob:
+              assert hashlib.file_digest(blob, 'sha256').hexdigest() == seal['sha256']
+          with ZipFile(archive) as bundle:
+              assert set(bundle.namelist()) == {name + '.kmb' for name in tapes}
+              for name, row in tapes.items():
+                  with bundle.open(name + '.kmb') as tape:
+                      assert hashlib.file_digest(tape, 'sha256').hexdigest() == row['sha256'], name
+          PY
+      - name: Compare independent replay with both Native KickMix seeds
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror ../physical/replay.cpp -o run/replay
+          mkdir -p run/independent
+          for circuit in run/kmb/*.kmb; do
+            name="$(basename "$circuit" .kmb)"
+            run/replay "$circuit" "run/fixtures/$name.bin" > "run/independent/$name.csv"
+          done
+          python ../physical/native.py run/kmb run/fixtures run/native-37 --seed 37
+          python ../physical/native.py run/kmb run/fixtures run/native-217 --seed 217
+          for file in run/independent/*.csv; do
+            cmp "$file" "run/native-37/$(basename "$file")"
+            cmp "$file" "run/native-217/$(basename "$file")"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full35-receipts
+          path: |
+            research/dqi889-loewner-chart-20261211/full35/run/kmb/build.json
+            research/dqi889-loewner-chart-20261211/full35/run/fixtures/
+            research/dqi889-loewner-chart-20261211/full35/run/independent/
+            research/dqi889-loewner-chart-20261211/full35/run/native-*/
