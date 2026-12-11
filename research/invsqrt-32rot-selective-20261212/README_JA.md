@@ -11,6 +11,11 @@
 - **33回転から選べる528組**について、他の31角を固定し、旧2制御から作る16種類の真理値表を全て許し、新角も区間交差で求めた。全域の親を再生したうえで選んだ22,199入力（規則格子と位相の上下余裕が小さい入力）の時点で全組が不成立。32 ticksの余裕を追加しても同じ。
 - 別のアブレーションとして最小回転を削除し、残存32角を同時調整した。全3,133,452入力で91件超過、最大誤差は許容の104.5771%。これは先行報告の91件を別の係数で再現したもので、106.27%の版と同一の角度ではない。残存32角を動かす単独削除も全33通りで合格なし（削除ごとの原票あり）。合格KMBは生成していない。
 
+## 追加確認：残る31角を固定しない場合
+
+- 最小2角について、旧2制御の16真理値表ごとに、**新角と残る31角すべてを同時**にミニマックス調整。全入力で評価し、どの表も不合格。最良の比は104.5771%。これは「31角を固定した528組」と別の試験であり、他527組の同時再調整はしていない。
+- 回転数33を保って**最小の絶対位相余裕**を最大化する対照も実施。全入力で既存と同じ 58,803,290 ticks（標本LPの数値上界58,803,292 ticks。厳密な双対証明としては扱わない）。角度調整だけのスコア改善も確認できなかった。
+
 ## 再現
 
 KickMix 1.0.0、NumPy、SciPy。親KMBを用意し、SHA-256が上記と一致することを確認する。スクリプトは比較の親を改変しない。
@@ -22,6 +27,8 @@ python trace_kmb.py parent_96fe.kmb --seed 17 --out run_b
 python quadratic_certificate.py run_b
 python all_pairs.py parent_f5d4.kmb --seed 23 --out all_pairs.json
 OPENBLAS_NUM_THREADS=1 python joint_refit.py parent_f5d4.kmb --out refit
+OPENBLAS_NUM_THREADS=1 python joint_pair.py parent_f5d4.kmb --out joint_pair_receipt.json
+OPENBLAS_NUM_THREADS=1 python retune_margin.py parent_f5d4.kmb --out margin
 ```
 
 `trace_kmb.py` の seed=-1 は全測定結果0の対照。seed>=0は独立の固定測定系列であり、公式の乱数系列ではない。証明の否定例には1つの有効な測定系列で十分。かっこ内の絶対位相予算は単一の全域オラクルに対するもの。角は (2^{-64}) ターン単位。制御の配列は検査時に生成し、旧回路や旧同梱物は公開しない。圧縮証明の中身は `gzip -dc certificates.json.gz` で読める。
