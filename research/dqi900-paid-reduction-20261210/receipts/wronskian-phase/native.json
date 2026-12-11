@@ -1,0 +1,85 @@
+{
+  "shots": 512,
+  "width": 900,
+  "engine": "Native KickMix",
+  "circuits": {
+    "interpolated_materialized": {
+      "sha256": "b74dd1c87de40ac9576a18ce0fb38187a4fcb179b62ecbed032f16e33fbdf88b",
+      "width": 900,
+      "classical_bits": 467,
+      "instructions": 585537,
+      "static_paid": 2940,
+      "CZ": 18620,
+      "HMR": 840,
+      "reset": 0,
+      "scratch_qubits": 36,
+      "public_projection_points": 35,
+      "mask_coefficients": 35
+    },
+    "interpolated_direct_phase": {
+      "sha256": "a5802aa8f78791965dd9893da38fb09e35975c8792f15cbfb10e7fe6e91c77f8",
+      "width": 900,
+      "classical_bits": 467,
+      "instructions": 436017,
+      "static_paid": 0,
+      "CZ": 840,
+      "HMR": 0,
+      "reset": 840,
+      "scratch_qubits": 36,
+      "public_projection_points": 35,
+      "mask_coefficients": 35
+    }
+  },
+  "matched_phase_mismatches": 0,
+  "post_cut_measurement_mismatches": 0,
+  "batches": [
+    {
+      "seed": 31,
+      "input_sha256": "f488558b3c23b07c47320a508aea1a2abce203e912acf10d7c368f035910b275",
+      "interpolated_materialized": {
+        "errors": {
+          "state": 0,
+          "ancilla": 0,
+          "mask": 0,
+          "private": 0,
+          "phase": 0
+        },
+        "paid_per_shot": 2940.0
+      },
+      "interpolated_direct_phase": {
+        "errors": {
+          "state": 0,
+          "ancilla": 0,
+          "mask": 0,
+          "private": 0,
+          "phase": 0
+        },
+        "paid_per_shot": 0.0
+      }
+    },
+    {
+      "seed": 127,
+      "input_sha256": "ee6b3224789676eb254cf9d3ce3d0917fb25da4761faaf93490baf7d7f6cb2b2",
+      "interpolated_materialized": {
+        "errors": {
+          "state": 0,
+          "ancilla": 0,
+          "mask": 0,
+          "private": 0,
+          "phase": 0
+        },
+        "paid_per_shot": 2940.0
+      },
+      "interpolated_direct_phase": {
+        "errors": {
+          "state": 0,
+          "ancilla": 0,
+          "mask": 0,
+          "private": 0,
+          "phase": 0
+        },
+        "paid_per_shot": 0.0
+      }
+    }
+  ]
+}
