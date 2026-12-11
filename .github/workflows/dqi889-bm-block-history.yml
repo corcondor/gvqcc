@@ -1,0 +1,64 @@
+name: DQI 889Q BM block history research
+on:
+  push:
+    branches: ['research/dqi889-bm-block-history-20261211']
+    paths:
+      - 'research/dqi889-bm-block-history-20261211/**'
+      - '.github/workflows/dqi889-bm-block-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/dqi889-bm-block-history-20261211
+          cat sources.tar.xz.part0{0,1,2,3} > sources.tar.xz
+          echo '8a804709e92caeed5225cd58632263f1c000b211dc4d4f78b142fd21988be66f  sources.tar.xz' | sha256sum -c -
+          mkdir src
+          tar -xJf sources.tar.xz -C src
+      - name: Strict Lean 4.35.0 local checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi889-bm-block-history-20261211/src/History.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bm-history-lean-log
+          path: lean.log
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/dqi889-bm-block-history-20261211
+          cat sources.tar.xz.part0{0,1,2,3} > sources.tar.xz
+          echo '8a804709e92caeed5225cd58632263f1c000b211dc4d4f78b142fd21988be66f  sources.tar.xz' | sha256sum -c -
+          mkdir src
+          tar -xJf sources.tar.xz -C src
+          bash src/reproduce.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bm-history-local-kmbs
+          path: |
+            research/dqi889-bm-block-history-20261211/src/*.kmb
+            research/dqi889-bm-block-history-20261211/src/*.bin
+            research/dqi889-bm-block-history-20261211/src/*.json
+            research/dqi889-bm-block-history-20261211/src/*.jsonl
+            research/dqi889-bm-block-history-20261211/src/KMB_SHA256SUMS

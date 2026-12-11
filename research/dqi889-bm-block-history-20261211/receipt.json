@@ -1,0 +1,57 @@
+{
+  "status": "LOCAL_PHYSICAL_STAGE_ONLY",
+  "field": "0x1053",
+  "history": {
+    "cases": 694,
+    "rounds": 48580,
+    "max_gap": 34,
+    "errors": 0
+  },
+  "raw_cpu": {
+    "random": 1024,
+    "forced": 630,
+    "errors": 0,
+    "random_products": [
+      1705068,
+      1705068
+    ],
+    "forced_products": [
+      874873,
+      720847
+    ]
+  },
+  "replay": {
+    "total": 7936,
+    "valid": 7679,
+    "excluded_restore_only": 257,
+    "errors": 0
+  },
+  "physical": [
+    {
+      "name": "naive",
+      "paid": 57336
+    },
+    {
+      "name": "block",
+      "paid": 19704
+    },
+    {
+      "name": "unit_block",
+      "paid": 12348,
+      "requires": "Q0=1"
+    },
+    {
+      "name": "tower_block",
+      "paid": 18714
+    },
+    {
+      "name": "tower_gap",
+      "paid": 19054
+    }
+  ],
+  "Q_local": 889,
+  "native_shots": 0,
+  "official_shots": 0,
+  "full_KMB": false,
+  "lean_local": "unavailable"
+}
