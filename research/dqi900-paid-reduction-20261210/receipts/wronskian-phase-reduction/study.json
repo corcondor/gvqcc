@@ -1,0 +1,92 @@
+{
+  "ordinary_captures": {
+    "capture_sha256": "f0d0d8b01f64ffca63648d1e32e90b6df3aecd996ab30305c138cd9579e506c9",
+    "captured_states": 96,
+    "captures_with_common_factor": 94,
+    "dense_mask_checks": 192,
+    "dual_trace_checked": true,
+    "mismatches": 0
+  },
+  "all_weights": {
+    "shots": 288,
+    "all_weights": [
+      0,
+      35
+    ],
+    "mismatches": 0,
+    "degree_35_max_numerator_words": 35,
+    "degree_35_max_cofactor_words": 34,
+    "degree_35_average_half_degree_euclid_divisions": 18.0
+  },
+  "resources": {
+    "fixed_input_size_product_slots": {
+      "schoolbook": 1190,
+      "karatsuba_once": 901,
+      "interpolation": 68
+    },
+    "live_d_n_qubits": 852,
+    "materialized_degree_35_cofactors_qubits": 408,
+    "phase_scan_static_paid": 44286,
+    "nominal_field_product_paid": 42,
+    "nominal_product_budget_for_phase_scan": 1054,
+    "public_mask_only_bounds": [
+      {
+        "zeros": 145,
+        "probability_at_most": 0.666293950390275,
+        "maximum_additional_zero_cells_below_threshold": 75
+      },
+      {
+        "zeros": 147,
+        "probability_at_most": 2.8864232427631703e-05,
+        "maximum_additional_zero_cells_below_threshold": 77
+      },
+      {
+        "zeros": 150,
+        "probability_at_most": 7.808044459234674e-12,
+        "maximum_additional_zero_cells_below_threshold": 80
+      },
+      {
+        "zeros": 152,
+        "probability_at_most": 3.1549011776152756e-16,
+        "maximum_additional_zero_cells_below_threshold": 82
+      }
+    ]
+  },
+  "approximation": {
+    "sha256": "cb13a9caba60bd178b172f94bd326c375cdd31f4afd5bf8a7b7928c4f13896a0",
+    "base_paid": 315833.3022265625,
+    "shots_per_salt": 102400,
+    "results": [
+      {
+        "errors": 0,
+        "repeat_factor": 1.1912604648115832,
+        "paid_savings_to_tie": 0.0
+      },
+      {
+        "errors": 1,
+        "repeat_factor": 1.1967314991687559,
+        "paid_savings_to_tie": 1443.878471337177
+      },
+      {
+        "errors": 2,
+        "repeat_factor": 1.2013880602795501,
+        "paid_savings_to_tie": 2662.4469028920485
+      },
+      {
+        "errors": 3,
+        "repeat_factor": 1.2055843238398525,
+        "paid_savings_to_tie": 3752.4971153548418
+      },
+      {
+        "errors": 5,
+        "repeat_factor": 1.2131052140444296,
+        "paid_savings_to_tie": 5687.304948199124
+      },
+      {
+        "errors": 10,
+        "repeat_factor": 1.2290105323528842,
+        "paid_savings_to_tie": 9701.079182795387
+      }
+    ]
+  }
+}

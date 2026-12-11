@@ -8,6 +8,8 @@
 
 [ロンスキアンの平方根・位相集約の実測](WRONSKIAN_PHASE.md)
 
+[半次数Bézout・カラツバ・剰余係数への縮約と検証](PHASE_REDUCTION_STUDY.md)
+
 ## 回路と判定の現行記録
 
 | 900Q全回路 | 命令数 | 同一1,024件の平均paid | 公式既定の平均paid・復元/位相 | notebookの平均paid・復元/位相 |
