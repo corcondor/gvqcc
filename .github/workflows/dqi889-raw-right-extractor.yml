@@ -1,0 +1,121 @@
+name: Raw syndrome and right carrier experiment
+on:
+  push:
+    branches: [research/dqi889-loewner-raw-extractor-20261211]
+    paths:
+      - 'research/dqi889-loewner-chart-20261211/raw_extract/*.py'
+      - 'research/dqi889-loewner-chart-20261211/raw_extract/*.hpp'
+      - 'research/dqi889-loewner-chart-20261211/raw_extract/*.cpp'
+      - 'research/dqi889-loewner-chart-20261211/raw_extract/*.lean'
+      - '.github/workflows/dqi889-raw-right-extractor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: raw-right-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/raw_extract
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover the pinned source and build the actual segment tapes
+        run: |
+          python -m pip install kickmix==1.0.0 numpy==2.4.1 zstandard
+          mkdir -p run receipts
+          curl -fsSL --retry 3 https://github.com/corcondor/gvqcc/releases/download/dqi889-rank-completion-20261209/GVQCC_889Q_000523bf_reproduction.zip -o run/donor.zip
+          python prepare_donor.py run/donor.zip run/donor
+          unzip -p run/donor.zip work/restart/source/runtime/verify_submission_dqi.py > run/verifier.py
+          g++ -std=c++20 -O2 -I run/donor -I run/donor/support extractor.cpp -o run/extractor
+          set -o pipefail
+          run/extractor upstream | tee receipts/upstream.json
+          run/extractor ladder | tee receipts/ladder.json
+          run/extractor rational run/rational.kmb | tee receipts/rational.json
+          run/extractor phase run/phase.kmb | tee receipts/phase.json
+          python assemble.py run
+          cp run/circuit_receipt.json receipts/
+      - name: Save exact KMBs before replay
+        run: |
+          mkdir -p artifacts
+          cp run/verifier.py artifacts/
+          cp run/circuit_receipt.json artifacts/
+          for name in raw_to_right full_right_roundtrip; do
+            zstd -3 -T2 "run/$name.kmb" -o "artifacts/$name.kmb.zst"
+          done
+          sha256sum artifacts/*.kmb.zst > receipts/compressed.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-right-kmb
+          path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/artifacts/
+          compression-level: 0
+      - name: Native prefix and same-SHA smoke at both salts
+        run: |
+          python verify_native.py prefix run/raw_to_right.kmb receipts
+          python verify_native.py full run/full_right_roundtrip.kmb receipts --verifier run/verifier.py --batches 2 --canonical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-right-build-receipts
+          path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/receipts/
+
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/raw_extract
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Lean 4.35.0
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          set -o pipefail
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.35.0 lean -DwarningAsError=true RawExtract.lean | tee lean.log
+          ! grep -E 'sorryAx|native_decide' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-right-lean-log
+          path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/lean.log
+
+  official-inputs:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      matrix:
+        salt: [default, notebook-verification]
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/raw_extract
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-right-kmb
+          path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/artifacts
+      - name: Sample the specified salt with the pinned official verifier
+        run: |
+          python -m pip install kickmix==1.0.0 numpy==2.4.1
+          zstd -d artifacts/full_right_roundtrip.kmb.zst -o full.kmb
+          python verify_native.py full full.kmb official --verifier artifacts/verifier.py \
+            --batches 400 --skip-panel --only-salt "${{ matrix.salt }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-right-salt-${{ matrix.salt }}
+          path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/official/
