@@ -33,9 +33,9 @@
 
 ## 位相と多項式の接続
 
-各点 (a) で (g_a=[D(a)=0]) とし、もとの位相ビットを (g_a(u_a\oplus\bigoplus_j m_{aj}k_{aj})) と書く。 (k_{aj}) は回路内の振幅評価、(m_{aj}) は公開ビットである。(g_a) と各 (k_{aj}) のCZを公開ビットで選び、 (g_au_a) のCZと合成した。これにより公開マスクを制御線にまとめるCNOTを位相の周囲から除いた。 [Lean局所証明](source/work/wronskian_phase/CoherentLocatorWeight.lean) · [Lean出力](receipts/coherent-locator-weight/lean.log)
+各点 $a$ で $g_a=[D(a)=0]$ とし、もとの位相ビットを $g_a(u_a\oplus\bigoplus_j m_{aj}k_{aj})$ と書く。 $k_{aj}$ は回路内の振幅評価、$m_{aj}$ は公開ビットである。$g_a$ と各 $k_{aj}$ のCZを公開ビットで選び、 $g_au_a$ のCZと合成した。これにより公開マスクを制御線にまとめるCNOTを位相の周囲から除いた。 [Lean局所証明](source/work/wronskian_phase/CoherentLocatorWeight.lean) · [Lean出力](receipts/coherent-locator-weight/lean.log)
 
-復元したCRTの左側は (D\bmod q_i^2) まで確定した。右側を35係数×34係数の積の共通係数に変換し、既存の規格化と逆計算の両方に同じ積を使う物理接続が残る。多項式用の出力バンクを別に置くと900Qを超える。有限体上の高次数点と重複評価は Ballet らの §5.2、補助線を増やさない加算型の可逆カラツバは van Hoof の §4.3 を参照。 [Ballet ら、2021](https://doi.org/10.1070/RM9928) · [van Hoof、2019](https://arxiv.org/html/1910.02849v2#S4.SS3)
+復元したCRTの左側は $D\bmod q_i^2$ まで確定した。右側を35係数×34係数の積の共通係数に変換し、既存の規格化と逆計算の両方に同じ積を使う物理接続が残る。多項式用の出力バンクを別に置くと900Qを超える。有限体上の高次数点と重複評価は Ballet らの §5.2、補助線を増やさない加算型の可逆カラツバは van Hoof の §4.3 を参照。 [Ballet ら、2021](https://doi.org/10.1070/RM9928) · [van Hoof、2019](https://arxiv.org/html/1910.02849v2#S4.SS3)
 
 位相振幅の係数を逆順にした $K_{\mathrm{rev}}$ について、三角せん断の候補は $K_{\mathrm{rev}}=(T^{35}D(1/T))Z\pmod{T^{35}}$ となる。$D$ がモニックなので定数項は1で、積に必要な可変係数は34個である。実回路の規格化の直前から、この式で定義した $Z$ を固定の線形変換で取り出せるかをNativeで照合した。独立375件でロケータの不一致は0件、$Z$ の不一致は375件。同じ物理状態のXOR関係を保てない反例も記録した。 [Nativeの物理境界照合](receipts/coherent-locator-weight/normalization-probe-summary.json)
 

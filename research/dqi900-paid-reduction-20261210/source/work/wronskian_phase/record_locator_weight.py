@@ -137,11 +137,11 @@ def report(build,pair,parent,official,physical,crt,delta):
                   f"[候補の公式原票]({LABEL}/official.json) · [候補側反例の照合]({LABEL}/official-error-pairs.json) · "
                   f"[親側反例の照合]({LABEL}/parent-official-error-pairs.json)","",
                   "## 位相と多項式の接続", "",
-                  r"各点 (a) で (g_a=[D(a)=0]) とし、もとの位相ビットを (g_a(u_a\oplus\bigoplus_j m_{aj}k_{aj})) と書く。"
-                  r" (k_{aj}) は回路内の振幅評価、(m_{aj}) は公開ビットである。(g_a) と各 (k_{aj}) のCZを公開ビットで選び、"
-                  r" (g_au_a) のCZと合成した。これにより公開マスクを制御線にまとめるCNOTを位相の周囲から除いた。 "
+                  r"各点 $a$ で $g_a=[D(a)=0]$ とし、もとの位相ビットを $g_a(u_a\oplus\bigoplus_j m_{aj}k_{aj})$ と書く。"
+                  r" $k_{aj}$ は回路内の振幅評価、$m_{aj}$ は公開ビットである。$g_a$ と各 $k_{aj}$ のCZを公開ビットで選び、"
+                  r" $g_au_a$ のCZと合成した。これにより公開マスクを制御線にまとめるCNOTを位相の周囲から除いた。 "
                   f"[Lean局所証明]({SOURCE}/CoherentLocatorWeight.lean) · [Lean出力]({LABEL}/lean.log)","",
-                  r"復元したCRTの左側は (D\bmod q_i^2) まで確定した。右側を35係数×34係数の積の共通係数に変換し、"
+                  r"復元したCRTの左側は $D\bmod q_i^2$ まで確定した。右側を35係数×34係数の積の共通係数に変換し、"
                   "既存の規格化と逆計算の両方に同じ積を使う物理接続が残る。多項式用の出力バンクを別に置くと900Qを超える。"
                   "有限体上の高次数点と重複評価は Ballet らの §5.2、補助線を増やさない加算型の可逆カラツバは van Hoof の §4.3 を参照。 "
                   "[Ballet ら、2021](https://doi.org/10.1070/RM9928) · [van Hoof、2019](https://arxiv.org/html/1910.02849v2#S4.SS3)","",
