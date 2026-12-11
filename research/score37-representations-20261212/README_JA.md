@@ -30,7 +30,7 @@ Tang・Hanの再帰型Modular Approachを、二剰余類35+35と、64点のア�
 | 加法点・係数 | 770 | 2,415.23 | 3,185.23 | 5,056 |
 | 加法点・評価 | 770 | 1,203.16 | 1,973.16 | 2,617 |
 
-実KMBの前後方向で以下を計測した。入口は合法145件と任意の生70語32件、結合は出力をあらかじめ任意値にした128件を使用した。全値、位相、作業線の不一致は0件。回路カーネルに公開位相マスク用レジスタはない。
+実KMBで以下を計測した。入口は合法145件と任意の生70語32件、結合は出力をあらかじめ任意値にした128件を使用した。入口と評価方式の結合には逆回路も作成し、全値、位相、作業線の不一致は0件。回路カーネルに公開位相マスク用レジスタはない。
 
 | 片道KMB | Q | paid | 命令数 |
 | --- | ---: | ---: | ---: |
@@ -86,4 +86,6 @@ python copy_rotation.py "$OFFICIAL" "$CHEM/submission.npz" run/rotation
 python mixed_qrom.py "$OFFICIAL" "$CHEM/submission.npz" run/loader
 ```
 
-実KMBのZIPはDQI入口・結合とInvSqrt桁選択の前進・逆計算を収録している。DQIの試験入力とNative原票も収録。Chemistryの派生ANGLE KMBは生成コマンドと各回路のSHA-256を保存した。LeanはWBのスカラー恒等式、基数更新、直交回転の積保存を検査する。KMBの正しさの検査はNativeとC++再生で行う。 [実KMB・試験入力・Native原票](evidence/score37-kmb.zip) [ZIPのSHA-256](evidence/archive.json) [Leanソース](Representations.lean) [研究ブランチのCI](https://github.com/corcondor/gvqcc/actions/workflows/score37-representations-20261212.yml)
+実KMBのZIPはDQI入口・結合とInvSqrt桁選択の前進・逆計算を収録している。DQIの試験入力とNative原票も収録。Chemistryの派生ANGLE KMBは生成コマンドと各回路のSHA-256を保存した。 [実KMB・試験入力・Native原票](evidence/score37-kmb.zip) [ZIPのSHA-256](evidence/archive.json)
+
+実装コミット `a7d98b3b3fb4132dcbdb8a43afca1d969600ab04` のCIは2ジョブとも成功。Lean 4.35.0で5つの恒等式を検査し、DQIの全5本でNative計738件と独立C++の原票が一致した。CIの原票をブランチへ退避し、GitHubから取得したKMB ZIPのSHA-256も照合した。 [Leanソース](Representations.lean) [CI](https://github.com/corcondor/gvqcc/actions/runs/48842766010) [Lean・独立再生の原票](evidence/ci-receipts.zip)
