@@ -1,6 +1,8 @@
 """Exact homogeneous 70-constraint reference and native fixture generator."""
 from argparse import ArgumentParser
 from collections import Counter
+from dataclasses import dataclass
+from functools import cache
 import json
 from pathlib import Path
 import random
@@ -169,6 +171,100 @@ def recover(s, stats):
     return final[1], outputs, row_scale
 
 
+@cache
+def interpolation_row(nodes, y):
+    assert y not in nodes
+    product = oracle.foldprod(y ^ x for x in nodes)
+    denominator = [mul(y ^ x, oracle.foldprod(x ^ z for z in nodes if z != x)) for x in nodes]
+    weights = [mul(product, oracle.inverse(d)) for d in denominator]
+    return weights, product
+
+
+@dataclass
+class CarrierBasis:
+    nodes: tuple
+    drivers: tuple
+    carriers: tuple
+    shifts: tuple
+    lead: tuple
+    top: int | None
+    rows: tuple
+
+    def at(self, targets, counts, left_affine):
+        """Extrapolate rank-one values plus the known top-degree term."""
+        # Materialized only in this classical model. All extrapolation after
+        # these products is linear with coefficients depending on public nodes.
+        counts["lift_products"] += (1 if left_affine else 2) * len(self.rows) * len(self.nodes)
+        values = [tuple(mul(r, c) for r in carrier for c in (b, a))
+                  for (a, b), carrier in zip(self.drivers, self.carriers)]
+        out = []
+        for y in targets:
+            weights, modulus = interpolation_row(self.nodes, y)
+            matrix = [oracle.fold(mul(weight, row[col]) for weight, row in zip(weights, values))
+                      for col in range(2 * len(self.rows))]
+            if self.top in self.rows:
+                matrix[2 * self.rows.index(self.top) + self.top] ^= modulus
+            out.append(tuple(tuple(matrix[j:j + 2]) for j in range(0, len(matrix), 2)))
+        return out
+
+
+def carrier_basis(nodes, pairs, shifts, counts, affine_inputs, rows=(0, 1)):
+    """Merge using sampled outer products, never a dense polynomial matrix product."""
+    if len(nodes) == 2 and affine_inputs and shifts == (1, 0):
+        matrix, shifts, lead = affine_pair(nodes, [b for a, b in pairs])
+        carriers = tuple(tuple(peval(matrix[i][1], y) for i in rows) for y in nodes)
+        top = {(3, 0): 0, (1, 2): 1}.get(shifts)
+        return CarrierBasis(nodes, pairs, carriers, shifts, lead, top, rows)
+    if len(nodes) == 1:
+        residual, = pairs
+        pivot = min((i for i in range(2) if residual[i]), key=lambda i: (shifts[i], i))
+        shifts = tuple(s + int(i == pivot) for i, s in enumerate(shifts))
+        lead = tuple(1 if i == pivot else residual[pivot] for i in range(2))
+        carriers = (tuple(int(i != pivot) for i in rows),)
+        return CarrierBasis(nodes, pairs, carriers, shifts, lead, pivot, rows)
+
+    m = len(nodes) // 2
+    a, b = nodes[:m], nodes[m:]
+    left = carrier_basis(a, pairs[:m], shifts, counts, affine_inputs)
+    left_at_b = left.at(b, counts, affine_inputs)
+    residuals = tuple(tuple(dot(row, v) for row in matrix) for matrix, v in zip(left_at_b, pairs[m:]))
+    counts["driver_products"] += (2 if affine_inputs else 4) * len(b)
+    right = carrier_basis(b, residuals, left.shifts, counts, False, rows)
+    return join_carriers(left, right, pairs, counts)
+
+
+def join_carriers(left, right, pairs, counts):
+    sigma = mul(*left.lead)
+    right_on_left = right.at(left.nodes, counts, False)
+    a = tuple(tuple(dot(row, vector) for row in matrix)
+              for matrix, vector in zip(right_on_left, left.carriers))
+    b = tuple(tuple(mul(v, mul(sigma, oracle.foldprod(y ^ x for x in left.nodes))) for v in pair)
+              for y, pair in zip(right.nodes, right.carriers))
+    counts["left_carrier_products"] += 2 * len(right.rows) * len(a)
+    counts["right_carrier_products"] += len(right.rows) * len(b)
+    counts["gauge_products"] += 3  # one determinant factor and two leaders
+    lead = tuple(mul(a, b) for a, b in zip(left.lead, right.lead))
+    top = left.top if left.top == right.top else None
+    return CarrierBasis(left.nodes + right.nodes, pairs, a + b, right.shifts, lead, top, right.rows)
+
+
+def recover_carriers(s, counts):
+    pairs_a = tuple((1, oracle.t_at(s, x, oracle.BETA)) for x in A)
+    pairs_b = tuple((1, oracle.t_at(s, y, 1)) for y in B)
+    left = carrier_basis(tuple(A), pairs_a, (1, 0), counts, True)
+    residuals = tuple(tuple(dot(row, v) for row in matrix)
+                      for matrix, v in zip(left.at(tuple(B), counts, True), pairs_b))
+    counts["driver_products"] += 2 * N
+    right = carrier_basis(tuple(B), residuals, left.shifts, counts, False, rows=(1,))
+    # At B the top-level left extrapolation is never needed again. Delta
+    # cancels because the public interface is P(B)/Delta.
+    gauge = mul(left.lead[1], right.lead[1])
+    factor = mul(mul(*left.lead), oracle.inverse(gauge))
+    counts["gauge_products"] += 3
+    counts["terminal_products"] += N
+    return right.shifts[1], [mul(factor, pair[0]) for pair in right.carriers], gauge
+
+
 def packed_oracle(s):
     ta = [oracle.t_at(s, x, oracle.BETA) for x in A]
     tb = [oracle.t_at(s, y, 1) for y in B]
@@ -208,6 +304,49 @@ def force_first_values(s, desired):
     return result
 
 
+def solve_square(matrix, rhs):
+    rows = [list(row) + [value] for row, value in zip(matrix, rhs)]
+    for i in range(len(rows)):
+        pivot = next((j for j in range(i, len(rows)) if rows[j][i]), None)
+        if pivot is None:
+            return None
+        rows[i], rows[pivot] = rows[pivot], rows[i]
+        inv = oracle.inverse(rows[i][i])
+        rows[i] = [mul(v, inv) for v in rows[i]]
+        for j, row in enumerate(rows):
+            if j != i:
+                rows[j] = [v ^ mul(row[i], c) for v, c in zip(row, rows[i])]
+    return [row[-1] for row in rows]
+
+
+def fixed_projection_collision():
+    """Two legal inputs collapse if the first outgoing B[1] word replaces its input."""
+    x0, x1 = A[:2]
+    y0, y1 = B[:2]
+    eta = y0 ^ x0 ^ x1
+    m0 = mul(y0 ^ x0, y0 ^ x1)
+    u0 = mul(m0, oracle.inverse(y0 ^ y1))
+    wanted = [eta ^ x0, eta ^ x1, u0 ^ eta ^ y0]
+    locations = [(x0, oracle.BETA), (x1, oracle.BETA), (y0, 1), (y1, 1)]
+    rng = random.Random(0xA25B)
+    while True:
+        roots = rng.sample(range(1, F), 4)
+        columns = [oracle.moments([x], [1]) for x in roots]
+        matrix = [[oracle.t_at(col, p, opposite) for col in columns] for p, opposite in locations]
+        first, second = [solve_square(matrix, wanted + [x]) for x in (0, 1)]
+        if first and second and all(first) and all(second):
+            break
+    samples = [oracle.moments(roots, amplitudes) for amplitudes in (first, second)]
+    outputs = []
+    for raw in samples:
+        _, pairs, shifts = packed_oracle(raw)
+        a, b, c, d = pairs[:4]
+        assert shifts == (2, 1) and a == u0 and b
+        outputs.append([mul(a, d) ^ mul(b, c), mul(y0 ^ y1, d)])
+    assert outputs[0][0] == outputs[1][0] and outputs[0][1] != outputs[1][1]
+    return samples, {"roots": roots, "amplitudes": [first, second], "right_values": outputs}
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
@@ -215,7 +354,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(0x20261211)
     source = []
-    audit = {"legal_inputs": 0, "errors": 0, "weights": {}, "sum": Counter(), "max": Counter()}
+    audit = {"legal_inputs": 0, "errors": 0, "weights": {}, "sum": Counter(), "max": Counter(),
+             "carrier_product_schedule": Counter()}
     gauge_examples = []
     delta_inverse = oracle.inverse(oracle.DELTA)
     for weight in range(N + 1):
@@ -228,6 +368,9 @@ def main():
             assert w == weight
             assert values == [mul(peval(p, y), delta_inverse) for y in B]
             assert not any(full_left_conditions(s, p))
+            carrier_counts = Counter()
+            assert recover_carriers(s, carrier_counts) == (w, values, gauge)
+            audit["carrier_product_schedule"].update(carrier_counts)
             audit["legal_inputs"] += 1
             audit["sum"].update(stats)
             audit["max"] |= stats
@@ -236,9 +379,13 @@ def main():
                 gauge_examples.append(gauge)
         audit["weights"][weight] = 8
     audit["output_gauges_first_distinct"] = gauge_examples
+    audit["carrier_products_mean"] = sum(audit["carrier_product_schedule"].values()) / audit["legal_inputs"]
 
     # Include the three cell boundaries and arbitrary 70-word states.
-    raw = [list(s) for s in source]
+    collision_inputs, audit["fixed_projection_collision"] = fixed_projection_collision()
+    for s in collision_inputs:
+        assert recover_carriers(s, Counter()) == recover(s, Counter())
+    raw = [list(s) for s in source] + collision_inputs
     for _ in range(64):
         s = [rng.randrange(F) for _ in range(2 * N)]
         raw.extend(force_first_values(s, values) for values in

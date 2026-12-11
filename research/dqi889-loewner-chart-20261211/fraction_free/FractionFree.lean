@@ -11,7 +11,7 @@ theorem affineProduct (h₂ : ∀ x : K, x + x = 0) (η τ x z y : K) :
       (τ * τ) * ((y + x) * (y + z)) := by
   calc
     _ = (τ * τ) * ((y + x) * (y + z)) +
-          ((η * η) + (η * η)) + ((η * τ * (x + z)) + (η * τ * (x + z))) := by ring
+          ((η * η) + (η * η)) + ((η * τ * (x + z + y)) + (η * τ * (x + z + y))) := by ring
     _ = _ := by rw [h₂, h₂, add_zero, add_zero]
 
 /-- One affine word suffices at each unconsumed node of the generic cell. -/
@@ -63,7 +63,7 @@ theorem carrierFirst (h₂ : ∀ x : K, x + x = 0) (a b c d t e f : K)
     (h : e * (a + b * t) + f * (c + d * t) = 0) :
     (e * b + f * d) * (a + b * t) = f * (a * d + b * c) := by
   calc
-    _ = f * (a * d + b * c) + b * (e * (a + b * t) + f * (c + d * t)) +
+    _ = f * (a * d + b * c) + b * (e * (a + b * t) + f * (c + d * t)) -
           ((b * c * f) + (b * c * f)) := by ring
     _ = _ := by rw [h, h₂]; simp
 
@@ -71,7 +71,7 @@ theorem carrierSecond (h₂ : ∀ x : K, x + x = 0) (a b c d t e f : K)
     (h : e * (a + b * t) + f * (c + d * t) = 0) :
     (e * b + f * d) * (c + d * t) = e * (a * d + b * c) := by
   calc
-    _ = e * (a * d + b * c) + d * (e * (a + b * t) + f * (c + d * t)) +
+    _ = e * (a * d + b * c) + d * (e * (a + b * t) + f * (c + d * t)) -
           ((a * d * e) + (a * d * e)) := by ring
     _ = _ := by rw [h, h₂]; simp
 
@@ -82,7 +82,7 @@ theorem absorbLeftCoset (h₂ : ∀ x : K, x + x = 0) (M ta u p q : K) :
     _ = M * (q + p * u) + ((p * ta) + (p * ta)) := by ring
     _ = _ := by rw [h₂, add_zero]
 
-theorem finalGauge (p λ : K) (h : λ ≠ 0) : λ⁻¹ * (λ * p) = p := by
+theorem finalGauge (p scale : K) (h : scale ≠ 0) : scale⁻¹ * (scale * p) = p := by
   rw [← mul_assoc, inv_mul_cancel₀ h, one_mul]
 
 theorem pivotCell (s u v : Bool) (h : (u && v) = false) :
