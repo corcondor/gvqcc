@@ -475,6 +475,22 @@ def phase(start, count, mask_start=0):
     return [f"Z q{start+i} if b{mask_start+i}\n" for i in range(count)]
 
 
+def loewner_phase(raw_a, a_b):
+    """Apply the transpose of all 1,225 divided differences to public mask bits."""
+    public = N * N * BITS
+    dual = []
+    for i, x in enumerate(A):
+        for j, y in enumerate(B):
+            c = power(x ^ y, -1)
+            input_base = BITS * (N*i+j)
+            for bit in range(BITS):
+                for k in bit_ids(mul(1 << bit, c)):
+                    dual.append(f"BIT_INVERT b{public+BITS*i+bit} if b{input_base+k}\n")
+                    dual.append(f"BIT_INVERT b{public+BITS*(N+j)+bit} if b{input_base+k}\n")
+    return (dual + raw_a + phase(N*BITS,N*BITS,public) + a_b
+            + phase(N*BITS,N*BITS,public+N*BITS) + a_b[::-1] + raw_a[::-1] + dual[::-1])
+
+
 def leaf(raw_a, a_b):
     p, recip, a, b, flag = WIDTH, WIDTH + 12, WIDTH + 24, WIDTH + 36, WIDTH + 48
     prepare = raw_a.copy()
@@ -539,6 +555,7 @@ def main():
         ("a_to_b", a_b, WIDTH, 0),
         ("chart_phase", raw_a + phase(0, WIDTH) + a_b + phase(N * BITS, N * BITS, WIDTH)
          + a_b[::-1] + raw_a[::-1], WIDTH, WIDTH + N * BITS),
+        ("loewner_phase", loewner_phase(raw_a, a_b), WIDTH, N*N*BITS+WIDTH),
         ("numerator", num, WIDTH, 0),
         ("numerator_inverse", num[::-1], WIDTH, 0),
         ("right_carrier_scale", right_scale(), WIDTH, 0),

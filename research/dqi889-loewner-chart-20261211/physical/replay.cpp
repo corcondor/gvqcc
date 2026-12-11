@@ -51,8 +51,8 @@ struct Circuit {
         const auto n = integer<U64>(f);
         std::array<U64, 8> counts{};
         for (auto& v : counts) v = integer<U64>(f);
-        if (counts[3] || counts[5] || counts[6] || counts[7])
-            throw std::runtime_error("unexpected bit targets, angles, or tags");
+        if (counts[5] || counts[6] || counts[7])
+            throw std::runtime_error("unexpected angles or tags");
         std::array<std::vector<U32>, 11> col;
         std::vector<U8> ops;
         for (U32 i = 0; i < registers; ++i) {
@@ -82,6 +82,12 @@ struct Circuit {
                 case 0x11:
                     g.a = next(7);
                     break;
+                case 0xc2:
+                    g.a = next(8);
+                    g.b = next(9);
+                    if (g.a >= b || g.b >= b || g.a == g.b)
+                        throw std::runtime_error("invalid conditional classical XOR");
+                    break;
                 case 0x90:
                     g.a = next(7);
                     g.b = next(9);
@@ -101,19 +107,20 @@ struct Circuit {
                     break;
                 default: throw std::runtime_error("unsupported opcode " + std::to_string(op));
             }
-            if (g.a >= q) throw std::runtime_error("wire index out of range");
+            if (op != 0xc2 && g.a >= q) throw std::runtime_error("wire index out of range");
             gates.push_back(g);
         }
         for (int k = 2; k < 11; ++k)
             if (cursor[k] != col[k].size()) throw std::runtime_error("unused operands");
     }
 
-    U64 run(std::vector<U64>& qv, const std::vector<U64>& bv, U64 live) const {
+    U64 run(std::vector<U64>& qv, std::vector<U64>& bv, U64 live) const {
         U64 phase = 0;
         for (const auto& g : gates) {
             switch (g.op) {
                 case 0x11: qv[g.a] ^= live; break;
                 case 0x90: phase ^= qv[g.a] & bv[g.b]; break;
+                case 0xc2: bv[g.a] ^= bv[g.b]; break;
                 case 0x21: qv[g.b] ^= qv[g.a]; break;
                 case 0x22: std::swap(qv[g.a], qv[g.b]); break;
                 case 0x31: qv[g.c] ^= qv[g.a] & qv[g.b]; break;
@@ -154,15 +161,19 @@ int main(int argc, char** argv) {
                 signs |= U64(sign) << lane;
             }
             const auto live = lanes == 64 ? ~U64(0) : (U64(1) << lanes) - 1;
+            const auto before_b = b;
             const auto wrong_sign = circuit.run(q, b, live) ^ signs;
+            U64 wrong_mask = 0;
+            for (U32 j = 0; j < nb; ++j) wrong_mask |= before_b[j] ^ b[j];
             U64 wrong_data = 0, wrong_workspace = 0;
             for (U32 j = 0; j < nq; ++j)
                 (j < split ? wrong_data : wrong_workspace) |= q[j] ^ expected[j];
             for (U32 lane = 0; lane < lanes; ++lane) {
                 const auto d = (wrong_data >> lane) & 1, w = (wrong_workspace >> lane) & 1;
                 const auto p = (wrong_sign >> lane) & 1;
-                errors += bool(d | w | p);
-                std::cout << start+lane << ',' << d << ',' << w << ',' << p << ",0," << circuit.paid << '\n';
+                const auto m = (wrong_mask >> lane) & 1;
+                errors += bool(d | w | p | m);
+                std::cout << start+lane << ',' << d << ',' << w << ',' << p << ',' << m << ',' << circuit.paid << '\n';
             }
         }
         if (f.peek() != EOF) throw std::runtime_error("trailing fixture bytes");

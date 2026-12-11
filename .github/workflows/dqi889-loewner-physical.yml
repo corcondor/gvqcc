@@ -3,7 +3,14 @@ on:
   push:
     branches: [research/dqi889-loewner-kmb-20261211]
     paths:
-      - 'research/dqi889-loewner-chart-20261211/physical/**'
+      - 'research/dqi889-loewner-chart-20261211/physical/*.py'
+      - 'research/dqi889-loewner-chart-20261211/physical/*.cpp'
+      - 'research/dqi889-loewner-chart-20261211/physical/lean/*.lean'
+      - 'research/dqi889-loewner-chart-20261211/physical/lean/lean-toolchain'
+      - 'research/dqi889-loewner-chart-20261211/physical/lean/lakefile.toml'
+      - 'research/dqi889-loewner-chart-20261211/physical/lean/lake-manifest.json'
+      - 'research/dqi889-loewner-chart-20261211/physical/evidence/build.json'
+      - 'research/dqi889-loewner-chart-20261211/physical/evidence/fixtures.json'
       - '.github/workflows/dqi889-loewner-physical.yml'
   workflow_dispatch:
 
@@ -65,6 +72,7 @@ jobs:
           python generate.py build
           if [[ -f evidence/build.json ]]; then diff -u evidence/build.json build/build.json; fi
           python fixtures.py build/fixtures
+          diff -u evidence/fixtures.json build/fixtures/fixtures.json
       - name: Replay serialized bytes independently and in Native KickMix
         run: |
           g++ -O3 -std=c++17 -Wall -Wextra -Werror replay.cpp -o build/replay

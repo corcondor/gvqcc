@@ -288,7 +288,7 @@ theorem padding_valuation (p : K[X]) (s : ℕ) (h₀ : p.coeff 0 ≠ 0) :
   intro h
   have hz := (X_pow_dvd_iff.mp h) s (Nat.lt_succ_self s)
   have he := coeff_X_pow_mul p s 0
-  rw [Nat.add_zero] at he
+  rw [Nat.zero_add] at he
   exact h₀ (he.symm.trans hz)
 
 def splitProducts (length : ℕ) : ℕ → ℕ

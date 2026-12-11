@@ -86,6 +86,7 @@ def reference_numerator(s, p):
 # checking roots is an additional check of the points selected for the circuit.
 A = [power(2, 117*i) for i in range(N)]
 B = [power(2, 117*i+1) for i in range(N)]
+POINT_INDEX = {power(2, i): i for i in range(4095)}
 BETA = power(2, N)
 DELTA = BETA ^ 1
 assert len(set(A+B)) == 2*N and all(power(x, N) == 1 for x in A)
@@ -214,6 +215,7 @@ def main():
     rng = random.Random(SEED)
     layouts = {
         "raw_to_a": (840,0,840), "a_to_b": (840,0,840), "chart_phase": (840,1260,840),
+        "loewner_phase": (840,15540,840),
         "numerator": (840,0,840), "numerator_inverse": (840,0,840),
         "right_carrier_scale": (840,0,840), "left_carrier_accumulate": (96,0,96),
         "carrier_to_locator_ring": (846,0,840), "carrier_to_locator": (846,0,840), "carrier_phase": (846,840,840),
@@ -262,8 +264,8 @@ def main():
             # Full 49,140-bit public mask, tested on the independent amplitude
             # reference. The emitted phase routines use local dual masks only.
             full_mask = public_mask(rng,49140,i)
-            gold = fold(((full_mask >> (12*(x-1))) & e).bit_count()&1 for x,e in zip(roots,values))
-            oracle = fold(((full_mask >> (12*(x-1))) & e).bit_count()&1 for x,e in zip(roots,amps))
+            gold = fold(((full_mask >> (12*POINT_INDEX[x])) & e).bit_count()&1 for x,e in zip(roots,values))
+            oracle = fold(((full_mask >> (12*POINT_INDEX[x])) & e).bit_count()&1 for x,e in zip(roots,amps))
             assert gold == oracle
 
             t_a,t_b = frames(s)
@@ -295,6 +297,21 @@ def main():
             meta.append([i,w,mode,int(bool(set(roots)&set(A+B))),t_a[0],u,v,selected,
                          infinity,gold," ".join(map(str,roots))," ".join(map(str,values)),
                          f"{full_mask:012285x}"])
+    # Arbitrary raw syndrome moments as well as weights 0..35. Direct
+    # contraction of H on both sides, with reversed monomial vectors.
+    mon_a = [[power(x,N-1-k) for k in range(N)] for x in A]
+    mon_b = [[power(y,N-1-k) for k in range(N)] for y in B]
+    for i in range(72):
+        if i < 36:
+            roots, values = case(rng,i,6)
+            s = moments(roots,values)
+        else:
+            s = [rng.randrange(4096) for _ in range(70)]
+        left = [[fold(product(c,s[j+k]) for k,c in enumerate(a)) for j in range(N)] for a in mon_a]
+        entries = [fold(product(u,v) for u,v in zip(row,b)) for row in left for b in mon_b]
+        m = public_mask(rng,14700,i)
+        raw = pack(s)
+        add("loewner_phase",raw,raw,m,(m & pack(entries)).bit_count()&1)
     for i in range(840):
         raw=1<<i
         s=[(raw>>(12*j))&4095 for j in range(70)]
