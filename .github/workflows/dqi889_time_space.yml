@@ -1,0 +1,48 @@
+name: DQI packed Padé time-space research
+
+on:
+  push:
+    branches: ['research/dqi889-time-space-20261211']
+    paths:
+      - 'research/dqi889-time-space/**'
+      - '.github/workflows/dqi889_time_space.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs-and-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install Lean 4.35.0
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel checks and axiom audit
+        working-directory: research/dqi889-time-space
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true TimeSpace.lean | tee lean.log
+          python audit_lean.py lean.log
+      - name: Install the circuit engine
+        run: python -m pip install kickmix==1.0.0 numpy==2.5.5
+      - name: Generate and check real KMB with two engines
+        working-directory: research/dqi889-time-space
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          python kmb_step.py "$RUNNER_TEMP/tapes" --n 5 --method clean --mode phase --s 33
+          python kmb_step.py "$RUNNER_TEMP/tapes" --n 5 --method blocked --s 33
+          python kmb_full_n2.py "$RUNNER_TEMP/tapes"
+          python verify.py --out "$RUNNER_TEMP/results" --reps 4 --classical 8 "$RUNNER_TEMP/tapes/"*.kmb
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: packed-pade-ci
+          path: |
+            research/dqi889-time-space/lean.log
+            ${{ runner.temp }}/results/*.json*
+          if-no-files-found: error
