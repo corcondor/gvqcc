@@ -1,0 +1,46 @@
+VQCC own-circuit portfolio
+Copyright 2026 Syed Asad Ali. Licensed under the Apache License, Version 2.0.
+
+Credits: Syed Asad Ali, working with a team of AI agents (GPT-6 Astra Pro, Gemini 4 Argon,
+Fable 5.2, Mythos 5.2 and Opus 5.5), with Claude Science supporting the research.
+
+Lineage notice (Apache-2.0, Section 4(d): this NOTICE must be carried by every redistribution):
+- The inverse-square-root generator, the DQI decoder generator (v12 and later), the chemistry
+  loader compiler, and all circuits built from them are the original work of Syed Asad Ali
+  (Kaggle: syed3000; dataset syed3000/vqcc-own-circuit-portfolio).
+- Any redistribution of these files, or of works derived from them at any number of steps
+  removed (a fork of a fork of a fork, however many levels down), must include this NOTICE (or
+  its full attribution text) in a readable place, and must name "Syed Asad Ali" as the original
+  builder in its credit or lineage line, before any later contributors.
+- Improvements by others are welcome; please credit them after the original builder.
+
+Subsequent contributors: Team ThemBones (Danish Ali), Rithvik Redrouthu, varianceofx,
+evgendvorkin, maoxin123; deferred repair Elias T.-H. Shieh and team; Mizero Lucky Gall;
+corcondor/gvqcc research #606, #608, #612, #615. This local package modifies gates and
+adds analyses and an unexecuted Lean certificate candidate. Research only.
+Source lineage: https://www.kaggle.com/code/maoxin123/qcc-33-328-36-qubit-invsqrt-at-60-566
+https://github.com/corcondor/gvqcc/pull/606
+https://github.com/corcondor/gvqcc/pull/608
+https://github.com/corcondor/gvqcc/pull/612
+https://github.com/corcondor/gvqcc/pull/615
+
+Additional changes in corcondor/gvqcc #685 on 2026-12-12: new 32-rotation
+derivatives of f5d4cad3, with refitted rotation angles and a parity-based
+selector, plus tests and independent computational certificates.
+
+Further changes in corcondor/gvqcc, 2026-12-12. This derivative of the Syed Asad Ali
+circuit changes two rotation controls and refits the remaining angles. New additions
+include a four-block parity correction, reordered measurement, control and sign
+cleanup, search, integer obstructions, branch audits and verification records.
+The KMB in this folder is an experimental modification. It is not a Kaggle submission.
+
+2026-12-12, 36Q selector and phase experiments. Original builder Syed Asad Ali.
+This package starts from f5d4cad3, independent of the 32-rotation derivatives
+described in the inherited notes above. Rewrites the 255-input selection,
+associated measurement corrections, and two phase predicates. The optional
+paid1431 variant additionally uses a 7-T expansion of a controlled CCZ.
+Includes local research code and receipts. No Kaggle submission was made.
+
+The current 32-angle integrated/invsqrt.kmb applies both of the above
+rewrites to the new sharing schedule. reference33.kmb is unchanged from
+the earlier 60073 package. For this integration see ../NOTICE.

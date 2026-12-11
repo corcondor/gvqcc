@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "window_parent_paid": 18,
+  "expected_added_paid": 62.25,
+  "scope": "local KMB rewrite, all x and measurement branches",
+  "parent_sha256": "f5d4cad34d4d5fa93f8950db8916ee9bc532087689bb0e210f58eef0a6c012e4",
+  "circuit_sha256": "8c4025ef46e4159f68dfa4fb97cb39a7c47ccfb60c690987f6bb0cebb51f6c77",
+  "plan_sha256": "9575c2b71bc1bbe89af078a77609c36a59f94d6b7bd873ea8742bf476813a2d9",
+  "x_min": 1,
+  "x_max": 3133452,
+  "parent_conditional_data_gates": 38,
+  "parent_data_coin_independent_at_both_cuts": true,
+  "phase_control_changes_due_to_product": 0,
+  "shifted_hmr": "q20 b529",
+  "crossed_disjoint_gates": 46,
+  "shifted_sign_coefficient_ones": 1023,
+  "shifted_sign_mismatches": 0,
+  "shifted_data_mismatches": 0,
+  "verified_arbitrary_angles": 32,
+  "merged_angle_wire": "q31",
+  "block_sizes": [
+    10,
+    12,
+    9,
+    9
+  ],
+  "blocks_using_q31": 4,
+  "active_inputs_per_block": [
+    2288,
+    700,
+    6847,
+    6465
+  ],
+  "flipped_inputs": 16118,
+  "selector_ones": 1569940,
+  "selector_little_bit_sha256": "c0ad16499f3a6b7b357d55985f8cd50ce6602767005c71fe14cb56147aa6af82",
+  "fresh_hmr": 35,
+  "selector_outcome": "b2161",
+  "branches": [
+    {
+      "expected_paid_in_window": 67.5,
+      "m": 0,
+      "guard": {
+        "b2151": 0,
+        "b2161": 0,
+        "b2179": 0
+      },
+      "active_hmr": 16,
+      "free_coins": 14,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    },
+    {
+      "expected_paid_in_window": 67.5,
+      "m": 0,
+      "guard": {
+        "b2151": 0,
+        "b2161": 0,
+        "b2179": 1
+      },
+      "active_hmr": 16,
+      "free_coins": 14,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    },
+    {
+      "expected_paid_in_window": 89.0,
+      "m": 1,
+      "guard": {
+        "b2151": 0,
+        "b2161": 1,
+        "b2179": 0
+      },
+      "active_hmr": 32,
+      "free_coins": 29,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    },
+    {
+      "expected_paid_in_window": 91.0,
+      "m": 1,
+      "guard": {
+        "b2151": 0,
+        "b2161": 1,
+        "b2179": 1
+      },
+      "active_hmr": 33,
+      "free_coins": 30,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    },
+    {
+      "expected_paid_in_window": 70.5,
+      "m": 0,
+      "guard": {
+        "b2151": 1,
+        "b2161": 0,
+        "b2179": 0
+      },
+      "active_hmr": 18,
+      "free_coins": 16,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    },
+    {
+      "expected_paid_in_window": 70.5,
+      "m": 0,
+      "guard": {
+        "b2151": 1,
+        "b2161": 0,
+        "b2179": 1
+      },
+      "active_hmr": 18,
+      "free_coins": 16,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    },
+    {
+      "expected_paid_in_window": 92.0,
+      "m": 1,
+      "guard": {
+        "b2151": 1,
+        "b2161": 1,
+        "b2179": 0
+      },
+      "active_hmr": 34,
+      "free_coins": 31,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    },
+    {
+      "expected_paid_in_window": 94.0,
+      "m": 1,
+      "guard": {
+        "b2151": 1,
+        "b2161": 1,
+        "b2179": 1
+      },
+      "active_hmr": 35,
+      "free_coins": 32,
+      "nonzero_sign_coefficients": 0,
+      "residual_sign_inputs": 0,
+      "selector_mismatches": 0,
+      "unrestored_wires": 0
+    }
+  ]
+}
