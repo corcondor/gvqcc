@@ -1,0 +1,48 @@
+{
+  "tests": {
+    "linear_basis": 840,
+    "bounded_weight_ma_and_gate_cases": 144,
+    "first_step_special_inputs": 12,
+    "inverse_field_exhaustive": 4096,
+    "forward_errors": 0,
+    "reverse_errors": 0,
+    "official_shots": 0,
+    "native_shots": 0
+  },
+  "tapes": [
+    {
+      "name": "wb_eval_840q.kmb",
+      "bytes": 839603,
+      "sha256": "4a02b6b07242c56b2d517be41ea480baf47775b1116442e9d403e6585b6e8cdc",
+      "qubits": 840,
+      "x": 0,
+      "cx": 91043,
+      "swap": 1632,
+      "paid_ccx": 0,
+      "ops": 92675
+    },
+    {
+      "name": "wb_eval_and_first_rank_step_887q.kmb",
+      "bytes": 6898953,
+      "sha256": "1c6e1ea0de9076f5350c5e8e0b21989a34603f0cb11b4a8ed42b61a23de52e0b",
+      "qubits": 887,
+      "x": 326,
+      "cx": 420989,
+      "swap": 6636,
+      "paid_ccx": 234090,
+      "ops": 662041
+    },
+    {
+      "name": "wb_eval_and_first_rank_step_inverse_887q.kmb",
+      "bytes": 6898953,
+      "sha256": "400bec46f7f740d954d9d6a16bf44d35fe56d5cfe1b32f4e8a82f0d00035f0a9",
+      "qubits": 887,
+      "x": 326,
+      "cx": 420989,
+      "swap": 6636,
+      "paid_ccx": 234090,
+      "ops": 662041
+    }
+  ],
+  "warning": "one rank-pivot update, not a full decoder or a score"
+}

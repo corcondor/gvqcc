@@ -1,0 +1,38 @@
+{
+  "binding_version": "0.1",
+  "runtime_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80",
+  "native_and_independent_shots": 256,
+  "first_in_place_inverse_inputs": 4096,
+  "special_cases": {
+    "pivot_zero": 8,
+    "tail_contains_zero": 15,
+    "pivot_nonzero_and_tail_contains_zero": 7
+  },
+  "value_ancilla_phase_errors": 0,
+  "official_shots": 0,
+  "tapes": [
+    {
+      "name": "wb_eval_and_first_rank_step_gauge.kmb",
+      "bytes": 1744285,
+      "sha256": "7a60b21405d31a7916f7303951bcd65545873583b0a73bd3838372b0c79babee",
+      "qubits": 871,
+      "x": 0,
+      "cx": 144435,
+      "swap": 4046,
+      "paid_ccx": 30956,
+      "ops": 179437
+    },
+    {
+      "name": "wb_eval_and_first_rank_step_gauge_inverse.kmb",
+      "bytes": 1744285,
+      "sha256": "52e7151e05a9eecadf79282629f5a2afb21fb43e864ccfbb5749657e8789b4a5",
+      "qubits": 871,
+      "x": 0,
+      "cx": 144435,
+      "swap": 4046,
+      "paid_ccx": 30956,
+      "ops": 179437
+    }
+  ],
+  "scope": "raw syndrome to one projectively encoded rank-pivot update and exact inverse; not a decoder or a phase implementation"
+}
