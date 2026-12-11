@@ -205,9 +205,11 @@ def save(planes, path, bits):
     assert sys.byteorder == "little" and array("I").itemsize == 4
     count = Counter(planes.op)
     paid = count[49] + count[48]
+    qubits = 1 + max(max(section, default=-1) for section in planes.arg[:6])
+    assert qubits <= WIDTH
     with path.open("wb") as stream:
         stream.write(bytes.fromhex("d750c7d5c329d326e3cc9f6834f2b8bf"))
-        stream.write(struct.pack("<4I", 2, WIDTH, bits, MOMENTS + 4095))
+        stream.write(struct.pack("<4I", 2, qubits, bits, MOMENTS + 4095))
         stream.write(struct.pack("<9Q", len(planes.op), paid, len(planes.arg[3]),
                                  len(planes.arg[5]), len(planes.arg[6]), len(planes.arg[7]), 0, 0, 0))
         for prefix, count_words, quantum in (("S", MOMENTS, True), ("E", 4095, False)):
@@ -226,7 +228,7 @@ def save(planes, path, bits):
         stream.write(struct.pack("<QQQQQ", 10, 0, 11, 8, 0))
     with path.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    return dict(qubits=WIDTH, c_bits=bits, ops=len(planes.op), paid=paid,
+    return dict(qubits=qubits, c_bits=bits, ops=len(planes.op), paid=paid,
                 sha256=digest, classical_xor=count[194], hmr=count[80])
 
 

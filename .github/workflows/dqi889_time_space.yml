@@ -31,6 +31,8 @@ jobs:
           lean -DwarningAsError=true transfer900/Transfer.lean | tee transfer-lean.log
           lean -DwarningAsError=true profile-dispatch/ProfileDispatch.lean | tee profile-dispatch-lean.log
           if rg -q 'sorryAx' profile-dispatch-lean.log; then exit 1; fi
+          lean -DwarningAsError=true norm-residue/NormResidue.lean | tee norm-residue-lean.log
+          if rg -q 'sorryAx' norm-residue-lean.log; then exit 1; fi
       - name: Install the circuit engine
         run: python -m pip install kickmix==1.0.0 numpy==2.5.5
       - name: Generate and check real KMB with two engines
@@ -47,6 +49,9 @@ jobs:
           set -euo pipefail
           bash profile-dispatch/reproduce.sh "$RUNNER_TEMP/profile-dispatch"
           python profile-dispatch/audit_receipts.py "$RUNNER_TEMP/profile-dispatch/safe"
+      - name: Rebuild and replay both common-norm phase KMBs
+        working-directory: research/dqi889-time-space
+        run: bash norm-residue/reproduce.sh "$RUNNER_TEMP/profile-dispatch/reference" "$RUNNER_TEMP/norm-residue" --quick
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -55,6 +60,8 @@ jobs:
             research/dqi889-time-space/lean.log
             research/dqi889-time-space/transfer-lean.log
             research/dqi889-time-space/profile-dispatch-lean.log
+            research/dqi889-time-space/norm-residue-lean.log
             ${{ runner.temp }}/results/*.json*
             ${{ runner.temp }}/profile-dispatch/safe/*.json*
+            ${{ runner.temp }}/norm-residue/*.json*
           if-no-files-found: error

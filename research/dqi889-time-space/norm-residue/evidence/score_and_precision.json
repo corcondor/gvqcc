@@ -1,0 +1,38 @@
+{
+  "dqi_cost_ratio_if_repetition_fixed": "0.880449563401683819371592062309337840154661649",
+  "composite_if_only_dqi_changes": "35.1714862297882261155582653950920030225537384",
+  "composite_if_all_three_costs_change": "35.7001908524310771167314795058691038469099803",
+  "invsqrt_paid_for_three_percent_at_fixed_width": "1389.2825",
+  "invsqrt_taylor": [
+    {
+      "degree": 2,
+      "equal_intervals": 128,
+      "relative_Taylor_bound": "1.86990695123199961852545984246934946273098752E-8",
+      "fraction_of_2_to_minus_24": "0.313718328207207237119192412764342493157217275",
+      "remaining_relative_error_bound": "4.09055752630706288147454015753065053726901248E-8"
+    },
+    {
+      "degree": 3,
+      "equal_intervals": 32,
+      "relative_Taylor_bound": "1.65508445446762845744434700399469242080607884E-8",
+      "fraction_of_2_to_minus_24": "0.277677093908455676382906176649718175974264788",
+      "remaining_relative_error_bound": "4.30538002307143404255565299600530757919392116E-8"
+    },
+    {
+      "degree": 4,
+      "equal_intervals": 16,
+      "relative_Taylor_bound": "7.55988452624042444625953273284152536025135639E-9",
+      "fraction_of_2_to_minus_24": "0.126833815631793268866576572717952564738414820",
+      "remaining_relative_error_bound": "5.20447602491502005537404672671584746397486436E-8"
+    }
+  ],
+  "chemistry_13_bank_fixed_lambda_width_and_non_angle": {
+    "reference_15_bank_score": "242778329.13",
+    "paid_outside_angle": 6422,
+    "angle_paid_one_way_caps": {
+      "match_15_bank": 3076,
+      "beat_15_bank_by_1p42_percent": 2987
+    },
+    "max_lambda_ratio_for_4022_paid": "0.856912762293907198741384354850688922360101431"
+  }
+}
