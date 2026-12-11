@@ -1,0 +1,19 @@
+name: DQI 3185 dual HMR local laws
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_3185_dual_hmr/**'
+      - '.github/workflows/dqi-3185-dual-hmr.yml'
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean local laws
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean -DwarningAsError=true research/dqi_3185_dual_hmr/Local.lean | tee /tmp/lean.log
+          if grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/lean.log; then exit 1; fi
