@@ -85,7 +85,10 @@ if __name__=='__main__':
     group=int(sys.argv[2]) if len(sys.argv)>2 else 4
     f,r=build(False,block,group),build(True,block,group)
     assert f.num_qubits==r.num_qubits==840
+    pf,pr=Path('overlay36_f.kmb'),Path('overlay36_r.kmb')
+    fm,rm=metrics(f,pf),metrics(r,pr)
+    f=km.Circuit.from_file(str(pf),format='kmb')
+    r=km.Circuit.from_file(str(pr),format='kmb')
     rec=dict(block=block,group=group,guarded_syndrome_cases=len(targeted),random_suffixes=187,
-        forward=metrics(f,Path('overlay36_f.kmb')),reverse=metrics(r,Path('overlay36_r.kmb')),
-        **test_overlay(f,r,ins,outs))
+        forward=fm,reverse=rm,**test_overlay(f,r,ins,outs))
     print(json.dumps(rec,indent=2))
