@@ -28,6 +28,7 @@ jobs:
           lean --version
           lean -DwarningAsError=true TimeSpace.lean | tee lean.log
           python audit_lean.py lean.log
+          lean -DwarningAsError=true transfer900/Transfer.lean | tee transfer-lean.log
       - name: Install the circuit engine
         run: python -m pip install kickmix==1.0.0 numpy==2.5.5
       - name: Generate and check real KMB with two engines
@@ -44,5 +45,6 @@ jobs:
           name: packed-pade-ci
           path: |
             research/dqi889-time-space/lean.log
+            research/dqi889-time-space/transfer-lean.log
             ${{ runner.temp }}/results/*.json*
           if-no-files-found: error
