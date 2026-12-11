@@ -1,0 +1,88 @@
+{
+  "tapes": [
+    {
+      "name": "wb70_two_point_deferred.kmb",
+      "bytes": 901775,
+      "sha256": "ba76525cf779845c4f6cdc30aa8f5a1f772f9a5df667b9cdcc6afa56013604f3",
+      "qubits": 840,
+      "x": 0,
+      "cx": 97951,
+      "swap": 1632,
+      "paid_ccx": 0,
+      "ops": 99583
+    },
+    {
+      "name": "wb70_two_point_and_four_queries.kmb",
+      "bytes": 974583,
+      "sha256": "2b660f1ef2b9d3cb8385712c28a150ad544bc934026b1e77548832f3447da381",
+      "qubits": 884,
+      "x": 304,
+      "cx": 102619,
+      "swap": 1632,
+      "paid_ccx": 2252,
+      "ops": 106807
+    },
+    {
+      "name": "wb70_two_point_and_four_queries_inverse.kmb",
+      "bytes": 974583,
+      "sha256": "3a1448d9fea85cb89b5c6058c532585044090b83edbc5604814fc7393379306b",
+      "qubits": 884,
+      "x": 304,
+      "cx": 102619,
+      "swap": 1632,
+      "paid_ccx": 2252,
+      "ops": 106807
+    },
+    {
+      "name": "wb70_fourth_choice.kmb",
+      "bytes": 965780,
+      "sha256": "e622bf1c6d8c98f6a964e89de3daaf7c73ae6dd72f9ac356e13269243f7f8c22",
+      "qubits": 889,
+      "x": 356,
+      "cx": 101547,
+      "swap": 1632,
+      "paid_ccx": 2297,
+      "ops": 105832
+    },
+    {
+      "name": "wb70_fourth_choice_inverse.kmb",
+      "bytes": 965780,
+      "sha256": "1df2e4eed52378a33c720c478172561ac32cf16386a5b55ad37250dafce9157d",
+      "qubits": 889,
+      "x": 356,
+      "cx": 101547,
+      "swap": 1632,
+      "paid_ccx": 2297,
+      "ops": 105832
+    }
+  ],
+  "module_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80",
+  "method": "pinned raw WB linear front plus two-anchor graph basis; four lazy coherent zero queries",
+  "native_shots": 512,
+  "legal_all_weight": 252,
+  "synthetic_branch_controls": 260,
+  "cpu_completion_68_pts": 252,
+  "disjoint_queries": [
+    2,
+    3,
+    64,
+    69
+  ],
+  "third_pivot_tape_paid": 2090,
+  "fourth_choice_incremental_paid": 207,
+  "third_pivot_cases": {
+    "choose_A": 148,
+    "nonpivot_zero_at_fourth": 167,
+    "fourth_choose_A": 418
+  },
+  "case_counts": {
+    "equal_anchors": 168,
+    "nonzero_equal_anchors": 96,
+    "A_zero": 377,
+    "B_zero": 292
+  },
+  "forward_projection_or_ancilla_errors": 0,
+  "reverse_errors": 0,
+  "phase_errors": 0,
+  "official_shots": 0
+}
