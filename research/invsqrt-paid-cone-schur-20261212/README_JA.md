@@ -33,3 +33,14 @@ python schur_fit.py parent724.kmb --out schur --iterations 9
 python symbol_replay.py iterated.kmb --compare parent724.kmb --out iterated_exact.json
 ```
 公式Verifierは既存固定版、batch 2044。両saltのショット数を各JSON原票で確認する。gzipファイルは `gzip -dc` で展開。
+
+## 新しい選別で出た698回転の実回路
+
+固定点DCEのベースラインを引いてから、角度削除で追加で消えるpaidを数えた。小角で paid のある39候補に限定し、Schur補行列の予測を使って重なりのある依存集合を組み合わせた。選択した26回転を消し、残る角を一括で再調整した。これにより固定点ベースラインからさらに38 paidが消え、724回転版と比べると合計65 paid減。
+
+- 34Q、698回転、3,344 paid、費用295,269.04751585994。固定点のみの299,556.7872956951より4,287.74低い。
+- 実KMB SHA-256 `4dfd56669d84ad204693c570cc2dcbb975a7673b111ea704bb4598b0d4969515`。
+- 独立整数リプレイは全3,133,452入力で違反0、最小絶対位相余裕102,608,639 ticks。記号化した測定結果1,637個すべての符号係数がゼロ。入力復元と補助線初期化も全域で成立。
+- 公式Verifierのdefault・notebookは全入力1ショットでPASS。各64ショットとは分けて扱う。同一幅の競技用36Q baselineは約60,110であり、更改していない。
+
+再現するには `python schur_small.py parent724.kmb --out small --limit 32 --case 1 --iterations 10`。snapshotの angle_delta.json は最良の全域余裕を採用した第6反復を再現する。比較用の16回転削除案と不採用の12・40回転案も原票に残す。
