@@ -17,12 +17,17 @@ cmp better.kmb "$here/better.kmb"
 echo "76e9e31db6d46e7fa7e7519037097603f3a79b360c6727cc58eeba2f585b417e  winr.kmb" | sha256sum -c -
 python "$here/check.py" "$parent" "$here/deg4.txt" | tee proof.json
 cmp proof.json "$here/proof.json"
+python "$here/check.py" "$parent" "$here/variable.txt" variable variable.bin.gz | tee variable.json
+cmp variable.json "$here/variable.json"
+python "$here/verify_table.py" variable.bin.gz
 for option in "$@"; do
     case "$option" in
       --search)
         python "$here/capture.py" "$parent"
         python "$here/witness.py" > deg4.txt
         cmp deg4.txt "$here/deg4.txt"
+        python "$here/witness.py" --variable > variable.txt
+        cmp variable.txt "$here/variable.txt"
         python "$here/screen.py" > budget.json
         cmp budget.json "$here/budget.json"
         python "$here/search.py" --seed 2

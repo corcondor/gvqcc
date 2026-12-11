@@ -2,6 +2,7 @@
 The final proof only needs check.py and the resulting list of input integers.
 """
 
+import sys
 from itertools import combinations
 
 import numpy as np
@@ -17,7 +18,12 @@ s = np.unpackbits(np.load("11529.npy"), axis=1, bitorder="little", count=len(tol
 # Ignore near ties in this discovery screen. Restrict to a dense slice to
 # shrink the search. No restriction is assumed in the final checker.
 on = base > tol + 64
-off = merged < -tol - 64
+if "--variable" in sys.argv:
+    # The anchor x=716 needs the replacement rotation to be active.
+    # Even its least negative legal angle cannot serve the off rows below.
+    off = base + int(tol[715] - base[715]) + 2 < -tol - 64
+else:
+    off = merged < -tol - 64
 mask = on | off
 for j in [20, 28, 33, 32, 21, 27, 34, 17, 16, 15, 14]:
     mask &= s[j] == (s[j, mask].sum() * 2 > mask.sum())
