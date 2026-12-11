@@ -21,13 +21,20 @@
 
 既知の可変次数の連分数復号器を一度だけ再利用しました。上流の `000523bf` のソースを公開リリースから取得し、アーカイブのハッシュを固定しています。前回の V2 の固定次数スケジュールを実行時には使用しません。回路は症候から非零先頭を探して処理し、領域をその場で上書きします。
 
-従来は、非零先頭の各候補に対して、それ以前の零係数を個別に検査していました。今回は借りた症候線に零係数の累積論理積を順に作ります。最初の論理積を入れた場合と外した場合を重ねると、借りた線のもとの値が打ち消されます。連続する整数の排他的論理和で符号化すれば、出力は最初の非零係数の位置になります。さらに、どの有効な次数でも存在する下位帯を分離し、Frobenius 乗算による級数更新を転置補間でまとめました。除外される可能性がある上位帯には、元の量子制御を適用します。Lean 4.35.0 で、走査の恒等式と各帯の添字条件の9定理を検査しました。ローカルの公理監査は標準公理の範囲に収まっています。 [Lean ソース](RawExtract.lean) · [公理監査](evidence/lean-strict-local.log) · [KMBと検証のCI](https://github.com/corcondor/gvqcc/actions/runs/48758145062)
+従来は、非零先頭の各候補に対して、それ以前の零係数を個別に検査していました。今回は借りた症候線に零係数の累積論理積を順に作ります。最初の論理積を入れた場合と外した場合を重ねると、借りた線のもとの値が打ち消されます。連続する整数の排他的論理和で符号化すれば、出力は最初の非零係数の位置になります。さらに、どの有効な次数でも存在する下位帯を分離し、Frobenius 乗算による級数更新を転置補間でまとめました。除外される可能性がある上位帯には、元の量子制御を適用します。Lean 4.35.0 で、走査の恒等式と各帯の添字条件の9定理を検査しました。ローカルの公理監査は標準公理の範囲に収まっています。 [Lean ソース](RawExtract.lean) · [公理監査](evidence/lean-strict-local.log) · [Lean CI](https://github.com/corcondor/gvqcc/actions/runs/48759624780) · [CIの公理監査](evidence/lean-strict-ci.log)
 
 採用費用を妨げているのは位相だけではありません。現行の抽出の往復だけで **5,709,232 paid** かかり、公開マスクの値でこの費用は変わりません。片道の2,844,300 paidのうち、連分数への縮約が2,006,744、組み立てが837,556です。さらに、各行で係数を規格化する現行の構造は、35回を通じて延べ1,820語に2積ずつを適用します。42 paidの積を維持した場合、他の演算と位相を取り除いた計算でも、右剰余類への出力を含む往復費用は326,392 paidになります。これは現在の規格化スケジュールについての費用です。
 
 ## 候補自身のSHAによる公式入力
 
-最初の2バッチずつ（各512ショット）では、復元・位相・補助線・公開マスクは各0件です。平均 paid は既定が6,995,224.3984375、`notebook-verification` が6,995,225.17578125でした。各102,400ショットは同じ候補SHAで計測中です。 [初回の原票](evidence/own_sha.json)
+全KMBの非圧縮SHA-256 `d30cc4855735c65e7d929a1172705bd7ed67111baeef05885d4b83b08c6f47da` から、公式の入力と初期測定シードを両saltそれぞれ400バッチ分生成しました。GitHub Actions上の Native KickMix 1.0.0 で全件を実行し、各saltのバッチ原票から種と件数を再照合しました。静的な paid ゲート数は7,056,644です。 [公式入力の実行](https://github.com/corcondor/gvqcc/actions/runs/48758145062) · [原票の再集計](evidence/official/summary.json)
+
+| salt | ショット | 復元誤り | 位相誤り | 補助線誤り | 公開マスク誤り | 合計 paid | 平均 paid |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `default` | 102,400 | 0 | 0 | 0 | 0 | 716,310,481,494 | 6,995,219.54583984375 |
+| `notebook-verification` | 102,400 | 0 | 0 | 0 | 0 | 716,310,388,446 | 6,995,218.63716796875 |
+
+889Qと誤りゼロを確認しました。平均315,000 paid未満は両saltとも未達です。 [defaultの400バッチ](evidence/official/raw-right-salt-default/default.jsonl) · [notebook-verificationの400バッチ](evidence/official/raw-right-salt-notebook-verification/notebook-verification.jsonl)
 
 ## 再現と保存
 
@@ -46,6 +53,7 @@ python -m pip install kickmix==1.0.0 numpy==2.4.1
 python assemble.py run
 python verify_native.py prefix run/raw_to_right.kmb receipts
 python verify_native.py full run/full_right_roundtrip.kmb receipts --verifier run/verifier.py --batches 400 --canonical
+python evidence/audit_official.py evidence/official evidence/archive_manifest.json receipts/official_verified.json
 ~~~
 
 `main` へのマージと競技提出は行っていません。
