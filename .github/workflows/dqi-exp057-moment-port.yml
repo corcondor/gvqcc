@@ -1,0 +1,36 @@
+name: exp057 checksum moment port
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_exp057_moment_port/**'
+      - '.github/workflows/dqi-exp057-moment-port.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_exp057_moment_port/Moment.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - run: python research/dqi_exp057_moment_port/port.py --native
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp057-moment-circuits
+          path: |
+            research/dqi_exp057_moment_port/*.kmb
+            research/dqi_exp057_moment_port/ci_receipt.json
