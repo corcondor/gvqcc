@@ -1,0 +1,9 @@
+# 2026-12-07 score sprint — no improvement
+
+Pinned current 18-member archive SHA-256 `a1c3ff95a0b5af45e2ed9952ab484ad143699bdd1916ceebd6094b9fbe94208d`. Actual 900Q DQI SHA-256 `fe62ecc92e62ffe1b37388d031cd1b5be199cc88c28450fdbd7bfe09782190bb`, 159078348 ops. InvSqrt `f5d4cad34d4d5fa93f8950db8916ee9bc532087689bb0e210f58eef0a6c012e4`, Chemistry submission digest `ab77197fd5013b66cd2f599f9a71179fc00e8f5f940faff324dba95735dd508a`. Inherited official aggregate 33.706222959984004 / 33.70619275394735 for default/notebook salt. No score rerun.
+
+- Chemistry exact Gram-preserving joint skew LP: 3 full-group attempts timed out, 126 smaller block screens, zero accepted. Nonlocal sparse-axis/Householder/QR basis moves with exact-kink polish: 4243 trials, zero gain. These are finite negative screens, not global optimality.
+- DQI bounded affine abstract interpreter (up to 12 atoms, conservative fresh-atom abstraction and conditional scope joins): full 159078348 instructions, conservative peak 900 at 112623963; 2997717 positions with 900 potentially live; 120368 zero events. No 899Q allocation admitted. The peak is an upper bound in this abstraction, not proof 900Q is necessary.
+- Exact affine constant/equal/complement-control paid deletion screen and same-guard commuting shared-pair CCZ screen: zero hits on this parent. Not a general nonlinear or cross-guard lower bound.
+
+Reproducibility bundle `GVQCC_score_sprint_negative_20261207.zip`, SHA-256 `0a32111c4018271598625af20d9e996d9c9aa41616aa96e7004e84de68c9494c`, contains actual local scripts, logs and receipt; parent binary is not published. No new KMB, executed paid decrease, Lean/native/official PASS or new aggregate. Native runtime absent in local environment; no adoption, merge or submission. Do not repeat these restricted scans without new mathematical premises.
