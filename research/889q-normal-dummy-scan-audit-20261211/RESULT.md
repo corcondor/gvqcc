@@ -1,0 +1,9 @@
+# Actual short-path diagnosis — NOT ADOPTED
+Parent def25a7d4151738846b8aeacdb1adc38e45a93cc7567f29286af9a3f62f058cd. Audited full 889Q KMB. Initial 53,147,374 operations contain no quantum operations; routing is mask-dependent. NORMAL and SHORT are distinct. NORMAL scan [96976237,101386463) contains zero paid operations, 40,260 reset and 40,261 HMR operations. Exact pattern matching found 4,025 reset/HMR dummy chains surrounded by paired X and BIT_INVERT, out of 4,026 conditional cells. Every HMR in the matched chains follows reset of its target. The omitted nonlinear scan work is a structural reason to reject the cheap NORMAL route; this audit does not prove the cause of every SHORT-route error.
+
+Forced NORMAL in independent C++ simulator (not a changed KMB, not Native or official evaluation):
+| Frozen input batch | shots | paid total | phase errors | value/junk/mask errors |
+|---|---:|---:|---:|---:|
+| default_00 | 256 | 72310643 | 132 | 0/0/0 |
+| notebook-verification_00 | 256 | 72310523 | 122 | 0/0/0 |
+Total 254/512 phase errors; mean 282463.21484375 paid. Actual parent KMB and frozen input panels come from prior conversation archives. The independent diagnostic archive GVQCC_889Q_actual_short_scan_DIAGNOSTIC_ONLY.zip (3,231,690 bytes; SHA256 fcd2aa22d96ce98bdc00250802fcb8469a5b3e3f7e12369934c7f89130da072a) includes exact C++ audit and replay sources, two input panels, logs, receipt and reproduction commands. No new candidate KMB, no error reduction, no official or Native shots, no Lean proof, no submission. Do not repeat diagnosis as if it were an implementation result.
