@@ -1,0 +1,40 @@
+name: Raw syndrome extraction Lean checks
+on:
+  push:
+    branches: [research/dqi889-loewner-raw-extractor-20261211]
+    paths:
+      - 'research/dqi889-loewner-chart-20261211/raw_extract/*.lean'
+      - '.github/workflows/dqi889-raw-right-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/raw_extract
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Lean 4.35.0 and check axioms
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          set -o pipefail
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.35.0 lean -DwarningAsError=true RawExtract.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path("lean.log").read_text()
+          claims=re.findall(r"depends on axioms: \[([^\]]*)\]",s)
+          assert len(claims)+s.count("does not depend on any axioms")==9
+          for claim in claims:
+              assert set(map(str.strip,claim.split(","))) <= {"propext","Classical.choice","Quot.sound"}
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-right-strict-lean-log
+          path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/lean.log

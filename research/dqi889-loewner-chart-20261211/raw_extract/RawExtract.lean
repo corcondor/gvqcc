@@ -1,4 +1,4 @@
-import Std.Tactic.BVDecide
+import Init.Data.BitVec.Lemmas
 import Lean.Elab.Tactic.Omega
 
 namespace GVQCC.RawExtract
@@ -21,16 +21,11 @@ theorem prefixMasks_terminate (m : Nat → BitVec 6) (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [prefixMasks, ih]
-    generalize m n = a
-    generalize m (n+1) = b
-    bv_decide
+    simp only [prefixMasks, ih, ← BitVec.xor_assoc, BitVec.xor_self, BitVec.zero_xor]
 
 theorem prefixMasks_empty_row (m : Nat → BitVec 6) (r : Nat) :
-    prefixMasks m r ^^^ m r = 0 := by
-  rw [prefixMasks_terminate]
-  generalize m r = a
-  bv_decide
+    prefixMasks m r ^^^ m r = 0#6 := by
+  rw [prefixMasks_terminate, BitVec.xor_self]
 
 /-- When the target index is in a descending band, the Frobenius source
     stays below that band. The other source is handled by the within-band

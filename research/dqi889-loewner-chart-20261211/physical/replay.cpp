@@ -98,7 +98,7 @@ struct Circuit {
                     g.b = next(6);
                     if (g.b >= q) throw std::runtime_error("wire index out of range");
                     break;
-                case 0x31:
+                case 0x31: case 0x32:
                     g.a = next(2);
                     g.b = next(3);
                     g.c = next(4);
@@ -124,6 +124,12 @@ struct Circuit {
                 case 0x21: qv[g.b] ^= qv[g.a]; break;
                 case 0x22: std::swap(qv[g.a], qv[g.b]); break;
                 case 0x31: qv[g.c] ^= qv[g.a] & qv[g.b]; break;
+                case 0x32: {
+                    const U64 changed = qv[g.a] & (qv[g.b] ^ qv[g.c]);
+                    qv[g.b] ^= changed;
+                    qv[g.c] ^= changed;
+                    break;
+                }
             }
         }
         return phase;

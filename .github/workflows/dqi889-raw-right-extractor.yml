@@ -6,8 +6,6 @@ on:
       - 'research/dqi889-loewner-chart-20261211/raw_extract/*.py'
       - 'research/dqi889-loewner-chart-20261211/raw_extract/*.hpp'
       - 'research/dqi889-loewner-chart-20261211/raw_extract/*.cpp'
-      - 'research/dqi889-loewner-chart-20261211/raw_extract/*.lean'
-      - '.github/workflows/dqi889-raw-right-extractor.yml'
   workflow_dispatch:
 
 permissions:
@@ -67,26 +65,6 @@ jobs:
         with:
           name: raw-right-build-receipts
           path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/receipts/
-
-  lean:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: research/dqi889-loewner-chart-20261211/raw_extract
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run Lean 4.35.0
-        shell: bash
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          set -o pipefail
-          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.35.0 lean -DwarningAsError=true RawExtract.lean | tee lean.log
-          ! grep -E 'sorryAx|native_decide' lean.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: raw-right-lean-log
-          path: ${{ github.workspace }}/research/dqi889-loewner-chart-20261211/raw_extract/lean.log
 
   official-inputs:
     needs: build
