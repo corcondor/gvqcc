@@ -1,5 +1,28 @@
 # 900Q DQIと参加者の公開実装の比較
 
+## Acceleratorerの全ツリーで確認した版と設定
+
+対象コミットは `1ca25c432a5ebd72b7cbeb54d316f97c10f0a453`。追跡中の1,521ファイルと、同梱の2 ZIPに収録された509ファイルを読み込み、Gitオブジェクト、SHA-256、ファイル形式、実験・回路の識別子を照合した。設定22ファイル、実験記録、原票、生成コード、論文ノート、削除台帳を確認範囲に含めた。 [対象ツリー](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/tree/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453)
+
+### JackVDの版を特定できる記録
+
+| 記録 | 幅 | DQI費用 | 内容 |
+| --- | ---: | ---: | --- |
+| exp-140 / exp-149 | 899Q | 301,529,172,644 | 同じ `710960df`。導関数による商と公開マスクを使う二段の処理。既定saltの平均313,186.64 paid、復元・位相0件 |
+| exp-152 の全70モーメント版 | 953Q | 414,662,404,877 | 原票に幅と費用の記載あり |
+| exp-152 の paired 版 | 899Q | 768,739,911,446 | 原票に幅と費用の記載あり |
+
+`exp-152` の原票には回路SHAの記載がなく、ここでは費用と記述で区別した。 [exp-140原票](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/evals/2026-12-03-exp140-jackvd-dqi-lead.json) · [exp-149原票](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/evals/2026-12-03-exp149-jackvd-refresh.json) · [exp-152原票](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/evals/2026-12-03-exp152-current-screen.json)
+
+`cleanup/` にはJackVDの**19種類の圧縮アーカイブ**の名前・サイズ・SHA-256が残る。例えば `dqi-c19-shared-norms-and-series.tar.xz`、`dqi-c32-chart-and-mask-receiver.tar.xz`、`dqi-forney-history-and-schur-poles.tar.xz`、`dqi-pivot-return-and-packed-divsteps.tar.xz` がある。別の台帳は、旧アーカイブの展開先にあった `c19_batched_source.zip`、`c19_paired_source.zip`、`cold_source.zip` も記録していた。これは配布物の来歴を確認する手掛かりで、ZIP本体とそのソースの内容は未取得。 [19アーカイブの台帳](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/cleanup/2026-12-03-artifact-prune-manifest.json) · [展開済みソースZIPの台帳](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/cleanup/2026-12-06-workspace-prune-manifest.json#L216)
+
+### 周辺の実験と再現を支える設定
+
+- `exp-155` は公開ノートを横断し、Alex Chilton版が `exp-154` と18メンバーすべて同一であることを照合した。`exp-156` はArsenの `6faebf1c` を試した実験で、DQI費用305,032,539,778、復元・位相0件。Arsenの公開コードでは24ビットの零判定をさらに1段切り、コピーを測定した8箇所の位相補償を修正している。 [exp-155](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-155/README.md) · [exp-156](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-156/README.md) · [Arsenのコードと原票](https://www.kaggle.com/code/arsen123/qcc-public-frontier-full-independent-audit)
+- Dianaの生成器 `v156` は `exp-101`。890Q、Native 4,096件で平均359,300.734 paid、復元・位相0件。`exp-152` の再構築試行は指定の入力ZIP3個が揃わず生成前に終了した。Rithvikの `exp-102` では独立した2出力をソースから再構築でき、良い方は890Q・327,945.97 paid・公式102,400件で復元・位相0件だった。 [exp-101](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-101/README.md) · [exp-152](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-152/README.md) · [exp-102](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-102/README.md)
+- 算術の接続では `exp-162` が直接Bézoutの写像を両モード各300件で検査した。ある別のFMA実験では、位相走査に渡す分子にロケータ導関数の逆元が必要で、低ランクの行を直接接続すると位相が一致しなかった。直接Bézoutの写像と全回路の原価には検証範囲の差がある。 [exp-162](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-162/README.md) · [FMAの境界式](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/literature/papers/lit-fma-dqi-residue.md)
+- `.claude` は調査、実装、査読、提出を担当別に定義する。実験規約は仮説・親回路・計測条件を記録し、生成物のSHAと検証ログを残す。設定の `PostToolUse` は `scripts/build_index.py` を呼び、実験・Kaggle・論文の索引を更新する。査読規約は既存原票から確認し、再実行する場合は理由を記録する。比較では、SHAが載っている版をそのSHAで同定し、残りは原票の幅と費用を記録した。 [Claude設定](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/.claude/settings.json) · [実験規約](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/.claude/skills/experiment-protocol/SKILL.md) · [査読規約](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/.claude/skills/critique-checklist/SKILL.md) · [索引生成コード](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/scripts/build_index.py)
+
 ## 70症候から始まる全回路の成績
 
 | 回路 | 量子幅 | 命令数 | 既定saltの平均paid | 復元 / 位相誤り | DQI費用 |
