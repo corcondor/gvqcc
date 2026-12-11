@@ -41,4 +41,12 @@
 | 復元修正版 `ecc4edfd` | `ecc4edfdc6e93298b182f330f333353a0947f9e9313ea9f51340134c7fa23cc0` |
 | 64乗版 `20156fae` | `20156faeee9106ed0c6a9e4fe9c14b491c22cdbdaa1a55368231e7a252dee6fc` |
 
-修正版2本の全KMB本体は計測環境に保存し、展開後のSHA-256を上表と照合しました。GitHubには検証記録と原票を収録しています。 [測定と書き戻しの基準回路を復元する差分](deltas/GVQCC_900Q_guarded_projection_17_delta.zip)
+## 全KMBのダウンロード
+
+公式検証で使用した2本を、GitHubの研究用プレリリースに添付しました。展開後のSHA-256は上表のとおりです。
+
+- [復元修正版 ecc4edfd の全KMB](https://github.com/corcondor/gvqcc/releases/download/dqi900-restoration-ecc4edfd/GVQCC_900Q_ecc4edfd.kmb.zst)
+- [64乗版 20156fae の全KMB](https://github.com/corcondor/gvqcc/releases/download/dqi900-restoration-ecc4edfd/GVQCC_900Q_20156fae.kmb.zst)
+- [圧縮ファイルのSHA-256](https://github.com/corcondor/gvqcc/releases/download/dqi900-restoration-ecc4edfd/SHA256SUMS.txt)
+
+[測定と書き戻しの基準回路を復元する差分](deltas/GVQCC_900Q_guarded_projection_17_delta.zip)
