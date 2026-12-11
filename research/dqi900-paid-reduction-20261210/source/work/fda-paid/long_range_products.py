@@ -42,10 +42,10 @@ def sections(plane):
         yield a,b,plane[pos:pos+n]
         pos+=n
 
-def merge(parent,alias,tape,archive,wanted):
+def merge(parent,alias,tape,archive,wanted,*,parent_sha=None):
     from replay659 import Circuit,Piece,tape_digest
     manifest=json.load(archive.open("manifest.json"))
-    if manifest["sha256"]!=wanted or manifest["parent_sha256"]!=phases.PARENT:
+    if manifest["sha256"]!=wanted or manifest["parent_sha256"]!=(parent_sha or phases.PARENT):
         raise ValueError("the archive pin differs from the planned circuit")
     prefix=[sum(piece.sizes[j] for piece in parent.pieces[:-1]) for j in range(9)]
     planes=[iter(sections(archive.read(f"plane-{j}.bin"))) for j in range(1,10)]

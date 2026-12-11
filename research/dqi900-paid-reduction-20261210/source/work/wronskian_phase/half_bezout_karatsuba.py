@@ -172,7 +172,8 @@ def zip_operations(piece):
 
     columns = tuple(iter(np.frombuffer(p, dtype="<u4")) for p in piece.planes[1:])
     for code in piece.planes[0]:
-        operands = tuple(int(next(columns[i])) for i in ((3, 4) if code in (33, 34) else (0, 1, 2)))
+        tags = {17: (5,), 33: (3, 4), 34: (3, 4), 49: (0, 1, 2)}
+        operands = tuple(int(next(columns[i])) for i in tags[code])
         yield (code, *operands, *(0,) * (5-len(operands)))
 
 
