@@ -1,0 +1,29 @@
+name: DQI general-input boundary Lean certificates
+on:
+  push:
+    branches:
+      - 'research/dqi-general-interface-formalization-20261207'
+  pull_request:
+    paths:
+      - 'research/dqi_general_interface/**'
+      - '.github/workflows/dqi-general-interface.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0 certificate check
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_general_interface/Proof.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dqi-general-interface-lean
+          path: lean.log
