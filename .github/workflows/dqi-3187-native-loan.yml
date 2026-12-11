@@ -1,0 +1,49 @@
+name: DQI 3187 native loan ABI and phase certificates
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_3187_native_loan/**'
+      - '.github/workflows/dqi-3187-native-loan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact phase forest and complement laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          cd research/dqi_3187_native_loan
+          python3 fixture.py
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true Concrete.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dqi-3187-native-loan-lean
+          path: research/dqi_3187_native_loan/lean.log
+  native-macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          set -euo pipefail
+          python -m pip install kickmix==1.0.0 numpy==2.3.5
+          cd research/dqi_3187_native_loan
+          python fixture.py --native | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dqi-3187-native-loan-fixtures
+          path: |
+            research/dqi_3187_native_loan/native.log
+            research/dqi_3187_native_loan/phase*.kmb
