@@ -1,0 +1,93 @@
+name: Fraction-free Loewner transfers
+on:
+  push:
+    branches: [research/dqi889-loewner-fraction-free-20261211]
+    paths:
+      - '.github/workflows/dqi889-loewner-fraction-free.yml'
+      - 'research/dqi889-loewner-chart-20261211/fraction_free/*.lean'
+      - 'research/dqi889-loewner-chart-20261211/fraction_free/*.py'
+      - 'research/dqi889-loewner-chart-20261211/physical/replay.cpp'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/physical/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and mathlib cache
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lake" exe cache get Mathlib.Algebra.Field.Basic Mathlib.Tactic.Ring
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check theorems and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=../../fraction_free/FractionFree.lean
+          lean --version > fraction-free.log
+          lake env lean -DwarningAsError=true "$source" | tee -a fraction-free.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("../../fraction_free/FractionFree.lean")
+          log = Path("fraction-free.log").read_text()
+          rows = re.findall(r"depends on axioms: \[([^\]]*)\]", log)
+          assert len(rows) + log.count("does not depend on any axioms") == source.read_text().count("#print axioms ")
+          for row in rows:
+              assert {x.strip() for x in row.split(",")} <= {"propext", "Classical.choice", "Quot.sound"}, row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fraction-free-lean
+          path: research/dqi889-loewner-chart-20261211/physical/lean/fraction-free.log
+
+  replay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/fraction_free
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate circuits and independent reference cases
+        run: |
+          python -m pip install kickmix==1.0.0 numpy==2.4.1
+          python compile.py build/kmb
+          if [[ -f evidence/build.json ]]; then diff -u evidence/build.json build/kmb/build.json; fi
+          python reference.py build/fixtures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fraction-free-kmb
+          path: research/dqi889-loewner-chart-20261211/fraction_free/build/kmb/
+      - name: Replay serialized bytes independently and with Native KickMix
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror ../physical/replay.cpp -o build/replay
+          mkdir -p build/independent
+          for circuit in build/kmb/*.kmb; do
+            name="$(basename "$circuit" .kmb)"
+            build/replay "$circuit" "build/fixtures/$name.bin" > "build/independent/$name.csv"
+          done
+          python ../physical/native.py build/kmb build/fixtures build/native-37 --seed 37
+          python ../physical/native.py build/kmb build/fixtures build/native-217 --seed 217
+          for file in build/independent/*.csv; do
+            cmp "$file" "build/native-37/$(basename "$file")"
+            cmp "$file" "build/native-217/$(basename "$file")"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fraction-free-receipts
+          path: |
+            research/dqi889-loewner-chart-20261211/fraction_free/build/kmb/build.json
+            research/dqi889-loewner-chart-20261211/fraction_free/build/fixtures/reference.json
+            research/dqi889-loewner-chart-20261211/fraction_free/build/independent/
+            research/dqi889-loewner-chart-20261211/fraction_free/build/native-*/

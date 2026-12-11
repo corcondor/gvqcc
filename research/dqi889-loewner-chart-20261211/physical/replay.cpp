@@ -93,6 +93,12 @@ struct Circuit {
                     g.b = next(9);
                     if (g.b >= b) throw std::runtime_error("mask index out of range");
                     break;
+                case 0xa0:
+                    g.a = next(5);
+                    g.b = next(6);
+                    g.c = next(9);
+                    if (g.b >= q || g.c >= b) throw std::runtime_error("CZ operand out of range");
+                    break;
                 case 0x21: case 0x22:
                     g.a = next(5);
                     g.b = next(6);
@@ -120,6 +126,7 @@ struct Circuit {
             switch (g.op) {
                 case 0x11: qv[g.a] ^= live; break;
                 case 0x90: phase ^= qv[g.a] & bv[g.b]; break;
+                case 0xa0: phase ^= qv[g.a] & qv[g.b] & bv[g.c]; break;
                 case 0xc2: bv[g.a] ^= bv[g.b]; break;
                 case 0x21: qv[g.b] ^= qv[g.a]; break;
                 case 0x22: std::swap(qv[g.a], qv[g.b]); break;

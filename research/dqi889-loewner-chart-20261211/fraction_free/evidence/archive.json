@@ -1,0 +1,150 @@
+{
+  "build": {
+    "whole_left_chart": {
+      "sha256": "ae0b6cb5e6528a6c332eaebfa1fd4cc70477da1ad240363eaacc5c81cc693d95",
+      "bytes": 822829,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 91017,
+      "paid": 0,
+      "operations": {
+        "CX": 90426,
+        "SWAP": 591
+      }
+    },
+    "packed_two_points": {
+      "sha256": "42bfc2e00afae642b5246b24ddf21bbe14d05bb87d8c9431044d59ddaf7ba2b3",
+      "bytes": 1661467,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 184199,
+      "paid": 0,
+      "operations": {
+        "CX": 183295,
+        "SWAP": 904
+      }
+    },
+    "query_first_right": {
+      "sha256": "22815c2dbdb6c76671e602a08b4391dc472bdc2921a440bfcea702873e42bb43",
+      "bytes": 1677999,
+      "qubits": 882,
+      "classical_bits": 0,
+      "instructions": 185995,
+      "paid": 152,
+      "operations": {
+        "X": 102,
+        "CX": 184837,
+        "SWAP": 904,
+        "CCX": 152
+      }
+    },
+    "query_first_right_undo": {
+      "sha256": "f4e62c44c7e329f65d24bf20c2292fac52b9372d69cc0491f65df2f481c8d120",
+      "bytes": 3352154,
+      "qubits": 882,
+      "classical_bits": 0,
+      "instructions": 371990,
+      "paid": 304,
+      "operations": {
+        "X": 204,
+        "CX": 369674,
+        "SWAP": 1808,
+        "CCX": 304
+      }
+    },
+    "consume_first_right": {
+      "sha256": "de2eed9308f33ba5d95f2d06df1a9acb9b880bfdde459778762a508d32b8089c",
+      "bytes": 1854107,
+      "qubits": 889,
+      "classical_bits": 0,
+      "instructions": 204579,
+      "paid": 4372,
+      "operations": {
+        "X": 2116,
+        "CX": 197187,
+        "SWAP": 904,
+        "CCX": 4372
+      }
+    },
+    "consume_first_right_undo": {
+      "sha256": "ac5a7b25478f344eace087c93698aa2037d11239251887d23131a222afae0ae1",
+      "bytes": 3704342,
+      "qubits": 889,
+      "classical_bits": 0,
+      "instructions": 409158,
+      "paid": 8744,
+      "operations": {
+        "X": 4232,
+        "CX": 394374,
+        "SWAP": 1808,
+        "CCX": 8744
+      }
+    },
+    "packed_pair_mask": {
+      "sha256": "d19dd368fb1ade821bf8fec7a76cf8c63f03d95dc5c4e78e9dd3e9037845178a",
+      "bytes": 3911227,
+      "qubits": 880,
+      "classical_bits": 841,
+      "instructions": 433120,
+      "paid": 110,
+      "operations": {
+        "BIT_INVERT": 17920,
+        "X": 102,
+        "Z": 840,
+        "CX": 410870,
+        "CZ": 1470,
+        "SWAP": 1808,
+        "CCX": 110
+      }
+    },
+    "nonpivot_frontier_mask": {
+      "sha256": "55a7a87c1be8967ffbce7bf4784b770330859493916a1d79ce3cc62fd0dc38db",
+      "bytes": 4139701,
+      "qubits": 889,
+      "classical_bits": 409,
+      "instructions": 458510,
+      "paid": 752,
+      "operations": {
+        "BIT_INVERT": 22156,
+        "X": 288,
+        "Z": 408,
+        "CX": 431670,
+        "CZ": 1428,
+        "SWAP": 1808,
+        "CCX": 752
+      }
+    },
+    "final_scale": {
+      "sha256": "f73c12d9b44afebfcc0c1d7a34031a05d423fbdaad3b933ce2c99c728c034e9e",
+      "bytes": 864564,
+      "qubits": 889,
+      "classical_bits": 0,
+      "instructions": 93836,
+      "paid": 4094,
+      "operations": {
+        "X": 52,
+        "CX": 89270,
+        "SWAP": 420,
+        "CCX": 4094
+      }
+    },
+    "final_scale_undo": {
+      "sha256": "a4cd204de098a4ecc53b72c9cd72c4833e5343efd851b35565b52f686c8d7745",
+      "bytes": 1725256,
+      "qubits": 889,
+      "classical_bits": 0,
+      "instructions": 187672,
+      "paid": 8188,
+      "operations": {
+        "X": 104,
+        "CX": 178540,
+        "SWAP": 840,
+        "CCX": 8188
+      }
+    }
+  },
+  "archive": {
+    "bytes": 2016000,
+    "sha256": "b1264ecb0c6dd70c2807f802160c9a4ca338dbf29dd3585d04010162dc6c6d82"
+  }
+}
