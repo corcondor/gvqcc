@@ -1,0 +1,115 @@
+{
+  "scope": "CPU, no KMB or score. GF multiplication slots per forward pass, including data-dependent 0 and 1. Inverses, linear squares, inverse path, tests and controls separate.",
+  "payload_bits": 840,
+  "structured": {
+    "seed": 20261213,
+    "counts": {
+      "tests": 631,
+      "restored": 631,
+      "matching_bm": 631,
+      "roots": 14910,
+      "differs_from_reduced": 595
+    },
+    "forward": {
+      "normalization_mul": {
+        "mean": 442.16164817749603,
+        "min": 0,
+        "max": 1225
+      },
+      "reciprocal_mul": {
+        "mean": 9177.670364500793,
+        "min": 0,
+        "max": 27370
+      },
+      "lift_mul": {
+        "mean": 583.594294770206,
+        "min": 0,
+        "max": 1785
+      },
+      "final_mul": {
+        "mean": 67.89223454833598,
+        "min": 0,
+        "max": 102
+      },
+      "reciprocal_square": {
+        "mean": 215.16957210776545,
+        "min": 0,
+        "max": 595
+      },
+      "inverses": {
+        "mean": 36.931854199683045,
+        "min": 0,
+        "max": 105
+      },
+      "steps": {
+        "mean": 12.310618066561014,
+        "min": 0,
+        "max": 35
+      },
+      "total_mul": {
+        "mean": 10271.31854199683,
+        "min": 0,
+        "max": 30482
+      }
+    },
+    "projective_identity_all_roots": true
+  },
+  "panel": {
+    "seed": 20261212,
+    "batch": 256,
+    "counts": {
+      "shots": 1024,
+      "restored": 1024,
+      "matching_bm": 1024,
+      "phase_errors": 0,
+      "roots": 31887,
+      "differs_from_reduced": 1000
+    },
+    "forward": {
+      "normalization_mul": {
+        "mean": 1205.3115234375,
+        "min": 1029,
+        "max": 1225
+      },
+      "reciprocal_mul": {
+        "mean": 27307.4609375,
+        "min": 25732,
+        "max": 27370
+      },
+      "lift_mul": {
+        "mean": 1414.6630859375,
+        "min": 630,
+        "max": 1785
+      },
+      "final_mul": {
+        "mean": 90.4189453125,
+        "min": 60,
+        "max": 102
+      },
+      "reciprocal_square": {
+        "mean": 587.08984375,
+        "min": 504,
+        "max": 595
+      },
+      "inverses": {
+        "mean": 93.4072265625,
+        "min": 63,
+        "max": 105
+      },
+      "steps": {
+        "mean": 31.1357421875,
+        "min": 21,
+        "max": 35
+      },
+      "total_mul": {
+        "mean": 30017.8544921875,
+        "min": 27451,
+        "max": 30482
+      }
+    },
+    "projective_identity_all_roots": true,
+    "padded_sha256": "be83cb106d20f66ba1650995b612e96bb0438448bb2029168ce8fec5f7091eab",
+    "canonical_sha256": "00bfd4661ff46caf45bd9d028cafe5784e8235df703d97dc7d2441bcbfaba7f9",
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "ops": 17907804,
+  "paid": 778050,
+  "Q": 884,
+  "bits": 49140,
+  "counts": {
+    "CX": 15260374,
+    "X": 99908,
+    "CCX": 778050,
+    "CZ_conditioned": 1769472
+  },
+  "bytes": 171280425,
+  "sha256": "eb32323fdcd860d3861d32afd25d29cc5152d53fd5f2339f6b95cc025b8b0afc",
+  "roundtrip_per_point": {
+    "root": {
+      "ops": 46,
+      "ccx": 22
+    },
+    "z": {
+      "ops": 1226,
+      "ccx": 90
+    },
+    "norm": {
+      "ops": 484,
+      "ccx": 30
+    },
+    "subfield_norm": {
+      "ops": 68,
+      "ccx": 12
+    },
+    "inverse_GF8": {
+      "ops": 18,
+      "ccx": 6
+    },
+    "gate": {
+      "ops": 6,
+      "ccx": 6
+    },
+    "masked_inverse": {
+      "ops": 116,
+      "ccx": 24
+    }
+  }
+}

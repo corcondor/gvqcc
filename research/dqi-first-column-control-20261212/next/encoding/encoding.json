@@ -1,0 +1,170 @@
+{
+  "scope": "CPU canonical GF pair. Not a circuit. Forward products exclude inversions, controls, constants, operand 0/1, all checks and recovery.",
+  "node_order": "1 through 69 then 0",
+  "payload_bytes": 105,
+  "points": [
+    1,
+    2739,
+    2214,
+    1319,
+    3364,
+    937,
+    826,
+    3214,
+    2883,
+    3182,
+    1198,
+    2055,
+    1255,
+    685,
+    2939,
+    936,
+    2441,
+    1064,
+    3684,
+    330,
+    1799,
+    2877,
+    2153,
+    2542,
+    1813,
+    1798,
+    398,
+    207,
+    3273,
+    2609,
+    1199,
+    692,
+    3137,
+    1930,
+    1631
+  ],
+  "structured": {
+    "weights": [
+      0,
+      35
+    ],
+    "counts": {
+      "all_anchors": 72,
+      "tests": 288,
+      "roots": 5040,
+      "restore": 288,
+      "none": 72,
+      "mixed": 72,
+      "cyclic_shared_roots": 36,
+      "last_anchors": 36
+    },
+    "sha256": "1ed07384fbb193d0621c72a2177039650a6791c1ab0055d929a2b8f66b5fd9e9",
+    "arithmetic": {
+      "first": {
+        "mean": 647.8680555555555,
+        "min": 102,
+        "max": 1468
+      },
+      "long_reduction": {
+        "mean": 537.96875,
+        "min": 0,
+        "max": 936
+      },
+      "low_quotient": {
+        "mean": 101.83333333333333,
+        "min": 0,
+        "max": 210
+      },
+      "high_quotient": {
+        "mean": 76.07638888888889,
+        "min": 0,
+        "max": 198
+      },
+      "middle": {
+        "mean": 30.80902777777778,
+        "min": 0,
+        "max": 35
+      },
+      "fast_reduction": {
+        "mean": 208.71875,
+        "min": 0,
+        "max": 443
+      },
+      "original_plus_long": {
+        "mean": 1185.8368055555557,
+        "min": 102,
+        "max": 1956
+      },
+      "original_plus_fast": {
+        "mean": 856.5868055555555,
+        "min": 102,
+        "max": 1470
+      },
+      "inversions": {
+        "mean": 29.006944444444443,
+        "min": 0,
+        "max": 70
+      }
+    }
+  },
+  "panel": {
+    "seed": 20261212,
+    "batch": 256,
+    "counts": {
+      "shots": 1024,
+      "roots": 31887,
+      "restored": 1024,
+      "phase_errors": 0,
+      "anchors": 440,
+      "shared_cyclic": 240,
+      "long_same": 1024,
+      "over1477": 0
+    },
+    "arithmetic": {
+      "first": {
+        "mean": 1359.2138671875,
+        "min": 1031,
+        "max": 1468
+      },
+      "long_reduction": {
+        "mean": 349.98828125,
+        "min": 0,
+        "max": 896
+      },
+      "low_quotient": {
+        "mean": 11.712890625,
+        "min": 0,
+        "max": 105
+      },
+      "high_quotient": {
+        "mean": 7.8603515625,
+        "min": 0,
+        "max": 91
+      },
+      "middle": {
+        "mean": 33.896484375,
+        "min": 0,
+        "max": 35
+      },
+      "fast_reduction": {
+        "mean": 53.4697265625,
+        "min": 0,
+        "max": 231
+      },
+      "original_plus_long": {
+        "mean": 1709.2021484375,
+        "min": 1447,
+        "max": 1957
+      },
+      "original_plus_fast": {
+        "mean": 1412.68359375,
+        "min": 1250,
+        "max": 1470
+      },
+      "inversions": {
+        "mean": 63.1376953125,
+        "min": 43,
+        "max": 70
+      }
+    },
+    "sha256": "00bfd4661ff46caf45bd9d028cafe5784e8235df703d97dc7d2441bcbfaba7f9",
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "kickmix_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80"
+  }
+}
