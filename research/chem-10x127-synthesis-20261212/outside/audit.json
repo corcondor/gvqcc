@@ -1,0 +1,184 @@
+{
+  "D004_cost_model": {
+    "FDMA": 14664,
+    "FMA_dp": {
+      "one_pass_plus_190871": 365843,
+      "products": 4166,
+      "single_pass_42": 174972,
+      "split": [
+        38,
+        32
+      ],
+      "two_passes_42": 349944
+    },
+    "FMA_pow2": {
+      "one_pass_plus_190871": 377981,
+      "products": 4455,
+      "single_pass_42": 187110,
+      "split": [
+        64,
+        6
+      ],
+      "two_passes_42": 374220
+    }
+  },
+  "accelra_exp_163": {
+    "date": "2026-12-10",
+    "score": 33.63197,
+    "source_owned": false,
+    "tasks": {
+      "chemistry": {
+        "npz_sha256": "29874860b2c1f10fdc15852c5be38464c5ee863e0f0c884b8b7929bfa7cc95f1",
+        "qubits": 405,
+        "score": 244111283.61454204,
+        "toffoli_count": 12862.0
+      },
+      "dqi": {
+        "phase_errors": 0,
+        "qubits": 900,
+        "score": 305026837208.251,
+        "sha256": "0af13d330e757dbf0acf8f1fd1a44a04483191877a1f359dff1463cb06e84c44",
+        "toffoli_count": 316115.8734,
+        "value_errors": 0,
+        "verified_shots": 102400
+      },
+      "invsqrt": {
+        "qubits": 36,
+        "score": 60127.786384860774,
+        "sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1"
+      }
+    }
+  },
+  "chemistry_bounds": {
+    "K": 559.1324731485038,
+    "Q405_caps": [
+      {
+        "H": 6200,
+        "max_if_lambda_unchanged": 3295,
+        "max_not_excluded_by_bound": 3306,
+        "shape": [
+          10,
+          127,
+          38
+        ]
+      },
+      {
+        "H": 5985,
+        "max_if_lambda_unchanged": 3403,
+        "max_not_excluded_by_bound": 3413,
+        "shape": [
+          9,
+          111,
+          45
+        ]
+      },
+      {
+        "H": 5567,
+        "max_if_lambda_unchanged": 3612,
+        "max_not_excluded_by_bound": 3622,
+        "shape": [
+          12,
+          95,
+          34
+        ]
+      },
+      {
+        "H": 5403,
+        "max_if_lambda_unchanged": 3694,
+        "max_not_excluded_by_bound": 3704,
+        "shape": [
+          12,
+          95,
+          32
+        ]
+      }
+    ],
+    "ref_cost_3185": 242778329.13144565,
+    "strict_lower_bound_lambda": 46.78617959252637,
+    "strict_upper_bound_relative_reduction": 0.001607892051425086
+  },
+  "public_atlas": {
+    "count": 412,
+    "passing": 409,
+    "searched": [
+      {
+        "all_precisions": 0,
+        "shape": [
+          12,
+          95,
+          34
+        ]
+      },
+      {
+        "all_precisions": 0,
+        "shape": [
+          12,
+          95,
+          32
+        ]
+      },
+      {
+        "all_precisions": 0,
+        "shape": [
+          9,
+          111,
+          45
+        ]
+      },
+      {
+        "all_precisions": 0,
+        "shape": [
+          10,
+          127,
+          38
+        ]
+      }
+    ],
+    "seven_bit": [
+      {
+        "all": 14,
+        "passing": 14,
+        "shape": [
+          9,
+          127,
+          45
+        ]
+      },
+      {
+        "all": 87,
+        "passing": 87,
+        "shape": [
+          9,
+          127,
+          46
+        ]
+      }
+    ],
+    "shape_count": 31
+  },
+  "salt_tests": {
+    "dqi": {
+      "cost_ratio_max_min": 1.0085009453213185,
+      "hash_unknown": true,
+      "n": 9,
+      "phase_error_sum": 0,
+      "value_error_hist": {
+        "0": 4,
+        "1": 4,
+        "2": 1
+      }
+    },
+    "invsqrt": {
+      "max_error_fraction": 0.9988234118645649,
+      "n": 8,
+      "worst_x": [
+        484
+      ]
+    }
+  },
+  "source_sha256": {
+    "map": "77447be88aeb7dfe1263e322e687383644cdee0dfe64184f99bfc675d9467d4f",
+    "receipt": "795c743b6e2d4041ab8746c5ce5052491ff7c8ef5cfb5ffbabad62544f203681",
+    "salts": "844c5ae0f4a55a82aeeb2bd53969e22a5a4f064caca6ae167707c596786e96eb"
+  }
+}

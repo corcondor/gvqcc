@@ -1,0 +1,6 @@
+Original circuit builder: Syed Asad Ali. The circuit parents were supplied as the 3,215-paid, 3,214-paid and 3,211-paid C45 families. The build starts from the latest supplied parent. The 3,214 and 3,211 inputs introduced improvements to banks 0 and 11, respectively. The checked recipe list records the banks rebuilt for this release. See repro/NOTICE_Lean and NOTICE.txt for upstream component credits, including Aaron Flouro and goodpjw2008.
+
+The weight fields W and H2_I are from goodpjw2008, QCC | Past the One-Norm Kink, version 4 of 4 December 2026. The v4 notebook credits prvsiyan's refit as its starting table. Its upstream Aaron Flouro bundle has SHA-256 8ad8ecbd7ce0f61abeaaae849d93c7ce86a9a7ac509bf2d6f2321f3eca1a5d01. The downloaded notebook has SHA-256 66417656ab3f23028ffcc2a01d96a768b7150f4b26ab9aed0c0b9ee04587c3f3. The notebook's own decoded little-endian C-order W,H2_I pair commitment is 89c3dd745586ddad895ab582c214bf3085b5c966303a11b9c8049b0ebfef8353. The weights archive shipped here contains copies of precisely those two arrays.
+
+Modifications in this study: combine the pinned v4 weights with the user-supplied C45 family, rerun the official native reference verifier, and evaluate the angle-loader checker directly from Lean source.
+

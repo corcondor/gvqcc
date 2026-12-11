@@ -1,0 +1,91 @@
+{
+  "split": {
+    "tests": {
+      "checked": 168,
+      "irregular": 72,
+      "weight35": 98,
+      "weight35_collision": 44,
+      "regular": 96,
+      "regular_collision": 43,
+      "weight35_no_collision": 54,
+      "weight35_irregular": 2
+    },
+    "dp_cost": {
+      "left_root_size": 37,
+      "action": 405,
+      "merge": 814,
+      "ratio_products": 69,
+      "raw_numerator": 0,
+      "total_products": 1288,
+      "inversions": 70,
+      "one_way_proxy": 58716,
+      "return_plus_671_proxy": 308303,
+      "left_matrix_and_pristine_tail_bits": 1272,
+      "left_matrix_and_pair_tail_bits": 1668
+    }
+  },
+  "locator_plus_raw": {
+    "tests": {
+      "raw_roundtrip": 168,
+      "checked": 168,
+      "irregular": 72,
+      "weight35": 98,
+      "weight35_collision": 44,
+      "regular": 96,
+      "regular_collision": 43,
+      "weight35_no_collision": 54,
+      "weight35_irregular": 2
+    },
+    "dp_cost": {
+      "left_root_size": 37,
+      "action": 405,
+      "merge": 747,
+      "ratio_products": 69,
+      "raw_numerator": 67,
+      "total_products": 1288,
+      "inversions": 70,
+      "one_way_proxy": 58716,
+      "return_plus_671_proxy": 308303,
+      "left_matrix_and_pristine_tail_bits": 1272,
+      "left_matrix_and_pair_tail_bits": 1668
+    }
+  },
+  "jet": {
+    "tests": {
+      "checked": 168,
+      "irregular": 71,
+      "weight35": 98,
+      "weight35_no_collision": 98,
+      "regular": 97,
+      "weight35_irregular": 1
+    },
+    "dp_cost": {
+      "left_root_size": 38,
+      "action": 649,
+      "merge": 774,
+      "ratio_products": 69,
+      "raw_numerator": 0,
+      "total_products": 1492,
+      "inversions": 70,
+      "one_way_proxy": 67284,
+      "return_plus_671_proxy": 325439,
+      "left_matrix_and_pristine_tail_bits": 1284,
+      "left_matrix_and_pair_tail_bits": 1668
+    }
+  },
+  "collision": {
+    "x": 1,
+    "amps": [
+      1,
+      2
+    ],
+    "first_moment_xor": 3,
+    "identical_weighted_pair": true,
+    "skipped_pivots": [
+      0,
+      0
+    ],
+    "raw_pairs_differ": true,
+    "uniform_weight35_overlap_probability": 0.44968975271455824
+  }
+}
