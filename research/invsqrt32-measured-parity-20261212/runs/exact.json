@@ -1,0 +1,65 @@
+{
+  "parent": {
+    "violations": 0,
+    "min_units": 58803291,
+    "min_turns": 3.1877327925748655e-12,
+    "min_at": 1604155,
+    "worst_ratio": 0.9985689384124458,
+    "worst_at": 716
+  },
+  "delete_only": {
+    "violations": 1097,
+    "min_units": -183542806,
+    "min_turns": -9.949875450464274e-12,
+    "min_at": 3267,
+    "worst_ratio": 1.2818710959850963,
+    "worst_at": 2851189
+  },
+  "corrected": {
+    "violations": 0,
+    "min_units": 1318992,
+    "min_turns": 7.150269959455002e-14,
+    "min_at": 12998,
+    "worst_ratio": 0.9999679004085755,
+    "worst_at": 716
+  },
+  "retuned_without_correction": {
+    "violations": 74,
+    "min_units": -119810831,
+    "min_turns": -6.494958162874681e-12,
+    "min_at": 1875971,
+    "worst_ratio": 1.1492482728933011,
+    "worst_at": 1875971
+  },
+  "always_flip": {
+    "violations": 434105,
+    "min_units": -597992506,
+    "min_turns": -3.241723870676255e-11,
+    "min_at": 1104097,
+    "worst_ratio": 1.9574885909121074,
+    "worst_at": 3099384
+  },
+  "x_interval_tree": {
+    "0": {
+      "required": 74,
+      "forbidden": 434105,
+      "indifferent": 2699273,
+      "intervals": 74,
+      "optional_flips": 6018,
+      "first_required": 1063948,
+      "last_required": 3101120
+    },
+    "1318992": {
+      "required": 74,
+      "forbidden": 437403,
+      "indifferent": 2695975,
+      "intervals": 74,
+      "optional_flips": 6018,
+      "first_required": 1063948,
+      "last_required": 3101120
+    }
+  },
+  "total_flips": 6092,
+  "new_angle_turns": -3.248874139717209e-11,
+  "scope": "all x, all-zero measurement transcript"
+}
