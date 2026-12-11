@@ -1,0 +1,166 @@
+{
+  "legal_inputs": 145,
+  "coset_schoolbook": {
+    "mean": {
+      "transport_products": 770.0,
+      "merge_products": 2001.4620689655173
+    },
+    "max_bilinear_products": 5056
+  },
+  "coset_evaluated": {
+    "mean": {
+      "transport_products": 770.0,
+      "merge_products": 1001.6758620689656
+    },
+    "max_bilinear_products": 2617
+  },
+  "additive_schoolbook": {
+    "mean": {
+      "transport_products": 770.0,
+      "merge_products": 2415.2344827586207
+    },
+    "max_bilinear_products": 5056
+  },
+  "additive_evaluated": {
+    "mean": {
+      "transport_products": 770.0,
+      "merge_products": 1203.1586206896552
+    },
+    "max_bilinear_products": 2617
+  },
+  "wb_additive_frame": {
+    "build": {
+      "sha256": "1c6c9b57ffa42c50bac29ef095391dcf67462ae81eea46aa32a834d522138163",
+      "bytes": 3172468,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 352088,
+      "paid": 0,
+      "operations": {
+        "CX": 351746,
+        "SWAP": 342
+      }
+    },
+    "native": {
+      "shots": 177,
+      "errors": {
+        "data": 0,
+        "workspace": 0,
+        "phase": 0,
+        "mask": 0
+      },
+      "min_paid": 0,
+      "max_paid": 0,
+      "mean_paid": 0.0,
+      "sha256": "1c6c9b57ffa42c50bac29ef095391dcf67462ae81eea46aa32a834d522138163"
+    }
+  },
+  "wb_additive_frame_inverse": {
+    "build": {
+      "sha256": "72efecdc5ea45a32aa88487210d1d2e636879ec47e4f26c824278f2913f43c6b",
+      "bytes": 3172468,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 352088,
+      "paid": 0,
+      "operations": {
+        "CX": 351746,
+        "SWAP": 342
+      }
+    },
+    "native": {
+      "shots": 177,
+      "errors": {
+        "data": 0,
+        "workspace": 0,
+        "phase": 0,
+        "mask": 0
+      },
+      "min_paid": 0,
+      "max_paid": 0,
+      "mean_paid": 0.0,
+      "sha256": "72efecdc5ea45a32aa88487210d1d2e636879ec47e4f26c824278f2913f43c6b"
+    }
+  },
+  "schoolbook_row_join": {
+    "build": {
+      "sha256": "b27d9dcdc214100974dc288585ae36e4e32ca693a8dc88188976198107c006b6",
+      "bytes": 2220340,
+      "qubits": 816,
+      "classical_bits": 0,
+      "instructions": 242648,
+      "paid": 8232,
+      "operations": {
+        "CX": 234416,
+        "CCX": 8232
+      }
+    },
+    "native": {
+      "shots": 128,
+      "errors": {
+        "data": 0,
+        "workspace": 0,
+        "phase": 0,
+        "mask": 0
+      },
+      "min_paid": 8232,
+      "max_paid": 8232,
+      "mean_paid": 8232.0,
+      "sha256": "b27d9dcdc214100974dc288585ae36e4e32ca693a8dc88188976198107c006b6"
+    }
+  },
+  "evaluated_row_join": {
+    "build": {
+      "sha256": "cced1ba7bf8445763a19df788113efdd5c9ad5e548facaf59077f4bd67f0c0e7",
+      "bytes": 6214468,
+      "qubits": 816,
+      "classical_bits": 0,
+      "instructions": 689128,
+      "paid": 2184,
+      "operations": {
+        "CX": 686944,
+        "CCX": 2184
+      }
+    },
+    "native": {
+      "shots": 128,
+      "errors": {
+        "data": 0,
+        "workspace": 0,
+        "phase": 0,
+        "mask": 0
+      },
+      "min_paid": 2184,
+      "max_paid": 2184,
+      "mean_paid": 2184.0,
+      "sha256": "cced1ba7bf8445763a19df788113efdd5c9ad5e548facaf59077f4bd67f0c0e7"
+    }
+  },
+  "evaluated_row_join_inverse": {
+    "build": {
+      "sha256": "cf439d93940e0572cd00a6082c5f41b6aff16f0e00f8c05d008eb9465b026be6",
+      "bytes": 6214468,
+      "qubits": 816,
+      "classical_bits": 0,
+      "instructions": 689128,
+      "paid": 2184,
+      "operations": {
+        "CX": 686944,
+        "CCX": 2184
+      }
+    },
+    "native": {
+      "shots": 128,
+      "errors": {
+        "data": 0,
+        "workspace": 0,
+        "phase": 0,
+        "mask": 0
+      },
+      "min_paid": 2184,
+      "max_paid": 2184,
+      "mean_paid": 2184.0,
+      "sha256": "cf439d93940e0572cd00a6082c5f41b6aff16f0e00f8c05d008eb9465b026be6"
+    }
+  }
+}
