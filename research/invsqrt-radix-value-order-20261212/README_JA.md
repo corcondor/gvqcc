@@ -43,3 +43,5 @@ bash refits.sh low2_order relative
 ```
 
 `RADIUS=5` で既定±2より広い探索、`ORDER` で上位桁の処理順を明示できる。CORDER、BORDER、QORDERで他の段の順も指定できる。比較用ライセンス・回路の由来は元の公開コミットを参照。
+
+追試：最良KMBは[空salt](results/edges_all/default_64.json)・[notebook](results/edges_all/notebook_64.json)とも全入力×64ショット（各200,540,928）でもPASS。費用332,251.5103396068。親と対象SHAを混同しない。
