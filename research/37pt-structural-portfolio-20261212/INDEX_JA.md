@@ -1,0 +1,17 @@
+# GVQCC 37点研究：実KMB・生成器・検証原票の索引
+
+33.71の元の比較ポートフォリオ（過去のローカル公式評価）と今回の研究回路を区別する。リンクは固定コミット。研究用、未採用、未提出。
+
+| 系列 | 成果物と原票 | 検証の到達点 |
+|---|---|---|
+| 37点の費用予算・5方式比較 | [総合台帳・計算コード・基準原票](https://github.com/corcondor/gvqcc/tree/6ea49e7874fc9d63ccaad3f111e0ca5e2db7226a/research/37pt-structural-portfolio-20261212) | 目標費用を逆算。33.71更新なし。 |
+| DQI 評価点入口 | [KMB 5本と生成器](https://github.com/corcondor/gvqcc/tree/3f48c1ead3818f0554c5d427850b323692d729f8/research/dqi-wb-evaluation-20261211) | 840Q・線形変換0 paid。871Qの初回ピボットまで。 |
+| DQI 2点一括 | [KMB 5本とNative原票](https://github.com/corcondor/gvqcc/tree/f956337935d3b2c3b980c271dd6ea9ebd434f77b/research/dqi-wb-two-point-delayed-20261212) | 889Q・第4ピボット選択まで2,297 paid/方向。 |
+| DQI 第4更新と残差共有 | [KMB 14本とNative原票](https://github.com/corcondor/gvqcc/tree/00f1b4a2d45cdb063e43d0e3a23da745c0fb36bf/research/dqi-wb-four-point-shared-20261212) | 同じ889Q・同出力で往復28,448→18,848。70点全復号・公式未実施。 |
+| InvSqrt 高基数 | [KMB 6本・限定範囲の公式検証器原票](https://github.com/corcondor/gvqcc/tree/c66d94dadf2b758d569605e55e56e8a9ecbf77f4/research/invsqrt-radix8-exact-residual-20261211) | radix-8全KMBは競争費用超過。 |
+| InvSqrt TT | [31Q全KMB・全合法入力各1回の両salt原票](https://github.com/corcondor/gvqcc/tree/e7c3b0e7eb67b1c39c85398d43f59eb6b5a56a8b/research/invsqrt-qtt-phase-20261211) | PASSだが競争費用超過。 |
+| InvSqrt 補正3次・積を保存しない位相 | [KMB 17本・コード・Native原票・全域数値モデル](https://github.com/corcondor/gvqcc/tree/8e93b70cdd18734479a91e61a122126ac36997a8/research/invsqrt-cubic-phase-no-product-20261212) | 34Q局所位相はToffoliゼロ、154精密回転。22Qの8区間統合は基準費用超過。 |
+| Chemistry SOS | [親再生とC44候補の原票](https://github.com/corcondor/gvqcc/tree/6b122ff386b78e2c3e865addee01088474b27ad4/research/chemistry-v2rdm-projector-20261211)・[最終追加実験](https://github.com/corcondor/gvqcc/blob/0f83f9cb5654b24e1c0fa5a0eaadda70816dbc9b/research/chemistry-v2rdm-projector-20261211/refit_followup.txt) | 親は公式両salt PASS。新C44は最良20.8630 mHaで不合格。 |
+| Chemistry 混合QROM | [新規KMB 15本・生成器・両salt原票](https://github.com/corcondor/gvqcc/tree/f8b5940f35c74eab429c44639be9581920821f06/research/chem-mixed-shared-qrom-20261211) | 公式両salt各78,016 PASS、費用+21.15%。 |
+
+旧61c77130の回収と既存889Q修復は別系統。研究回路を同一の提出物と扱わず、旧原本を再公開しない。mainへのマージ・Kaggle提出なし。
