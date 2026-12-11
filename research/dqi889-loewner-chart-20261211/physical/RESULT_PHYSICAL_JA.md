@@ -57,18 +57,18 @@ B 上では $\det(D_A)=X^{35}+1=\beta+1$ が公開定数です。したがって
 | 315,000未満 | 54,871 paid |
 | 300,000以下 | 47,371 paid |
 
-生症候からの最初の1段は物理的に検証しました。残る再帰全体の paid は未計測です。B の残差を2語ずつ格納すると、保護する35症候と合わせて105語、1,260Qになります。これは単純な格納方式に必要な幅です。右側の35個の係数と6ビットのパディング量まで可逆に生成し、その履歴も逆計算する方式を889Q内で実装する必要があります。診断用 `leaf_phase` をそのまま繰り返しても、次段に残差が引き継がれません。
+生症候からの最初の1段は物理的に検証しました。ピボットの準備が577 paid、B の1点への二成分の移送が54 paidです。残る再帰全体の paid は未計測です。B の残差を2語ずつ格納すると、保護する35症候と合わせて105語、1,260Qになります。これは単純な格納方式に必要な幅です。右側の35個の係数と6ビットのパディング量まで可逆に生成し、その履歴も逆計算する方式を889Q内で実装する必要があります。診断用 `leaf_phase` をそのまま繰り返しても、次段に残差が引き継がれません。
 
 位相入口の論理的な配置と作業線の解放は実証できました。V2 への実際の接続、全DQIのKMB、Native による競技用位相の検証、および公式 `default` と `notebook-verification` 各102,400ショットは未実施です。V2 には全重みで誤りがあるので、184,625 paid は条件付きの予算計算にのみ用います。
 
 ## Lean と先行結果
 
-[Loewner.lean](lean/Loewner.lean) では二剰余類からの Loewner–Hankel 合同変換と階数保存、35症候の漸化式と一意性、零点パディングと零点の重複度、分子の上位係数と分子変換の可逆性、階数1転送、ゲート列の逆順による復元を形式化しました。Lean 4.35.0 の GitHub Actions で23件の定理をカーネル検証し、公理一覧を照合しました。同じコミットで KMB の全ハッシュの再生成、C++ 再生と Native の照合も成功しました。[CI 48752497188](https://github.com/corcondor/gvqcc/actions/runs/48752497188) · [Lean 原票](evidence/lean.log)
+[Loewner.lean](lean/Loewner.lean) では二剰余類からの Loewner 行列と Hankel 行列の可逆な左右変換と階数保存、35症候の漸化式と一意性、零点パディングと零点の重複度、分子の上位係数と分子変換の可逆性、階数1転送、ゲート列の逆順による復元を形式化しました。Lean 4.35.0 の GitHub Actions で23件の定理をカーネル検証し、公理一覧を照合しました。同じコミットで KMB の全ハッシュの再生成、C++ 再生と Native の照合も成功しました。[CI 48752497188](https://github.com/corcondor/gvqcc/actions/runs/48752497188) · [Lean 原票](evidence/lean.log)
 
 前提は標数2の体、互いに交わらない評価点集合、および各定理に示す根や次数の条件です。物理KMBの意味は独立再生と Native で確認しました。再帰全体のゲート意味論と計算費用の証明は対象外です。
 
 - [#213](https://github.com/corcondor/gvqcc/pull/213) と [#676](https://github.com/corcondor/gvqcc/pull/676) の転置中間積とモニック三角更新を再利用し、35症候から分子を生成する同じ147積の構成をこの配置へ結線し直しました。命令数を最適化していないため、命令数は #213 の302,898に対して1,947,646です。
-- Hankel の階数と真の重みの一致は [#339](https://github.com/corcondor/gvqcc/pull/339) で証明済みです。今回の Lean は実際の二剰余類の評価値の式から Hankel への合同変換を証明します。[#339 CI](https://github.com/corcondor/gvqcc/actions/runs/46173842856)
+- Hankel の階数と真の重みの一致は [#339](https://github.com/corcondor/gvqcc/pull/339) で証明済みです。今回の Lean は実際の二剰余類の評価値の式から Hankel 行列への可逆な左右変換を証明します。[#339 CI](https://github.com/corcondor/gvqcc/actions/runs/46173842856)
 - [#625](https://github.com/corcondor/gvqcc/pull/625) の行列積と [#668](https://github.com/corcondor/gvqcc/pull/668) の特異な剰余環上の階数1積は、前提と出力配置が異なります。今回の右側35点では既知の行列式を利用して分母列への転送を省略できることを測定しました。[#668 CI](https://github.com/corcondor/gvqcc/actions/runs/47828711797)
 - [#661](https://github.com/corcondor/gvqcc/pull/661) と [#676](https://github.com/corcondor/gvqcc/pull/676) にある固定次数列の反例を踏まえ、特異点や零ピボットを含めました。回路のピボット選択・パディングは量子線で制御します。[#661 CI](https://github.com/corcondor/gvqcc/actions/runs/47801734708) · [#676 CI](https://github.com/corcondor/gvqcc/actions/runs/47884423806)
 - Neiger・Safey El Din・Tran の §5.4 は、既知の行列式と補間関係を使って評価値を補う古典手法です。Bostan・Lecerf・Schost は転置中間積の根拠です。[Cauchy 補間論文](https://arxiv.org/html/2609.21051v1) · [転置原理の論文](https://cs.uwaterloo.ca/~eschost/publications/p33-bostan.pdf)
