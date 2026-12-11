@@ -1,0 +1,342 @@
+{
+  "verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+  "accumulator_fraction_bits": 38,
+  "protocols": [
+    {
+      "profile": {
+        "name": "taylor-32-cubic",
+        "address_bits": 5,
+        "coefficient_bits": [
+          28,
+          28,
+          28,
+          28
+        ],
+        "offset_bits": [
+          22,
+          22,
+          22
+        ],
+        "chebyshev": false,
+        "phase_bits": 35
+      },
+      "checked": 3133452,
+      "outside_tolerance": 0,
+      "worst_ratio": 0.6500936874293299,
+      "worst_x": 2162672,
+      "min_margin": 261611165,
+      "coefficient_rows": 64,
+      "coefficient_table_sha256": "4d006906879cdef77d2c5174a5f42ebde4c48fe1f97d90cb2f62a5432e747247",
+      "rotation_cost_equivalent": 218.84773439179128
+    },
+    {
+      "profile": {
+        "name": "taylor-32-cubic-34",
+        "address_bits": 5,
+        "coefficient_bits": [
+          28,
+          28,
+          28,
+          28
+        ],
+        "offset_bits": [
+          22,
+          22,
+          22
+        ],
+        "chebyshev": false,
+        "phase_bits": 34
+      },
+      "checked": 3133452,
+      "outside_tolerance": 2,
+      "worst_ratio": 1.0083060755965174,
+      "worst_x": 2162524,
+      "min_margin": -6210338,
+      "coefficient_rows": 64,
+      "coefficient_table_sha256": "4d006906879cdef77d2c5174a5f42ebde4c48fe1f97d90cb2f62a5432e747247"
+    },
+    {
+      "profile": {
+        "name": "taylor-32-cubic-variable",
+        "address_bits": 5,
+        "coefficient_bits": [
+          27,
+          21,
+          15,
+          10
+        ],
+        "offset_bits": [
+          7,
+          13,
+          16
+        ],
+        "chebyshev": false,
+        "phase_bits": 35
+      },
+      "checked": 3133452,
+      "outside_tolerance": 0,
+      "worst_ratio": 0.938717848396802,
+      "worst_x": 2228225,
+      "min_margin": 45139247,
+      "coefficient_rows": 64,
+      "coefficient_table_sha256": "4f7a815a88fa331fad892c36f8e5ed06fe0ab7f1fb1b1a64ac7428b5f9b30218",
+      "rotation_cost_equivalent": 230.2043993468673
+    },
+    {
+      "profile": {
+        "name": "chebyshev-16-cubic",
+        "address_bits": 4,
+        "coefficient_bits": [
+          29,
+          23,
+          17,
+          11
+        ],
+        "offset_bits": [
+          9,
+          15,
+          17
+        ],
+        "chebyshev": true,
+        "phase_bits": 35
+      },
+      "checked": 3133452,
+      "outside_tolerance": 268,
+      "worst_ratio": 1.2238294105299516,
+      "worst_x": 2227975,
+      "min_margin": -164877662,
+      "coefficient_rows": 32,
+      "coefficient_table_sha256": "f777baf3d47cf56f5f938d3d3d082b7ec936266e0b79792a3065645814deb1d5"
+    },
+    {
+      "profile": {
+        "name": "chebyshev-16-cubic-short",
+        "address_bits": 4,
+        "coefficient_bits": [
+          28,
+          22,
+          16,
+          10
+        ],
+        "offset_bits": [
+          8,
+          14,
+          17
+        ],
+        "chebyshev": true,
+        "phase_bits": 35
+      },
+      "checked": 3133452,
+      "outside_tolerance": 9135,
+      "worst_ratio": 2.048434496227097,
+      "worst_x": 2097168,
+      "min_margin": -4761824451,
+      "coefficient_rows": 32,
+      "coefficient_table_sha256": "ecc48672b40078fc57b4985d4d37e07e5dd42fc82e1788f2078ceca0633c437c"
+    },
+    {
+      "profile": {
+        "name": "chebyshev-16-cubic-36",
+        "address_bits": 4,
+        "coefficient_bits": [
+          29,
+          23,
+          17,
+          11
+        ],
+        "offset_bits": [
+          11,
+          16,
+          17
+        ],
+        "chebyshev": true,
+        "phase_bits": 36
+      },
+      "checked": 3133452,
+      "outside_tolerance": 0,
+      "worst_ratio": 0.770408580626838,
+      "worst_x": 2228033,
+      "min_margin": 169119883,
+      "coefficient_rows": 32,
+      "coefficient_table_sha256": "f777baf3d47cf56f5f938d3d3d082b7ec936266e0b79792a3065645814deb1d5",
+      "rotation_cost_equivalent": 228.79955249529954
+    },
+    {
+      "profile": {
+        "name": "chebyshev-16-cubic-37",
+        "address_bits": 4,
+        "coefficient_bits": [
+          28,
+          22,
+          16,
+          10
+        ],
+        "offset_bits": [
+          10,
+          16,
+          17
+        ],
+        "chebyshev": true,
+        "phase_bits": 37
+      },
+      "checked": 3133452,
+      "outside_tolerance": 140,
+      "worst_ratio": 1.1311178188490727,
+      "worst_x": 2228234,
+      "min_margin": -96578653,
+      "coefficient_rows": 32,
+      "coefficient_table_sha256": "ecc48672b40078fc57b4985d4d37e07e5dd42fc82e1788f2078ceca0633c437c"
+    },
+    {
+      "profile": {
+        "name": "chebyshev-32-cubic-34",
+        "address_bits": 5,
+        "coefficient_bits": [
+          29,
+          23,
+          17,
+          11
+        ],
+        "offset_bits": [
+          8,
+          14,
+          16
+        ],
+        "chebyshev": true,
+        "phase_bits": 34
+      },
+      "checked": 3133452,
+      "outside_tolerance": 0,
+      "worst_ratio": 0.9357193961095487,
+      "worst_x": 3078163,
+      "min_margin": 40284128,
+      "coefficient_rows": 64,
+      "coefficient_table_sha256": "bee7bdc855c3487b3c33729011fce582583b9c0b86f73f81b363735da64185da",
+      "rotation_cost_equivalent": 223.5242252355752
+    },
+    {
+      "profile": {
+        "name": "chebyshev-32-cubic-variable-34",
+        "address_bits": 5,
+        "coefficient_bits": [
+          27,
+          21,
+          15,
+          10
+        ],
+        "offset_bits": [
+          7,
+          13,
+          16
+        ],
+        "chebyshev": true,
+        "phase_bits": 34
+      },
+      "checked": 3133452,
+      "outside_tolerance": 286,
+      "worst_ratio": 1.1163924499203517,
+      "worst_x": 2884144,
+      "min_margin": -75355710,
+      "coefficient_rows": 64,
+      "coefficient_table_sha256": "c754bb5662ce42b44093e656f9885be90a27c1b1f17d90b8bfa4c8d0d7fba58d"
+    },
+    {
+      "profile": {
+        "name": "taylor-128-quadratic",
+        "address_bits": 7,
+        "coefficient_bits": [
+          28,
+          28,
+          28
+        ],
+        "offset_bits": [
+          22,
+          22
+        ],
+        "chebyshev": false,
+        "phase_bits": 35
+      },
+      "checked": 3133452,
+      "outside_tolerance": 0,
+      "worst_ratio": 0.676173378566868,
+      "worst_x": 2097174,
+      "min_margin": 245864113,
+      "coefficient_rows": 256,
+      "coefficient_table_sha256": "3f411c67d2f3dadb6e84cf63ca6428d67cb6d8788cbc2f9cebacde0a8ec64fba",
+      "rotation_cost_equivalent": 219.2489763750142
+    },
+    {
+      "profile": {
+        "name": "chebyshev-64-quadratic",
+        "address_bits": 6,
+        "coefficient_bits": [
+          29,
+          23,
+          16
+        ],
+        "offset_bits": [
+          12,
+          15
+        ],
+        "chebyshev": true,
+        "phase_bits": 35
+      },
+      "checked": 3133452,
+      "outside_tolerance": 3,
+      "worst_ratio": 1.022125073317854,
+      "worst_x": 2129841,
+      "min_margin": -16669054,
+      "coefficient_rows": 128,
+      "coefficient_table_sha256": "72ce097c8342196b2c97751698f8a520f4e300b3ac06ab41affc1f7250faf507"
+    },
+    {
+      "profile": {
+        "name": "chebyshev-64-quadratic-36",
+        "address_bits": 6,
+        "coefficient_bits": [
+          28,
+          22,
+          15
+        ],
+        "offset_bits": [
+          11,
+          15
+        ],
+        "chebyshev": true,
+        "phase_bits": 36
+      },
+      "checked": 3133452,
+      "outside_tolerance": 0,
+      "worst_ratio": 0.9942366041681411,
+      "worst_x": 2097152,
+      "min_margin": 4375859,
+      "coefficient_rows": 128,
+      "coefficient_table_sha256": "ae8c8ef2a77015d145761f6e0ed3a210a5bb0f0df0ab78e61edbccad9663836d",
+      "rotation_cost_equivalent": 253.1577458387258
+    },
+    {
+      "profile": {
+        "name": "chebyshev-64-quadratic-37",
+        "address_bits": 6,
+        "coefficient_bits": [
+          28,
+          21,
+          14
+        ],
+        "offset_bits": [
+          10,
+          15
+        ],
+        "chebyshev": true,
+        "phase_bits": 37
+      },
+      "checked": 3133452,
+      "outside_tolerance": 24,
+      "worst_ratio": 1.0601022791252288,
+      "worst_x": 2097153,
+      "min_margin": -68335267,
+      "coefficient_rows": 128,
+      "coefficient_table_sha256": "5d02e95c534ab6979bd5368a62a4f2258b7f2fd110c09914c859f360298e64b3"
+    }
+  ]
+}
