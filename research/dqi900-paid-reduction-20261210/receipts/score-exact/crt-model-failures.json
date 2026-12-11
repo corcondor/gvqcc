@@ -1,0 +1,99 @@
+[
+  {
+    "salt": "notebook",
+    "batch": 43264,
+    "lane": 240,
+    "models": {
+      "identity": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      },
+      "frobenius": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      },
+      "square_root": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      },
+      "reciprocal": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      }
+    }
+  },
+  {
+    "salt": "notebook",
+    "batch": 61696,
+    "lane": 237,
+    "models": {
+      "identity": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      },
+      "frobenius": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      },
+      "square_root": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      },
+      "reciprocal": {
+        "model_failure": "DomainFailure",
+        "reason": "slot 17: zero pivot"
+      }
+    }
+  },
+  {
+    "salt": "notebook",
+    "batch": 65536,
+    "lane": 199,
+    "models": {
+      "identity": {
+        "end_flags": [
+          false,
+          false,
+          true
+        ],
+        "unsafe_closing_slots": [
+          31
+        ],
+        "model_native_return": "ret_ok Q=P33"
+      },
+      "frobenius": {
+        "end_flags": [
+          false,
+          false,
+          true
+        ],
+        "unsafe_closing_slots": [
+          31
+        ],
+        "model_native_return": "ret_ok Q=P33"
+      },
+      "square_root": {
+        "end_flags": [
+          false,
+          false,
+          true
+        ],
+        "unsafe_closing_slots": [
+          31
+        ],
+        "model_native_return": "ret_ok Q=P33"
+      },
+      "reciprocal": {
+        "end_flags": [
+          false,
+          false,
+          true
+        ],
+        "unsafe_closing_slots": [
+          31
+        ],
+        "model_native_return": "ret_ok Q=P33"
+      }
+    }
+  }
+]

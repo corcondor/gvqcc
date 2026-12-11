@@ -38,7 +38,9 @@ def matched(runtime, circuit, out):
     measure.ordered(compare, tasks, min(4, len(tasks)), "same inputs and seeds", out / "paired.jsonl")
 
 
-def official_both(runtime, circuit, sha, out, workers, salts, *, paid_limit=315_072):
+def official_both(runtime, circuit, sha, out, workers, salts, *, paid_limit=315_072,
+                  comparison_sampling_sha=None):
+    sampling_sha = comparison_sampling_sha or sha
     probe = np.tile(np.arange(4095, dtype=np.uint16), (256, 1))
     probe[-1, -1] = 4095
     expected = np.packbits(measure.official.to_bits(probe, 12), axis=1, bitorder="little")
@@ -54,14 +56,14 @@ def official_both(runtime, circuit, sha, out, workers, salts, *, paid_limit=315_
         verifier = module_from_spec(spec)
         sys.modules[spec.name] = verifier
         spec.loader.exec_module(verifier)
-        verifier._circuit_sha256 = lambda c: sha if c is circuit else None
+        verifier._circuit_sha256 = lambda c: sampling_sha if c is circuit else None
         verifier.km = runtime
         verifier.to_bits = lambda values, degree: (folded.PackedMask(values, degree)
             if values.shape == (256, 4095) else measure.bits_low_memory(values, degree))
         rows = []
 
         def dispatch(callback, tasks, max_workers):
-            if tasks != measure.seed_pairs(sha, salt):
+            if tasks != measure.seed_pairs(sampling_sha, salt):
                 raise ValueError("official sample or measurement seeds differ")
 
             def one(task):
@@ -104,6 +106,8 @@ def official_both(runtime, circuit, sha, out, workers, salts, *, paid_limit=315_
         report = dict(result, sha256=sha, salt=salt, shots=cases, width=circuit.num_qubits,
                       static_paid=circuit.counts.num_toffoli_like, mean_paid=paid / cases, paid_total=paid,
                       value_errors=sum(row["value"] for row in rows), phase_errors=sum(row["phase"] for row in rows))
+        if comparison_sampling_sha is not None:
+            report.update(circuit_sha256=sha, sampling_sha256=sampling_sha, validation="paired comparison")
         if paid_limit is not None:
             report["meets_paid_limit"] = paid <= cases * paid_limit
         measure.json_write(out / f"{label}.summary.json", report)
