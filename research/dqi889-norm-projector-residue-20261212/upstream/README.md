@@ -1,0 +1,1 @@
+The archived Benchmark II verifier and the 42-product field arithmetic emitter are included for reproduction. The original GVQCC circuit builder is Syed Asad Ali. See the upstream LICENSE and NOTICE. [Published arithmetic source](https://github.com/corcondor/gvqcc/blob/950a923b669068c37d7b226a82db17aad439c0e6/research/dqi889-mobius-raw-moments/streamed_cyclic_phase.py)
