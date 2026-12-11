@@ -35,7 +35,7 @@ theorem geo_boundary (h₂ : ∀ a : K, a + a = 0) (n : ℕ) (x z : K) :
         apply Finset.sum_congr rfl
         intro j _
         rw [show (j.rev).val = n - 1 - j.val by rw [Fin.val_rev]; omega]
-      _ = _ := Fin.sum_univ_eq_sum_range _
+      _ = _ := Fin.sum_univ_eq_sum_range (fun j : ℕ => z ^ j * x ^ (n - 1 - j)) n
   rw [hs]
   simpa only [sub_eq_add_neg, negTwo h₂, add_comm] using geom_sum₂_mul z x n
 
@@ -108,8 +108,8 @@ theorem evalRev_det_ne_zero {n : ℕ} (x : Fin n → K) (hx : Function.Injective
   classical
   have hE : evalRev x = (Matrix.vandermonde x).submatrix id Fin.revPerm := rfl
   rw [hE, Matrix.det_permute']
-  have hs : IsUnit ((↑(Equiv.Perm.sign Fin.revPerm) : ℤ) : K) :=
-    (Equiv.Perm.sign Fin.revPerm).isUnit.map (Int.castRingHom K)
+  have hs : IsUnit ((↑(Equiv.Perm.sign (Fin.revPerm : Equiv.Perm (Fin n))) : ℤ) : K) :=
+    (Equiv.Perm.sign (Fin.revPerm : Equiv.Perm (Fin n))).isUnit.map (Int.castRingHom K)
   exact mul_ne_zero hs.ne_zero (Matrix.det_vandermonde_ne_zero_iff.mpr hx)
 
 theorem loewner_rank_eq_hankel (h₂ : ∀ a : K, a + a = 0) {n r : ℕ}
@@ -185,7 +185,7 @@ theorem fold_monic (h₂ : ∀ a : K, a + a = 0) {n : ℕ} (hn : 0 < n)
     rw [hd]
     exact lt_of_le_of_lt (degree_add_le _ _) (max_lt hq (lt_of_le_of_lt degree_C_le (by simpa using hn)))
   have hc : (C β : K[X]) + C β = 0 := by rw [← map_add, h₂, map_zero]
-  apply (div_modByMonic_unique (p := X^n + q) 1 (q+C β) hm ⟨?_, hqc⟩).2
+  apply (div_modByMonic_unique (f := X^n + q) 1 (q+C β) hm ⟨?_, hqc⟩).2
   calc
     _ = X^n + q + ((C β : K[X]) + C β) := by ring
     _ = _ := by rw [hc, add_zero]
@@ -282,6 +282,23 @@ theorem borrowed_prefix (h₂ : ∀ x : K, x+x=0) (d a b f : K) :
     _ = (d+d)+((b*f+b*f)+a*f) := by ring
     _ = _ := by rw [h₂ d, h₂ (b*f), zero_add, zero_add]
 
+theorem padding_valuation (p : K[X]) (s : ℕ) (h₀ : p.coeff 0 ≠ 0) :
+    X^s ∣ X^s*p ∧ ¬ (X^(s+1) ∣ X^s*p) := by
+  refine ⟨⟨p, rfl⟩, ?_⟩
+  intro h
+  have hz := (X_pow_dvd_iff.mp h) s (Nat.lt_succ_self s)
+  have he := coeff_X_pow_mul p s 0
+  rw [Nat.add_zero] at he
+  exact h₀ (he.symm.trans hz)
+
+def splitProducts (length : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | fuel + 1 =>
+    if length ≤ 1 then 0 else
+      splitProducts (length / 2) fuel + splitProducts (length - length / 2) fuel + (length-1)
+
+theorem numerator_paid : splitProducts 35 6 = 147 ∧ splitProducts 35 6 * 42 = 6174 := by decide
+
 end GVQCC.LoewnerPhysical
 
 #print axioms GVQCC.LoewnerPhysical.geo_boundary
@@ -305,3 +322,5 @@ end GVQCC.LoewnerPhysical
 #print axioms GVQCC.LoewnerPhysical.shear_unshear
 #print axioms GVQCC.LoewnerPhysical.stream_reverse
 #print axioms GVQCC.LoewnerPhysical.borrowed_prefix
+#print axioms GVQCC.LoewnerPhysical.padding_valuation
+#print axioms GVQCC.LoewnerPhysical.numerator_paid
