@@ -1,5 +1,27 @@
 # 900Q DQIと参加者の公開実装の比較
 
+## 生成器の差分から得た復元とpaidの手掛かり
+
+### 復元時の零割とレジスタ交換
+
+QV2の逆変換では $D_{new}=qN_{old}+P D_{old}$ から、$q(\alpha)=0$ を使って $P(\alpha)=D_{new}(\alpha)/D_{old}(\alpha)$ を戻す。分母が0になる場合、商の計算だけではそのヘッドの正しい値を取得できない。公開コードの `head_ripple` は後段に残したヘッドの値を、隣のヘッドが零かどうかで元の位置へ移す。位相用の測定記録は、正しい座標に戻ったヘッドか、後段で再び使う同じ零判定で補償している。 [公開コードの逆変換](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L818) · [ヘッド交換と零判定](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L859) · [後段での位相補償](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L401)
+
+`ecc4edfd` のNotebookで残った82703番と同系統の既知3件を、各々の元の症候・座標で調べた。語モデル `v8_model.py` のSHA-256 `4d11d90f…` は公開QV2の同梱ZIP内のファイルと一致した。4件すべて語モデル上は復元した。82703番と32042番では、スロット31が0で戻すべき値が33に残る。最初の31↔33交換だけ省くと両件の31が戻らなかった。同じ交換は元回路で成功した近傍16件のうち8件でも必要だった。 [固定入力の診断原票](receipts/restoration/v8-head-ripple-model.json) · [元のKMBの公式誤り](RESTORATION.md)
+
+物理本体 `a7aa01c6` を照合すると、直接のCSWAPは共通制御線359を使う108命令にまとまっており、位相走査より手前にあった。公開コードの交換列との物理的な対応は未同定。復元を確かめる際には、同じ入力で復路のヘッド値と位相補償を捕捉し、論理モデルの交換前後と比較する。 [位相走査の入口を調べたコード](source/work/wronskian_phase/normalization_seam.py)
+
+### 已試行のpaid削減と残る候補
+
+| 版 | 同じ親 `4b572141` からの変更 | 平均paid | 復元 / 位相 |
+| --- | --- | ---: | ---: |
+| exp-069 | 無変更 | 316,131.222 | 0 / 0 |
+| exp-068 | CCZを2箇所簡約 | 316,129.659 | 1 / 0 |
+| exp-066 | 上記と零判定8箇所の短縮 | 316,122.957 | 4 / 0 |
+
+公式各102,400件。同じ親を固定したコード差分で、検証入力はそれぞれの出力SHAから生成している。この表では零判定の短縮で増えた反例の個数までは特定できない。 [exp-069原票](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-069/receipts/exp069/result.json) · [exp-068原票](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-068/receipts/exp068/result.json) · [exp-066原票](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/experiments/exp-066/receipts/kernel-v5-result.json)
+
+Matt Listonの `14ff3fcb` から `3c03fa53` では、主要なコンパイラ差分は `confluent_ext.py`。現行コードの `STAGE_B` は15ノードで繰り返す分子側の補正を `hoist_block4` に移し、各ノードを `plain_query` にする。共通ブロックはGF(4096)の積13回とGF(2²⁴)の積15回で、コード上の見積もりは片道2,031 paid、往復4,062 paid。残る `plain_query` の費用は別に計上する。現行KMBへの接続では、置換先の前進・復路で同じ補正が重複していることと、HMR補償を同じ述語へ返せることを確かめる。現行回路での削減量は未計測。 [生成器の版間差分](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/KIT_README.md#L112) · [ノードの分岐](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L445) · [補正共有の実装](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L531)
+
 ## Acceleratorerの全ツリーで確認した版と設定
 
 対象コミットは `1ca25c432a5ebd72b7cbeb54d316f97c10f0a453`。追跡中の1,521ファイルと、同梱の2 ZIPに収録された509ファイルを読み込み、Gitオブジェクト、SHA-256、ファイル形式、実験・回路の識別子を照合した。設定22ファイル、実験記録、原票、生成コード、論文ノート、削除台帳を確認範囲に含めた。 [対象ツリー](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/tree/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453)
