@@ -1,0 +1,58 @@
+{
+  "sha256": "56db88890d55bfd41f303a8e9e6c1911374fa308c4cec6508ee7daa40af2234b",
+  "scope": "Scan exit state only. The phase is supplied by the replacement stage.",
+  "cuts": {
+    "scan_start": 19107008,
+    "scan_end": 23906590
+  },
+  "static": {
+    "scan_start_to_scan_end": {
+      "CCX": 40260,
+      "CCZ": 4026,
+      "CSWAP": 0,
+      "HMR": 40260
+    }
+  },
+  "phase_free_instructions": 4715036,
+  "phase_free_static_paid": 0,
+  "structural": {
+    "removed": {
+      "0x30": 4026,
+      "0x31": 40260,
+      "0xa0": 40260
+    },
+    "exit_values_preserved": true
+  },
+  "panels": [
+    {
+      "salt": "",
+      "start": 0,
+      "shots": 256,
+      "quantum_mismatches": 0,
+      "classical_mismatches": 0,
+      "phase_bits_removed": 138,
+      "old_prefix_paid": 43744890,
+      "phase_free_prefix_paid": 32432017,
+      "removed_paid_per_shot": 44190.91015625,
+      "full_quantum_mismatches": 0,
+      "full_classical_mismatches": 0,
+      "full_residual_phase_mismatches": 0,
+      "baseline_full_paid": 80862179
+    },
+    {
+      "salt": "notebook-verification",
+      "start": 0,
+      "shots": 256,
+      "quantum_mismatches": 0,
+      "classical_mismatches": 0,
+      "phase_bits_removed": 126,
+      "old_prefix_paid": 43745206,
+      "phase_free_prefix_paid": 32432025,
+      "removed_paid_per_shot": 44192.11328125,
+      "full_quantum_mismatches": 0,
+      "full_classical_mismatches": 0,
+      "full_residual_phase_mismatches": 0,
+      "baseline_full_paid": 80860199
+    }
+  ]
+}
