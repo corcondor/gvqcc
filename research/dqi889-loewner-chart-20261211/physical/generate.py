@@ -421,6 +421,55 @@ def nonzero(tape, source, scratch, flag):
     tape.append(f"X q{flag}\n")
     tape.extend(reversed(gates))
 
+def clear_padding_shift():
+    """XOR the locator's zero-root multiplicity into its six-bit shift register.
+
+    Dirty prefix products of the coefficient-zero flags are applied twice:
+    first with, then without, the first conjunction of the chain.
+    """
+    ascending = ROTATING[::-1]
+    flags = list(range(WIDTH + 6, WIDTH + 6 + N))
+    available = list(range(WIDTH + 6 + N, WIDTH + 49))
+    prepare = []
+    for i, (start, flag) in enumerate(zip(ascending, flags)):
+        if i < N - 2:
+            clean = available + flags[-2:]
+            # Reuse the last two flags as clean temporary lines until needed.
+            empty = []
+            controls = list(range(start, start + BITS))
+            for q in controls:
+                empty.append(f"X q{q}\n")
+            a, b = controls[:2]
+            for anc, ctl in zip(clean, controls[2:]):
+                ccx(empty, a, b, anc)
+                a, b = anc, ctl
+            prepare.extend(empty)
+            ccx(prepare, a, b, flag)
+            prepare.extend(reversed(empty))
+        else:
+            toggle_if_zero(prepare, list(range(start, start + BITS)),
+                           list(range(BITS - 2)), 1 << flag)
+
+    result = prepare.copy()
+    cx(result, flags[0], WIDTH)  # gray difference 1^0
+    borrowed = list(range(N-2))  # dirty protected U; restored after each pass
+    first = []
+    ccx(first, flags[0], flags[1], borrowed[0])
+    for include_first in (True, False):
+        chain = first.copy() if include_first else []
+        result.extend(chain)
+        for k in range(2, N):
+            anc = borrowed[k-2]
+            if k > 2:
+                ccx(result, borrowed[k-3], flags[k-1], anc)
+                chain.append(result[-1])
+            for j in bit_ids(k ^ (k-1)):
+                cx(result, anc, WIDTH + j)
+        spread_product(result, borrowed[-1], flags[-1], (N ^ (N-1)) << WIDTH)
+        result.extend(reversed(chain))
+    result.extend(reversed(prepare))
+    return result
+
 
 def phase(start, count, mask_start=0):
     return [f"Z q{start+i} if b{mask_start+i}\n" for i in range(count)]
@@ -483,6 +532,7 @@ def main():
     shift = carrier_to_locator(eval_b, use_ring_scaling=False)
     ring_shift = carrier_to_locator(eval_b, use_ring_scaling=True)
     num = numerator()
+    release_shift = clear_padding_shift()
     leaf_forward, leaf_phase, prepare, image = leaf(raw_a, a_b)
     tapes = [
         ("raw_to_a", raw_a, WIDTH, 0),
@@ -496,10 +546,14 @@ def main():
         ("carrier_to_locator_ring", ring_shift, WIDTH + 6, 0),
         ("carrier_to_locator", shift, WIDTH + 6, 0),
         ("carrier_phase", shift + num + phase(0, WIDTH) + num[::-1] + shift[::-1], WIDTH + 6, WIDTH),
+        ("carrier_to_clean_locator", shift + release_shift, WIDTH + 49, 0),
+        ("clean_locator_phase", shift + release_shift + num + phase(0, WIDTH)
+         + num[::-1] + release_shift[::-1] + shift[::-1], WIDTH + 49, WIDTH),
         ("leaf_forward", leaf_forward, WIDTH + 49, 0),
         ("leaf_phase", leaf_phase, WIDTH + 49, 24 * N),
     ]
     parts = {
+        "clear_shift_paid": sum(g.startswith("CCX") for g in release_shift),
         "leaf_prepare_paid": sum(g.startswith("CCX") for g in prepare),
         "leaf_right_image_paid": [sum(g.startswith("CCX") for g in image(i)) for i in range(N)],
     }

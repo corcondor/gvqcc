@@ -47,7 +47,7 @@ struct Circuit {
             throw std::runtime_error("invalid KMB v2 header");
         q = integer<U32>(f);
         b = integer<U32>(f);
-        integer<U32>(f);  // register count
+        const auto registers = integer<U32>(f);
         const auto n = integer<U64>(f);
         std::array<U64, 8> counts{};
         for (auto& v : counts) v = integer<U64>(f);
@@ -55,10 +55,15 @@ struct Circuit {
             throw std::runtime_error("unexpected bit targets, angles, or tags");
         std::array<std::vector<U32>, 11> col;
         std::vector<U8> ops;
-        for (unsigned kind = 0; kind < 12; ++kind) {
-            if (integer<U64>(f) != kind) throw std::runtime_error("packet id mismatch");
+        for (U32 i = 0; i < registers; ++i) {
+            if (integer<U64>(f) != 0) throw std::runtime_error("register packet id mismatch");
             const auto len = integer<U64>(f);
-            if (kind == 0 || kind == 11) f.seekg(len, std::ios::cur);
+            f.seekg(len, std::ios::cur);
+        }
+        for (unsigned kind = 1; kind < 12; ++kind) {
+            if (integer<U64>(f) != kind) throw std::runtime_error("operation packet id mismatch");
+            const auto len = integer<U64>(f);
+            if (kind == 11) f.seekg(len, std::ios::cur);
             else if (kind == 1) ops = bytes(f, len);
             else {
                 if (len % 4) throw std::runtime_error("invalid operand width");

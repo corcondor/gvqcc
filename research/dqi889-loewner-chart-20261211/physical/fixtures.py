@@ -217,6 +217,7 @@ def main():
         "numerator": (840,0,840), "numerator_inverse": (840,0,840),
         "right_carrier_scale": (840,0,840), "left_carrier_accumulate": (96,0,96),
         "carrier_to_locator_ring": (846,0,840), "carrier_to_locator": (846,0,840), "carrier_phase": (846,840,840),
+        "carrier_to_clean_locator": (889,0,840), "clean_locator_phase": (889,840,840),
         "leaf_forward": (889,0,840), "leaf_phase": (889,840,840),
     }
     lanes = {k: [] for k in layouts}
@@ -277,11 +278,13 @@ def main():
             got_p = pack(s0+tail) | ((35-w) << S_BITS)
             add("carrier_to_locator",loc_input,got_p)
             add("carrier_to_locator_ring",loc_input,got_p)
+            add("carrier_to_clean_locator",loc_input,pack(s0+tail))
             num_in, num_out = pack(s0+tail),pack(n+tail)
             add("numerator",num_in,num_out)
             add("numerator_inverse",num_out,num_in)
             m = public_mask(rng,840,i+3)
             add("carrier_phase",loc_input,loc_input,m,(m&num_out).bit_count()&1)
+            add("clean_locator_phase",loc_input,loc_input,m,(m&num_out).bit_count()&1)
             u,v = add_leaf(s,t_a,t_b,i)
             if mode in (1,5) and w:
                 assert s[:w] == [0]*(w-1)+[1]

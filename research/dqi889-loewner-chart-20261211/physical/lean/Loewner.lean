@@ -29,9 +29,15 @@ def geo (n : ℕ) (x z : K) : K :=
 
 theorem geo_boundary (h₂ : ∀ a : K, a + a = 0) (n : ℕ) (x z : K) :
     geo n x z * (x + z) = x ^ n + z ^ n := by
-  have h := geom_sum₂_mul z x n
-  simpa only [geo, Fin.val_rev, Fin.sum_univ_eq_sum_range,
-    sub_eq_add_neg, negTwo h₂, add_comm] using h
+  have hs : geo n x z = ∑ j ∈ range n, z ^ j * x ^ (n - 1 - j) := by
+    calc
+      _ = ∑ j : Fin n, z ^ j.val * x ^ (n - 1 - j.val) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [show (j.rev).val = n - 1 - j.val by rw [Fin.val_rev]; omega]
+      _ = _ := Fin.sum_univ_eq_sum_range _
+  rw [hs]
+  simpa only [sub_eq_add_neg, negTwo h₂, add_comm] using geom_sum₂_mul z x n
 
 def chartValue {r : ℕ} (n : ℕ) (z e : Fin r → K) (x other : K) : K :=
   ∑ j : Fin n, x ^ (j.rev).val * (moment z e (n + j.val) + other * moment z e j.val)
@@ -102,7 +108,9 @@ theorem evalRev_det_ne_zero {n : ℕ} (x : Fin n → K) (hx : Function.Injective
   classical
   have hE : evalRev x = (Matrix.vandermonde x).submatrix id Fin.revPerm := rfl
   rw [hE, Matrix.det_permute']
-  exact mul_ne_zero (by simp) (Matrix.det_vandermonde_ne_zero_iff.mpr hx)
+  have hs : IsUnit ((↑(Equiv.Perm.sign Fin.revPerm) : ℤ) : K) :=
+    (Equiv.Perm.sign Fin.revPerm).isUnit.map (Int.castRingHom K)
+  exact mul_ne_zero hs.ne_zero (Matrix.det_vandermonde_ne_zero_iff.mpr hx)
 
 theorem loewner_rank_eq_hankel (h₂ : ∀ a : K, a + a = 0) {n r : ℕ}
     (z e : Fin r → K) (x y : Fin n → K) (α β : K)
@@ -143,7 +151,7 @@ theorem moment_recurrence {r d : ℕ} (z e : Fin r → K) (p : Fin d → K)
 theorem recurrence_unique (d : ℕ) (p : Fin d → K) (a b : ℕ → K)
     (h : ∀ i < d, a i = b i)
     (ha : ∀ i, a (i+d) = ∑ j, p j * a (i+j.val))
-    (hb : ∀ i, b (i+d) = ∑ j, p j * b (i+j.val)) (hd : 0 < d) :
+    (hb : ∀ i, b (i+d) = ∑ j, p j * b (i+j.val)) :
     a = b := by
   funext n
   induction n using Nat.strong_induction_on with
@@ -161,7 +169,6 @@ theorem recurrence_unique (d : ℕ) (p : Fin d → K) (a b : ℕ → K)
 theorem padded_high_coefficient (p u : K[X]) (i s : ℕ) :
     ((X^s * p) * u).coeff (i+s) = (p*u).coeff i := by
   rw [mul_assoc, mul_comm (X^s), coeff_mul_X_pow]
-  simp
 
 /-- The polynomial-side reason the unweighted rotation needs only one
 constant correction. The same lower part Q is obtained on either coset
@@ -176,9 +183,9 @@ theorem fold_monic (h₂ : ∀ a : K, a + a = 0) {n : ℕ} (hn : 0 < n)
     · exact lt_of_le_of_lt degree_C_le (by simpa using hn)
   have hqc : (q+C β).degree < (X^n+C β : K[X]).degree := by
     rw [hd]
-    exact lt_of_le_of_lt degree_add_le (max_lt hq (lt_of_le_of_lt degree_C_le (by simpa using hn)))
+    exact lt_of_le_of_lt (degree_add_le _ _) (max_lt hq (lt_of_le_of_lt degree_C_le (by simpa using hn)))
   have hc : (C β : K[X]) + C β = 0 := by rw [← map_add, h₂, map_zero]
-  apply (div_modByMonic_unique 1 (q+C β) hm ⟨?_, hqc⟩).2.symm
+  apply (div_modByMonic_unique (p := X^n + q) 1 (q+C β) hm ⟨?_, hqc⟩).2
   calc
     _ = X^n + q + ((C β : K[X]) + C β) := by ring
     _ = _ := by rw [hc, add_zero]
@@ -230,7 +237,7 @@ theorem vanishing_det (h₂ : ∀ x : K, x + x = 0) (a b u v : K) :
     (u*b)*(v*a) + (u*a)*(v*b) = 0 := by
   rw [show (u*a)*(v*b) = (u*b)*(v*a) by ring, h₂]
 
-theorem first_leaf_det (x t : K) :
+theorem first_leaf_det [DecidableEq K] (x t : K) :
     (if t = 0 then x else 1) * (if t = 0 then 1 else x) = x := by
   split <;> simp_all
 
@@ -265,8 +272,15 @@ theorem stream_reverse {S : Type*} (g : List (S → S))
   | nil => rfl
   | cons f g ih =>
     simp only [List.foldl_cons, List.reverse_cons, List.foldl_append, List.foldl_nil]
-    rw [ih (fun f hf => h f (List.mem_cons_of_mem _ hf)), List.foldl_cons, List.foldl_nil]
+    rw [ih (fun f hf => h f (List.mem_cons_of_mem _ hf))]
     exact h f (List.mem_cons_self) s
+
+/-- Cancel the common dirty prefix in the two passes of the valuation scan. -/
+theorem borrowed_prefix (h₂ : ∀ x : K, x+x=0) (d a b f : K) :
+    (d+(a+b)*f)+(d+b*f) = a*f := by
+  calc
+    _ = (d+d)+((b*f+b*f)+a*f) := by ring
+    _ = _ := by rw [h₂ d, h₂ (b*f), zero_add, zero_add]
 
 end GVQCC.LoewnerPhysical
 
@@ -290,3 +304,4 @@ end GVQCC.LoewnerPhysical
 #print axioms GVQCC.LoewnerPhysical.unshear_shear
 #print axioms GVQCC.LoewnerPhysical.shear_unshear
 #print axioms GVQCC.LoewnerPhysical.stream_reverse
+#print axioms GVQCC.LoewnerPhysical.borrowed_prefix

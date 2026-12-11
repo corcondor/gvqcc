@@ -1,0 +1,311 @@
+{
+  "field_modulus": "0x1053",
+  "alpha": 1,
+  "beta": 299,
+  "delta": 298,
+  "inputs": {
+    "A": [
+      1,
+      2739,
+      2214,
+      1319,
+      3364,
+      937,
+      826,
+      3214,
+      2883,
+      3182,
+      1198,
+      2055,
+      1255,
+      685,
+      2939,
+      936,
+      2441,
+      1064,
+      3684,
+      330,
+      1799,
+      2877,
+      2153,
+      2542,
+      1813,
+      1798,
+      398,
+      207,
+      3273,
+      2609,
+      1199,
+      692,
+      3137,
+      1930,
+      1631
+    ],
+    "B": [
+      2,
+      1333,
+      287,
+      2638,
+      2587,
+      1874,
+      1652,
+      2383,
+      1749,
+      2191,
+      2396,
+      93,
+      2510,
+      1370,
+      1701,
+      1872,
+      833,
+      2128,
+      3227,
+      660,
+      3598,
+      1577,
+      129,
+      911,
+      3626,
+      3596,
+      796,
+      414,
+      2497,
+      1073,
+      2398,
+      1384,
+      2257,
+      3860,
+      3262
+    ]
+  },
+  "tapes": {
+    "raw_to_a": {
+      "sha256": "97a97846a87a8ec85bca18b5857afef6e312c1a9080d03e324d861efbd6baa6c",
+      "bytes": 814054,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 90042,
+      "paid": 0,
+      "operations": {
+        "CX": 89907,
+        "SWAP": 135
+      }
+    },
+    "a_to_b": {
+      "sha256": "a82b33329ff08763c37231f6dd9cb619b2ee9cf6a940258af229a029d16371d3",
+      "bytes": 1607692,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 178224,
+      "paid": 0,
+      "operations": {
+        "CX": 177918,
+        "SWAP": 306
+      }
+    },
+    "chart_phase": {
+      "sha256": "9e0d01522c5f88834829ee674c32da75970bf6a406bf6882cddda1aa1971302d",
+      "bytes": 4848879,
+      "qubits": 840,
+      "classical_bits": 1260,
+      "instructions": 537792,
+      "paid": 0,
+      "operations": {
+        "Z": 1260,
+        "CX": 535650,
+        "SWAP": 882
+      }
+    },
+    "numerator": {
+      "sha256": "995ebd4719675e3c1097b65e1962a6948fb9b8ca69a44657647d3b020865d210",
+      "bytes": 17557186,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 1947646,
+      "paid": 6174,
+      "operations": {
+        "CX": 1941472,
+        "CCX": 6174
+      }
+    },
+    "numerator_inverse": {
+      "sha256": "d37125b95571af967013343e771f869d8416eed5a79fdc90054af9f39d66aff9",
+      "bytes": 17557186,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 1947646,
+      "paid": 6174,
+      "operations": {
+        "CX": 1941472,
+        "CCX": 6174
+      }
+    },
+    "right_carrier_scale": {
+      "sha256": "daeed40856aa82d36f91090497df27031248bbc04b2b88bde1c8c221175c1523",
+      "bytes": 45886,
+      "qubits": 840,
+      "classical_bits": 0,
+      "instructions": 4690,
+      "paid": 0,
+      "operations": {
+        "CX": 4340,
+        "SWAP": 350
+      }
+    },
+    "left_carrier_accumulate": {
+      "sha256": "40879dfdf45e2641c4db7470efcc998719a93e4389d4ed4b6939f5e6ad110ca9",
+      "bytes": 45940,
+      "qubits": 96,
+      "classical_bits": 0,
+      "instructions": 4952,
+      "paid": 168,
+      "operations": {
+        "CX": 4784,
+        "CCX": 168
+      }
+    },
+    "carrier_to_locator_ring": {
+      "sha256": "e50c560422a6667e7a3f271b924995c289dde8e5a9556e5f53720f969d274f46",
+      "bytes": 955466,
+      "qubits": 846,
+      "classical_bits": 0,
+      "instructions": 102650,
+      "paid": 6984,
+      "operations": {
+        "X": 5,
+        "CX": 95315,
+        "SWAP": 346,
+        "CCX": 6984
+      }
+    },
+    "carrier_to_locator": {
+      "sha256": "377b634efeb4536d701e20c581674804e9e32656960daf75b0b43ddfc319b261",
+      "bytes": 893452,
+      "qubits": 846,
+      "classical_bits": 0,
+      "instructions": 97772,
+      "paid": 2464,
+      "operations": {
+        "X": 13,
+        "CX": 94949,
+        "SWAP": 346,
+        "CCX": 2464
+      }
+    },
+    "carrier_phase": {
+      "sha256": "daa3786d652b00f9abbd3a1691c86d000e76cd128300434a61fe5e4cb1cb3994",
+      "bytes": 36901179,
+      "qubits": 846,
+      "classical_bits": 840,
+      "instructions": 4091676,
+      "paid": 17276,
+      "operations": {
+        "X": 26,
+        "Z": 840,
+        "CX": 4072842,
+        "SWAP": 692,
+        "CCX": 17276
+      }
+    },
+    "carrier_to_clean_locator": {
+      "sha256": "dc7f3e9a77eb1408bc51d166dfab82dc75ece6e91f3b417088364955ea678f8e",
+      "bytes": 925017,
+      "qubits": 889,
+      "classical_bits": 0,
+      "instructions": 101261,
+      "paid": 4142,
+      "operations": {
+        "X": 1693,
+        "CX": 95080,
+        "SWAP": 346,
+        "CCX": 4142
+      }
+    },
+    "clean_locator_phase": {
+      "sha256": "1fa0a7d0f5a695d22fd3a0eb206ffc09a583c84b15126740e2d26e3016c1ce00",
+      "bytes": 36964137,
+      "qubits": 889,
+      "classical_bits": 840,
+      "instructions": 4098654,
+      "paid": 20632,
+      "operations": {
+        "X": 3386,
+        "Z": 840,
+        "CX": 4073104,
+        "SWAP": 692,
+        "CCX": 20632
+      }
+    },
+    "leaf_forward": {
+      "sha256": "8dfdf601f3c0ea91c304535eecff17e6ffba411d7d7d0f7bd84de07d2e7f85c6",
+      "bytes": 2462613,
+      "qubits": 889,
+      "classical_bits": 0,
+      "instructions": 272925,
+      "paid": 631,
+      "operations": {
+        "X": 27,
+        "CX": 271826,
+        "SWAP": 441,
+        "CCX": 631
+      }
+    },
+    "leaf_phase": {
+      "sha256": "aa001e045dd4ba488e74a015915d862a8b22795727a295c3f9b82d8049303df2",
+      "bytes": 5796313,
+      "qubits": 889,
+      "classical_bits": 840,
+      "instructions": 641230,
+      "paid": 4934,
+      "operations": {
+        "X": 440,
+        "Z": 840,
+        "CX": 634134,
+        "SWAP": 882,
+        "CCX": 4934
+      }
+    }
+  },
+  "parts": {
+    "clear_shift_paid": 1678,
+    "leaf_prepare_paid": 577,
+    "leaf_right_image_paid": [
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54
+    ]
+  }
+}
