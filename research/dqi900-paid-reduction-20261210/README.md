@@ -12,6 +12,8 @@
 
 [半次数Bézout・カラツバの900Q全回路と公式実測](HALF_BEZOUT_KARATSUBA.md)
 
+[長距離CNOT・平方根留数・カラツバを統合した900Q全回路](INTEGRATED_LONG_RANGE_DQI.md)
+
 ## 回路と判定の現行記録
 
 | 900Q全回路 | 命令数 | 同一1,024件の平均paid | 公式既定の平均paid・復元/位相 | notebookの平均paid・復元/位相 |
