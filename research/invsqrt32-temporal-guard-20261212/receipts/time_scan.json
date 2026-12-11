@@ -1,0 +1,221 @@
+{
+  "sha256": "fb202010d7d696830f0d80af35974de494bc8912b1eceecb6ed2219d40d2ae6b",
+  "scope": "all x, all zero HMR, exact KMB",
+  "inputs": 3133452,
+  "changed_tap": 427706,
+  "folded_control_errors": 0,
+  "checks": {
+    "same_forms_early": {
+      "violations": 18,
+      "min_ticks": -597992505,
+      "min_x": 3401,
+      "min_turns": -3.2417238652552444e-11,
+      "worst_ratio": 1.2152517453675162,
+      "worst_x": 684679,
+      "changed_vs_parent_bit": 10490
+    },
+    "late_without_memory": {
+      "violations": 1884,
+      "min_ticks": -597992505,
+      "min_x": 3401,
+      "min_turns": -3.2417238652552444e-11,
+      "worst_ratio": 1.4102942492642319,
+      "worst_x": 968276,
+      "changed_vs_parent_bit": 432694
+    },
+    "actual": {
+      "violations": 0,
+      "min_ticks": 1318992,
+      "min_x": 12998,
+      "min_turns": 7.150269959455002e-14,
+      "worst_ratio": 0.9999736084228058,
+      "worst_x": 484,
+      "changed_vs_parent_bit": 10640
+    }
+  },
+  "scan": {
+    "schedules": 6250,
+    "varying_rows": 4768,
+    "constant_care_rows": 429784,
+    "passing_with_old_bit": 64,
+    "passing_with_current_bit": 0,
+    "shortest_with_old_bit": [
+      10,
+      0,
+      1884,
+      [
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "best_current_only": 11,
+    "full_late": [
+      16,
+      0,
+      1884,
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "full_early": [
+      0,
+      18,
+      18,
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "by_crossed_gates": [
+      {
+        "gates": 0,
+        "n": 1,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 18,
+        "min_current": 18
+      },
+      {
+        "gates": 1,
+        "n": 6,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 7,
+        "min_current": 16
+      },
+      {
+        "gates": 2,
+        "n": 25,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 5,
+        "min_current": 16
+      },
+      {
+        "gates": 3,
+        "n": 75,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 4,
+        "min_current": 14
+      },
+      {
+        "gates": 4,
+        "n": 180,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 3,
+        "min_current": 14
+      },
+      {
+        "gates": 5,
+        "n": 356,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 2,
+        "min_current": 14
+      },
+      {
+        "gates": 6,
+        "n": 591,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 1,
+        "min_current": 13
+      },
+      {
+        "gates": 7,
+        "n": 835,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 1,
+        "min_current": 11
+      },
+      {
+        "gates": 8,
+        "n": 1005,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 1,
+        "min_current": 11
+      },
+      {
+        "gates": 9,
+        "n": 1030,
+        "keep": 0,
+        "current": 0,
+        "min_keep": 1,
+        "min_current": 11
+      },
+      {
+        "gates": 10,
+        "n": 892,
+        "keep": 1,
+        "current": 0,
+        "min_keep": 0,
+        "min_current": 11
+      },
+      {
+        "gates": 11,
+        "n": 642,
+        "keep": 6,
+        "current": 0,
+        "min_keep": 0,
+        "min_current": 11
+      },
+      {
+        "gates": 12,
+        "n": 375,
+        "keep": 15,
+        "current": 0,
+        "min_keep": 0,
+        "min_current": 13
+      },
+      {
+        "gates": 13,
+        "n": 170,
+        "keep": 20,
+        "current": 0,
+        "min_keep": 0,
+        "min_current": 13
+      },
+      {
+        "gates": 14,
+        "n": 55,
+        "keep": 15,
+        "current": 0,
+        "min_keep": 0,
+        "min_current": 13
+      },
+      {
+        "gates": 15,
+        "n": 11,
+        "keep": 6,
+        "current": 0,
+        "min_keep": 0,
+        "min_current": 25
+      },
+      {
+        "gates": 16,
+        "n": 1,
+        "keep": 1,
+        "current": 0,
+        "min_keep": 0,
+        "min_current": 1884
+      }
+    ]
+  }
+}
