@@ -73,8 +73,10 @@ def join(path, abi, chunks):
     ]
     if angle or infos or chars:
         raise ValueError("segment carries unexpected angle or tag data")
+    classical_bits = max(part.h[3] if part.columns[8][1] or part.columns[9][1] else 49140
+                         for part, _ in chunks)
     with path.open("wb") as stream:
-        stream.write(HEADER.pack(abi.h[0], 2, 889, 49141, abi.h[4],
+        stream.write(HEADER.pack(abi.h[0], 2, 889, classical_bits, abi.h[4],
                                  ops, three, two, one, bit, cond, 0, 0, 0))
         stream.write(abi.register_bytes())
         for kind in range(1, 11):

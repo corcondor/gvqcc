@@ -57,7 +57,7 @@ size_t paid_range(size_t from, size_t to) {
 
 // Stream each field separately so the full legacy tapes remain practical
 // on a workstation. The emitted register ABI is the competition S/E ABI.
-void write_segment(const char* path) {
+void write_segment(const char* path, U classical_bits) {
     ofstream f(path, ios::binary);
     if (!f) throw runtime_error("cannot open output");
     const uint8_t magic[] = {0xd7,0x50,0xc7,0xd5,0xc3,0x29,0xd3,0x26,
@@ -70,7 +70,7 @@ void write_segment(const char* path) {
         bo += !!(g.op & 64);
         condition += !!(g.op & 128);
     }
-    for (U n : {2u,889u,49141u,4165u}) scalar(f,n);
+    for (U n : {2u,889u,classical_bits,4165u}) scalar(f,n);
     for (L n : array<L,9>{L(tape.size()),arity[3],arity[2],arity[1],bo,condition,0,0,0})
         scalar(f,n);
     for (U j = 0; j < 4165; ++j) {
@@ -135,7 +135,7 @@ int main(int argc, char** argv) try {
          << ",\"contraction_paid\":" << paid_range(0,contracts_end)
          << ",\"assembly_paid\":" << (mode=="phase" ? 0 : paid_range(contracts_end,tape.size()))
          << "}" << endl;
-    if (argc == 3) write_segment(argv[2]);
+    if (argc == 3) write_segment(argv[2], mode == "phase" ? 49141u : 49140u);
 } catch (const exception& e) {
     cerr << e.what() << '\n';
     return 1;
