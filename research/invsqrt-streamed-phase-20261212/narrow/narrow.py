@@ -1,10 +1,9 @@
 """Output-free carry schedule for a complete 34Q oracle."""
 
 import json
-
-EDGE = (0, 2, 3, 3)
-DROP = 3
 from collections import defaultdict
+from fractions import Fraction
+from itertools import combinations
 from pathlib import Path
 
 from oracle import Gates
@@ -12,6 +11,10 @@ from selectors_inv import A, zz
 
 from faster import load as base_load
 from short import constant
+
+SKIP = (5, 4, 2, 1, 0, 0, 0)
+EDGE = (0, 2, 3, 3)
+DROP = 3
 
 
 def flag(g, i, release):
@@ -119,10 +122,11 @@ def pack(g, spots=(0, 1, 2)):
     return m, g.mark()
 
 
-def load(g, addr, targets, table):
+def load(g, addr, targets, table, parked=False):
+    # parked keeps D shifted by the low exponent bit in q0..14,q26.
     # Rebase the selector's nominal q26..35 workspace on the free wires.
     small = len(addr) + len(targets) <= 9
-    if small:
+    if small and not parked:
         m = g.mark()
         g.cx(25, 0)
         g.cx(25, 24)
@@ -138,6 +142,9 @@ def load(g, addr, targets, table):
                     return q
                 if q >= 36 - len(targets):
                     return q - 2
+                if parked:
+                    assert small
+                    return q - 2 + int(q >= 28)
                 return q - 2 + int(small)
 
             return lambda *args: getattr(g, name)(*map(translate, args))
@@ -175,7 +182,54 @@ def schedule(g, v, groups, floor):
         g.undo(*undo)
 
 
+def chain(g, v, terms, e, active):
+    # a contains the parity of the processed inputs. Each pair contributes
+    # one carry. Coefficients weight the carry directly in phase.
+    a, b, c, t, aux = 29, 30, 31, 24, 25
+
+    def product(pair, q, release=False):
+        i, j = pair
+        if i == j:
+            g.cx(v[i], q)
+        else:
+            (g.erase if release else g.ccx)(v[i], v[j], q)
+
+    product(terms[0], a)
+    for idx in range(1, len(terms), 2):
+        product(terms[idx], b)
+        product(terms[idx + 1], c)
+        g.cx(a, b)
+        g.cx(a, c)
+        g.ccx(b, c, t)
+        g.cx(a, t)
+        for mask, shift in active:
+            zz(g, t, mask, aux, e + shift - 1)
+        g.cx(a, t)
+        g.erase(b, c, t)
+        g.cx(a, c)
+        g.cx(a, b)
+        g.cx(b, a)
+        g.cx(c, a)
+        product(terms[idx], b, True)
+        product(terms[idx + 1], c, True)
+    for mask, shift in active:
+        zz(g, a, mask, aux, e + shift)
+    # Remove linear pieces with Clifford operations. A single HMR on
+    # the remaining XOR needs one CZ per monomial on its shared coin.
+    for i, j in terms:
+        if i == j:
+            g.cx(v[i], a)
+    g.rows.append(f"HMR q{a} b{g.bit}")
+    for i, j in terms:
+        if i != j:
+            g.rows.append(f"CZ q{v[i]} q{v[j]} if b{g.bit}")
+    g.bit += 1
+
+
 def triple(g, v, terms, e, active, floor):
+    if len(terms) > 3:
+        return chain(g, v, terms, e, active)
+
     # a+b+c = parity + 2*majority. The nonlinear part of the majority
     # is one fresh AND. Restore its operands before each local erasure.
     a, b, c, t, aux = 29, 30, 31, 24, 25
@@ -234,6 +288,36 @@ def square(g, outputs, places, cut, floor):
     remaining = defaultdict(list)
     groups = []
     for (e, active), terms in buckets.items():
+        # Only chain terms having no nonzero dropped parity. For a
+        # chain, find a set of carry positions avoiding the three stashes.
+        if (
+            len(terms) >= 5
+            and len(terms) % 6 in (1, 2, 5)
+            and all(
+                e + b + 2 * max(0, j - 14) < floor for _, j in terms for _, b in active
+            )
+        ):
+            n = len(terms) - (len(terms) % 2 == 0)
+            for selection in combinations(terms, n):
+                blocked = {x for pair in selection for x in pair}
+                if (
+                    len(blocked & set(range(5))) <= 3
+                    and len(blocked & set(range(10))) <= 7
+                ):
+                    groups.append((selection, e, active))
+                    terms = [pair for pair in terms if pair not in selection]
+                    break
+            else:
+                if len(terms) == 8:
+                    for selection in combinations(terms, 5):
+                        blocked = {x for pair in selection for x in pair}
+                        if (
+                            len(blocked & set(range(5))) <= 3
+                            and len(blocked & set(range(10))) <= 7
+                        ):
+                            groups.append((selection, e, active))
+                            terms = [pair for pair in terms if pair not in selection]
+                            break
         while len(terms) >= 3:
             groups.append((terms[:3], e, active))
             terms = terms[3:]
@@ -276,31 +360,107 @@ def linear(g, outputs, places, cut):
             if i % 4 != lane:
                 continue
             d = v[i] if i < 18 else 29
-            zz(g, q, d, 31, e, -1)
+            zz(g, q, d, 30, e, -1)
         restore_move(g, extra)
     restore_move(g, history)
 
 
+def lane_move(g, ctl, a, b, clean, h):
+    if clean:
+        g.ccx(ctl, a, b)
+        g.cx(b, a)
+    else:
+        g.cswap(ctl, a, b)
+    h.append((ctl, a, b, clean))
+
+
+def first_shift(g, history, release):
+    if release:
+        restore_move(g, history)
+    else:
+        for i in range(14, 1, -1):
+            lane_move(g, 22, i, 26 if i == 14 else i + 1, i == 14, history)
+
+
+def ternary(g, w, skip):
+    """The two masks of a trit are exclusive. One HMR pays both CZs."""
+    x = list(range(15)) + [26, 27, 28]
+    base = []
+    for i in range(15, 3, -1):
+        lane_move(g, 23, x[i], x[i + 2], i >= 14, base)
+
+    def push(lane, tmp):
+        h = []
+        for i in reversed(range(8 + lane, 18, 4)):
+            lane_move(g, 24, x[i], tmp if i >= 14 else x[i + 4], i >= 14, h)
+        return h
+
+    prev, cur = 29, 30
+    h = push(2, prev)
+    for lane in (3, 0, 1, 2):
+        nxt = push(lane, cur)
+        for i in range(lane, 23, 4):
+            if i < skip:
+                continue
+            pairs = []
+            if i < 22:
+                pairs.append((32, x[i] if i < 18 else cur))
+            if i > 0:
+                pairs.append((33, x[i - 1] if i - 1 < 18 else prev))
+            for a, b in pairs:
+                g.ccx(a, b, 31)
+            g.z(31, Fraction(-w, 1 << (43 - i)))
+            g.rows.append(f"HMR q31 b{g.bit}")
+            for a, b in pairs:
+                g.rows.append(f"CZ q{a} q{b} if b{g.bit}")
+            g.bit += 1
+        restore_move(g, h)
+        prev, cur, h = cur, prev, nxt
+    restore_move(g, h)
+    restore_move(g, base)
+
+
 def emit(g, rows, bits, cuts, floor):
-    for r, width in enumerate((3, 2, 2)):
-        addr = A + ((22,) if r == 2 else ())
-        coeff = [rows[i & 127][r + (i >> 7)] for i in range(1 << len(addr))]
-        old = [0] * len(coeff)
-        targets = list(range(34 - width, 34))
-        top = max(coeff).bit_length()
-        for start in range(0, top, width):
-            count = min(width, top - start)
-            values = [(x >> start) & ((1 << count) - 1) for x in coeff]
-            load(g, addr, targets, [a ^ b for a, b in zip(old, values)])
-            places = [bits[r] - start - i for i in range(count)]
-            if r == 0:
-                constant(g, targets[:count], places)
-            elif r == 1:
-                linear(g, targets[:count], places, cuts[0])
-            else:
-                square(g, targets[:count], places, cuts[1], floor)
-            old = values
-        load(g, addr, targets, old)
+    # Move directly between successive slices, including across polynomials.
+    # old describes the live 3-bit word in q31,32,33. A trit uses q32,33 only.
+    assert (tuple(bits), tuple(cuts), floor) == ((30, 18, 10), (38, 40), 40)
+    old = [0] * 128
+
+    def step(values, width, parked=False):
+        nonlocal old
+        addr = A + ((22,) if len(values) == 256 else ())
+        if len(values) == 2 * len(old):
+            old *= 2
+        assert len(old) == len(values)
+        new = [v << (3 - width) for v in values]
+        n = 3 if width == 3 or any(y & 1 for y in old) else 2
+        load(
+            g,
+            addr,
+            list(range(34 - n, 34)),
+            [(p ^ q) >> (3 - n) for p, q in zip(old, new)],
+            parked,
+        )
+        old = new
+
+    for start in range(0, 30, 3):
+        step([(r[0] >> start) & 7 for r in rows], 3)
+        constant(g, [31, 32, 33], [30 - start - i for i in range(3)])
+    for start in range(0, 6, 3):
+        step([(r[1] >> start) & 7 for r in rows], 3)
+        linear(g, [31, 32, 33], [18 - start - i for i in range(3)], cuts[0])
+    assert all(0 <= r[1] < (64 * 3**7) for r in rows)
+    history = []
+    for k in range(7):
+        step([((r[1] >> 6) // 3**k) % 3 for r in rows], 2, k > 0)
+        if k == 0:
+            first_shift(g, history, False)
+        ternary(g, 3**k, SKIP[k])
+    first_shift(g, history, True)
+    for start in range(0, 10, 2):
+        step([(r[i] >> start) & 3 for i in (2, 3) for r in rows], 2)
+        square(g, [32, 33], [10 - start, 9 - start], cuts[1], floor)
+    step([0] * 256, 2)
 
 
 def build(params, table, dest):

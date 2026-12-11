@@ -1,14 +1,14 @@
-/* Integer coefficient search on the actual truncated arithmetic. Generate with
-   g++ -O3 -std=c++17 p.cpp -o fit && ./fit 30 18 10 38 40 40 2 3 3 3 >
-   mask3.json The last four arguments are extra cutoff reductions for j =
-   15,16,17, then a bitmask of b-1 positions with a one-bit reduced cutoff for j
-   <= 14. The official verifier, not this floating-point ranking, makes the
-   final decision. */
+// Integer coefficient search for the 34-qubit hybrid schedule.
+// Build and run with the parameters in verify_narrow.sh. The last four
+// arguments are cutoff reductions at j=15..17 and a reduced-column mask.
+// An optional seven-digit SKIP lists omitted positions per trit (LSB first).
+// The verifier makes the final decision with exact phase units.
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <map>
 #include <vector>
 using namespace std;
@@ -19,6 +19,11 @@ struct Term {
 };
 static vector<Term> allD[11];
 int main(int argc, char **argv) {
+  const char *skip = getenv("SKIP");
+  if (!skip)
+    skip = "5421000";
+  if (strlen(skip) != 7 || strspn(skip, "0123456789") != 7)
+    return 2;
   if (argc != 11)
     return 2;
   bool use_t4 = true;
@@ -32,6 +37,8 @@ int main(int argc, char **argv) {
   const int K = atoi(argv[6]);
   if ((n0 < 27 || n0 > 30) || n1 < 15 || n1 > 21 || n2 < 9 || n2 > 15 ||
       lcut > 42 || qcut > 42 || lcut < 1 || qcut < 1)
+    return 2;
+  if (n0 != 30 || n1 != 18 || n2 != 10 || lcut != 38 || qcut != 40 || K != 40)
     return 2;
   struct Guard {
     int z, wt;
@@ -80,7 +87,7 @@ int main(int argc, char **argv) {
       ll row[44] = {}, sq[44] = {};
       for (int i = 0; i < 22; i++)
         if ((v >> i) & 1) {
-          int e = 31 - i, maxbits = lcut - e - max(0, i - 14);
+          int e = 31 - i, maxbits = max(12, lcut - e - max(0, i - 14));
           if (maxbits >= 0)
             row[maxbits] += 1LL << (W - e);
         }
@@ -154,6 +161,14 @@ int main(int argc, char **argv) {
           while (b) {
             y += t.lin[__builtin_ctz(b)];
             b &= b - 1;
+          }
+          int high = (a1 + i - radius) >> 6;
+          int v = D << (s & 7);
+          for (int k = 0, w = 1; k < 7; k++, high /= 3, w *= 3) {
+            // Product of the shifted residual with one digit, in {0,v,2v}.
+            int omit = ((high % 3) * v) & ((1 << (skip[k] - '0')) - 1);
+            if (omit)
+              y -= ldexp((double)(omit * w), n0 + 10 - s - 43);
           }
           linear[i].push_back(y);
           int z = a2[u] + i - radius;

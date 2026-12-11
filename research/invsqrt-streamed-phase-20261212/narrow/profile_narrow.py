@@ -31,7 +31,15 @@ def main():
         return logged
 
     with ExitStack() as stack:
-        for name in ("normalize", "load", "linear", "constant", "square"):
+        for name in (
+            "normalize",
+            "load",
+            "linear",
+            "first_shift",
+            "ternary",
+            "constant",
+            "square",
+        ):
             stack.enter_context(patch.object(slim, name, wrap(name)))
         slim.normalize(gates)
         slim.emit(
