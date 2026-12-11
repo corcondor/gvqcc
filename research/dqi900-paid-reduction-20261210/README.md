@@ -1,5 +1,7 @@
 # 900Q DQIのpaid比較と座標選択
 
+900Qの全回路 `cb13a9ca` に平方根留数の位相処理を接続しました。 [全KMBの測定と再現](WRONSKIAN_FULL_RESIDUE.md)
+
 `4795d053` の全900Qで位相判定6箇所を復元しました。同一の通常分布204,800件で前回の位相誤り2件が消え、採点費用は両saltで約0.45%減りました。候補自身のSHAを使う公式値、全KMBの差分、有限体座標変換の導出を記録しました。 [DQI_SCORE_EXACT_CHECKS.md](DQI_SCORE_EXACT_CHECKS.md)
 
 [PR #1〜#680の全件台帳と実装の照合](PR_REVIEW.md)
