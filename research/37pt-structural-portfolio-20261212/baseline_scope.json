@@ -1,0 +1,67 @@
+{
+  "canonical_parent": "b0be5e29e509ef3fdca1c406c3a96380d100991e428f612f15c35718abb9f6d1",
+  "scope": "Unmodified organizer InvSqrt verifier; 1 shot per legal x, both salts, batch size 876. NOT the historical 64-shot run.",
+  "replays": {
+    "default": {
+      "status": "PASS",
+      "score": 60091.93438497361,
+      "toffoli_equivalent": 1669.2203995826003,
+      "toffoli_count": 1432.2551419329225,
+      "max_toffoli_count": 1726,
+      "t_count": 4.497868804117632,
+      "rotation_count": 33.0,
+      "rotation_eps": 3.034714522048628e-13,
+      "num_qubits": 36,
+      "reaction_depth": 1598,
+      "num_ops": 34832,
+      "verified_shots": 3133452,
+      "worst_error_over_tolerance": 0.9985689384124458,
+      "worst_x": 716,
+      "circuit_sha256": "b0be5e29e509ef3fdca1c406c3a96380d100991e428f612f15c35718abb9f6d1"
+    },
+    "notebook-verification": {
+      "status": "PASS",
+      "score": 60091.760749953835,
+      "toffoli_equivalent": 1669.2155763876065,
+      "toffoli_count": 1432.2493910868907,
+      "max_toffoli_count": 1726,
+      "t_count": 4.501579408269219,
+      "rotation_count": 33.0,
+      "rotation_eps": 3.034714522048628e-13,
+      "num_qubits": 36,
+      "reaction_depth": 1598,
+      "num_ops": 34832,
+      "verified_shots": 3133452,
+      "worst_error_over_tolerance": 0.9985689384124458,
+      "worst_x": 716,
+      "circuit_sha256": "b0be5e29e509ef3fdca1c406c3a96380d100991e428f612f15c35718abb9f6d1"
+    }
+  },
+  "37_point_conditional_budget": {
+    "required_portfolio_cost_ratio": 0.7562609015295976,
+    "dqis": {
+      "315000": {
+        "dqi_ratio_equal_confidence": 0.9731312071241304,
+        "equal_remaining_cut": 0.11844355677946194
+      },
+      "285000": {
+        "dqi_ratio_equal_confidence": 0.8804520445408799,
+        "equal_remaining_cut": 0.07320651780179088
+      },
+      "260000": {
+        "dqi_ratio_equal_confidence": 0.8032194090548379,
+        "equal_remaining_cut": 0.029671635250273387
+      },
+      "250000": {
+        "dqi_ratio_equal_confidence": 0.772326354860421,
+        "equal_remaining_cut": 0.010455346709713376
+      }
+    },
+    "projection_260k_34q_chem_minus3pct": 37.33918420581266,
+    "required_chem_cut_at_260k_if_36q": 0.058462864562121575,
+    "required_chem_cut_at_260k_if_34q_same_gate_cost": 0.0030783271834229353,
+    "chem_lambda_max_for_3pct_at_fixed_gap_t_q": 265.84925782914337,
+    "chem_t_max_for_3pct_at_fixed_lambeff_q": 12408,
+    "chem_q_max_for_3pct_at_fixed_lambeff_t": 392
+  }
+}
