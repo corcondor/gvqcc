@@ -1,0 +1,20 @@
+name: InvSqrt joint measurement syndrome Lean
+on:
+  push:
+    branches: ['research/invsqrt-joint-measurement-syndrome-20261207']
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 local exact proof
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/invsqrt_joint_measurement_syndrome/JointSyndrome.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          python3 -m py_compile research/invsqrt_joint_measurement_syndrome/rebuild.py
