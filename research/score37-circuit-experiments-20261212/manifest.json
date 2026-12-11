@@ -1,0 +1,68 @@
+{
+  "schema": "gvqcc.calculation-representations.v1",
+  "dqi_comparison_kmb_sha256": "ecc4edfdc6e93298b182f330f333353a0947f9e9313ea9f51340134c7fa23cc0",
+  "chemistry_comparison_submission_sha256": "67ed69d85c3cea43f4c3ec3725efacccc617da1c380edb0bbc41de141d64b231",
+  "chemistry_comparison_npz_sha256": "b11431443065a3a608113e94442a731925f050961093f4385183a678243c97b0",
+  "verifiers": {
+    "invsqrt": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+    "dfthcsos": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d"
+  },
+  "artifacts": {
+    "evaluation-two-pivots": {
+      "raw_kmb_sha256": "4e69769cb31786cf6b92e76f44eed401d8c73f56c9137e5d14dc275169539ef4",
+      "compressed_sha256": "19f9c71264ba0fd80c160ddae0b9b1b7a1cc88ac069f0d55a8a41ca406dcd19d",
+      "raw_bytes": 6302978,
+      "qubits": 891,
+      "instructions": 698362,
+      "receipt": "evaluation-two-pivots.json"
+    },
+    "evaluation-rank42": {
+      "raw_kmb_sha256": "fa238e4664303acbb4aa4847a976378e18a78a7c503f76e29854faa9b63b9753",
+      "compressed_sha256": "b50b6ea2e02ab243796615da5510bee483b7a6d1735cd686eb73beabc0c7e0f4",
+      "raw_bytes": 6343130,
+      "qubits": 891,
+      "instructions": 703698,
+      "receipt": "evaluation-rank42.json"
+    },
+    "evaluation-rank42-shared": {
+      "raw_kmb_sha256": "087c1c9bb0226faaa934bda9820f7584b36655b16fa7d05396847c30e7381e1e",
+      "compressed_sha256": "3d5defdd65b164758af2a34d75fef19f0f6c2f4cae5685787b0f5945e99a8188",
+      "raw_bytes": 6295731,
+      "qubits": 891,
+      "instructions": 698519,
+      "receipt": "evaluation-rank42-shared.json"
+    },
+    "radix8": {
+      "raw_kmb_sha256": "c29d4441b1e854a714b1716cccddfc42033eb87c8a9120ab9251e1fb93d7137d",
+      "compressed_sha256": "0c6f4d0b393d55fc3e82a9806349bd2a65ffba83d665b0145fb3f28a8a9ee38f",
+      "raw_bytes": 8094629,
+      "qubits": 325,
+      "instructions": 741116,
+      "receipt": "radix8.verification.json"
+    },
+    "tensor-train": {
+      "raw_kmb_sha256": "ea1ba7784f84bc36c416a827136250a30ecd5d389d67dc92d0606652188c27f2",
+      "compressed_sha256": "bec86145c5f85dc66ebd0bdab41c511f927993b0986ba7d088eb8b371c1d6894",
+      "raw_bytes": 3237530,
+      "qubits": 47,
+      "instructions": 212709,
+      "receipt": "tensor-train.verification.json"
+    },
+    "chemistry-dual": {
+      "submission_sha256": "32bd8a29d09b58e0245cccef07eeb8aa4c247f7fb88fef1b8cc6edf5fd971242",
+      "compressed_kmb_family_sha256": "3804c833bfbbc707dc33355ec5f5445a317bb08b11d6a4bb262a347423747c01",
+      "factorization_npz_sha256": "52b21c56d13eac6773ce61d933e155af3e8d6fd2f5784e65e25bc3d487fbf0a7",
+      "angles": 10,
+      "max_angle_width": 103
+    },
+    "chemistry-mixed": {
+      "submission_sha256": "2122ba4a67235b7c327a3660b4476a24f99448c73731663efacf2c13fa9e783d",
+      "compressed_kmb_family_sha256": "e8af256240c083c8792c08adb975b483935b82cc4c0e11017c928477ae05178f",
+      "factorization_npz_sha256": "1eece658993b5f138e490c3025274dd366ee4cc0c5b2413c7a8df2eb65d50479",
+      "angles": 8,
+      "max_angle_width": 93
+    }
+  },
+  "full_dqi_candidate": null,
+  "new_combined_score": null
+}
