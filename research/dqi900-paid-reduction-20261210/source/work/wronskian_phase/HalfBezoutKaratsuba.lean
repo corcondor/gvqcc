@@ -14,5 +14,11 @@ theorem karatsubaMiddleBit (a₀ a₁ b₀ b₁ : Bool) :
       (Bool.xor a₀ a₁ && Bool.xor b₀ b₁) = Bool.xor (a₀ && b₁) (a₁ && b₀) := by
   cases a₀ <;> cases a₁ <;> cases b₀ <;> cases b₁ <;> rfl
 
+theorem karatsubaDualWeight (p₀ p₂ pₛ m₀ m₁ m₂ : Bool) :
+    Bool.xor (Bool.xor (p₀ && m₀) (Bool.xor (Bool.xor p₀ p₂) pₛ && m₁)) (p₂ && m₂) =
+      Bool.xor (Bool.xor (p₀ && Bool.xor m₀ m₁) (p₂ && Bool.xor m₁ m₂)) (pₛ && m₁) := by
+  cases p₀ <;> cases p₂ <;> cases pₛ <;> cases m₀ <;> cases m₁ <;> cases m₂ <;> rfl
+
 #print axioms halfBezoutAtRoot
 #print axioms karatsubaMiddleBit
+#print axioms karatsubaDualWeight

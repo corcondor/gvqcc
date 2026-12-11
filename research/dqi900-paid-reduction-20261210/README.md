@@ -82,3 +82,5 @@
 この空き容量で三座標の全回路を実装した。命令上限に収まった6構成のうち、`+7` 座標を追加した構成だけが、最初のNative 512件で315,849.97656から315,849.86914 paidへ下がった。同じ構成は独立した通常1,024件で315,850.37402から315,850.72852 paidへ増えた。選択規則を採用せず、公式両saltの値も更新していない。 [全構成の原票](receipts/three-coordinates/screen.json) · [独立1,024件を含む比較](receipts/three-coordinates/rejected-rotation-7.json)
 
 [数学的な導出と引用文献](THEORY.md) · [再生成と検証](REPRODUCE.md) · [実装ソース](source/)
+
+[450f1500のカラツバ積と900Q全回路の測定](PACKED_POLYNOMIAL_KARATSUBA.md)

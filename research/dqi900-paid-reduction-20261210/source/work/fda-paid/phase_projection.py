@@ -175,7 +175,7 @@ def bind(tape, decoder):
     return bounds, geometry
 
 
-def read_shared_parent(path, log):
+def read_shared_parent(path, log, *, expected_sha=PARENT, expected_bytes=PARENT_BYTES):
     """Read every byte for SHA-256 while keeping just one of the equal seam copies."""
     from replay659 import Circuit, Piece
 
@@ -236,7 +236,7 @@ def read_shared_parent(path, log):
                 name = bytes(data[8:8+n]).decode()
                 registers[name] = struct.unpack_from(f"<{width}I", data, 8+n)
             metadata.extend(data)
-        if stream.read(1) or total != PARENT_BYTES or digest.hexdigest() != PARENT:
+        if stream.read(1) or (expected_bytes is not None and total != expected_bytes) or digest.hexdigest() != expected_sha:
             raise ValueError("parent expanded bytes do not match the pinned SHA-256")
     alias = SimpleNamespace(h=header[1:], m=metadata, reg=registers, sections=sections)
     chart = Piece("seam", tuple(columns[1]), True)
