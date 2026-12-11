@@ -1,0 +1,194 @@
+{
+  "parent": "f5d4cad34d4d5fa93f8950db8916ee9bc532087689bb0e210f58eef0a6c012e4",
+  "reference_margin": 58803290,
+  "rows": [
+    {
+      "donor": "ba5852553a50d7f242b78af6500c11e940411dd54c6153d3b8c1675308312b82",
+      "inputs": 3133452,
+      "rotations": 36,
+      "width": 36,
+      "restoration": {
+        "input_restored": true,
+        "ancilla_clean": true,
+        "paid_mean": 1358.0
+      },
+      "same_controls_as_parent": false,
+      "same_background_phase_as_parent": true,
+      "initial_margin": 58803290,
+      "initial_phase_failures": 0,
+      "baseline_phase_diff": 0
+    },
+    {
+      "donor": "96fe0589dee363634dbe86be5ba2e7d7be2cdb6052b2f368ccff5c84d5507601",
+      "inputs": 3133452,
+      "rotations": 33,
+      "width": 36,
+      "restoration": {
+        "input_restored": true,
+        "ancilla_clean": true,
+        "paid_mean": 1359.0
+      },
+      "same_controls_as_parent": true,
+      "same_background_phase_as_parent": true,
+      "initial_margin": 58803290,
+      "initial_phase_failures": 0,
+      "baseline_phase_diff": 0,
+      "transplant": {
+        "margin": 58803290,
+        "failures": 0,
+        "phase_diff_from_parent": 0,
+        "changed_angles": 0
+      },
+      "minimax": {
+        "margin": 58803289,
+        "violations": 0,
+        "history": [
+          {
+            "n": 1849,
+            "integer_margin": -20790297236,
+            "lp_upper": 58803291
+          },
+          {
+            "n": 1945,
+            "integer_margin": -56438398888,
+            "lp_upper": 58803291
+          },
+          {
+            "n": 2041,
+            "integer_margin": -3952194055,
+            "lp_upper": 58803291
+          },
+          {
+            "n": 2137,
+            "integer_margin": -177211416,
+            "lp_upper": 58803291
+          },
+          {
+            "n": 2166,
+            "integer_margin": 42837042,
+            "lp_upper": 58803291
+          },
+          {
+            "n": 2167,
+            "integer_margin": -1751075227,
+            "lp_upper": 58803291
+          },
+          {
+            "n": 2263,
+            "integer_margin": 58803289,
+            "lp_upper": 58803291
+          }
+        ],
+        "delta": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          -17552295,
+          17552293,
+          6960121394,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -6960121393,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "rounded_jitter": [
+          {
+            "radix": 2,
+            "step_ticks": 2,
+            "margin": 58803288,
+            "failures": 0
+          },
+          {
+            "radix": 2,
+            "step_ticks": 4,
+            "margin": 58803286,
+            "failures": 0
+          },
+          {
+            "radix": 2,
+            "step_ticks": 8,
+            "margin": 58803290,
+            "failures": 0
+          },
+          {
+            "radix": 2,
+            "step_ticks": 16,
+            "margin": 58803290,
+            "failures": 0
+          },
+          {
+            "radix": 3,
+            "step_ticks": 3,
+            "margin": 58803288,
+            "failures": 0
+          },
+          {
+            "radix": 3,
+            "step_ticks": 9,
+            "margin": 58803282,
+            "failures": 0
+          },
+          {
+            "radix": 3,
+            "step_ticks": 27,
+            "margin": 58803287,
+            "failures": 0
+          },
+          {
+            "radix": 3,
+            "step_ticks": 81,
+            "margin": 58803260,
+            "failures": 0
+          },
+          {
+            "radix": 6,
+            "step_ticks": 6,
+            "margin": 58803290,
+            "failures": 0
+          },
+          {
+            "radix": 6,
+            "step_ticks": 36,
+            "margin": 58803282,
+            "failures": 0
+          },
+          {
+            "radix": 6,
+            "step_ticks": 216,
+            "margin": 58803210,
+            "failures": 0
+          },
+          {
+            "radix": 6,
+            "step_ticks": 1296,
+            "margin": 58803290,
+            "failures": 0
+          }
+        ]
+      }
+    }
+  ]
+}
