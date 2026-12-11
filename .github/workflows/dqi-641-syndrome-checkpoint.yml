@@ -1,0 +1,19 @@
+name: DQI rootless checkpoint local audit
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_641_syndrome_checkpoint/**'
+      - '.github/workflows/dqi-641-syndrome-checkpoint.yml'
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/dqi_641_syndrome_checkpoint/rootless_audit.py
+      - name: Strict Lean local identities
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean -DwarningAsError=true research/dqi_641_syndrome_checkpoint/Local.lean | tee /tmp/lean.log
+          if grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/lean.log; then exit 1; fi
