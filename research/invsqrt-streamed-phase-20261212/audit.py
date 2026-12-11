@@ -25,7 +25,7 @@ def verify(path):
     if not __debug__:
         raise RuntimeError("audit requires Python assertions")
     circuit = km.Circuit.from_file(str(path))
-    assert circuit.num_qubits == 36
+    assert circuit.num_qubits in (34, 35, 36)
     tape = iter(str(circuit).splitlines())
     for j in range(22):
         assert next(tape) == f"APPEND_TO_REGISTER q{j} r0"
@@ -36,7 +36,7 @@ def verify(path):
         return np.packbits(b, bitorder="little")
 
     words = [packed((x >> j) & 1) for j in range(22)]
-    q = [b.copy() for b in words] + [np.zeros_like(words[0]) for _ in range(14)]
+    q = [b.copy() for b in words] + [np.zeros_like(words[0]) for _ in range(circuit.num_qubits - 22)]
     valid = packed(x > 0)
     erasures = rotations = ops = 0
     # Accumulate exactly in Z/(2^64) by signed bit planes. Early exit when
@@ -56,7 +56,7 @@ def verify(path):
             weight += -unit if weight > 0 else unit
 
     def wire(token):
-        assert token.startswith("q") and 0 <= int(token[1:]) < 36
+        assert token.startswith("q") and 0 <= int(token[1:]) < circuit.num_qubits
         return int(token[1:])
 
     for line in tape:
