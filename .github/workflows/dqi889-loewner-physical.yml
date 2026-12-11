@@ -1,0 +1,90 @@
+name: Loewner physical research checks
+on:
+  push:
+    branches: [research/dqi889-loewner-kmb-20261211]
+    paths:
+      - 'research/dqi889-loewner-chart-20261211/physical/**'
+      - '.github/workflows/dqi889-loewner-physical.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/physical/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib cache for imports
+        run: >-
+          lake exe cache get Mathlib.Algebra.Ring.GeomSum Mathlib.Algebra.Polynomial.FieldDivision
+          Mathlib.LinearAlgebra.Matrix.Rank Mathlib.LinearAlgebra.Vandermonde
+          Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring
+      - name: Kernel-check theorems and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version > lean.log
+          lake env lean -DwarningAsError=true Loewner.lean | tee -a lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path("lean.log").read_text()
+          want = Path("Loewner.lean").read_text().count("#print axioms ")
+          rows = re.findall(r"depends on axioms: \[([^\]]*)\]", log)
+          assert len(rows) + log.count("does not depend on any axioms") == want > 0
+          for row in rows:
+              assert {x.strip() for x in row.split(",") if x.strip()} <= {"propext", "Classical.choice", "Quot.sound"}, row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loewner-lean-log
+          path: research/dqi889-loewner-chart-20261211/physical/lean/lean.log
+
+  replay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: research/dqi889-loewner-chart-20261211/physical
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate KMB and check reproducible hashes
+        run: |
+          python -m pip install kickmix==1.0.0 numpy==2.4.1
+          python generate.py build
+          if [[ -f evidence/build.json ]]; then diff -u evidence/build.json build/build.json; fi
+          python fixtures.py build/fixtures
+      - name: Replay serialized bytes independently and in Native KickMix
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror replay.cpp -o build/replay
+          mkdir -p build/independent
+          for circuit in build/*.kmb; do
+            name="$(basename "$circuit" .kmb)"
+            build/replay "$circuit" "build/fixtures/$name.bin" > "build/independent/$name.csv"
+          done
+          python native.py build build/fixtures build/native-37 --seed 37
+          python native.py build build/fixtures build/native-217 --seed 217
+          for file in build/independent/*.csv; do
+            cmp "$file" "build/native-37/$(basename "$file")"
+            cmp "$file" "build/native-217/$(basename "$file")"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loewner-replay-receipts
+          path: |
+            research/dqi889-loewner-chart-20261211/physical/build/build.json
+            research/dqi889-loewner-chart-20261211/physical/build/fixtures/fixtures.json
+            research/dqi889-loewner-chart-20261211/physical/build/independent/*.csv
+            research/dqi889-loewner-chart-20261211/physical/build/native-*/*.json
