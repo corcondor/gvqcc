@@ -22,7 +22,7 @@ theorem same_phase_for_all_coins_iff (flag y z next : Bool) :
     constructor
     · intro equal
       have atTrue := equal true
-      cases y <;> cases z <;> cases next <;> simpa using atTrue
+      cases y <;> cases z <;> cases next <;> first | rfl | simp at atTrue
     · intro equal coin
       have yz : y = z := by simpa using equal
       rw [yz]
