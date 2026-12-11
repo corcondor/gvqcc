@@ -50,7 +50,7 @@ int main(int argc,char**argv){
  unordered_map<Key,vector<Producer>,Hash> cache;cache.reserve(400000);
  map<L,Edits> edit;
  vector<L> reserved(t.Q);
- L fanout=0,phase=0,cancel=0,paidOld=0;
+ L fanout=0,phase=0,cancel=0,paidOld=0,closedThrough=0;
  ofstream audit(argv[3]);audit<<"producer,consumer,source,target,kind\n";
  Tape::Iter it;
  for(L pc=0;pc<t.d[0];pc++){
@@ -67,7 +67,7 @@ int main(int argc,char**argv){
    if(pc-p->pc>1000000)break;
    // Future target may be arbitrary dirty, but must not be read or changed
    // before this consumer. A zero spare is not needed.
-   if(touch[g.c]>p->pc||reserved[g.c]>p->pc||edit[p->pc].del)continue;
+   if(p->pc<closedThrough||touch[g.c]>p->pc+(p->t==g.c)||reserved[g.c]>p->pc||edit[p->pc].del)continue;
    if(p->t==g.c){
      // Same-target cancellation: don't cancel a producer already fanned out.
      if(!edit[p->pc].pre.empty()||!edit[p->pc].post.empty())continue;
@@ -76,7 +76,7 @@ int main(int argc,char**argv){
      G cx{33,p->t,g.c};edit[p->pc].pre.push_back(cx);edit[p->pc].post.push_back(cx);
      edit[pc].del=true;++fanout;
    }
-   reserved[g.c]=pc+1;deleted=true;audit<<p->pc<<','<<pc<<','<<p->t<<','<<g.c<<','<<(p->t==g.c?"cancel":"dirty_fanout")<<'\n';break;
+   closedThrough=pc+1;reserved[g.c]=pc+1;deleted=true;audit<<p->pc<<','<<pc<<','<<p->t<<','<<g.c<<','<<(p->t==g.c?"cancel":"dirty_fanout")<<'\n';break;
  }
  // Retain actual paid producers only.
  if(!deleted){auto&v=cache[k];if(v.size()>=8)v.erase(v.begin());v.push_back({pc,g.c});}
@@ -87,8 +87,8 @@ int main(int argc,char**argv){
  auto z=cache.find(key(a,b));if(z==cache.end())continue;
  for(auto p=z->second.rbegin();p!=z->second.rend();++p){
    if(pc-p->pc>1000000)break;
-   if(p->t==c||version[c]>p->pc||reserved[c]>p->pc||edit[p->pc].del)continue;
-   G cz{32,p->t,c};edit[p->pc].pre.push_back(cz);edit[p->pc].post.push_back(cz);edit[pc].del=true;deleted=true;++phase;
+   if(p->pc<closedThrough||p->t==c||version[c]>p->pc||reserved[c]>p->pc||edit[p->pc].del)continue;
+   G cz{32,p->t,c};edit[p->pc].pre.push_back(cz);edit[p->pc].post.push_back(cz);edit[pc].del=true;closedThrough=pc+1;deleted=true;++phase;
    audit<<p->pc<<','<<pc<<','<<p->t<<','<<c<<",phase_fanout\n";break;
  }
  }
