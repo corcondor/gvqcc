@@ -1,0 +1,87 @@
+{
+  "sha256": "8c2b409c119e31915292c25a60e9057801f0a1bf17f6c802e11267d1b2f2a4d7",
+  "radices": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "skips": [
+    12,
+    10,
+    9,
+    8,
+    6,
+    5,
+    4,
+    2,
+    1,
+    0,
+    0,
+    0
+  ],
+  "effective_radix": 2.7108060108295344,
+  "capacity": 157464,
+  "bias": 0,
+  "compressed_digit_alphabets": true,
+  "width": 34,
+  "operations": 14496,
+  "paid": 3547,
+  "histogram": {
+    "REGISTER": 1,
+    "APPEND_TO_REGISTER": 22,
+    "X": 392,
+    "CCX": 2765,
+    "HMR": 1772,
+    "CZ": 1987,
+    "CSWAP": 782,
+    "CX": 6000,
+    "Z_POW": 798
+  },
+  "segments": {
+    "constant": {
+      "CX": 2322,
+      "CCX": 601,
+      "X": 98,
+      "HMR": 290,
+      "CZ": 290,
+      "CSWAP": 80,
+      "Z_POW": 130
+    },
+    "binary": {
+      "CX": 219,
+      "CCX": 96,
+      "X": 11,
+      "HMR": 64,
+      "CZ": 64,
+      "CSWAP": 56,
+      "Z_POW": 42
+    },
+    "ternary": {
+      "CX": 1332,
+      "CCX": 736,
+      "X": 98,
+      "HMR": 366,
+      "CZ": 528,
+      "CSWAP": 330,
+      "Z_POW": 174
+    },
+    "square": {
+      "CX": 2125,
+      "CCX": 1278,
+      "X": 61,
+      "HMR": 998,
+      "CZ": 1051,
+      "CSWAP": 160,
+      "Z_POW": 452
+    }
+  }
+}
