@@ -18,6 +18,7 @@
 | InvSqrt 競技親の33→32回転 | [コード・実回路トレース原票・反証](../invsqrt-32rot-selective-20261212/README_JA.md) | 528組と角度再調整を検査。最小2角は両境界で二次以下の判定不可。合格32回転版なし。 |
 | InvSqrt キャリー境界への位相移設 | [実回路再生成器・両salt原票・探索コード](../invsqrt-early-carry-phase-20261212/README_JA.md) | 対象2角を41・585命令前に移設。全入力各1ショットで両salt PASS。費用削減なし。 |
 | InvSqrt 混合基数と値の取り方 | [KMB・再現コード・比較原票](../invsqrt-radix-value-order-20261212/README_JA.md) | #685の34Qで3,485→3,441 paid、809回転を維持。競技基準は未更新。 |
+| InvSqrt 整数ミニマックスと決定木の横断集計 | [最適化コード・KMB・89本の統合CSV](../invsqrt-joint-integer-minimax-20261212/JOINT_MINIMAX_JA.md) | 固定スケジュールの係数最適化。決定木なし331,203.93。別ブランチの決定木版324,189.88が最良。 |
 | Chemistry SOS | [親再生とC44候補の原票](https://github.com/corcondor/gvqcc/tree/6b122ff386b78e2c3e865addee01088474b27ad4/research/chemistry-v2rdm-projector-20261211)・[最終追加実験](https://github.com/corcondor/gvqcc/blob/0f83f9cb5654b24e1c0fa5a0eaadda70816dbc9b/research/chemistry-v2rdm-projector-20261211/refit_followup.txt) | 親は公式両salt PASS。新C44は最良20.8630 mHaで不合格。 |
 | Chemistry 混合QROM | [新規KMB 15本・生成器・両salt原票](https://github.com/corcondor/gvqcc/tree/f8b5940f35c74eab429c44639be9581920821f06/research/chem-mixed-shared-qrom-20261211) | 公式両salt各78,016 PASS、費用+21.15%。 |
 
