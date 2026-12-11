@@ -1,0 +1,81 @@
+{
+  "parent_notebook.json": {
+    "status": "PASS",
+    "score": 242778329.13144565,
+    "lambda_eff": 46.86152787070732,
+    "toffoli_count": 12792.0,
+    "num_qubits": 405,
+    "brot": 7,
+    "batch_size": 5,
+    "num_circuits": 15,
+    "reaction_depth": 1653,
+    "num_ops": 653294,
+    "verified_shots": 78016,
+    "submission_sha256": "ab77197fd5013b66cd2f599f9a71179fc00e8f5f940faff324dba95735dd508a",
+    "resources": {
+      "brot": 7,
+      "keep_bits": 10,
+      "angles_toffoli_per_pass": 3185.0,
+      "angles_toffoli": 6370.0,
+      "angles_qubits": 128,
+      "angles_selection_qubits": 11,
+      "angles_persistent_qubits": 35,
+      "angles_temporary_qubits": 82,
+      "outer_state_prep_toffoli": 335,
+      "inner_state_prep_toffoli": 4137,
+      "givens_rotations_toffoli": 1950,
+      "outer_state_prep_persistent_qubits": 40,
+      "outer_state_prep_temporary_qubits": 90,
+      "outer_state_prep_qubits": 130,
+      "inner_state_prep_persistent_qubits": 43,
+      "inner_state_prep_temporary_qubits": 287,
+      "inner_state_prep_qubits": 330,
+      "heuristic_persistent_qubits": 83,
+      "heuristic_temporary_qubits": 287,
+      "heuristic_toffoli": 6422,
+      "heuristic_qubits": 370,
+      "persistent_qubits": 118,
+      "temporary_qubits": 287,
+      "toffoli": 12792.0,
+      "qubits": 405,
+      "angles_within_cap": true
+    },
+    "metrics": {
+      "error_1": 0.019999999979997036,
+      "error_2": 0.01999999997715111,
+      "Lambda": 282.42488318975654,
+      "E_SOS": -22144.18824800005,
+      "E_gap": 3.914898000050016,
+      "lambda_eff": 46.86152787070732,
+      "gap_in_domain": true
+    }
+  },
+  "scaled/scale_dual_receipt.json": {
+    "parent_lambda2": 268.5140310424713,
+    "global_lambda2_lower": 268.5140252882449,
+    "maximum_possible_lambda2_drop": 5.75422636328323e-06,
+    "mu": 4026260.1972290054,
+    "nu": 132.02449464860553,
+    "parent_e2": 0.01999999997715104,
+    "Q_min_eigenvalue": 7.074600484042181e-05,
+    "factorization_sha256": "b11431443065a3a608113e94442a731925f050961093f4385183a678243c97b0",
+    "subspace": "positive column rescalings conserving both one-body moment and E_gap exactly"
+  },
+  "reallocated/reallocate_receipt.json": {
+    "e2_initial": 0.021351460774380857,
+    "e2_final": 0.021339846988203293,
+    "scale_range": [
+      0.9961714207560325,
+      1.0091463053495084
+    ],
+    "offset_norm_difference": 0.0,
+    "cross_moment_difference": 4.440892098500626e-16,
+    "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "last_solver_iterations": 100
+  },
+  "reallocated-default.json": {
+    "status": "FAIL",
+    "error": "error_2 = 21.3398 mHa > 20 mHa"
+  },
+  "reallocated_npz_sha256": "86b85eeca5cc8febcb95d08ed0bfbe8238b7395b20579d39f2d9c286fdc4f737"
+}
