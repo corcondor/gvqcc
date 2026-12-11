@@ -1,5 +1,7 @@
 # 900Qを基準にした37点向け回路実験
 
+[実際に受理された提出を基準にした追試](followup/README.md)に、提出時のハッシュと、Chemistryのランク削減・InvSqrtのゲート削減の結果を追加した。
+
 DQIは復元修正済みの900Q全回路 `ecc4edfd` を比較基準にした。評価点での復号、逆平方根の2表現、Chemistryの2表現をKMBにした。今回の削減はDQIの2ピボット部品で確認した。全DQIへの接続と総合スコアの更新は未達。 [900Qの全回路と原票](https://github.com/corcondor/gvqcc/releases/tag/dqi900-restoration-ecc4edfd)
 
 | 実験 | 実回路の範囲 | 検証と費用 |
