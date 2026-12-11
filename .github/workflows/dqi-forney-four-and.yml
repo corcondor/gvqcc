@@ -1,0 +1,49 @@
+name: DQI four-AND Forney fusion
+on:
+  push:
+    branches:
+      - 'research/dqi-forney-four-and-fusion-20261207'
+  pull_request:
+    paths:
+      - 'research/dqi_forney_joint_root_inverse/**'
+      - '.github/workflows/dqi-forney-four-and.yml'
+permissions:
+  contents: read
+jobs:
+  exact-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild and independently replay both leaves and full post-locator stages
+        run: |
+          set -euo pipefail
+          python3 research/dqi_forney_joint_root_inverse/emit.py --out baseline.kmb | tee baseline.log
+          python3 research/dqi_forney_joint_root_inverse/emit.py --four-and --out four_and.kmb | tee four_and.log
+          g++ -O3 -std=c++17 research/dqi_forney_joint_root_inverse/stage.cpp -o stage
+          ./stage baseline.kmb | tee stage_old.log
+          ./stage four_and.kmb | tee stage_new.log
+          grep -F '885Q, 319410 paid' stage_new.log
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check exact Boolean identity and phase laws
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/dqi_forney_joint_root_inverse/Proof.lean | tee proof.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' proof.log)" -eq 3
+          python3 - <<'PY'
+          import re
+          s=open('proof.log').read()
+          assert 'sorryAx' not in s
+          for row in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}, row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forney-four-and-evidence
+          path: |
+            *.kmb
+            *.log
