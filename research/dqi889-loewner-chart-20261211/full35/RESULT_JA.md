@@ -32,13 +32,15 @@ B側35段で、条件付き射影逆元を630箇所に発行しました。1箇�
 
 各データ回路を、重み0〜35の合法入力288件、先行研究の衝突例2件、最初の2点に特定の値を強制した192件、任意の70語72件で照合しました。554入力で、優先行がゼロになり他方が選ばれた事象は5,007回、処理途中の後続点で射影座標が無限遠だった事象は12,733回です。条件付き逆元はGF(4096)の全4,096値を有効・無効の両方で確認し、無限遠の表現を追加して計8,194件としました。逆回路は全量子線を初期値と照合します。
 
+CIでは、独立C++再生とNative KickMixのseed 37・217をそれぞれ12,072ショット実行しました。3回分の全ショットの照合結果と実行paidが行単位で一致しました。量子線の復元・作業線・位相・マスクの各チェックは不一致0件です。 [全原票](evidence/full35-receipts.zip) · [CI実行](https://github.com/corcondor/gvqcc/actions/runs/48826282692)
+
 本回路は古典マスクを受け取らない部分回路です。位相部、右側35係数と次数の出力、公式両saltの各102,400件はこの候補に対して実行していません。
 
 ## 保存と再現
 
-- 圧縮済みの実KMB 8本を同梱します。展開した8本すべてのSHA-256を生成時の一覧と比較しました。 [実KMB](evidence/full35-kmb.zip) · [圧縮ファイルのSHA-256](evidence/archive.json) · [非圧縮SHA-256・命令数・段別paid](evidence/build.json)
-- `Full35.lean` は、正規化した座標の更新式、同次更新の逆、行のスケール補正、ピボット行の判定式などを検査します。 [Leanソース](Full35.lean)
-- 回路本体と独立参照は、それぞれ `build.py` と `cases.py` です。 [生成器](build.py) · [独立参照](cases.py) · [原票](evidence/)
+- 圧縮済みの実KMB 8本を同梱します。GitHubから再取得し、圧縮ファイルと展開した8本すべてのSHA-256を照合しました。 [実KMB](evidence/full35-kmb.zip) · [圧縮ファイルのSHA-256](evidence/archive.json) · [非圧縮SHA-256・命令数・段別paid](evidence/build.json) · [再取得の原票](evidence/remote-archive.json)
+- `Full35.lean` は、正規化した座標の更新式、同次更新の逆、行のスケール補正、ピボット行の判定式などを検査します。 Lean 4.35.0のカーネルで9定理を検証しました。 [Leanソース](Full35.lean) · [公理監査](evidence/lean.log)
+- 回路本体と独立参照は、それぞれ `build.py` と `cases.py` です。 [生成器](build.py) · [独立参照](cases.py) · [CIと原票のSHA-256](evidence/ci.json)
 
 リポジトリ内のこのディレクトリから、Python 3.12とNative KickMix 1.0.0で実行します。
 
