@@ -6,11 +6,11 @@
 
 QV2の逆変換では $D_{new}=qN_{old}+P D_{old}$ から、$q(\alpha)=0$ を使って $P(\alpha)=D_{new}(\alpha)/D_{old}(\alpha)$ を戻す。分母が0になる場合、商の計算だけではそのヘッドの正しい値を取得できない。公開コードの `head_ripple` は後段に残したヘッドの値を、隣のヘッドが零かどうかで元の位置へ移す。位相用の測定記録は、正しい座標に戻ったヘッドか、後段で再び使う同じ零判定で補償している。 [公開コードの逆変換](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L818) · [ヘッド交換と零判定](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L859) · [後段での位相補償](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/1ca25c432a5ebd72b7cbeb54d316f97c10f0a453/src/dqi/qv2_m4/kit/repo/tools/dqi_pair_v12/confluent_ext.py#L401)
 
-`ecc4edfd` のNotebookで残った82703番と同系統の既知3件を、各々の元の症候・座標で調べた。語モデル `v8_model.py` のSHA-256 `4d11d90f…` は公開QV2の同梱ZIP内のファイルと一致した。4件すべて語モデル上は復元した。82703番と32042番では、スロット31が0で戻すべき値が33に残る。最初の31↔33交換だけ省くと両件の31が戻らなかった。同じ交換は元回路で成功した近傍16件のうち8件でも必要だった。 [固定入力の診断原票](receipts/restoration/v8-head-ripple-model.json) · [元のKMBの公式誤り](RESTORATION.md)
+`ecc4edfd` のNotebookで残った82703番と同系統の既知3件を、各々の元の症候・座標で調べた。語モデル `v8_model.py` のSHA-256 `4d11d90f…` は公開QV2の同梱ZIP内のファイルと一致した。4件すべて語モデル上は復元した。82703番と32042番では、スロット31が0で戻すべき値が33に残る。最初の31↔33交換だけ省くと両件の31が戻らなかった。元回路で成功した近傍16件を、それぞれ失敗例と同じ座標で語モデルに入力しても、8件で同じ交換が必要だった。 [固定入力の診断原票](receipts/restoration/v8-head-ripple-model.json) · [元のKMBの公式誤り](RESTORATION.md)
 
 物理本体 `a7aa01c6` を照合すると、直接のCSWAPは共通制御線359を使う108命令にまとまっており、位相走査より手前にあった。公開コードの交換列との物理的な対応は未同定。復元を確かめる際には、同じ入力で復路のヘッド値と位相補償を捕捉し、論理モデルの交換前後と比較する。 [位相走査の入口を調べたコード](source/work/wronskian_phase/normalization_seam.py)
 
-### 已試行のpaid削減と残る候補
+### 実施済みのpaid削減と残る候補
 
 | 版 | 同じ親 `4b572141` からの変更 | 平均paid | 復元 / 位相 |
 | --- | --- | ---: | ---: |
