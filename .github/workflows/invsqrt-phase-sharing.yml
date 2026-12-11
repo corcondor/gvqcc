@@ -1,0 +1,49 @@
+name: Replay InvSqrt phase sharing
+
+on:
+  push:
+    branches:
+      - research/invsqrt-phase-sharing-20261212
+    paths:
+      - .github/workflows/invsqrt-phase-sharing.yml
+      - research/invsqrt-parity-carry-20261212/**
+      - research/invsqrt-cubic-delta-connected-20261212/**
+      - research/invsqrt-cubic-phase-no-product-20261212/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      INV_RESEARCH: research/invsqrt-parity-carry-20261212
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Boolean identities in Lean
+        run: |
+          curl -fLSs --retry 3 -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.2.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          printf '%s  %s\n' '620db834935d0da55ac9cda207b2e370e8034061cbb0228af5eb6c14b02f0c0c' "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c
+          tar -xf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -j1 -DwarningAsError=true "$INV_RESEARCH/Carry.lean"
+      - name: Replay the eight InvSqrt KMBs and check their hashes
+        run: |
+          python3 -m venv "$RUNNER_TEMP/inv-venv"
+          source "$RUNNER_TEMP/inv-venv/bin/activate"
+          python -m pip install --disable-pip-version-check kickmix==1.0.0 numpy==2.5.5 zstandard==0.25.0
+          python "$INV_RESEARCH/carry_phase.py" "$RUNNER_TEMP/inv/fixed"
+          python "$INV_RESEARCH/joint_charts.py" "$RUNNER_TEMP/inv/joint34" --width 34
+          python "$INV_RESEARCH/joint_charts.py" "$RUNNER_TEMP/inv/joint35" --width 35
+          manifest="$PWD/$INV_RESEARCH/RAW_SHA256SUMS"
+          mkdir "$RUNNER_TEMP/inv/rebuilt" "$RUNNER_TEMP/inv/archive"
+          cp "$RUNNER_TEMP/inv/fixed/"*_carry_*.kmb "$RUNNER_TEMP/inv/rebuilt/"
+          cp "$RUNNER_TEMP/inv/joint34/"*_34q.kmb "$RUNNER_TEMP/inv/joint35/"*_35q.kmb "$RUNNER_TEMP/inv/rebuilt/"
+          (cd "$RUNNER_TEMP/inv/rebuilt" && sha256sum -c "$manifest")
+          (cd "$INV_RESEARCH" && sha256sum -c PACKED_SHA256SUMS)
+          zstd -dc "$INV_RESEARCH/tapes.tar.zst" | tar -xf - -C "$RUNNER_TEMP/inv/archive"
+          (cd "$RUNNER_TEMP/inv/archive" && sha256sum -c "$manifest")

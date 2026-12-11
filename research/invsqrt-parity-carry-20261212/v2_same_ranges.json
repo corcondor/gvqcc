@@ -1,0 +1,122 @@
+{
+  "q": 36,
+  "parent_sha256": "b0be5e29e509ef3fdca1c406c3a96380d100991e428f612f15c35718abb9f6d1",
+  "checks": [
+    {
+      "chart": 0,
+      "seed": 37,
+      "x_start": 2097152,
+      "shots": 65536,
+      "phase_errors": 0,
+      "restore_errors": 0,
+      "paid": 93865164,
+      "t_count": 295570,
+      "rotations_per_shot": 33.0,
+      "max_error_over_tolerance": 0.8698875054034646,
+      "margin_turns": 5.3223941104673146e-12
+    },
+    {
+      "chart": 0,
+      "seed": 217,
+      "x_start": 2097152,
+      "shots": 65536,
+      "phase_errors": 0,
+      "restore_errors": 0,
+      "paid": 93867824,
+      "t_count": 293134,
+      "rotations_per_shot": 33.0,
+      "max_error_over_tolerance": 0.8698875054034646,
+      "margin_turns": 5.3223941104673146e-12
+    },
+    {
+      "chart": 1,
+      "seed": 37,
+      "x_start": 2162688,
+      "shots": 65536,
+      "phase_errors": 0,
+      "restore_errors": 0,
+      "paid": 93865164,
+      "t_count": 295570,
+      "rotations_per_shot": 33.0,
+      "max_error_over_tolerance": 0.9174767675719699,
+      "margin_turns": 3.302905319955465e-12
+    },
+    {
+      "chart": 1,
+      "seed": 217,
+      "x_start": 2162688,
+      "shots": 65536,
+      "phase_errors": 0,
+      "restore_errors": 0,
+      "paid": 93867824,
+      "t_count": 293134,
+      "rotations_per_shot": 33.0,
+      "max_error_over_tolerance": 0.9174767675719699,
+      "margin_turns": 3.302905319955465e-12
+    },
+    {
+      "chart": 2,
+      "seed": 37,
+      "x_start": 2228224,
+      "shots": 65536,
+      "phase_errors": 0,
+      "restore_errors": 0,
+      "paid": 93865164,
+      "t_count": 295570,
+      "rotations_per_shot": 33.0,
+      "max_error_over_tolerance": 0.9199032147491379,
+      "margin_turns": 3.187732779430649e-12
+    },
+    {
+      "chart": 2,
+      "seed": 217,
+      "x_start": 2228224,
+      "shots": 65536,
+      "phase_errors": 0,
+      "restore_errors": 0,
+      "paid": 93867824,
+      "t_count": 293134,
+      "rotations_per_shot": 33.0,
+      "max_error_over_tolerance": 0.9199032147491379,
+      "margin_turns": 3.187732779430649e-12
+    }
+  ],
+  "costs": {
+    "0": {
+      "shots": 131072,
+      "mean_paid": 1432.2890319824219,
+      "mean_t_count": 4.491455078125,
+      "fine_rotations_per_shot": 33.0,
+      "cost_in_scope": 59970.09563869867,
+      "margin_turns": 5.3223941104673146e-12,
+      "synthesis_epsilon": 5.066907344531424e-13
+    },
+    "1": {
+      "shots": 131072,
+      "mean_paid": 1432.2890319824219,
+      "mean_t_count": 4.491455078125,
+      "fine_rotations_per_shot": 33.0,
+      "cost_in_scope": 60084.580302265465,
+      "margin_turns": 3.302905319955465e-12,
+      "synthesis_epsilon": 3.1443585117196165e-13
+    },
+    "2": {
+      "shots": 131072,
+      "mean_paid": 1432.2890319824219,
+      "mean_t_count": 4.491455078125,
+      "fine_rotations_per_shot": 33.0,
+      "cost_in_scope": 60093.09670421106,
+      "margin_turns": 3.187732779430649e-12,
+      "synthesis_epsilon": 3.0347145095353634e-13
+    },
+    "1+2": {
+      "shots": 262144,
+      "mean_paid": 1432.2890319824219,
+      "mean_t_count": 4.491455078125,
+      "fine_rotations_per_shot": 33.0,
+      "cost_in_scope": 60093.09670421106,
+      "margin_turns": 3.187732779430649e-12,
+      "synthesis_epsilon": 3.0347145095353634e-13
+    }
+  }
+}
