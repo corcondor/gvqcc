@@ -1,0 +1,276 @@
+[
+  {
+    "inputs": 65536,
+    "seeds": 2,
+    "x_start": 2097152,
+    "x_stop_inclusive": 2162687,
+    "mean_paid": 402.0,
+    "precise_rotations": 176.0,
+    "worst_ratio": 0.9251880636617413,
+    "readback_model_max_abs_error": 0.0,
+    "min_absolute_margin": 3.0321792238834113e-12,
+    "estimated_rotation_eps": 5.4124272580225713e-14,
+    "C_scope": 1721.1024816146275,
+    "scope_width_times_C": 58517.484374897336,
+    "method": "tree",
+    "params": {
+      "p": 1,
+      "j": 0,
+      "guard": 2,
+      "F": 20,
+      "w": 14,
+      "r": 6,
+      "slopes": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          -1,
+          10
+        ]
+      ],
+      "ratio": 0.8888578436951265,
+      "base_base": 0,
+      "amplitude": 4232
+    },
+    "cut": 12,
+    "scope": "fixed e=21, segment, correct group-global phase; x only, no delta input",
+    "binary": "e21_j0_tree_integrated.kmb",
+    "qubits": 34,
+    "ops": 4396,
+    "global_turns": "6171747082239/9007199254740992",
+    "sha256": "a09178fc43815f61197188bd2662ad4fd9a0aca8f79451de0512fcfda7fbaa45"
+  },
+  {
+    "inputs": 65536,
+    "seeds": 2,
+    "x_start": 2097152,
+    "x_stop_inclusive": 2162687,
+    "mean_paid": 794.0,
+    "precise_rotations": 176.0,
+    "worst_ratio": 0.9251880636617413,
+    "readback_model_max_abs_error": 0.0,
+    "min_absolute_margin": 3.0321792238834113e-12,
+    "estimated_rotation_eps": 5.4124272580225713e-14,
+    "C_scope": 2113.1024816146273,
+    "scope_width_times_C": 71845.48437489732,
+    "method": "flat",
+    "params": {
+      "p": 1,
+      "j": 0,
+      "guard": 2,
+      "F": 20,
+      "w": 14,
+      "r": 6,
+      "slopes": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          -1,
+          10
+        ]
+      ],
+      "ratio": 0.8888578436951265,
+      "base_base": 0,
+      "amplitude": 4232
+    },
+    "cut": 12,
+    "scope": "fixed e=21, segment, correct group-global phase; x only, no delta input",
+    "binary": "e21_j0_flat_integrated.kmb",
+    "qubits": 34,
+    "ops": 6360,
+    "global_turns": "6171747082239/9007199254740992",
+    "sha256": "998b70faf673ef767d1ea4e3568ae0ce880a2ba4169f4852e4115069fed0a0ec"
+  },
+  {
+    "inputs": 65536,
+    "seeds": 2,
+    "x_start": 2162688,
+    "x_stop_inclusive": 2228223,
+    "mean_paid": 372.0,
+    "precise_rotations": 159.0,
+    "worst_ratio": 0.9241146854677935,
+    "readback_model_max_abs_error": 0.0,
+    "min_absolute_margin": 3.031509089666346e-12,
+    "estimated_rotation_eps": 5.989790368167595e-14,
+    "C_scope": 1560.4340987895757,
+    "scope_width_times_C": 53054.75935884558,
+    "method": "tree",
+    "params": {
+      "p": 1,
+      "j": 1,
+      "guard": 1,
+      "F": 20,
+      "w": 13,
+      "r": 6,
+      "slopes": [
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "ratio": 0.8787418777932208,
+      "base_base": 0,
+      "amplitude": 3922
+    },
+    "cut": 12,
+    "scope": "fixed e=21, segment, correct group-global phase; x only, no delta input",
+    "binary": "e21_j1_tree_integrated.kmb",
+    "qubits": 34,
+    "ops": 3321,
+    "global_turns": "6078933569535/9007199254740992",
+    "sha256": "4b1bb7222718a2854efb8af9f45cae9705829e8f1c2c9ef4963f1720566b6e91"
+  },
+  {
+    "inputs": 65536,
+    "seeds": 2,
+    "x_start": 2162688,
+    "x_stop_inclusive": 2228223,
+    "mean_paid": 764.0,
+    "precise_rotations": 159.0,
+    "worst_ratio": 0.9241146854677935,
+    "readback_model_max_abs_error": 0.0,
+    "min_absolute_margin": 3.031509089666346e-12,
+    "estimated_rotation_eps": 5.989790368167595e-14,
+    "C_scope": 1952.4340987895757,
+    "scope_width_times_C": 66382.75935884558,
+    "method": "flat",
+    "params": {
+      "p": 1,
+      "j": 1,
+      "guard": 1,
+      "F": 20,
+      "w": 13,
+      "r": 6,
+      "slopes": [
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "ratio": 0.8787418777932208,
+      "base_base": 0,
+      "amplitude": 3922
+    },
+    "cut": 12,
+    "scope": "fixed e=21, segment, correct group-global phase; x only, no delta input",
+    "binary": "e21_j1_flat_integrated.kmb",
+    "qubits": 34,
+    "ops": 5285,
+    "global_turns": "6078933569535/9007199254740992",
+    "sha256": "5f5e586d6d30057ea2dde98497349dba68f85d5a90a24b9c15665c161aaa4446"
+  },
+  {
+    "inputs": 65536,
+    "seeds": 2,
+    "x_start": 2228224,
+    "x_stop_inclusive": 2293759,
+    "mean_paid": 324.0,
+    "precise_rotations": 159.0,
+    "worst_ratio": 0.9296178380281527,
+    "readback_model_max_abs_error": 0.0,
+    "min_absolute_margin": 2.810333278587612e-12,
+    "estimated_rotation_eps": 5.552781372421232e-14,
+    "C_scope": 1514.8670036603112,
+    "scope_width_times_C": 51505.47812445058,
+    "method": "tree",
+    "params": {
+      "p": 1,
+      "j": 2,
+      "guard": 1,
+      "F": 20,
+      "w": 13,
+      "r": 6,
+      "slopes": [
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          6
+        ]
+      ],
+      "ratio": 0.9015603224284224,
+      "base_base": 0,
+      "amplitude": 3642
+    },
+    "cut": 12,
+    "scope": "fixed e=21, segment, correct group-global phase; x only, no delta input",
+    "binary": "e21_j2_tree_integrated.kmb",
+    "qubits": 34,
+    "ops": 3357,
+    "global_turns": "5990185250815/9007199254740992",
+    "sha256": "8c533901c23bf0a8cd621a8cce5a218682d5c5964010fe49355b305a0d56f99c"
+  },
+  {
+    "inputs": 65536,
+    "seeds": 2,
+    "x_start": 2228224,
+    "x_stop_inclusive": 2293759,
+    "mean_paid": 716.0,
+    "precise_rotations": 159.0,
+    "worst_ratio": 0.9296178380281527,
+    "readback_model_max_abs_error": 0.0,
+    "min_absolute_margin": 2.810333278587612e-12,
+    "estimated_rotation_eps": 5.552781372421232e-14,
+    "C_scope": 1906.8670036603112,
+    "scope_width_times_C": 64833.47812445058,
+    "method": "flat",
+    "params": {
+      "p": 1,
+      "j": 2,
+      "guard": 1,
+      "F": 20,
+      "w": 13,
+      "r": 6,
+      "slopes": [
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          6
+        ]
+      ],
+      "ratio": 0.9015603224284224,
+      "base_base": 0,
+      "amplitude": 3642
+    },
+    "cut": 12,
+    "scope": "fixed e=21, segment, correct group-global phase; x only, no delta input",
+    "binary": "e21_j2_flat_integrated.kmb",
+    "qubits": 34,
+    "ops": 5321,
+    "global_turns": "5990185250815/9007199254740992",
+    "sha256": "ec434d8934498583207abf4b059f33328ce5078ecadfee35133deda05b96aee5"
+  }
+]
