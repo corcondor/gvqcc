@@ -1,0 +1,21 @@
+name: InvSqrt q35 tensor concrete certificate
+on:
+  pull_request:
+    paths:
+      - 'research/invsqrt_q35_tensor_20261210/**'
+      - '.github/workflows/invsqrt-q35-tensor-20261210.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify concrete Boolean decoder and factors
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/invsqrt_q35_tensor_20261210/TensorDecoder.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
