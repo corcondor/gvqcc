@@ -1,0 +1,22 @@
+winograd merges=False winograd apply=False -> min 516 (saving 51) windows [(17, 11, 'bil')]
+      s=17..27: sequential 319  build 138 + apply[bil] 130
+winograd merges=False winograd apply=True  -> min 516 (saving 51) windows [(17, 11, 'bil')]
+      s=17..27: sequential 319  build 138 + apply[bil] 130
+winograd merges=True  winograd apply=False -> min 516 (saving 51) windows [(17, 11, 'bil')]
+      s=17..27: sequential 319  build 138 + apply[bil] 130
+winograd merges=True  winograd apply=True  -> min 516 (saving 51) windows [(17, 11, 'bil')]
+      s=17..27: sequential 319  build 138 + apply[bil] 130
+build(k) with winograd merges: {2: 3, 3: 10, 4: 19, 5: 30, 6: 43, 7: 58, 8: 75, 9: 94, 10: 115, 11: 138, 12: 163, 13: 188, 14: 210, 15: 233, 16: 257, 17: 283, 18: 308, 19: 336, 20: 364, 21: 393, 22: 423, 23: 455, 24: 485, 25: 515, 26: 545, 27: 575}
+merges where winograd outputs help (k_hi,k_lo): [(3, 14), (3, 15), (3, 16), (3, 17), (3, 18), (3, 19), (3, 20), (3, 21), (3, 22), (3, 23), (3, 24), (4, 19), (4, 20), (4, 21), (4, 22), (4, 23), (14, 3), (15, 3), (16, 3), (17, 3)] ...
+terminal window savings (apply+build vs sequential):
+   k= 3  bilinear  -41   winograd  -22
+   k= 4  bilinear  -19   winograd   -4
+   k= 5  bilinear    0   winograd   11
+   k= 6  bilinear   16   winograd   23
+   k= 7  bilinear   29   winograd   32
+   k= 8  bilinear   39   winograd   38
+   k= 9  bilinear   46   winograd   41
+   k=10  bilinear   50   winograd   41
+   k=11  bilinear   51   winograd   38
+   k=12  bilinear   49   winograd   32
+   k=13  bilinear   46   winograd   25
