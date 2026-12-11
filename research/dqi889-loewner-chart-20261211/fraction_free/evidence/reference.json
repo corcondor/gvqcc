@@ -58,6 +58,14 @@
     "right_root_pairs": 35,
     "first_component_zero": 95
   },
+  "carrier_product_schedule": {
+    "lift_products": 395136,
+    "driver_products": 221184,
+    "left_carrier_products": 175104,
+    "right_carrier_products": 99072,
+    "gauge_products": 58752,
+    "terminal_products": 10080
+  },
   "output_gauges_first_distinct": [
     1297,
     3918,
@@ -66,27 +74,60 @@
     463,
     2243
   ],
+  "carrier_products_mean": 3331.0,
+  "fixed_projection_collision": {
+    "roots": [
+      2640,
+      1933,
+      2782,
+      595
+    ],
+    "amplitudes": [
+      [
+        2307,
+        120,
+        3233,
+        2076
+      ],
+      [
+        2185,
+        375,
+        3658,
+        1405
+      ]
+    ],
+    "right_values": [
+      [
+        2716,
+        671
+      ],
+      [
+        2716,
+        165
+      ]
+    ]
+  },
   "gate_fixture_count": {
-    "whole_left_chart": 608,
-    "packed_two_points": 608,
-    "query_first_right": 608,
-    "query_first_right_undo": 608,
-    "consume_first_right": 608,
-    "consume_first_right_undo": 608,
-    "packed_pair_mask": 608,
-    "nonpivot_frontier_mask": 608,
+    "whole_left_chart": 610,
+    "packed_two_points": 610,
+    "query_first_right": 610,
+    "query_first_right_undo": 610,
+    "consume_first_right": 610,
+    "consume_first_right_undo": 610,
+    "packed_pair_mask": 610,
+    "nonpivot_frontier_mask": 610,
     "final_scale": 4096,
     "final_scale_undo": 4096
   },
   "packed_cells": {
     "(3, 0)": 137,
-    "(2, 1)": 406,
+    "(2, 1)": 408,
     "(1, 2)": 65
   },
   "right_pivot_branches": {
     "(3, 0) row 0": 68,
     "(2, 1) row 0": 30,
-    "(2, 1) row 1": 376,
+    "(2, 1) row 1": 378,
     "(3, 0) row 1": 69,
     "(1, 2) row 0": 65
   }
