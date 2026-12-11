@@ -1,0 +1,23 @@
+name: Rational quotient local laws and anchored lift
+on:
+  pull_request:
+    paths:
+      - 'research/rational_quotient_reverse_residual/**'
+      - '.github/workflows/rational-quotient-reverse-residual.yml'
+jobs:
+  component:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run component and exact linear basis check
+        run: |
+          cd research/rational_quotient_reverse_residual
+          python3 anchor_lift.py
+      - name: Lean 4.35.0 local laws
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean -DwarningAsError=true research/rational_quotient_reverse_residual/Local.lean | tee /tmp/quotient-lean.log
+          if grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/quotient-lean.log; then exit 1; fi
