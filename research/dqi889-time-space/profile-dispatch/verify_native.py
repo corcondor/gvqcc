@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+from importlib.metadata import version
 
 import kickmix as km
 import numpy as np
@@ -175,6 +176,19 @@ def test(case, circuit, selector, name, panel, seed):
     return row, shots
 
 
+def fixtures(fixture):
+    rng = random.Random(PANEL_SEED)
+    structured_rng = random.Random(20261212)
+    profiles = [roots_for_profile(structured_rng, p) for p in ([0], [16, 2, 0])]
+    return {
+        "fixed": fixed_inputs(fixture),
+        "broad_0": broad_inputs(rng, 0),
+        "broad_1": broad_inputs(rng, 1),
+        "leaf_all_weights": structured_inputs(True, profiles),
+        "gap_all_weights": structured_inputs(False, profiles),
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate")
@@ -182,24 +196,18 @@ if __name__ == "__main__":
     parser.add_argument("fixture", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--selector", action="store_true")
+    parser.add_argument("--panel", action="append")
     args = parser.parse_args()
-    rng = random.Random(PANEL_SEED)
-    structured_rng = random.Random(20261212)
-    profiles = [roots_for_profile(structured_rng, p) for p in ([0], [16, 2, 0])]
-    cases = {
-        "fixed": fixed_inputs(args.fixture),
-        "broad_0": broad_inputs(rng, 0),
-        "broad_1": broad_inputs(rng, 1),
-        "leaf_all_weights": structured_inputs(True, profiles),
-        "gap_all_weights": structured_inputs(False, profiles),
-    }
+    cases = fixtures(args.fixture)
     with args.kmb.open("rb") as stream:
         sha = hashlib.file_digest(stream, "sha256").hexdigest()
     circuit = km.Circuit.from_file(str(args.kmb))
     with args.output.open("w", encoding="utf-8") as out:
         out.write(json.dumps(dict(kmb_sha256=sha, qubits=circuit.num_qubits,
-                                  bits=circuit.num_bits, package=km.__file__.split("\\")[-1])) + "\n")
+                                  bits=circuit.num_bits, kickmix=version("kickmix"))) + "\n")
         for panel, case in cases.items():
+            if args.panel and panel not in args.panel:
+                continue
             for seed in HMR_SEEDS:
                 row, shots = test(case, circuit, args.selector, args.candidate, panel, seed)
                 print(json.dumps(row), flush=True)

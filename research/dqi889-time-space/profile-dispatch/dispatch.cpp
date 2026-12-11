@@ -22,6 +22,13 @@ void apply_block(W& w, const Block& block) {
     }
 }
 
+void check_selector_liveness(const Block& block) {
+    for (const auto& gate : block.gates) {
+        assert(gate.a != leaf && gate.a != gap && gate.b != leaf && gate.b != gap
+               && gate.c != leaf && gate.c != gap);
+    }
+}
+
 void scan(W& w, int enabled) {
     const int scratch = 840;
     for (int j = 0; j < M; ++j) {
@@ -94,7 +101,8 @@ void as_retained_moments(Fixture& fixture) {
 }
 
 int main(int argc, char** argv) {
-    assert(argc == 2);
+    assert(argc == 2 || (argc == 3 && string(argv[2]) == "shared"));
+    const bool shared = argc == 3;
     int x = 1;
     for (int i = 0; i < M; ++i) {
         ex[i] = ex[i + M] = x;
@@ -107,9 +115,14 @@ int main(int argc, char** argv) {
     for (int i = 16; i >= 0; --i) prof.push_back(i);
     Block selector("profile_selector.kmb");
     Block shear("weighted_forward.kmb"), unshear("weighted_reverse.kmb");
-    Block forward("deferred_forward.kmb"), reverse("deferred_reverse.kmb");
+    Block forward("deferred_forward.kmb");
+    Block reverse(shared ? "shared_reverse.kmb" : "deferred_reverse.kmb");
     Block leaf_forward("leaf_forward.kmb"), leaf_reverse("leaf_reverse.kmb");
     Block gap_forward("gap_forward.kmb"), gap_reverse("gap_reverse.kmb");
+    for (auto block : {&shear, &unshear, &forward, &leaf_forward,
+                       &leaf_reverse, &gap_forward, &gap_reverse})
+        check_selector_liveness(*block);
+    if (!shared) check_selector_liveness(reverse);
     B = public_bits + max({12, selector.bits, forward.bits, reverse.bits,
                            leaf_forward.bits, leaf_reverse.bits, gap_forward.bits, gap_reverse.bits});
     assert(shear.bits == 0 && unshear.bits == 0);
@@ -130,6 +143,10 @@ int main(int argc, char** argv) {
         if (enable != other) assert(phase_before == phase_after);
         assert(w.paid - start == fwd.paid + rev.paid + 12 * M);
     };
+    if (shared) {
+        round_trip(leaf_forward, leaf_reverse, leaf);
+        round_trip(gap_forward, gap_reverse, gap);
+    }
     // Predicates are disjoint. In these scans q873 is free, even though it is
     // borrowed for zero tests during conversion. It must be clear during F/F^-1.
     apply_block(w, forward);
@@ -143,13 +160,15 @@ int main(int argc, char** argv) {
     w.cx(leaf, other);
     w.x(other);
     apply_block(w, reverse);
-    round_trip(leaf_forward, leaf_reverse, leaf);
-    round_trip(gap_forward, gap_reverse, gap);
+    if (!shared) {
+        round_trip(leaf_forward, leaf_reverse, leaf);
+        round_trip(gap_forward, gap_reverse, gap);
+    }
     apply_block(w, unshear);
-    apply_block(w, selector);
+    if (!shared) apply_block(w, selector);
     assert(w.q == w.init && w.phase == fixture.expected);
     assert(equal(w.cl.begin(), w.cl.begin() + public_bits, w.ci.begin()));
-    U expected_paid = 2 * selector.paid + shear.paid + unshear.paid + forward.paid
+    U expected_paid = (shared ? 1 : 2) * selector.paid + shear.paid + unshear.paid + forward.paid
         + reverse.paid + leaf_forward.paid + leaf_reverse.paid + gap_forward.paid
         + gap_reverse.paid + 3 * 12 * M;
     assert(w.paid == expected_paid);
