@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;
+struct R {U base[64]={};int co[64]={}; pair<U,int> red(U x){int k=0;for(int p=63;p>=0;p--)if((x>>p&1)&&base[p]){x^=base[p];k^=co[p];}return {x,k};} void add(U x,int k){auto [y,z]=red(x);assert(y);int p=63-__builtin_clzll(y);base[p]=y;co[p]=k^z;}};
+int main(){U f[13];for(auto&x:f)cin>>x;int a[10],b[10],c[10];for(int i=0;i<10;i++)cin>>a[i]>>b[i]>>c[i];U vals[8192]={};for(int m=1;m<8192;m++)vals[m]=vals[m&(m-1)]^f[__builtin_ctz(m)];R full;for(int i=0;i<13;i++)full.add(f[i],1<<i);for(int i=0;i<10;i++)full.add(vals[a[i]]&vals[b[i]],1<<(13+i));pair<U,int> table[8][256];for(int i=0;i<8;i++)for(int j=0;j<256;j++)table[i][j]=full.red(U(j)<<(8*i));auto red=[&](U x){U y=0;int z=0;for(int i=0;i<8;i++){auto [u,v]=table[i][x>>(i*8)&255];y^=u;z^=v;}return pair<U,int>{y,z};};
+ set<array<int,3>> pp;for(int x=1;x<8;x++)for(int y=x+1;y<8;y++){array<int,3>p={x,y,x^y};sort(p.begin(),p.end());pp.insert(p);}int j=0;
+ for(auto p:pp){vector<int> forms;for(int m=1;m<8192;m++){int z=m>>9&7;if(z==0||find(p.begin(),p.end(),z)!=p.end())forms.push_back(m);}map<int,array<int,4>> best;for(int x:forms)for(int y:forms){if(y<=x)continue;auto [v,z]=red(vals[x]&vals[y]);if(v||!(z>>13))continue;int mask=z>>13,lin=z&8191,cost=__builtin_popcount((unsigned)x)+__builtin_popcount((unsigned)y)+__builtin_popcount((unsigned)lin);auto it=best.find(mask);if(it==best.end()||cost<it->second[3])best[mask]={x,y,lin,cost};}cout<<"plane "<<j++<<" "<<p[0]<<" "<<p[1]<<" "<<p[2]<<"\n";for(auto [m,w]:best)cout<<m<<" "<<w[0]<<" "<<w[1]<<" "<<w[2]<<" "<<w[3]<<"\n";cerr<<"directions "<<best.size()<<"\n";}
+}
