@@ -1,0 +1,56 @@
+name: Integrated half-degree Forney phase stage
+on:
+  push:
+    branches:
+      - 'research/dqi-half-forney-integrated-20261207'
+  pull_request:
+    paths:
+      - 'research/dqi_half_forney_integrated/**'
+      - '.github/workflows/dqi-half-forney-integrated.yml'
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Emit both measured quotient directions and integrate actual scan
+        working-directory: research/dqi_half_forney_integrated
+        run: |
+          set -euo pipefail
+          python -u solve.py | tee solve.log
+          g++ -O3 -std=c++17 integrated.cpp -o integrated
+          ./integrated half_forward.kmb half_reverse.kmb stage.kmb fixture.bin | tee stage.log
+          sha256sum stage.kmb | tee stage.sha256
+      - name: Native KickMix 1.0.0 full stage
+        working-directory: research/dqi_half_forney_integrated
+        run: |
+          set -euo pipefail
+          pip install kickmix==1.0.0 numpy==2.2.6
+          python -u native.py stage.kmb fixture.bin | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: half-forney-integrated
+          path: |
+            research/dqi_half_forney_integrated/*.log
+            research/dqi_half_forney_integrated/*.json
+            research/dqi_half_forney_integrated/*.sha256
+            research/dqi_half_forney_integrated/stage.kmb
+            research/dqi_half_forney_integrated/fixture.bin
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict local identity audit
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_half_forney_integrated/Proof.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 4

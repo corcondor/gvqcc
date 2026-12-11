@@ -1,0 +1,90 @@
+{
+  "scope": "fixed profile squarefree monic degree35 P,N to phase to P,N; not raw-S DQI",
+  "code_commit": "2bd63f078025552dbb4209dc6b2f27dec50f334e",
+  "baseline_stage": {
+    "source_pr": 653,
+    "paid": 319410,
+    "Q": 885,
+    "ops": 51568761,
+    "HMR": 257985,
+    "scope": "comparable P,N interface, independent replay; different padding assumptions and tests"
+  },
+  "stage": {
+    "Q": 900,
+    "paid": 300717,
+    "CCX": 300717,
+    "CCZ": 0,
+    "HMR": 70005,
+    "ops": 30049443,
+    "sha256": "9f19a54695dd9225b9a5e6e23b06f0549e3fa080515dbd0e6269608e08bac3ec",
+    "forward_paid": 127836,
+    "scan_paid": 45045,
+    "reverse_paid": 127836,
+    "static_paid_reduction": 18693
+  },
+  "forward": {
+    "sha256": "7a598e1aba5fe6bcaa4010ddab0e9770617cc3c2e852d680d37d310b0e446292",
+    "paid": 127836,
+    "ops": 3465674,
+    "HMR": 12480
+  },
+  "reverse": {
+    "sha256": "ab7358102ad28de1b5560fe0fed8a11d308b2596a6fa79db8e72020d5024cd8e",
+    "paid": 127836,
+    "ops": 3465674,
+    "HMR": 12480
+  },
+  "tests": {
+    "independent_cpp": {
+      "inputs": 64,
+      "weights": "0..35",
+      "fixture_construction_attempts": 64,
+      "errors": 0,
+      "exact_quotient_congruence": true,
+      "phase": true,
+      "restore": true
+    },
+    "native": {
+      "version": "1.0.0",
+      "inputs": 64,
+      "seeds": [
+        37,
+        217
+      ],
+      "shots": 128,
+      "errors": 0
+    },
+    "lean": {
+      "version": "4.35.0",
+      "theorems": [
+        "inverse_cube",
+        "hmr_scatter",
+        "scan_mask",
+        "reset_product"
+      ],
+      "axioms": [],
+      "scope": "local Boolean laws",
+      "pass": true
+    }
+  },
+  "ci": {
+    "run_id": 47703120598,
+    "stage_job": 146251463337,
+    "lean_job": 146251463603,
+    "conclusion": "success",
+    "artifact_id": 16010125783,
+    "artifact_zip_sha256": "911cc976d652c6b3d666fd5880f8e468787d36a09e6eb29533ccdc456b3ad85b",
+    "prior_failure_run": 47702919521,
+    "prior_failure": "missing mandatory empty KMB angle and info-tag sections; corrected without changing gate list"
+  },
+  "official": null,
+  "full_raw_s": null,
+  "adopted": false,
+  "submission": false,
+  "limitations": [
+    "profile [16,...,0] only",
+    "rootless padding with distinct irreducible quadratics and at most one zero root, not established existing parent ABI",
+    "all-weight fixture conditional on fixed profile; no distribution-wide proof",
+    "no raw syndrome prefix, no full official score, no 315k improvement claim"
+  ]
+}
