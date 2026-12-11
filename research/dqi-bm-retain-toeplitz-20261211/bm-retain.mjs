@@ -24,21 +24,24 @@ function shiftAdd(C,B,m,a) {
 assert.deepEqual(S.slice(0,35),Array(34).fill(0).concat(1));
 assert.deepEqual(S.slice(35),[2119,424,1957,2498,148,2948,353,989,3288,1081,1355,3279,1277,2668,1110,3168,3055,2817,3028,1088,380,1152,3028,615,2899,1961,421,651,3046,3674,1184,214,3709,3749,2944]);
 const C=Array(71).fill(0); C[0]=1;
-let B=C.slice(),j=-1,b=1,L=0;
+let B=C.slice(),j=-1,b=1,counter=0;
 const tape=[];
 for(let n=0;n<70;n++){
   const d=delta(C,n);
-  if (!d) continue;
+  if (!d) {counter++; continue;}
   const before=C.slice(), oldB=B, oldBdelta=b, oldJ=j;
   const g=mul(d,inv(b)), shift=n-j;
   shiftAdd(C,B,shift,g);
   if (oldJ>=0) assert.equal(delta(C,n),0);
-  // Gu replace-on-tie convention, with n zero-based.
-  if (2*L<=n+1){
-    L=n+1-L;
+  // Signed-counter branch rule in Gu et al., SI Eq. 33.
+  if (counter>=0){
+    counter=-counter;
     B=before;b=d;j=n;
     tape.push({round:n+1,kind:'replace',d,g});
-  }else tape.push({round:n+1,kind:'retain',d,g,shift,oldB,oldBdelta,oldJ,before,after:C.slice()});
+  }else {
+    counter++;
+    tape.push({round:n+1,kind:'retain',d,g,shift,oldB,oldBdelta,oldJ,before,after:C.slice()});
+  }
 }
 assert.deepEqual(tape.filter(r=>r.kind==='replace').map(r=>r.round),[35,70]);
 const retain=tape.filter(r=>r.kind==='retain');
