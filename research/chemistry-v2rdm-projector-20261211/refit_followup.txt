@@ -1,0 +1,105 @@
+# Offset-null C44 refit supplementary experiment
+
+python -B refit.py OUT/dense OUT/refit --steps 75
+python -B -m dfthcsos.verify OUT/refit
+
+Receipts:
+{
+  "refit/refit_receipt.json": {
+    "e2_start": 0.021351460773666286,
+    "e2_end": 0.020863039280817414,
+    "calls": 81,
+    "iters": 75,
+    "success": false,
+    "moment_delta_max": 4.440892098500626e-16,
+    "lambda2_before": 277.9837844131975,
+    "lambda2_after": 282.8913439689607
+  },
+  "refit-default.json": {
+    "status": "FAIL",
+    "error": "error_2 = 20.8630 mHa > 20 mHa"
+  },
+  "refit_candidate_npz_sha256": "f7d2f659242630b8ebab3d4357b4970541e49e9be4701f63c4d2d0e44323795a"
+}
+
+C44 heuristic budget at fixed loader bytes is T=12711 instead of 12792 and unchanged 405 Q. If admissible, tie cost requires lambda_eff <=47.16014983259287 at that resource count. At unchanged E_gap and one-body normalization, lambda_2 has to be <=272.09994.
+
+The exact Gram sign-coherence validation below found zero positive/negative product conflicts among 147,456 ordered row pairs. This verifies triangle equality for each augmented Gram entry exactly for the stored finite floats regarded as exact numbers. Eight blocks have 16,384 nonzero-product row pairs; the ninth has 16,358. It does not make the separate rescaling dual evaluation at the same precision a rigorous interval certificate.
+
+Sign check, passing STOck npz as sys.argv[1]:
+import numpy as np,sys
+with np.load(sys.argv[1],allow_pickle=False) as data:
+    A=np.concatenate([data['W'],data['H2_I'][:,None,:]],axis=1)
+for x in A:
+    p=(x>0).astype(np.int32); n=(x<0).astype(np.int32)
+    P=p@p.T+n@n.T; N=p@n.T+n@p.T
+    assert not np.any((P>0)&(N>0))
+    print(len(x)**2,np.count_nonzero(P+N))
+
+Save this following section as refit.py:
+
+#!/usr/bin/env python3
+"""Offset-null W refit for rank-drop feasibility with unchanged loader bytes."""
+import argparse
+from pathlib import Path
+import json
+import numpy as np
+from scipy.optimize import minimize
+from scipy.linalg import null_space
+from dfthcsos.verify import load_inputs
+from dfthcsos.scoreinfra.dfthc_math import reconstruct_u_vectors,lambda_h2
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('parent',type=Path);p.add_argument('out',type=Path);p.add_argument('--steps',type=int,default=90)
+    a=p.parse_args()
+    orig=dict(np.load(a.parent/'submission.npz',allow_pickle=False)); inp=load_inputs(a.parent/'submission.npz');w,z,S=inp.w,inp.W,inp.S
+    R,B,C=w.shape
+    U=reconstruct_u_vectors(orig['angle_words']/64,orig['tree_edges'])[76:]
+    uj,uk=np.tril_indices(76);sig=np.sqrt(1+(uj!=uk))
+    phi=(U[:,uj]*U[:,uk]*sig).reshape(w.shape[:2]+(-1,))
+    h=inp.ref['tei'][uj[:,None],uk[:,None],uj[None,:],uk[None,:]]
+    h+=(S[uj,uk][:,None]*(uj==uk)[None,:]+(uj==uk)[:,None]*S[uj,uk][None,:])/2
+    h*=sig[:,None]*sig[None,:]
+    ev,V=np.linalg.eigh(phi@phi.transpose(0,2,1))
+    L=(V*np.sqrt(ev)[:,None,:])@V.transpose(0,2,1)
+    Li=(V/np.sqrt(ev)[:,None,:])@V.transpose(0,2,1)
+    F=Li@phi
+    S0=L@w
+    Z=np.stack([null_space(zz[None]) for zz in z])
+    hblock=(F@h)@F.transpose(0,2,1)
+    FF=F.reshape(R*B,-1)
+    G=FF@FF.T
+    H=np.zeros((R*B,R*C))
+    eu=np.sum(h*h)
+    ab=np.arange(R*B).reshape(R,B,1); ac=np.arange(R*C).reshape(R,1,C)
+    T0=S0@Z
+    u,v=np.linalg.eigh(T0.transpose(0,2,1)@T0)
+    Ri=(v/np.sqrt(u+1e-5)[:,None,:])@v.transpose(0,2,1)
+    it=0
+    def state(x):
+        nonlocal it
+        A=S0+(x.reshape(R,B,C-1)@Ri)@Z.transpose(0,2,1)
+        H[ab,ac]=A
+        GH=G@H
+        S=H.T@GH
+        target=hblock@A
+        f=np.sum(S*S)-2*np.sum(A*target)+eu
+        g=4*((GH@S)[ab,ac]-target)@Z@Ri
+        it+=1
+        if it in (1,5) or it%20==0: print(it,np.sqrt(f),flush=True)
+        return float(f),g.reshape(-1)
+    x0=np.zeros((R,B,C-1)).ravel()
+    initial=state(x0)[0]
+    res=minimize(state,x0,jac=True,method='L-BFGS-B',options={'maxiter':a.steps,'ftol':3e-15,'gtol':1e-8})
+    candidate_w=w+((Li@res.x.reshape(R,B,C-1))@Ri)@Z.transpose(0,2,1)
+    out=dict(orig,W=candidate_w,H2_I=candidate_w.sum(axis=1)+z)
+    a.out.mkdir(exist_ok=True); np.savez(a.out/'submission.npz',**out)
+    for f in a.parent.glob('angle_k*'): (a.out/f.name).symlink_to(f.resolve())
+    receipt=dict(e2_start=float(np.sqrt(initial)),e2_end=float(np.sqrt(res.fun)),calls=it,iters=int(res.nit),
+      success=bool(res.success),moment_delta_max=float(np.max(np.abs((candidate_w@z[:,:,None])-(w@z[:,:,None])))),
+      lambda2_before=lambda_h2(w,z), lambda2_after=lambda_h2(candidate_w,z))
+    print(json.dumps(receipt,indent=2),flush=True)
+    (a.out/'refit_receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+if __name__=='__main__':main()
+
