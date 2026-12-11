@@ -17,7 +17,7 @@ SWAP_FIRST, SECOND_OTHER, SLOPE_ZERO, ETA_NONZERO, CONSTANT = range(PIVOT, PIVOT
 READ, READ_WORK, FACTOR, TRANSIENT, CONTROL_WORK = prefix.LEFT[8:13]
 CHILD_U, CHILD_V, CHILD_TARGET = prefix.LEFT[20:23]
 LATER_U, LATER_V = prefix.LEFT[23:25]
-THIRD_TARGET = prefix.LEFT[25]
+THIRD_TARGET, LAST_CROSS, LAST_PIVOT = prefix.LEFT[25:28]
 U0, U1 = RIGHT[:2]
 
 
@@ -398,19 +398,25 @@ def third_choice():
     return tape
 
 
-def complete_third_pivot():
-    """Apply the third pivot and expose both outgoing coordinates at B[3]."""
-    choose = third_choice()
-    tape = choose + fused_cross()
-    query = fused_export(3, LATER_U, LATER_V)
-    addition = []
-    delta = g.B[2] ^ g.B[3]
-    g.add_constant_product(addition, LATER_U, THIRD_TARGET, delta)
-    g.add_constant_product(addition, LATER_U, THIRD_TARGET, delta, FLAG)
-    g.add_constant_product(addition, LATER_V, THIRD_TARGET, delta, FLAG)
-    tape.extend(addition + query + addition + query[::-1])
-    tape.extend(reversed(choose))
-    return tape
+def third_outputs(destinations):
+    """Forward both rows with a common B[2] residual and a live pivot flag."""
+    first_pass, second_pass = [], []
+    for index, out_cross, out_pivot in destinations:
+        query = fused_export(index, LATER_U, LATER_V)
+        cross, pivot = [], []
+        product(cross, CHILD_U, LATER_V, out_cross)
+        product(cross, CHILD_V, LATER_U, out_cross)
+        delta = g.B[2] ^ g.B[index]
+        g.add_constant_product(pivot, LATER_U, out_pivot, delta)
+        g.add_constant_product(pivot, LATER_U, out_pivot, delta, FLAG)
+        g.add_constant_product(pivot, LATER_V, out_pivot, delta, FLAG)
+        # The pivot row is linear in just the destination. Add it in the
+        # first pass over the destination, while also removing its dirt
+        # from the cross product. The second pass extracts the cross term.
+        first_pass.extend(cross + pivot + query + cross + pivot + query[::-1])
+        second_pass.extend(cross + query + cross + query[::-1])
+    parent = fused_export(2, CHILD_U, CHILD_V)
+    return first_pass + parent + second_pass + parent[::-1]
 
 
 def measure(root):
@@ -437,12 +443,19 @@ def measure(root):
     shared = fast_cache()
     header = prepare_fused_consumer()
     child_shared = chart + shared + header + fused_cross() + header[::-1] + shared[::-1]
-    third = chart + shared + header + complete_third_pivot() + header[::-1] + shared[::-1]
+    choose = third_choice()
+    first_destination = (3, CHILD_TARGET, THIRD_TARGET)
+    last_destination = (34, LAST_CROSS, LAST_PIVOT)
+    third = (chart + shared + header + choose + third_outputs([first_destination])
+             + choose[::-1] + header[::-1] + shared[::-1])
+    live = chart + shared + header + choose + third_outputs([first_destination, last_destination])
     cases["seed_cache_shared_flags"] = (chart + shared, 0)
     cases["consume_b02_then_b03_shared_flags"] = (child_shared, 0)
     cases["consume_b02_then_b03_shared_flags_undo"] = (child_shared + child_shared[::-1], 0)
     cases["third_pivot_at_b03"] = (third, 0)
     cases["third_pivot_at_b03_undo"] = (third + third[::-1], 0)
+    cases["third_pivot_live_b03_b34"] = (live, 0)
+    cases["third_pivot_live_b03_b34_undo"] = (live + live[::-1], 0)
 
     measurements = {"tapes": {}}
     for name, (gates, public) in cases.items():

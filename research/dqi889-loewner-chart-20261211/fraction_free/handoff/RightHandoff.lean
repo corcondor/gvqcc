@@ -19,7 +19,7 @@ theorem dirtyCross (h₂ : ∀ a : K, a + a = 0) (x y a b : K) :
   calc
     _ = a * b + (x * b + x * b) + (a * y + a * y) +
           ((x * y + x * y) + (x * y + x * y)) := by ring
-    _ = _ := by simp only [h₂, add_zero, zero_add]
+    _ = _ := by simp only [h₂, add_zero]
 
 theorem wedgeSwap (a b c d : K) : a * d + b * c = b * c + a * d := add_comm _ _
 

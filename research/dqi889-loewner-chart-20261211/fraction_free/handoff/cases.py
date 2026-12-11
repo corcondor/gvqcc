@@ -42,10 +42,12 @@ def expected(raw):
     twice, mid, second = apply_leaf(once, mid, o.B[1:])
     in_pivot_order = [(r[1-second], r[second]) for r in twice]
     thrice, _, third = apply_leaf(twice, mid, o.B[2:])
-    both = thrice[0][1-third], thrice[0][third]
-    assert both[0] == wedge(twice[0], twice[1])
+    both = (thrice[0][1-third], thrice[0][third]), (thrice[-1][1-third], thrice[-1][third])
+    assert both[0][0] == wedge(twice[0], twice[1])
     events = (str(shifts), first, second, third, not stored[2])
-    return frame, stored, in_pivot_order, both, events
+    live = (int(first ^ (shifts == (3, 0))) << 876) | (int(second != first) << 877)
+    live |= (int(frame[1] == 0) << 878) | (int(shifts == (1, 2)) << 880) | (int(third != second) << 888)
+    return frame, stored, in_pivot_order, both, live, events
 
 
 @cache
@@ -105,7 +107,7 @@ def main():
     events = Counter()
     witnesses = []
     for i, raw in enumerate(weights + collision + forced + random_raw):
-        frame, stored, pair, (child, pivot), event = expected(raw)
+        frame, stored, pair, ((child, pivot), (last_cross, last_pivot)), live, event = expected(raw)
         events[str(event)] += 1
         origin, packed = o.pack(raw), o.pack(frame)
         seeded = packed | (o.pack(stored) << 840)
@@ -125,8 +127,13 @@ def main():
         trays["pair_mask_reuse"].append((origin, origin, mask, (local & mask).bit_count() & 1))
         trays["consume_b02_then_b03"].append((origin, packed ^ (child << (22 * 12)), 0, 0))
         trays["consume_b02_then_b03_undo"].append((origin, origin, 0, 0))
-        trays["third_pivot_at_b03"].append((origin, packed ^ (child << (22 * 12)) ^ (pivot << (25 * 12)), 0, 0))
+        next_pair = packed ^ (child << (22 * 12)) ^ (pivot << (25 * 12))
+        trays["third_pivot_at_b03"].append((origin, next_pair, 0, 0))
         trays["third_pivot_at_b03_undo"].append((origin, origin, 0, 0))
+        continued = next_pair ^ (last_cross << (26 * 12)) ^ (last_pivot << (27 * 12))
+        continued |= (o.pack(stored[:2]) << 840) | live
+        trays["third_pivot_live_b03_b34"].append((origin, continued, 0, 0))
+        trays["third_pivot_live_b03_b34_undo"].append((origin, origin, 0, 0))
         if i == len(weights) or i == len(weights) + 1:
             witnesses.append({"seed_words": stored, "b02": pair[0], "b03": pair[1], "child": child})
     for name in ("seed_cache", "consume_b02_then_b03", "consume_b02_then_b03_undo"):
