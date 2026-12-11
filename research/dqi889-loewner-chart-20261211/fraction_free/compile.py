@@ -117,11 +117,10 @@ def exact_zero(tape, sources, flag):
     g.toggle_if_zero(tape, controls, borrowed, 1 << flag)
 
 
-def one_word_query(index, target):
+def one_word_query(index, target, workspace=CONSTANT_ETA, flag=888):
     """XOR the second homogeneous coordinate using one *dirty* field word."""
     y, r = g.B[index], RIGHT[index]
     modulus = g.mul(y ^ FIRST, y ^ SECOND)
-    workspace, flag = CONSTANT_ETA, 888
     zeros_slope, zeros_both = [], []
     exact_zero(zeros_slope, [SLOPE], flag)
     exact_zero(zeros_both, [SLOPE, ETA], flag)
