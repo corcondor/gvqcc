@@ -1,0 +1,130 @@
+{
+  "cases": {
+    "compact36.kmb": {
+      "sha256": "c7fbfac212cd998601fd70254e136e982a336b12158038b637e7e70b5990ca82",
+      "num_ops": 20122,
+      "qubits": 36,
+      "ccx": 1348.6875,
+      "cswap": 52.0,
+      "ccz": 24.25,
+      "mean_paid": 1424.9375,
+      "mean_hmr": 1166.4375,
+      "mean_T": 5.5,
+      "mean_rot": 33.0,
+      "paid_plus_T_over_4": 1426.3125,
+      "reaction_depth": 1376,
+      "public_verifier": {
+        "default": {
+          "score": 59837.517778259804,
+          "paid": 1424.9374085573195,
+          "status": "PASS",
+          "shots": 200540928
+        },
+        "notebook": {
+          "score": 59837.52555410893,
+          "paid": 1424.9377433019558,
+          "status": "PASS",
+          "shots": 200540928
+        }
+      },
+      "expected_cost": 59837.518456151345,
+      "expected_cost_saving": 0.0
+    },
+    "q9_36.kmb": {
+      "sha256": "d82106537429c3ba89c96e52cfa4f8a0d87e1b5b7670f9424596cb27aa9b6bb5",
+      "num_ops": 20301,
+      "qubits": 36,
+      "ccx": 1340.6875,
+      "cswap": 52.0,
+      "ccz": 30.25,
+      "mean_paid": 1422.9375,
+      "mean_hmr": 1155.4375,
+      "mean_T": 5.5,
+      "mean_rot": 33.0,
+      "paid_plus_T_over_4": 1424.3125,
+      "reaction_depth": 1352,
+      "public_verifier": {
+        "default": {
+          "score": 59765.50446389536,
+          "paid": 1422.937094571538,
+          "status": "PASS",
+          "shots": 200540928
+        },
+        "notebook": {
+          "score": 59765.50077038498,
+          "paid": 1422.9370948757153,
+          "status": "PASS",
+          "shots": 200540928
+        }
+      },
+      "expected_cost": 59765.518456151345,
+      "expected_cost_saving": 72.0
+    },
+    "projection/d5_36.kmb": {
+      "sha256": "3b19163135233eb1af8045b5b1531f4193168da9280db243c47a68e073d2d67a",
+      "num_ops": 20338,
+      "qubits": 36,
+      "ccx": 1340.4375,
+      "cswap": 52.0,
+      "ccz": 30.25,
+      "mean_paid": 1422.6875,
+      "mean_hmr": 1154.1875,
+      "mean_T": 5.5,
+      "mean_rot": 33.0,
+      "paid_plus_T_over_4": 1424.0625,
+      "reaction_depth": 1352,
+      "public_verifier": {
+        "default": {
+          "score": 59756.546442413586,
+          "paid": 1422.6882735478316,
+          "status": "PASS",
+          "shots": 200540928
+        },
+        "notebook": {
+          "score": 59756.52049898122,
+          "paid": 1422.687509997959,
+          "status": "PASS",
+          "shots": 200540928
+        }
+      },
+      "expected_cost": 59756.518456151345,
+      "expected_cost_saving": 81.0
+    },
+    "projection/early36.kmb": {
+      "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+      "num_ops": 20319,
+      "qubits": 36,
+      "ccx": 1339.4375,
+      "cswap": 52.0,
+      "ccz": 30.75,
+      "mean_paid": 1422.1875,
+      "mean_hmr": 1153.1875,
+      "mean_T": 5.5,
+      "mean_rot": 33.0,
+      "paid_plus_T_over_4": 1423.5625,
+      "reaction_depth": 1350,
+      "public_verifier": {
+        "default": {
+          "score": 59738.50339291199,
+          "paid": 1422.1871481067446,
+          "status": "PASS",
+          "shots": 200540928
+        },
+        "notebook": {
+          "score": 59738.50350430072,
+          "paid": 1422.1871279013928,
+          "status": "PASS",
+          "shots": 200540928
+        }
+      },
+      "expected_cost": 59738.518456151345,
+      "expected_cost_saving": 99.0
+    }
+  },
+  "common_worst_input": 716,
+  "common_error_ratio": 0.9985689384124458,
+  "common_rotation_eps": 3.034714522048628e-13,
+  "shots_per_new_circuit": 401081856,
+  "new_shots": 1203245568,
+  "parent_receipts": "from original compact36 archive"
+}
