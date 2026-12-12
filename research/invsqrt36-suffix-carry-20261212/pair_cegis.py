@@ -10,7 +10,8 @@ import sys
 
 import numpy as np
 
-from circuit import PATH_DIR, DOMAIN, add, affine_basis, column, parents, parse, solve, unpack
+from circuit import PATH_DIR, DOMAIN, add, affine_basis, column, parents, parse, solve, tape, unpack
+from integrate import JOINED_SHA
 from observability import ROW_ENDS
 from tail import quadratic
 
@@ -158,11 +159,20 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("receipt", type=Path)
     cli.add_argument("--ports", type=int, nargs=2, default=(19419,19438))
-    cli.add_argument("--end", type=int, default=ROW_ENDS[-1])
+    cli.add_argument("--end", type=int)
+    cli.add_argument("--joined", type=Path)
     args = cli.parse_args()
     _, rows, _, _ = parents()
-    d,p,q,full = verify_words(rows, *args.ports, args.end)
-    res = dict(ports=args.ports, end=args.end, inputs=DOMAIN,
+    end = ROW_ENDS[-1] if args.end is None else args.end
+    if args.joined is not None:
+        _, other = tape(args.joined, JOINED_SHA)
+        assert rows[:19596] == other[:19596]
+        assert args.ports[1] < 19596
+        rows = other
+        if args.end is None:
+            end += 208
+    d,p,q,full = verify_words(rows, *args.ports, end)
+    res = dict(ports=args.ports, end=end, inputs=DOMAIN,
                data=evaluate(d, q, full, DOMAIN), data_and_phase=evaluate(p, q, full, DOMAIN))
     args.receipt.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     for key in ("data", "data_and_phase"):

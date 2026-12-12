@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 PATH_DIR = HERE.parent / "invsqrt36-conditional-arithmetic-20261212"
 MERGE_DIR = HERE.parent / "invsqrt36-measurement-bases-20261212"
 sys.path.insert(0, str(MERGE_DIR))
-from probe import DOMAIN, Gate, add, parse, solve, unpack  # noqa: E402
+from probe import DOMAIN, add, parse, solve, unpack  # noqa: E402
 
 PATH_SHA = "48e30e72178d166d3a662956fb46dec0eb086d5088522e5af3f97bcaf712fbc4"
 MERGE_SHA = "9ecdd13be756350146d2cdfab4092775179b9fe8488ead063d64031e3c2534f0"

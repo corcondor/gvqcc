@@ -46,9 +46,21 @@ $$
 
 元の位相命令を使い、第2積を測定結果に依存しない値に固定すると、どちらに設定しても符号とデータを両立できない入力が **783,215** ありました。具体的な代入式をゲートに変換したところ、終端の符号差は **1,320,933入力** で残りました。中間の出力は19596や20116の時点でも変わりました。その部分だけを公開 `joined` に追加する候補としては採用していません。もう一つの境界 `[19849,20086]` の組では、最初の積を0にした時点で、次の積の両値が出口データの条件を満たさない入力が541件ありました。[反例を追加する探索](pair_cegis.py) · [前の行の原票](receipts/predecessor-cegis.json) · [実ゲートに変換した符号差](receipts/predecessor-debt.json) · [もう一つの境界の原票](receipts/row-head-cegis.json)
 
+同じ2個の命令を `joined` の後段に対して調べ直すと、2番目の値を固定する入力は64,628件でした。指定した1本または2本の量子線のXORを片方の因子にする527形を試し、全域を満たす式は0でした。符号補正をそのまま使う条件で残る783,215件は共通でした。[joined に対する原票](receipts/predecessor-joined-cegis.json)
+
+前の行の具体的な代入式を固定し、測定結果を一つずつ立てて以後に使えるZ・CZを合算しました。8,441入力のうち、`b97` の枝では位相差が1,847入力で現れます。変更開始から終端までの自由な符号空間の階数は4,670で、目標を加えると4,671です。この枝の補正には、追加課金なしでは足りません。`b1984` と `b2011` は同じ標本で線形包に入りました。[b97の双対反例](receipts/debt-b97.json) · [b1984の原票](receipts/debt-b1984.json) · [b2011の原票](receipts/debt-b2011.json)
+
+### 末尾3行の補正積の生存期間
+
+公開済み11積案の768到達語を再生成しました。最終出力を張る空間を $Y$、11積の途中値も含む空間を $B$、残せる位相補正の方向を $U$ としました。無料の補正だけでは $B\cap D_2(U)$ を反復しても次元13で止まりました。共有積を最終出力から生成する場合は、その一つの選択を緩和して $D_2(Y)$ の全方向を $U$ と掛け合わせても次元15でした。独立に作る二つの補正積の積も許すと次元16です。全出力を作った後に21次元分が生存する清算手順では、これらの補正だけでは全方向を処理できません。[公開された11積案](https://github.com/corcondor/gvqcc/blob/cc1b618933a6fd2e7b3d55751229c6e970cc0b7f/research/invsqrt36-suffix-rows-20261212/pair/TRIPLE.md) · [閉包の検査器](triple_shared.py) · [原票](receipts/triple-shared.json)
+
+補正積を作る時点で $Y$ の外の1方向も残す場合は、$B/Y$ の非零2,047方向を調べました。共有積を保持できる緩和では36方向が次元22に届きました。共有積自身の消去も終端条件に入れると、36方向すべてで元の $B$ の閉包は次元16に止まりました。共有積を加えた後、元の無料閉包を越える最初の方向が生まれるには、共有積を $B$ で剰余した列が、元の無料閉包の二次式の剰余に入る必要があります。検査では、この条件を満たす剰余をすべて同時に使える緩和でも次元を比較しました。対象は11積の固定データ式と、全出力を作ったあとの二次補正です。[借りる方向と共有積の消去の原票](receipts/triple-shared.json)
+
 ## 公開Verifierと再現
 
-Python 3.12.10、NumPy 2.5.5、KickMix 1.0.0を使用しました。本番の両salt×64ショットを実行中です。Windowsでは公開検証器自身が計算した参照値を読み取り専用で共有し、同じチャンク処理と集計を使いました。先頭10,752入力で直接実行と照合し、688,128ショットの原票が完全に一致しました。[直接実行](receipts/smoke-direct.json) · [並列実行](receipts/smoke-shared.json)
+Python 3.12.10、NumPy 2.5.5、KickMix 1.0.0を使用しました。default saltは全200,540,928ショットでPASSし、実測費用は59,896.03895でした。notebook saltは実行中です。[defaultの原票](receipts/default64.json) · [全チャンクの実行結果](receipts/default-chunks.jsonl)
+
+Windowsでは公開検証器自身が計算した参照値を読み取り専用で共有し、同じチャンク処理と集計を使いました。先頭10,752入力で直接実行と照合し、688,128ショットの原票が完全に一致しました。[直接実行](receipts/smoke-direct.json) · [並列実行](receipts/smoke-shared.json)
 
 このディレクトリから、固定コミットの `joined.kmb` を取得し、アサーションを有効にして実行します。
 
@@ -61,8 +73,11 @@ python observability.py observability.json
 python window_bounds.py bounds.json
 python tail.py tail.json
 python pair_cegis.py predecessor.json
+python pair_cegis.py joined-predecessor.json --joined joined.kmb
 python phase_debt.py predecessor.json predecessor-debt.json
-python verify_shared.py joined_merged36.kmb verifier-run --workers 12
+python debt_span.py predecessor.json b97.json --coin 97 --samples 8192
+python triple_shared.py triple-shared.json --scan-borrowed
+python verify_shared.py joined_merged36.kmb verifier-run --workers 7
 ```
 
 `verify_shared.py` は各チャンクの原票を逐次保存します。同じKMB、検証器、salt、入力範囲、ショット数、バッチ幅の組で再実行すると、記録済みのチャンクを照合して続きから検査します。参照値の作成とチャンク処理は公開検証器に委ねます。

@@ -1,7 +1,6 @@
 """Run the pinned public verifier with memory-mapped reference values and checkpoints."""
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from hashlib import sha256
 import json
@@ -108,7 +107,7 @@ def dispatch(pool, tasks, checkpoint, metadata):
             log.write(json.dumps(metadata) + "\n")
             log.flush()
         remaining = tasks[cached:]
-        for task,result in zip(remaining, pool.map(work, remaining), strict=True):
+        for task,result in zip(remaining, pool.imap(work, remaining, chunksize=1), strict=True):
             log.write(json.dumps([task,result]) + "\n")
             log.flush()
             old.append(result)
@@ -124,7 +123,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("circuit", type=Path)
     cli.add_argument("directory", type=Path)
-    cli.add_argument("--workers", type=int, default=12)
+    cli.add_argument("--workers", type=int, default=7)
+    cli.add_argument("--tasks-per-worker", type=int, default=12)
     cli.add_argument("--batch-size", type=int, default=5376)
     cli.add_argument("--shots", type=int, default=64)
     cli.add_argument("--max-x", type=int)
@@ -146,8 +146,8 @@ def main():
                 max_x=spec.max_x, shots=spec.shots_per_x, batch=args.batch_size)
     original = official._run_parallel
     try:
-        with ProcessPoolExecutor(max_workers=args.workers, mp_context=context,
-                                 initializer=initialize, initargs=(args, path)) as pool:
+        with context.Pool(processes=args.workers, initializer=initialize, initargs=(args,path),
+                          maxtasksperchild=args.tasks_per_worker) as pool:
             for salt in ("", "notebook"):
                 name = salt or "default"
                 if args.only and name != args.only:

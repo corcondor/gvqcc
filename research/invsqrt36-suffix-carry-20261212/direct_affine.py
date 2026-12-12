@@ -1,12 +1,10 @@
 """Look for direct replacements for data products in the candidate rows."""
 
 import argparse
-from hashlib import sha256
-from itertools import combinations
 import json
 from pathlib import Path
 
-from circuit import ENTRY, EXIT, PATH_DIR, add, affine_basis, domain, parents, parse, paid_window, replay, sample, solve, unpack
+from circuit import ENTRY, EXIT, PATH_DIR, affine_basis, domain, parents, parse, paid_window, replay, sample, solve, unpack
 
 
 def scan(rows, names, xs):
