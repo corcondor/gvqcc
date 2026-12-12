@@ -58,9 +58,16 @@ $$
 
 ## 公開Verifierと再現
 
-Python 3.12.10、NumPy 2.5.5、KickMix 1.0.0を使用しました。default saltは全200,540,928ショットでPASSし、実測費用は59,896.03895でした。notebook saltは実行中です。[defaultの原票](receipts/default64.json) · [全チャンクの実行結果](receipts/default-chunks.jsonl)
+公開Verifierで全3,133,452入力を各64ショット検査し、両saltともPASSしました。入力復元、補助線の初期化、位相許容値の検査で失敗は0件です。最悪入力は両saltとも716で、位相誤差は許容値の99.85689384%でした。
 
-Windowsでは公開検証器自身が計算した参照値を読み取り専用で共有し、同じチャンク処理と集計を使いました。先頭10,752入力で直接実行と照合し、688,128ショットの原票が完全に一致しました。[直接実行](receipts/smoke-direct.json) · [並列実行](receipts/smoke-shared.json)
+| salt | 検証ショット数 | `joined` の実測費用 | 統合版の平均実行paid | 統合版の実測費用 |
+|---|---:|---:|---:|---:|
+| default | 200,540,928 | 59,900.53065 | 1,426.56305 | [59,896.03895](receipts/default64.json) |
+| notebook | 200,540,928 | 59,900.50497 | 1,426.56302 | [59,896.03714](receipts/notebook64.json) |
+
+両saltの全1,166チャンクについて、入力範囲とKMBのSHA-256から導かれるseedを照合し、実行paid、許容誤差の余裕、合成込み費用を原票から再計算しました。notebook saltはWindowsのメモリ不足で中断したため、同じ条件で完了済みのチャンクを照合し、残りを実行しました。[defaultの全チャンク](receipts/default-chunks.jsonl) · [notebookの全チャンク](receipts/notebook-chunks.jsonl)
+
+Python 3.12.10、NumPy 2.5.5、KickMix 1.0.0を使用しました。Windowsでは公開検証器自身が計算した参照値を読み取り専用で共有し、同じチャンク処理と集計を使いました。先頭10,752入力で直接実行と照合し、688,128ショットの原票が完全に一致しました。[直接実行](receipts/smoke-direct.json) · [並列実行](receipts/smoke-shared.json)
 
 このディレクトリから、固定コミットの `joined.kmb` を取得し、アサーションを有効にして実行します。
 
