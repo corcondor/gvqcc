@@ -1,0 +1,25 @@
+# early36: approximating the output phase directly from intermediate values
+
+Baseline: early36 (36 qubits, 1,422.1875 expected paid, 33 Z rotations, minimum margin 58,803,290 ticks). The KMB itself is not in this repository; it is the user's file, derived from work by Syed Asad Ali (Apache-2.0). Scripts take the KMB path as an argument. `ext.py` needs the competition's `kickmix` module; `cross*.py` and `avail.py` need `sim.py`/`cubic.py` from the earlier probe directory.
+
+## Cost model used
+Each rotation costs 0.56·log2(1/eps) + 5.3 T, with eps = π·margin/2^64/n_rot. So:
+- raising the minimum margin by a factor g saves 33 × 0.56 × log2(g) / 4 ≈ 4.6·log2(g) Toffoli-equivalents;
+- one extra rotation costs about 7.2 Toffoli-equivalents, so an added rotation pays only if g ≳ 2.95;
+- removing a rotation pays if the margin stays above about 0.33× the current one.
+
+## What was tested
+1. `ext.py`: replay all 3,133,452 inputs and record, besides the 33 rotation masks, the value of every wire written in instructions 6,500–8,366 (including q27–q34 and the suffix-side values): 524 features, 445 distinct.
+2. `extlp.py`, `add1.py`, `swap.py`: LPs that maximize the minimum margin with the existing angles refitted plus new rotations on those features.
+   - Every one of the 445 features as a rotation: at most 2.66× the margin (sample bound, so the full-domain value is no higher). Even ignoring their cost, that is at most about 6.5 Toffoli-equivalents.
+   - Best single added rotation: q29 at instruction 7237, 1.18× on the sample. That saves about 1.1 and costs 7.2, so it is a loss.
+   - Re-choosing the 33 rotations from the 478 columns by backward elimination returns to the current set (1.00×).
+3. `droplp.py`: drop one rotation and refit the other 32 angles on the full domain (cutting planes). All 33 are infeasible. The smallest-angle rotation misses by about 0.05 tol (−28.8 M ticks).
+4. `dropswap.py`, `drop2.py`: drop that rotation and add one feature rotation instead, over all 445 distinct features on the full domain. Only wires carrying the same value as the dropped rotation (q25 around instruction 7835) give back the current margin (1.00×). The best different feature, q25 at instruction 6500, gives 50.5 M ticks (0.86×), so a swap is a loss. Dropping two rotations and adding that one is infeasible for every pair tried.
+5. `cross.py`, `cross2.py`, `avail.py`: the cross-time product space W⁺ = W + Σ A_t⊗A_t′ for the HMR fixups.
+   - Without restrictions, 10 of 12 high-order fixups look reachable, but every factor used is the value lost at that HMR and never reappears. Its copy cannot be cleared for free, so these are invalid.
+   - Restricting factors to values that reappear later, none of the 10 high-order fixups (b1180 … b2359) and none of the six uncompute CCZ fixups (b2201–b2205, b2261–b2265) is in W⁺. The rank is below the sample size, so these negatives are proofs for the windows used (300 before, 200 after).
+6. `rw.py`, `greedy.py`: commutation-only cancellation over the whole circuit. 12 free-gate cancellations, no paid gate cancels or reaches an HMR. `db.py` builds a table of all ≤3-gate sequences on 4 wires, for an uphill rewrite search not run yet.
+
+## Conclusion
+Putting the phase on intermediate values instead of the final quotient bits does not lower the 1,422.1875 total: the best possible gain from the rotation side is a few Toffoli-equivalents, and every concrete add, swap or drop tested is a net loss. The cross-time product trick does not apply to the high-order or uncompute fixups once the copy has to be cleared for free.
