@@ -1,0 +1,30 @@
+separated helpers
+D3 target masks [1] D4 [1, 2]
+first Counter({'splits': 380, 'children': 118, 'rank4': 19, 'quadratic': 1}) D3 after first Counter({(1,): 116, (1, 12, 13): 2})
+second Counter({(1, 'parallel', 'tested'): 316, (12, 'serial', 'tested'): 8})
+first quartic
+TOTAL 53743987 77824 19 0 dim 29
+filter Counter({'tested': 19, 'cubic': 19})
+Counter({'serial_test': 9120, 'splits': 5320, 'cubic_pass': 190})
+three parallel products
+formal matrices Counter({8: 1356, 6: 417, 10: 256, 4: 19})
+Counter({(5, ()): 9701, (6, ()): 417, (5, (6,)): 8}) Counter({(5, (6,)): 8})
+two helper factors
+kernel 58 31
+kernel 81 31
+Counter({'raw': 3078, 'unique': 879, 'possible': 879})
+Counter({'yes': 11760, 5: 540, 6: 225, 7: 66, 8: 39, 9: 6, 10: 3})
+Counter()
+one affine factor
+Counter({'k': 750, 'yes': 534})
+Counter({'count': 7056})
+prep Counter({'tried': 6624, ('dim', 4): 4056, 'early': 2028, ('dim', 5): 492, ('dim', 6): 36, ('dim', 7): 12})
+Counter({'parallel': 194652, 'serial': 6912, 'shigh': 864})
+reach Counter({18: 864})
+reordered serial
+Counter({'k': 750, 'yes': 534})
+Counter({'count': 7056})
+Counter({'tested': 258672, 'early': 22464, 'affine': 1704}) Aset 188214 alive 5976
+non-affine through filter 0
+affine branches Counter({0: 5976})
+PASS. 10 AND excluded for local XAG, 11 AND attained by flex36.
