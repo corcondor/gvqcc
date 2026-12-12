@@ -1,0 +1,52 @@
+{
+  "parent": {
+    "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+    "num_ops": 20319,
+    "qubits": 36,
+    "ccx": 1339.4375,
+    "cswap": 52.0,
+    "ccz": 30.75,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "child": {
+    "sha256": "167fe9e088b1c7a2045363d8b32a80418d4ce84af9bcda8a7ceb3eec5eda505d",
+    "num_ops": 20341,
+    "qubits": 36,
+    "ccx": 1339.9375,
+    "cswap": 52.0,
+    "ccz": 30.25,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.6875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "reaction_depth": 1353,
+  "inputs": 3133452,
+  "scope": "All inputs. Arbitrary HMR outcomes checked separately per edited window by ANF. First-row carry p1 lives through r5.",
+  "windows": [
+    {
+      "parent": [
+        9313,
+        9561
+      ],
+      "child": [
+        9313,
+        9583
+      ],
+      "before": 19.0,
+      "after": 19.0,
+      "delta": 0.0,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    }
+  ],
+  "status": "PASS",
+  "submission_candidate": false
+}
