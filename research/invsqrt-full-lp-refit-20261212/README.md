@@ -56,6 +56,20 @@ pip install -r requirements.txt
 
 したがって、32回転化には少なくとも1個のANDを追加するか、選択信号と角度を一緒に最適化する必要があります。
 
+### 新しい基準 reference33.kmb（2026-12-12 追加）
+
+ユーザーから受け取った新しい36Q基準回路（SHA 8f175a39…、このブランチには含めない）を公式検証器にかけました。
+
+| | qubit | 回転 | toffoli_count | t_count | スコア |
+|---|---:|---:|---:|---:|---:|
+| 旧親 f5d4cad3 | 36 | 33 | 1432.75 | 1.0 | 約 60,091.76 |
+| reference33 | 36 | 33 | 1431.497 | 5.505 | **60,073.70**（既定）/ 60,073.59（notebook） |
+
+どちらのsaltも1ショット全域PASS（`36q/reference33_receipts/`）。この回路に対して2つ試しましたが、どちらも改善はありませんでした。
+
+- `36q/cap36g.py` + `36q/lp36.py`：33本の回転角をすべて同時に動かす最大余裕LP。現在の最小余裕 58,803,290 tick がそのままLPの最適値で、角度はすでに最適。
+- `36q/sim36.py`：HMR の出目がすべて0の経路で、条件なしの非線形ゲート 1,259 個（CCX・CSWAP・CCZ）すべてについて、制御の積がその時点の配線のアフィン関数（CCZ は単一の2次単項式も）と全入力で一致するかを確認。一致は0件で、無料で消せるゲートはない。
+
 ## ファイル
 
 - `invsqrt.kmb`：最良の34Q回路（6f70bb7d…）
@@ -63,4 +77,4 @@ pip install -r requirements.txt
 - `receipts/`：公式検証器の出力（1ショット両salt×4回路、64ショット両salt×最良）
 - `capture.py`, `polish.py`：PR #685（`research/invsqrt-streamed-phase-20261212/narrow/mixed/refit/`）からの複製
 - `fitall.py`, `build.py`, `iterate.sh`, `loop.sh`, `reproduce.sh`：今回の追加
-- `36q/`：36Qの選択信号探索（否定的結果）
+- `36q/`：36Qの選択信号探索と reference33 の角度LP・ゲート簡約チェック（いずれも否定的結果）
