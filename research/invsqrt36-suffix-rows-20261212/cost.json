@@ -1,0 +1,181 @@
+{
+  "path36.kmb": {
+    "sha256": "48e30e72178d166d3a662956fb46dec0eb086d5088522e5af3f97bcaf712fbc4",
+    "num_ops": 22083,
+    "qubits": 36,
+    "ccx": 1362.8125,
+    "cswap": 54.0,
+    "ccz": 10.875,
+    "mean_paid": 1427.6875,
+    "mean_hmr": 1182.3125,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1429.0625,
+    "score_at_expected_counts": 59936.518456151345,
+    "windows": [
+      {
+        "start": 19596,
+        "stop": 20116,
+        "paid": 25.0,
+        "ccx": 24.0,
+        "ccz": 1.0,
+        "cswap": 0,
+        "hmr": 26.0
+      },
+      {
+        "start": 21338,
+        "stop": 21505,
+        "paid": 8.5,
+        "ccx": 8.0,
+        "ccz": 0.5,
+        "cswap": 0,
+        "hmr": 8.0
+      }
+    ],
+    "verifier": {
+      "default": {
+        "score": 59936.48368904385,
+        "max_toffoli_count": 1713,
+        "reaction_depth": 1526,
+        "verified_shots": 200540928
+      },
+      "notebook": {
+        "score": 59936.53582978692,
+        "max_toffoli_count": 1713,
+        "reaction_depth": 1526,
+        "verified_shots": 200540928
+      }
+    }
+  },
+  "bridge.kmb": {
+    "sha256": "a07cb60a9447cf3daa124a1eb14c12f6e1d7dffe36a0ba9719ad337cebf0331d",
+    "num_ops": 22291,
+    "qubits": 36,
+    "ccx": 1362.3125,
+    "cswap": 54.0,
+    "ccz": 10.625,
+    "mean_paid": 1426.9375,
+    "mean_hmr": 1181.8125,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1428.3125,
+    "score_at_expected_counts": 59909.518456151345,
+    "windows": [
+      {
+        "start": 19596,
+        "stop": 20324,
+        "paid": 24.25,
+        "ccx": 23.5,
+        "ccz": 0.75,
+        "cswap": 0,
+        "hmr": 25.5
+      },
+      {
+        "start": 21546,
+        "stop": 21713,
+        "paid": 8.5,
+        "ccx": 8.0,
+        "ccz": 0.5,
+        "cswap": 0,
+        "hmr": 8.0
+      }
+    ],
+    "verifier": {}
+  },
+  "pair/pair.kmb": {
+    "sha256": "cd2e46623092499e93f2009f709cc3fc74c44d65574eda4642d8dc5b2a1ffe29",
+    "num_ops": 22095,
+    "qubits": 36,
+    "ccx": 1362.3125,
+    "cswap": 54.0,
+    "ccz": 11.125,
+    "mean_paid": 1427.4375,
+    "mean_hmr": 1181.8125,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1428.8125,
+    "score_at_expected_counts": 59927.518456151345,
+    "windows": [
+      {
+        "start": 19596,
+        "stop": 20116,
+        "paid": 25.0,
+        "ccx": 24.0,
+        "ccz": 1.0,
+        "cswap": 0,
+        "hmr": 26.0
+      },
+      {
+        "start": 21338,
+        "stop": 21517,
+        "paid": 8.25,
+        "ccx": 7.5,
+        "ccz": 0.75,
+        "cswap": 0,
+        "hmr": 7.5
+      }
+    ],
+    "verifier": {
+      "default": {
+        "score": 59927.492532420714,
+        "max_toffoli_count": 1714,
+        "reaction_depth": 1523,
+        "verified_shots": 200540928
+      },
+      "notebook": {
+        "score": 59927.46384726373,
+        "max_toffoli_count": 1714,
+        "reaction_depth": 1523,
+        "verified_shots": 200540928
+      }
+    }
+  },
+  "joined.kmb": {
+    "sha256": "0c15b642020cc378b8af79d10605028a8e52d1e2c6d1530275a7b1a5d02f2718",
+    "num_ops": 22303,
+    "qubits": 36,
+    "ccx": 1361.8125,
+    "cswap": 54.0,
+    "ccz": 10.875,
+    "mean_paid": 1426.6875,
+    "mean_hmr": 1181.3125,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1428.0625,
+    "score_at_expected_counts": 59900.518456151345,
+    "windows": [
+      {
+        "start": 19596,
+        "stop": 20324,
+        "paid": 24.25,
+        "ccx": 23.5,
+        "ccz": 0.75,
+        "cswap": 0,
+        "hmr": 25.5
+      },
+      {
+        "start": 21546,
+        "stop": 21725,
+        "paid": 8.25,
+        "ccx": 7.5,
+        "ccz": 0.75,
+        "cswap": 0,
+        "hmr": 7.5
+      }
+    ],
+    "verifier": {
+      "default": {
+        "score": 59900.53064819127,
+        "max_toffoli_count": 1714,
+        "reaction_depth": 1527,
+        "verified_shots": 200540928
+      },
+      "notebook": {
+        "score": 59900.504971921335,
+        "max_toffoli_count": 1714,
+        "reaction_depth": 1527,
+        "verified_shots": 200540928
+      }
+    }
+  }
+}
