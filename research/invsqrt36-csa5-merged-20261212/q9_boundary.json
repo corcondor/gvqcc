@@ -1,0 +1,146 @@
+{
+  "parent": "csa5_merged36.kmb",
+  "q9_loan": [
+    9234,
+    11034
+  ],
+  "spectator_interval": [
+    9234,
+    11187
+  ],
+  "q35_equal_at_11022": false,
+  "old_q9_and_eight_coordinates_equal": true,
+  "collisions": [
+    {
+      "wires": [
+        13,
+        17,
+        28
+      ],
+      "xs": [
+        64,
+        256,
+        1024,
+        4096,
+        16384,
+        65536
+      ],
+      "values_by_cut": [
+        [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "wires": [
+        13,
+        17
+      ],
+      "xs": [
+        1,
+        4,
+        16
+      ],
+      "values_by_cut": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "wires": [
+        13,
+        28
+      ],
+      "xs": [
+        64,
+        256,
+        16384
+      ],
+      "values_by_cut": [
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "wires": [
+        17,
+        28
+      ],
+      "xs": [
+        64,
+        1024,
+        16384
+      ],
+      "values_by_cut": [
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ]
+    }
+  ],
+  "legal_zero_coin_test_count": 8188,
+  "legal_zero_coin_affine_rank": 33,
+  "degree_test": [
+    {
+      "degree": 0,
+      "rank": 1,
+      "contains": false
+    },
+    {
+      "degree": 1,
+      "rank": 33,
+      "contains": false
+    },
+    {
+      "degree": 2,
+      "rank": 529,
+      "contains": false
+    },
+    {
+      "degree": 3,
+      "rank": 5488,
+      "contains": false
+    },
+    {
+      "degree": 4,
+      "rank": 8188,
+      "contains": true
+    }
+  ]
+}
