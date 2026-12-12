@@ -1,0 +1,141 @@
+{
+  "left_distinct": 1596256,
+  "right_distinct": 1537196,
+  "adjacent_counterexample_masks": 270,
+  "search": [
+    {
+      "wires_allowed": 1,
+      "result": "unsat",
+      "passes": [],
+      "counterexample_constraints": 271
+    },
+    {
+      "wires_allowed": 2,
+      "result": "unsat",
+      "passes": [],
+      "counterexample_constraints": 271
+    },
+    {
+      "wires_allowed": 3,
+      "result": "unsat",
+      "passes": [
+        {
+          "wires": [
+            2,
+            7,
+            19
+          ],
+          "words": 8,
+          "ambiguous_words": 8
+        }
+      ],
+      "counterexample_constraints": 279
+    },
+    {
+      "wires_allowed": 4,
+      "result": "unsat",
+      "passes": [
+        {
+          "wires": [
+            2,
+            7,
+            8,
+            16
+          ],
+          "words": 16,
+          "ambiguous_words": 16
+        }
+      ],
+      "counterexample_constraints": 294
+    },
+    {
+      "wires_allowed": 5,
+      "result": "unsat",
+      "passes": [
+        {
+          "wires": [
+            3,
+            7,
+            8,
+            18,
+            21
+          ],
+          "words": 32,
+          "ambiguous_words": 32
+        },
+        {
+          "wires": [
+            0,
+            7,
+            12,
+            16,
+            18
+          ],
+          "words": 32,
+          "ambiguous_words": 32
+        }
+      ],
+      "counterexample_constraints": 357
+    },
+    {
+      "wires_allowed": 6,
+      "result": "unsat",
+      "passes": [],
+      "counterexample_constraints": 357
+    },
+    {
+      "wires_allowed": 7,
+      "result": "unsat",
+      "passes": [
+        {
+          "wires": [
+            0,
+            3,
+            8,
+            10,
+            11,
+            16,
+            20
+          ],
+          "words": 128,
+          "ambiguous_words": 128
+        },
+        {
+          "wires": [
+            1,
+            6,
+            7,
+            8,
+            16,
+            18,
+            21
+          ],
+          "words": 128,
+          "ambiguous_words": 114
+        }
+      ],
+      "counterexample_constraints": 582
+    },
+    {
+      "wires_allowed": 8,
+      "result": "found",
+      "passes": [
+        {
+          "wires": [
+            1,
+            7,
+            16,
+            18,
+            21,
+            27,
+            34,
+            35
+          ],
+          "words": 191,
+          "ambiguous_words": 0
+        }
+      ],
+      "counterexample_constraints": 582
+    }
+  ]
+}

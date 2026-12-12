@@ -1,0 +1,47 @@
+{
+  "wires": [
+    7,
+    1,
+    16,
+    18,
+    21,
+    27,
+    34,
+    35,
+    23,
+    26
+  ],
+  "legal_words": 341,
+  "groups": [
+    3,
+    3,
+    2
+  ],
+  "iterations": [
+    {
+      "rows": 40,
+      "result": "sat",
+      "seconds": 0.08,
+      "remaining_wrong": 138
+    },
+    {
+      "rows": 52,
+      "result": "sat",
+      "seconds": 17.09,
+      "remaining_wrong": 155
+    },
+    {
+      "rows": 64,
+      "result": "sat",
+      "seconds": 32.7,
+      "remaining_wrong": 146
+    },
+    {
+      "rows": 76,
+      "result": "unknown",
+      "seconds": 52.72,
+      "reason": "timeout"
+    }
+  ],
+  "answer": []
+}
