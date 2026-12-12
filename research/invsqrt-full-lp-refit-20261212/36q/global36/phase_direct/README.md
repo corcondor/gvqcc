@@ -23,3 +23,6 @@ Each rotation costs 0.56·log2(1/eps) + 5.3 T, with eps = π·margin/2^64/n_rot.
 
 ## Conclusion
 Putting the phase on intermediate values instead of the final quotient bits does not lower the 1,422.1875 total: the best possible gain from the rotation side is a few Toffoli-equivalents, and every concrete add, swap or drop tested is a net loss. The cross-time product trick does not apply to the high-order or uncompute fixups once the copy has to be cleared for free.
+
+## Uphill / template rewriting (`peep.py`, with `db.py`)
+For each unconditional paid gate, gates that commute into a cluster on at most 4 wires were gathered (60-item window) and their 4-wire function (permutation plus signs) was looked up in the table of all ≤3-gate sequences. Not one cluster with 2 or more paid gates exists. Every paid gate is a single AND whose target is erased by an HMR a few gates later (or kept for the uncompute), and the next AND always needs a fifth wire or crosses that HMR. So there is nothing for a local rewrite to merge, even if it first adds gates: any saving has to come from computing fewer ANDs at the algorithm level, not from rewriting gate sequences.
