@@ -1,0 +1,75 @@
+{
+  "status": "EXECUTED_NO_IMPROVEMENT",
+  "date": "2026-12-13 JST",
+  "legal_inputs": 3133452,
+  "formal_measurement_variables": 1221,
+  "parent_sha256": "b1bf192354e906b5f4dde5d3efb1f5baa58fedd314f9613e65c832739cefe183",
+  "inlined_sha256": "d41766b808f4c603dfd244c749cd46b735943d4c891ac37e5a6be429146a55ea",
+  "operations": [
+    20616,
+    20695
+  ],
+  "expected_paid": [
+    1421.9375,
+    1421.9375
+  ],
+  "expected_T": [
+    5.5,
+    5.5
+  ],
+  "arbitrary_rotations": [
+    33,
+    33
+  ],
+  "width": [
+    36,
+    36
+  ],
+  "ccz_expansion_variables": [
+    78,
+    116
+  ],
+  "guarded_phase_classes": [
+    560,
+    826
+  ],
+  "milp_optimal": [
+    true,
+    true
+  ],
+  "selected_expansions": [
+    0,
+    0
+  ],
+  "relaxed_cross_guard_duplicate_classes": 31,
+  "relaxed_delta_T_units": 0,
+  "care_set_search_states": 54232,
+  "care_set_feasible_shorter": 0,
+  "rank_distance_bounds": [
+    {
+      "lo": 640,
+      "hi": 726,
+      "branches": 11,
+      "sum_pair_rank": 392,
+      "lower_bound": 14,
+      "existing": 14
+    },
+    {
+      "lo": 20184,
+      "hi": 20205,
+      "branches": 8,
+      "sum_pair_rank": 88,
+      "lower_bound": 6,
+      "existing": 6
+    }
+  ],
+  "prior_official_cost": 59729.51768311712,
+  "new_official_cost": null,
+  "improved_kmb": false,
+  "archive_sha256": "76ed0ce0c6eb017a52e1ef837fa744df804aad9b709610de2a0b4fcecfaa7ba8",
+  "blockers": [
+    "Vercel quota",
+    "Native KickMix unavailable locally"
+  ],
+  "scope": "restricted architecture, not full global optimality; no Chemistry or DQI run"
+}
