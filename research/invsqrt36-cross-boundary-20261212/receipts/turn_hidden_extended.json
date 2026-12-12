@@ -1,0 +1,65 @@
+{
+  "external_chart": {
+    "external_lines": [
+      2,
+      6,
+      10,
+      11,
+      12,
+      13,
+      17,
+      19,
+      28,
+      33
+    ],
+    "fixed_word": 532,
+    "class_size": 16572,
+    "inputs_used": 16384
+  },
+  "single_auxiliary_cases": [
+    {
+      "pair_group": [
+        1,
+        2,
+        3
+      ],
+      "cut": 16390,
+      "affine_dimension": 23,
+      "local_output_rank": 3,
+      "rank_D2": 251,
+      "rank_D3": 1719,
+      "counts": {
+        "degree_above_three": 7
+      },
+      "cubics": []
+    },
+    {
+      "pair_group": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cut": 16602,
+      "affine_dimension": 23,
+      "local_output_rank": 5,
+      "rank_D2": 244,
+      "rank_D3": 1551,
+      "counts": {
+        "degree_above_three": 30,
+        "cube_span_fit": 1
+      },
+      "cubics": [
+        {
+          "kernel_dimension": 10,
+          "cube_span_rank": 16,
+          "necessary_condition_survives": true,
+          "linear_hidden_planes": 59572,
+          "distinct_hidden_directions": 59042,
+          "tested_directions": 59042,
+          "next_direction_in_quadratic_span": 59042
+        }
+      ]
+    }
+  ]
+}

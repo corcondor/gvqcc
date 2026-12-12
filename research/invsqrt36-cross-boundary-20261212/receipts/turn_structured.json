@@ -1,0 +1,179 @@
+{
+  "inputs": 16384,
+  "external_fixed": {
+    "external_lines": [
+      2,
+      6,
+      10,
+      11,
+      12,
+      13,
+      17,
+      19,
+      28,
+      33
+    ],
+    "fixed_word": 532,
+    "class_size": 16572,
+    "inputs_used": 16384
+  },
+  "slack_cases": [
+    {
+      "window_case": [
+        1,
+        2,
+        3
+      ],
+      "removed": [
+        16133,
+        16162,
+        16191,
+        16255,
+        16305,
+        16371
+      ],
+      "rank": 4,
+      "budget": 5,
+      "bound": "rank_slack",
+      "cut": 16390,
+      "status": "excluded_before_first_output",
+      "evidence": [
+        {
+          "degree": 1,
+          "dimension": 23,
+          "remaining_output_rank": 3
+        },
+        {
+          "degree": 2,
+          "dimension": 251,
+          "remaining_output_rank": 3
+        },
+        {
+          "degree": 3,
+          "dimension": 1719,
+          "remaining_output_rank": 3
+        }
+      ]
+    },
+    {
+      "window_case": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "removed": [
+        16104,
+        16133,
+        16162,
+        16191,
+        16255,
+        16305,
+        16371,
+        16449
+      ],
+      "rank": 5,
+      "budget": 7,
+      "bound": "rank_slack",
+      "cut": 16474,
+      "status": "first_direction_possible",
+      "evidence": [
+        {
+          "degree": 1,
+          "dimension": 22,
+          "remaining_output_rank": 4
+        },
+        {
+          "degree": 2,
+          "dimension": 230,
+          "remaining_output_rank": 4
+        },
+        {
+          "degree": 3,
+          "dimension_when_hit": 1133,
+          "remaining_output_rank_at_most": 3
+        }
+      ]
+    },
+    {
+      "window_case": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "removed": [
+        16104,
+        16133,
+        16162,
+        16191,
+        16255,
+        16305,
+        16371,
+        16449
+      ],
+      "rank": 5,
+      "budget": 7,
+      "bound": "rank_slack",
+      "cut": 16488,
+      "status": "first_direction_possible",
+      "evidence": [
+        {
+          "degree": 1,
+          "dimension": 23,
+          "remaining_output_rank": 4
+        },
+        {
+          "degree": 2,
+          "dimension": 249,
+          "remaining_output_rank": 4
+        },
+        {
+          "degree": 3,
+          "dimension_when_hit": 899,
+          "remaining_output_rank_at_most": 3
+        }
+      ]
+    },
+    {
+      "window_case": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "removed": [
+        16104,
+        16133,
+        16162,
+        16191,
+        16255,
+        16305,
+        16371,
+        16449
+      ],
+      "rank": 6,
+      "budget": 7,
+      "bound": "rank_slack",
+      "cut": 16602,
+      "status": "first_direction_possible",
+      "evidence": [
+        {
+          "degree": 1,
+          "dimension": 23,
+          "remaining_output_rank": 5
+        },
+        {
+          "degree": 2,
+          "dimension": 244,
+          "remaining_output_rank": 5
+        },
+        {
+          "degree": 3,
+          "dimension_when_hit": 797,
+          "remaining_output_rank_at_most": 4
+        }
+      ]
+    }
+  ]
+}
