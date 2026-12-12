@@ -1,0 +1,26 @@
+reachable selector words 11 inputs 3133452
+selector 0 inputs 2084877 affine rank 20
+selector 4 inputs 12288 affine rank 14
+selector 8 inputs 48 affine rank 6
+selector 19 inputs 49152 affine rank 16
+selector 919 inputs 192 affine rank 8
+selector 1025 inputs 786432 affine rank 20
+selector 1026 inputs 196608 affine rank 18
+selector 1065 inputs 12 affine rank 4
+selector 1098 inputs 3 affine rank 2
+selector 1157 inputs 3072 affine rank 12
+selector 1542 inputs 768 affine rank 10
+selector 0 distinct signatures 24; output sources [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+selector 4 distinct signatures 24; output sources [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 8, 12, 13, 11, 18, 14, 15, 16, 17, 23, 19, 20, 21, 22]
+selector 19 distinct signatures 24; output sources [3, 2, 0, 1, 7, 6, 4, 5, 8, 9, 10, 11, 12, 13, 17, 18, 14, 15, 16, 22, 23, 19, 20, 21]
+selector 1025 distinct signatures 24; output sources [2, 3, 1, 0, 6, 7, 5, 4, 9, 10, 8, 12, 13, 11, 15, 16, 17, 18, 14, 20, 21, 22, 23, 19]
+selector 1026 distinct signatures 24; output sources [1, 0, 3, 2, 5, 4, 7, 6, 10, 8, 9, 13, 11, 12, 16, 17, 18, 14, 15, 21, 22, 23, 19, 20]
+pair distances [12, 14, 18, 16, 18, 14, 16, 16, 18, 18] sum 160 capacity per switch 6
+length 27 slack 2 minimum cost above distance if there is a cross-orbit switch 8
+lane [0, 1, 2, 3] sum,divisor,selectors,distances (8, 2, (0, 19, 1025), [3, 3, 2]) lower bound 4
+lane [4, 5, 6, 7] sum,divisor,selectors,distances (8, 2, (0, 19, 1025), [3, 3, 2]) lower bound 4
+lane [8, 9, 10] sum,divisor,selectors,distances (6, 2, (0, 4, 1026), [2, 2, 2]) lower bound 3
+lane [11, 12, 13] sum,divisor,selectors,distances (6, 2, (0, 4, 1026), [2, 2, 2]) lower bound 3
+lane [14, 15, 16, 17, 18] sum,divisor,selectors,distances (40, 6, (0, 4, 19, 1025, 1026), [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]) lower bound 7
+lane [19, 20, 21, 22, 23] sum,divisor,selectors,distances (40, 6, (0, 4, 19, 1025, 1026), [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]) lower bound 7
+fixed-encoding transposition lower bound 28
