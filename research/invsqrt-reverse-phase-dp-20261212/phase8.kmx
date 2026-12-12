@@ -1,0 +1,40 @@
+APPEND_TO_REGISTER q0 r0
+APPEND_TO_REGISTER q1 r0
+APPEND_TO_REGISTER q2 r0
+APPEND_TO_REGISTER q3 r0
+APPEND_TO_REGISTER q4 r0
+REGISTER r0 "x"
+CCX q0 q1 q5
+CCX q5 q3 q6
+Z_POW q6 0.06250000
+CX q4 q3
+CCX q5 q3 q7
+CX q4 q3
+CX q7 q6
+Z_POW q6 0.03125000
+CX q7 q6
+HMR q6 b0
+CZ q5 q3 if b0
+CCX q0 q2 q6
+HMR q5 b1
+CZ q0 q1 if b1
+CCX q6 q3 q5
+Z_POW q5 0.01562500
+CX q7 q5
+CX q4 q3
+CCX q6 q3 q7
+CX q4 q3
+CX q7 q5
+Z_POW q5 0.00781250
+CX q7 q5
+Z_POW q7 0.00390625
+HMR q7 b2
+Z q5 if b2
+CZ q6 q4 if b2
+HMR q5 b3
+CZ q6 q3 if b3
+HMR q6 b4
+CZ q0 q2 if b4
+CX q4 q3
+CCZ q0 q1 q3 if b3
+CX q4 q3
