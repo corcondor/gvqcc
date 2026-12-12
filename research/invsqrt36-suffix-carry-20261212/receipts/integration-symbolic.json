@@ -1,0 +1,55 @@
+{
+  "joined_input_sha256": "0c15b642020cc378b8af79d10605028a8e52d1e2c6d1530275a7b1a5d02f2718",
+  "classical_renaming": {},
+  "strict_parent": {
+    "sha256": "9ecdd13be756350146d2cdfab4092775179b9fe8488ead063d64031e3c2534f0",
+    "num_ops": 19564,
+    "qubits": 36,
+    "ccx": 1348.6875,
+    "cswap": 54.0,
+    "ccz": 24.875,
+    "mean_paid": 1427.5625,
+    "mean_hmr": 1168.4375,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1428.9375
+  },
+  "candidate": {
+    "sha256": "64a11e7c7a6a66aae1269f7c672072a0f3c2e1b596d9c76fbbfb90a9c90e7533",
+    "num_ops": 19784,
+    "qubits": 36,
+    "ccx": 1347.6875,
+    "cswap": 54.0,
+    "ccz": 24.875,
+    "mean_paid": 1426.5625,
+    "mean_hmr": 1167.4375,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1427.9375,
+    "expected_cost": 59896.018456151345,
+    "reaction_depth": 1374,
+    "rotation_eps": 3.034714522048628e-13
+  },
+  "splice_at_strict_parent": 17077,
+  "symbolic": {
+    "inputs": 3133452,
+    "all_measurements_symbolic": true,
+    "input_and_auxiliary_bits_equal": true,
+    "phase_equal": true,
+    "rotations_equal": true,
+    "dead_classical_differences": [
+      "b2009",
+      "b2143"
+    ],
+    "parent_window": [
+      17077,
+      18986
+    ],
+    "candidate_window": [
+      17077,
+      19206
+    ],
+    "parent_hmr_labels": 127,
+    "candidate_hmr_labels": 127
+  }
+}
