@@ -1,0 +1,62 @@
+{
+  "parent_commit": "8d8824df57fb8d9d074f1f367a46c7482a13c5d6",
+  "selection": "three adjacent carry rows [19596,20235), zero-based KMB ops",
+  "parent_paid": 34.5,
+  "output_affine_rank_increment_sample": 10,
+  "sample_rank_input_count": 16384,
+  "rank_proof_scope": "At least 10 data-generating nonlinear updates for this fixed entrance and full 36-wire exit on the all-zero coin history; not an expected-paid lower bound or a phase-inclusive bound.",
+  "screen": {
+    "single_affine_windows": 183,
+    "single_sample_solutions": 1,
+    "pair_windows": 320,
+    "pair_first_affine": 13,
+    "pair_second_product_sample": 11,
+    "full_selected_pairs": 4,
+    "full_selected_pairs_found": 0
+  },
+  "full_single": {
+    "a": 19601,
+    "e": 20235,
+    "N": 3133452,
+    "care": 98773,
+    "affine_rank": 30,
+    "augmented_rank": 31,
+    "candidate": "1 XOR q8 XOR q9",
+    "errors": 137,
+    "first_failed_x": 11782
+  },
+  "phase_only_recompute_ccx": [
+    19763,
+    19781,
+    19994,
+    20012,
+    20171
+  ],
+  "phase_only_expected_paid": 2.5,
+  "sat": [
+    {
+      "samples": 512,
+      "result": "sat",
+      "sha256": "6afaac06f31a1fbffa05196c35f61865e6a9dabc8b38d3f258bf1399c29207a0",
+      "meaning": "sample model only"
+    },
+    {
+      "samples": 427,
+      "source_sampled_care_rows": 54611,
+      "result": "unknown",
+      "timeout_ms": 25000,
+      "sha256": "988a48df4de355f0bab25709285ba1918aa5d4d122193837f50f82cf5ed7a758"
+    }
+  ],
+  "quadratic_lift": {
+    "coefficient_variables": 497,
+    "rank": 427,
+    "nullity": 70,
+    "fixed_quadratic_entries": 223,
+    "linearized_pfaffian_relaxation_rank": 1745,
+    "linearized_pfaffian_variables": 2063,
+    "relaxation": "consistent",
+    "meaning": "No rank-2 obstruction certificate obtained from this relaxation"
+  },
+  "status": "REJECTED; 1 paid structural reduction but not valid; no candidate official shots"
+}
