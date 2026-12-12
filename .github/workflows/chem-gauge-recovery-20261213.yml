@@ -23,7 +23,7 @@ jobs:
       - name: Prepare exact parent and pinned verifier
         working-directory: research/chem-gauge-recovery-20261213
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           python -m pip install numpy==2.3.5 scipy==1.17.0 kickmix==1.0.0
           git init -q verifier
           git -C verifier remote add origin https://github.com/Inzainos/quantum-circuit-compilation.git
@@ -45,7 +45,7 @@ jobs:
                   assert hashlib.sha256(p.read_bytes()).hexdigest()==v['sha256'],k
           PY
           LIB=https://raw.githubusercontent.com/corcondor/gvqcc/c3ac01dbc116b72c6a5617d852cd06ae20e1b543/research/invsqrt36-encoded-regions-20261213/next
-          curl -fsSL "$LIB/native_kmb.py" -o native_kmb.py
+          curl -fsSL "$LIB/base/native_kmb.py" -o native_kmb.py
           curl -fsSL "$LIB/LICENSE.txt" -o LICENSE.txt
           curl -fsSL "$LIB/NOTICE" -o NOTICE
           curl -fsSL https://raw.githubusercontent.com/corcondor/gvqcc/86c0abc609312096758b111f88ef4341ef098e4c/research/c45_3215_to_3200/NOTICE.txt -o CHEMISTRY_NOTICE.txt
