@@ -1,0 +1,59 @@
+{
+  "parent": {
+    "sha256": "d47103f4fd86466759482723143242fc347696cb55ed0bc8663edf47d8bc84c8",
+    "num_ops": 19964,
+    "qubits": 36,
+    "ccx": 1347.6875,
+    "cswap": 54.0,
+    "ccz": 24.625,
+    "mean_paid": 1426.3125,
+    "mean_hmr": 1167.4375,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1427.6875
+  },
+  "candidate": {
+    "sha256": "736cc6ac2b8edaa389f9d52f0144d3ee6dc638adf2a4539a1b121a361b7cd60c",
+    "num_ops": 19948,
+    "qubits": 36,
+    "ccx": 1346.6875,
+    "cswap": 54.0,
+    "ccz": 24.625,
+    "mean_paid": 1425.3125,
+    "mean_hmr": 1163.4375,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1426.6875
+  },
+  "flex_window": [
+    15873,
+    15961
+  ],
+  "path_window": [
+    18392,
+    18480
+  ],
+  "window_instructions_before": 88,
+  "window_instructions_after": 72,
+  "expected_cost": 59851.018456151345,
+  "proof": {
+    "full_inputs": 3133452,
+    "all_measurement_histories": true,
+    "local_inputs": 256,
+    "all_data_and_ancilla_wires_equal": true,
+    "all_future_classical_bits_equal": true,
+    "old_hmr_in_window": 6,
+    "new_hmr_in_window": 2,
+    "initial_clean_wires": [
+      7,
+      8,
+      9,
+      14,
+      15,
+      23,
+      24,
+      30
+    ],
+    "rotation_angle_section_equal": true
+  }
+}
