@@ -1,5 +1,5 @@
 import os
-import sys, os, json, random; sys.path.insert(0,'/home/claude/e36q')
+import sys, os, json, random; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import sim, numpy as np
 OPS=sim.OPS; H=23; rows=sim.rows
 def simulate(xs, coin_seed=None, force0=(), lo=0, hi=10**9, keep=False):
