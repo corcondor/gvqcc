@@ -212,4 +212,55 @@ assert.deepEqual(local.result.map(r=>[r.tried,r.passing]),[[1,0],[63,0],[651,0],
 assert.deepEqual(side.results.map(r=>r.passing),[0,0,0]);
 const f=local.result[3].formula;
 assert.equal((val(f.a)&val(f.b))^val(f.c),B[19]);
-console.log(JSON.stringify({cuts:cutsKMB,local_words:xs.length,audits,local,side},null,2));
+
+function collisionAudit(){
+const H0=local.basis.map(val), S0=sidePacked0.map(([i,h])=>BigInt("0x"+h));
+const Xs=[...H0,...S0], goal=[19,20,21];
+const seen=new Map(), witness={};let collision=0;
+for(let j=0;j<data.length;j++){
+ const row=BigInt(j);
+ const bits=Xs.map(a=>Number(a>>row&1n)).join("");
+ const old=seen.get(bits);
+ if(old===undefined){seen.set(bits,j);continue;}
+ collision++;
+ for(const i of goal)if(!witness[i]&&((B[i]>>row^B[i]>>BigInt(old))&1n))
+  witness[i]={x:[data[old][0],data[j][0]],word:[data[old][1],data[j][1]],value:[Number(B[i]>>BigInt(old)&1n),Number(B[i]>>row&1n)],same_signature:bits};
+}
+return {ranked_rows:seen.size,collisions:collision,witness};
+}
+function informationAudit(){
+const coords=local.basis, quo=local.quotient, side=sidePacked0.map(([i,h])=>BigInt("0x"+h));
+const cols=coords.map(val).concat(side);
+const valmask=(columns,j)=>columns.reduce((a,b,i)=>a+(Number(b>>BigInt(j)&1n)*2**i),0);
+const compress=new Map();
+for(let i=0;i<data.length;i++){const k=valmask(cols,i); if(!compress.has(k))compress.set(k,[]);compress.get(k).push([valmask(quo.map(val),i),valmask([B[19],B[20],B[21]],i)]);}
+const ds=[new Set(),new Set(),new Set(),new Set()];
+for(const c of compress.values())for(const [u,v] of c)for(const [x,y] of c){
+  for(let j=0;j<3;j++)if((v^y)>>j&1)ds[j].add(u^x);
+  if(v!==y)ds[3].add(u^x);
+}
+const dot=(a,b)=>{let x=a&b,v=0;while(x){v^=1;x&=x-1;}return v;};
+const info=[];
+for(let d=0;d<=3;d++){
+ const pass=[0,0,0,0],first=[null,null,null,null];
+ function gen(g,S){
+  if(g.length===d){ds.forEach((D,i)=>{if([...D].every(z=>g.some(a=>dot(a,z)))){pass[i]++;first[i]??=g.map(a=>quo.reduce((m,q,i)=>m^(a>>i&1?q:0),0));}});return;}
+  for(let a=(g.at(-1)??0)+1;a<64;a++)if(!S.some(b=>(a^b)<a))gen([...g,a],S.concat(S.map(b=>a^b)));
+ }gen([],[0]);info.push({dimension:d,pass,first});
+}
+return {distinct_forbidden_differences:ds.map(x=>x.size), info};
+}
+
+const collisions=collisionAudit(), information=informationAudit();
+assert.deepEqual(collisions.witness[19].x,[263,391]);
+assert.deepEqual(collisions.witness[20].x,[431,559]);
+assert.deepEqual(information.info[1].pass,[1,1,1,1]);
+assert.deepEqual(information.info[1].first,[[2],[2],[2],[2]]);
+const P=local.basis.map(val).concat(B[1],sidePacked0.map(([i,h])=>BigInt("0x"+h)));
+const quadratic=mat();for(let i=0;i<P.length;i++)for(let j=i;j<P.length;j++)quadratic.add(P[i]&P[j]);
+const quotientRank=mat();const rank=[B[20],B[21]].map(x=>quotientRank.add(quadratic.rem(x,true))).filter(Boolean).length;
+assert.equal(rank,2);
+const D=B[6]^B[9]^B[15]^B[16]^B[17]^B[18];
+const first=(B[8]&D)^D, output=B[8]^(first&(B[1]^B[5]));
+assert.equal(output,B[21]);
+console.log(JSON.stringify({cuts:cutsKMB,local_words:xs.length,audits,local,side,collisions,information,joint_B20_B21_rank_mod_quadratics:rank},null,2));
