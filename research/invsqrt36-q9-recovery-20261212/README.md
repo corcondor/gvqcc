@@ -1,8 +1,50 @@
-# InvSqrt 36Q　q9 を17区間で再利用する
+# InvSqrt 36Q　作業線の再利用と測定位相の共同最適化
 
-原回路の制作者は **Syed Asad Ali**。帰属は [NOTICE](NOTICE)、ライセンスは [LICENSE.txt](LICENSE.txt)。親は [corcondor/gvqcc の 37b32ed](https://github.com/corcondor/gvqcc/tree/37b32ed27a06c10fe076da13b48758a2e92c9781/research/invsqrt36-csa-data-controls-20261212)。ここにある3版は添付の `compact36.kmb` から再構成した研究用派生回路である。競技への提出や main へのマージは行っていない。
+原回路の制作者は **Syed Asad Ali**。[帰属](NOTICE)・[ライセンス](LICENSE.txt)・[親の研究ブランチの記録](https://github.com/corcondor/gvqcc/tree/37b32ed27a06c10fe076da13b48758a2e92c9781/research/invsqrt36-csa-data-controls-20261212)。このフォルダの回路は研究用。main へのマージと Kaggle への提出は行っていない。
 
-## 結果
+**費用の基準には [early36.kmb](projection/early36.kmb)、命令数と反応深さの短縮には [direct36.kmb](direct/direct36.kmb) を使用する。** 36Q、33回転、期待T数5.5、期待1,422.1875 paid、回転合成込みの期待費用59,738.51846は共通である。
+
+[研究メモと次に解く式](METHODS.md) ・ [追加実験の費用原票](next_scores.json) ・ [ファイルのハッシュ一覧](SHA256SUMS)
+
+## 追加実験の結果
+
+| 回路 | 期待paid | 命令数 | 反応深さ | 期待HMR | 既定の費用 | notebookの費用 |
+|---|---:|---:|---:|---:|---:|---:|
+| [early36](projection/early36.kmb) | 1,422.1875 | 20,319 | 1,350 | 1,153.1875 | 59,738.50339 | 59,738.50350 |
+| [short](adders/short.kmb) | 1,422.1875 | 20,057 | 1,337 | 1,152.4375 | [59,738.51165](adders/short_default64.json) | [59,738.54602](adders/short_notebook64.json) |
+| [shorter](adders/shorter.kmb) | 1,422.1875 | 19,869 | 1,331 | 1,151.6875 | 単独未実行 | 単独未実行 |
+| [direct36](direct/direct36.kmb) | 1,422.1875 | 19,752 | 1,310 | 1,135.1875 | [59,738.51366](direct/direct_default64.json) | [59,738.52659](direct/direct_notebook64.json) |
+
+表の4版は全3,133,452入力、任意の測定結果での等価性を検査済み。[加算器3区間](adders/) と [後半18区間](direct/) を統合した direct36 は early36 に対して567命令、反応深さ40段、期待HMR18回を削減した。期待CCXが10減り期待CCZが10増えたので、期待paidの純減は0。追加の公開検証対象は short と direct36。両方とも各salt 200,540,928ショットでPASSし、最悪誤差は元と同じ。両版合計802,163,712ショットである。
+
+## 回路の構造を変えた実験
+
+| 回路 | 幅 | 期待paid | 期待費用 | 判定 |
+|---|---:|---:|---:|---|
+| [long37](longadder/long37.kmb) | 37 | 1,416.6875 | 61,194.42 | 後半10区間を合わせて5.5 paid減。幅の増加により不採用 |
+| [joint36](joint/joint36.kmb) | 36 | 1,428.6875 | 59,972.52 | 4区間の作業線を実際に確保。復元費込みで6.5 paid増のため不採用 |
+
+両版とも [early36](projection/early36.kmb) から分岐した。変更内容には direct36 と重なる箇所がある。全入力・全測定結果の等価性は検査済み。費用が増える2版の公開Verifierは未実行。
+
+- [CCZの分岐と削除](dual/) は固定したデータ・測定順・3因子で実行条件を変える場合の下限を示す。[四次の補正式](quartic/) と [末尾の次数](tail/DEGREE_TAIL.md) は別の制限下の検査。
+- [1本の幅の効果](longadder/) と [全入力の衝突](collisions/) は複数区間で借りられる候補と反例を記録した。
+- [差ベクトルの伝播](space/) と [実KMBでの混合符号化](joint/) と [4積の下限](joint/THREE.md) では、物理線を1本ずつ選ぶ条件を外し、複数の線に情報を分散した。
+
+## 追加実験の再現
+
+依存関係をインストールした後、このディレクトリで実行する。照合用スクリプトは公開Verifierの原票を点検し、回路と証明を再生成する。公開Verifierを再実行するコマンドは別に示した。
+
+~~~bash
+sha256sum -c SHA256SUMS
+bash check_next.sh
+bash check_space.sh
+(cd adders && bash verify_short.sh)
+(cd direct && bash verify_direct.sh)
+~~~
+
+## 最初の成果　q9 を17区間で再利用
+
+ここからは compact36 から構成した q9、d5、early の3版の説明である。
 
 指定の期待 1,422.9375 paid を再現するには [q9_36.kmb](q9_36.kmb) を使う。3版の中で最も期待費用が低い回路は [early36.kmb](projection/early36.kmb)。全版で量子幅36、一般角回転33、期待T数5.5を維持した。
 

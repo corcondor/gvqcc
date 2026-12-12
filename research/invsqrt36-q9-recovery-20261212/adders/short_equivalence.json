@@ -1,0 +1,44 @@
+{
+  "sha256": "1e6a79afdddd71d5ed90c3e2b26a51f30ae039f30a18ec0ce8cbc1c85f81be8b",
+  "num_ops": 20057,
+  "qubits": 36,
+  "ccx": 1338.6875,
+  "cswap": 52.0,
+  "ccz": 31.5,
+  "mean_paid": 1422.1875,
+  "mean_hmr": 1152.4375,
+  "mean_T": 5.5,
+  "mean_rot": 33.0,
+  "paid_plus_T_over_4": 1423.5625,
+  "reaction_depth": 1337,
+  "equivalence": {
+    "inputs": 3133452,
+    "parent_cut": [
+      11489,
+      11967
+    ],
+    "child_cut": [
+      11489,
+      11705
+    ],
+    "qubit_mismatches": [],
+    "phase_polynomial_nonzero_coefficients": 0,
+    "live_bit_mismatches": [],
+    "status": "PASS"
+  },
+  "baseline": {
+    "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+    "num_ops": 20319,
+    "qubits": 36,
+    "ccx": 1339.4375,
+    "cswap": 52.0,
+    "ccz": 30.75,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "baseline_reaction_depth": 1350,
+  "method": "Identical prefix, registers and suffix. Full Boolean ANF per HMR destination on the edited interval; all later referenced bits checked."
+}

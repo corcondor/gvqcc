@@ -1,0 +1,304 @@
+{
+  "sha256": "7a851e32682ecaf55aecab332c741eed9d9c9b9db400319ca4540fb1f43d007c",
+  "num_ops": 19752,
+  "qubits": 36,
+  "ccx": 1329.4375,
+  "cswap": 52.0,
+  "ccz": 40.75,
+  "mean_paid": 1422.1875,
+  "mean_hmr": 1135.1875,
+  "mean_T": 5.5,
+  "mean_rot": 33.0,
+  "paid_plus_T_over_4": 1423.5625,
+  "reaction_depth": 1310,
+  "windows_early": [
+    14053,
+    14141,
+    14302,
+    14607,
+    16747,
+    16763,
+    16872,
+    16891,
+    17018,
+    17037,
+    17060,
+    17186,
+    17205,
+    17231,
+    17488,
+    17506,
+    17874,
+    17892
+  ],
+  "parent": {
+    "sha256": "46793531690981065dbe8cb5187846b035fcee453e868191b29698bba31bbe3e",
+    "num_ops": 19869,
+    "qubits": 36,
+    "ccx": 1337.9375,
+    "cswap": 52.0,
+    "ccz": 32.25,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1151.6875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "first_stage": {
+    "inputs": 3133452,
+    "parent_cut": [
+      11489,
+      12878
+    ],
+    "child_cut": [
+      11489,
+      12428
+    ],
+    "qubit_mismatches": [],
+    "phase_polynomial_nonzero_coefficients": 0,
+    "live_bit_mismatches": [],
+    "status": "PASS"
+  },
+  "equivalence": {
+    "status": "PASS",
+    "inputs": 3133452,
+    "qubit_mismatches": [],
+    "phase_polynomial_nonzero_coefficients": 0,
+    "windows": [
+      {
+        "parent_cut": [
+          13603,
+          13613
+        ],
+        "child_cut": [
+          13603,
+          13608
+        ],
+        "dead": [
+          "b1426"
+        ]
+      },
+      {
+        "parent_cut": [
+          13691,
+          13701
+        ],
+        "child_cut": [
+          13686,
+          13691
+        ],
+        "dead": [
+          "b1468"
+        ]
+      },
+      {
+        "parent_cut": [
+          13852,
+          13862
+        ],
+        "child_cut": [
+          13842,
+          13847
+        ],
+        "dead": [
+          "b1510"
+        ]
+      },
+      {
+        "parent_cut": [
+          14157,
+          14163
+        ],
+        "child_cut": [
+          14142,
+          14144
+        ],
+        "dead": [
+          "b1801"
+        ]
+      },
+      {
+        "parent_cut": [
+          16297,
+          16310
+        ],
+        "child_cut": [
+          16278,
+          16284
+        ],
+        "dead": [
+          "b1950"
+        ]
+      },
+      {
+        "parent_cut": [
+          16313,
+          16326
+        ],
+        "child_cut": [
+          16287,
+          16293
+        ],
+        "dead": [
+          "b1951"
+        ]
+      },
+      {
+        "parent_cut": [
+          16422,
+          16435
+        ],
+        "child_cut": [
+          16389,
+          16395
+        ],
+        "dead": [
+          "b1958"
+        ]
+      },
+      {
+        "parent_cut": [
+          16441,
+          16454
+        ],
+        "child_cut": [
+          16401,
+          16407
+        ],
+        "dead": [
+          "b1959"
+        ]
+      },
+      {
+        "parent_cut": [
+          16568,
+          16581
+        ],
+        "child_cut": [
+          16521,
+          16527
+        ],
+        "dead": [
+          "b1968"
+        ]
+      },
+      {
+        "parent_cut": [
+          16587,
+          16600
+        ],
+        "child_cut": [
+          16533,
+          16539
+        ],
+        "dead": [
+          "b1969"
+        ]
+      },
+      {
+        "parent_cut": [
+          16610,
+          16623
+        ],
+        "child_cut": [
+          16549,
+          16555
+        ],
+        "dead": [
+          "b1971"
+        ]
+      },
+      {
+        "parent_cut": [
+          16736,
+          16749
+        ],
+        "child_cut": [
+          16668,
+          16674
+        ],
+        "dead": [
+          "b1979"
+        ]
+      },
+      {
+        "parent_cut": [
+          16755,
+          16768
+        ],
+        "child_cut": [
+          16680,
+          16686
+        ],
+        "dead": [
+          "b1980"
+        ]
+      },
+      {
+        "parent_cut": [
+          16781,
+          16794
+        ],
+        "child_cut": [
+          16699,
+          16705
+        ],
+        "dead": [
+          "b1982"
+        ]
+      },
+      {
+        "parent_cut": [
+          17038,
+          17051
+        ],
+        "child_cut": [
+          16949,
+          16955
+        ],
+        "dead": [
+          "b1992"
+        ]
+      },
+      {
+        "parent_cut": [
+          17056,
+          17069
+        ],
+        "child_cut": [
+          16960,
+          16966
+        ],
+        "dead": [
+          "b1993"
+        ]
+      },
+      {
+        "parent_cut": [
+          17424,
+          17437
+        ],
+        "child_cut": [
+          17321,
+          17327
+        ],
+        "dead": [
+          "b2004"
+        ]
+      },
+      {
+        "parent_cut": [
+          17442,
+          17455
+        ],
+        "child_cut": [
+          17332,
+          17338
+        ],
+        "dead": [
+          "b2005"
+        ]
+      }
+    ]
+  }
+}

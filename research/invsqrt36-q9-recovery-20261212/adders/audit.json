@@ -1,0 +1,110 @@
+{
+  "early_sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+  "restriction_size": 8192,
+  "sample_seed": 4321,
+  "model": "Fixed 8 signals. Seven-dimensional live subspace containing final carry. Common output wires and free phase terms through op 16067 on the all-zero branch of subsequent conditional recomputations.",
+  "cases": [
+    {
+      "cut": 14004,
+      "wires": [
+        24,
+        9,
+        23,
+        7
+      ],
+      "peak": 14031,
+      "peak_wires": [
+        23,
+        15,
+        30,
+        14
+      ],
+      "finish": 14073,
+      "coin": 1423,
+      "end": 16068,
+      "first_signal_xor_wires": [],
+      "future_free_rank": 5016,
+      "hyperplanes": 127,
+      "max_free_erasures": 6,
+      "survivors": [],
+      "counts": {
+        "0": 64,
+        "1": 32,
+        "2": 16,
+        "3": 8,
+        "4": 4,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "cut": 14098,
+      "wires": [
+        24,
+        9,
+        23,
+        7
+      ],
+      "peak": 14121,
+      "peak_wires": [
+        23,
+        15,
+        30,
+        14
+      ],
+      "finish": 14170,
+      "coin": 1465,
+      "end": 16068,
+      "first_signal_xor_wires": [
+        5,
+        10,
+        6
+      ],
+      "future_free_rank": 4756,
+      "hyperplanes": 127,
+      "max_free_erasures": 6,
+      "survivors": [],
+      "counts": {
+        "1": 32,
+        "2": 64,
+        "3": 16,
+        "4": 12,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "cut": 14257,
+      "wires": [
+        9,
+        23,
+        24,
+        7
+      ],
+      "peak": 14281,
+      "peak_wires": [
+        24,
+        15,
+        30,
+        14
+      ],
+      "finish": 14369,
+      "coin": 1507,
+      "end": 16068,
+      "first_signal_xor_wires": [],
+      "future_free_rank": 4492,
+      "hyperplanes": 127,
+      "max_free_erasures": 6,
+      "survivors": [],
+      "counts": {
+        "0": 64,
+        "1": 32,
+        "2": 16,
+        "3": 8,
+        "4": 4,
+        "5": 2,
+        "6": 1
+      }
+    }
+  ]
+}

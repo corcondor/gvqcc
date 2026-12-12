@@ -1,0 +1,60 @@
+{
+  "sha256": "46793531690981065dbe8cb5187846b035fcee453e868191b29698bba31bbe3e",
+  "num_ops": 19869,
+  "qubits": 36,
+  "ccx": 1337.9375,
+  "cswap": 52.0,
+  "ccz": 32.25,
+  "mean_paid": 1422.1875,
+  "mean_hmr": 1151.6875,
+  "mean_T": 5.5,
+  "mean_rot": 33.0,
+  "paid_plus_T_over_4": 1423.5625,
+  "reaction_depth": 1331,
+  "equivalence": {
+    "inputs": 3133452,
+    "parent_cut": [
+      11489,
+      12878
+    ],
+    "child_cut": [
+      11489,
+      12428
+    ],
+    "qubit_mismatches": [],
+    "phase_polynomial_nonzero_coefficients": 0,
+    "live_bit_mismatches": [],
+    "status": "PASS"
+  },
+  "baseline": {
+    "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+    "num_ops": 20319,
+    "qubits": 36,
+    "ccx": 1339.4375,
+    "cswap": 52.0,
+    "ccz": 30.75,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "baseline_reaction_depth": 1350,
+  "windows": [
+    {
+      "start": 11501,
+      "end": 11967,
+      "replacement_len": 204
+    },
+    {
+      "start": 12247,
+      "end": 12527,
+      "replacement_len": 167
+    },
+    {
+      "start": 12671,
+      "end": 12878,
+      "replacement_len": 132
+    }
+  ]
+}

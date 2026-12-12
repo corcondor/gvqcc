@@ -1,0 +1,205 @@
+{
+  "parent": {
+    "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+    "num_ops": 20319,
+    "qubits": 36,
+    "ccx": 1339.4375,
+    "cswap": 52.0,
+    "ccz": 30.75,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "child": {
+    "sha256": "21d92d1e781851744da93d6097ae3402260386fed9821e85fd528e25d3abe50d",
+    "num_ops": 20239,
+    "qubits": 37,
+    "ccx": 1327.9375,
+    "cswap": 52.0,
+    "ccz": 36.75,
+    "mean_paid": 1416.6875,
+    "mean_hmr": 1132.6875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1418.0625
+  },
+  "reaction_depth": 1342,
+  "inputs": 3133452,
+  "scope": "All inputs. Arbitrary HMR outcomes checked separately per edited window by ANF. Fresh 37th line starts and ends at zero.",
+  "windows": [
+    {
+      "parent": [
+        14004,
+        14063
+      ],
+      "child": [
+        14004,
+        14060
+      ],
+      "before": 5.5,
+      "after": 5.0,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 1
+    },
+    {
+      "parent": [
+        14098,
+        14151
+      ],
+      "child": [
+        14095,
+        14145
+      ],
+      "before": 5.5,
+      "after": 5.0,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 1
+    },
+    {
+      "parent": [
+        14257,
+        14312
+      ],
+      "child": [
+        14251,
+        14303
+      ],
+      "before": 5.5,
+      "after": 5.0,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 1
+    },
+    {
+      "parent": [
+        16415,
+        16465
+      ],
+      "child": [
+        16406,
+        16455
+      ],
+      "before": 5.0,
+      "after": 4.0,
+      "delta": -1.0,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    },
+    {
+      "parent": [
+        16698,
+        16783
+      ],
+      "child": [
+        16688,
+        16765
+      ],
+      "before": 8.0,
+      "after": 7.5,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    },
+    {
+      "parent": [
+        16814,
+        16918
+      ],
+      "child": [
+        16796,
+        16890
+      ],
+      "before": 9.5,
+      "after": 9.0,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    },
+    {
+      "parent": [
+        16951,
+        17075
+      ],
+      "child": [
+        16923,
+        17034
+      ],
+      "before": 11.0,
+      "after": 10.5,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    },
+    {
+      "parent": [
+        17110,
+        17253
+      ],
+      "child": [
+        17069,
+        17197
+      ],
+      "before": 12.5,
+      "after": 12.0,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    },
+    {
+      "parent": [
+        17438,
+        17526
+      ],
+      "child": [
+        17382,
+        17458
+      ],
+      "before": 8.0,
+      "after": 7.5,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    },
+    {
+      "parent": [
+        17818,
+        17912
+      ],
+      "child": [
+        17750,
+        17832
+      ],
+      "before": 9.0,
+      "after": 8.5,
+      "delta": -0.5,
+      "qdiff": [],
+      "phase_terms": 0,
+      "live_bit_mismatches": [],
+      "matched_rotations": 0
+    }
+  ],
+  "status": "PASS",
+  "submission_candidate": false
+}

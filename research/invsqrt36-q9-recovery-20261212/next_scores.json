@@ -1,0 +1,180 @@
+{
+  "reference": {
+    "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+    "num_ops": 20319,
+    "qubits": 36,
+    "ccx": 1339.4375,
+    "cswap": 52.0,
+    "ccz": 30.75,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625,
+    "reaction_depth": 1350,
+    "public_verifier": {
+      "default": {
+        "score": 59738.50339291199,
+        "paid": 1422.1871481067446,
+        "status": "PASS",
+        "shots": 200540928
+      },
+      "notebook": {
+        "score": 59738.50350430072,
+        "paid": 1422.1871279013928,
+        "status": "PASS",
+        "shots": 200540928
+      }
+    },
+    "expected_cost": 59738.518456151345,
+    "expected_cost_saving": 99.0
+  },
+  "variants": {
+    "adders/short.kmb": {
+      "sha256": "1e6a79afdddd71d5ed90c3e2b26a51f30ae039f30a18ec0ce8cbc1c85f81be8b",
+      "num_ops": 20057,
+      "qubits": 36,
+      "ccx": 1338.6875,
+      "cswap": 52.0,
+      "ccz": 31.5,
+      "mean_paid": 1422.1875,
+      "mean_hmr": 1152.4375,
+      "mean_T": 5.5,
+      "mean_rot": 33.0,
+      "paid_plus_T_over_4": 1423.5625,
+      "reaction_depth": 1337,
+      "expected_cost": 59738.518456151345,
+      "deltas_vs_early36": {
+        "mean_paid": 0.0,
+        "expected_cost": 0.0,
+        "mean_hmr": -0.75,
+        "ccx": -0.75,
+        "ccz": 0.75,
+        "num_ops": -262,
+        "reaction_depth": -13
+      },
+      "public_verifier": {
+        "default": {
+          "status": "PASS",
+          "score": 59738.5116503087,
+          "toffoli_equivalent": 1659.4031013974638,
+          "toffoli_count": 1422.1871981862973,
+          "max_toffoli_count": 1526,
+          "t_count": 5.500451050071933,
+          "rotation_count": 33.0,
+          "rotation_eps": 3.034714522048628e-13,
+          "num_qubits": 36,
+          "reaction_depth": 1337,
+          "num_ops": 20057,
+          "verified_shots": 200540928,
+          "worst_error_over_tolerance": 0.9985689384124458,
+          "worst_x": 716,
+          "circuit_sha256": "1e6a79afdddd71d5ed90c3e2b26a51f30ae039f30a18ec0ce8cbc1c85f81be8b"
+        },
+        "notebook": {
+          "status": "PASS",
+          "score": 59738.546018310626,
+          "toffoli_equivalent": 1659.404056064184,
+          "toffoli_count": 1422.188287405352,
+          "max_toffoli_count": 1526,
+          "t_count": 5.499912840734436,
+          "rotation_count": 33.0,
+          "rotation_eps": 3.034714522048628e-13,
+          "num_qubits": 36,
+          "reaction_depth": 1337,
+          "num_ops": 20057,
+          "verified_shots": 200540928,
+          "worst_error_over_tolerance": 0.9985689384124458,
+          "worst_x": 716,
+          "circuit_sha256": "1e6a79afdddd71d5ed90c3e2b26a51f30ae039f30a18ec0ce8cbc1c85f81be8b"
+        }
+      }
+    },
+    "adders/shorter.kmb": {
+      "sha256": "46793531690981065dbe8cb5187846b035fcee453e868191b29698bba31bbe3e",
+      "num_ops": 19869,
+      "qubits": 36,
+      "ccx": 1337.9375,
+      "cswap": 52.0,
+      "ccz": 32.25,
+      "mean_paid": 1422.1875,
+      "mean_hmr": 1151.6875,
+      "mean_T": 5.5,
+      "mean_rot": 33.0,
+      "paid_plus_T_over_4": 1423.5625,
+      "reaction_depth": 1331,
+      "expected_cost": 59738.518456151345,
+      "deltas_vs_early36": {
+        "mean_paid": 0.0,
+        "expected_cost": 0.0,
+        "mean_hmr": -1.5,
+        "ccx": -1.5,
+        "ccz": 1.5,
+        "num_ops": -450,
+        "reaction_depth": -19
+      },
+      "public_verifier": null
+    },
+    "direct/direct36.kmb": {
+      "sha256": "7a851e32682ecaf55aecab332c741eed9d9c9b9db400319ca4540fb1f43d007c",
+      "num_ops": 19752,
+      "qubits": 36,
+      "ccx": 1329.4375,
+      "cswap": 52.0,
+      "ccz": 40.75,
+      "mean_paid": 1422.1875,
+      "mean_hmr": 1135.1875,
+      "mean_T": 5.5,
+      "mean_rot": 33.0,
+      "paid_plus_T_over_4": 1423.5625,
+      "reaction_depth": 1310,
+      "expected_cost": 59738.518456151345,
+      "deltas_vs_early36": {
+        "mean_paid": 0.0,
+        "expected_cost": 0.0,
+        "mean_hmr": -18.0,
+        "ccx": -10.0,
+        "ccz": 10.0,
+        "num_ops": -567,
+        "reaction_depth": -40
+      },
+      "public_verifier": {
+        "default": {
+          "status": "PASS",
+          "score": 59738.51365799863,
+          "toffoli_equivalent": 1659.4031571666285,
+          "toffoli_count": 1422.187370993915,
+          "max_toffoli_count": 1518,
+          "t_count": 5.499982896259461,
+          "rotation_count": 33.0,
+          "rotation_eps": 3.034714522048628e-13,
+          "num_qubits": 36,
+          "reaction_depth": 1310,
+          "num_ops": 19752,
+          "verified_shots": 200540928,
+          "worst_error_over_tolerance": 0.9985689384124458,
+          "worst_x": 716,
+          "circuit_sha256": "7a851e32682ecaf55aecab332c741eed9d9c9b9db400319ca4540fb1f43d007c"
+        },
+        "notebook": {
+          "status": "PASS",
+          "score": 59738.52659188213,
+          "toffoli_equivalent": 1659.4035164411703,
+          "toffoli_count": 1422.1877504177103,
+          "max_toffoli_count": 1518,
+          "t_count": 5.499902299245369,
+          "rotation_count": 33.0,
+          "rotation_eps": 3.034714522048628e-13,
+          "num_qubits": 36,
+          "reaction_depth": 1310,
+          "num_ops": 19752,
+          "verified_shots": 200540928,
+          "worst_error_over_tolerance": 0.9985689384124458,
+          "worst_x": 716,
+          "circuit_sha256": "7a851e32682ecaf55aecab332c741eed9d9c9b9db400319ca4540fb1f43d007c"
+        }
+      }
+    }
+  },
+  "additional_public_shots": 802163712
+}
