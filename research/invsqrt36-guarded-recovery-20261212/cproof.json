@@ -1,0 +1,243 @@
+{
+  "parent": "8c437657f3ddb48704bf250b04b6117c04e3d7820bfb387de9c9177b83dfa5df",
+  "interval": [
+    21550,
+    21748
+  ],
+  "sample": 36637,
+  "paid": 28,
+  "separate": [
+    {
+      "wires": [
+        4,
+        6,
+        2,
+        10
+      ],
+      "branches": 4,
+      "dimensions": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "ranks": [
+        3,
+        2,
+        3,
+        3,
+        2,
+        3
+      ],
+      "lower_bound": 4
+    },
+    {
+      "wires": [
+        0,
+        22
+      ],
+      "branches": 3,
+      "dimensions": [
+        2,
+        2,
+        2
+      ],
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "lower_bound": 3
+    },
+    {
+      "wires": [
+        12,
+        26,
+        16,
+        21
+      ],
+      "branches": 5,
+      "dimensions": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "ranks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "lower_bound": 7
+    },
+    {
+      "wires": [
+        19,
+        5,
+        11,
+        33
+      ],
+      "branches": 4,
+      "dimensions": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "ranks": [
+        3,
+        2,
+        3,
+        3,
+        2,
+        3
+      ],
+      "lower_bound": 4
+    },
+    {
+      "wires": [
+        3,
+        32
+      ],
+      "branches": 3,
+      "dimensions": [
+        2,
+        2,
+        2
+      ],
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "lower_bound": 3
+    },
+    {
+      "wires": [
+        20,
+        35,
+        34,
+        18
+      ],
+      "branches": 5,
+      "dimensions": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "ranks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "lower_bound": 7
+    }
+  ],
+  "joint": [
+    {
+      "wires": [
+        4,
+        6,
+        2,
+        10,
+        0,
+        22,
+        12,
+        26,
+        16,
+        21
+      ],
+      "branches": 3,
+      "dimensions": [
+        10,
+        10,
+        9
+      ],
+      "ranks": [
+        9,
+        8,
+        9
+      ],
+      "lower_bound": 13
+    },
+    {
+      "wires": [
+        19,
+        5,
+        11,
+        33,
+        3,
+        32,
+        20,
+        35,
+        34,
+        18
+      ],
+      "branches": 3,
+      "dimensions": [
+        10,
+        10,
+        9
+      ],
+      "ranks": [
+        9,
+        8,
+        9
+      ],
+      "lower_bound": 13
+    },
+    {
+      "wires": [
+        4,
+        6,
+        2,
+        10,
+        0,
+        22,
+        12,
+        26,
+        16,
+        21,
+        19,
+        5,
+        11,
+        33,
+        3,
+        32,
+        20,
+        35,
+        34,
+        18
+      ],
+      "branches": 3,
+      "dimensions": [
+        20,
+        20,
+        18
+      ],
+      "ranks": [
+        18,
+        16,
+        18
+      ],
+      "lower_bound": 26
+    }
+  ]
+}

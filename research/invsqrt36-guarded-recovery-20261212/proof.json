@@ -1,0 +1,516 @@
+{
+  "stats": {
+    "combined36": {
+      "sha256": "8c437657f3ddb48704bf250b04b6117c04e3d7820bfb387de9c9177b83dfa5df",
+      "ops": 21996,
+      "reaction_depth": 1517,
+      "static_paid": 1712,
+      "counts": {
+        "49": "21857/16",
+        "80": "19001/16",
+        "50": "54",
+        "19": "85/2",
+        "48": "39/4",
+        "paid": "22877/16",
+        "bdd_nodes": 84218
+      },
+      "expected_cost_fixed_eps": 60013.018456151345
+    },
+    "branch36": {
+      "sha256": "bdb94554d144240a3535d87e09aabac66e83061d3a44827ad0001597cd2aa895",
+      "ops": 19477,
+      "reaction_depth": 1364,
+      "static_paid": 1545,
+      "counts": {
+        "49": "21631/16",
+        "80": "18779/16",
+        "50": "54",
+        "19": "85/2",
+        "48": "95/4",
+        "paid": "22875/16",
+        "bdd_nodes": 82762
+      },
+      "expected_cost_fixed_eps": 60008.518456151345
+    },
+    "rank36": {
+      "sha256": "777e33487aec0e91d9a4c5e4bc1aeddebe2a255f9c38ffbc0118fab89ae9ddd3",
+      "ops": 21925,
+      "reaction_depth": 1522,
+      "static_paid": 1711,
+      "counts": {
+        "49": "1366",
+        "80": "2375/2",
+        "50": "54",
+        "19": "85/2",
+        "48": "39/4",
+        "paid": "5719/4",
+        "bdd_nodes": 84205
+      },
+      "expected_cost_fixed_eps": 60010.768456151345
+    },
+    "joint14": {
+      "sha256": "51585df1968c3f706b4731dbd702b230e3eb3d5dab9652f50090d57529a6685d",
+      "ops": 19406,
+      "reaction_depth": 1369,
+      "static_paid": 1544,
+      "counts": {
+        "49": "10815/8",
+        "80": "9389/8",
+        "50": "54",
+        "19": "85/2",
+        "48": "95/4",
+        "paid": "11437/8",
+        "bdd_nodes": 82749
+      },
+      "expected_cost_fixed_eps": 60006.268456151345
+    }
+  },
+  "proofs": [
+    {
+      "parent": "combined36",
+      "child": "branch36",
+      "valid_inputs": 3133452,
+      "all_measurement_coins_symbolic": true,
+      "wire_mismatches": 0,
+      "phase_mismatches": 0,
+      "rotations_changed": 0,
+      "changed_classical_bits_read_later": 0,
+      "matched_suffix": 6405,
+      "windows": [
+        {
+          "old": [
+            9290,
+            9577
+          ],
+          "new": [
+            9290,
+            9399
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            9602,
+            9900
+          ],
+          "new": [
+            9424,
+            9537
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            9927,
+            10225
+          ],
+          "new": [
+            9564,
+            9677
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            10252,
+            10550
+          ],
+          "new": [
+            9704,
+            9817
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            10577,
+            10875
+          ],
+          "new": [
+            9844,
+            9957
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            10902,
+            11200
+          ],
+          "new": [
+            9984,
+            10097
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            11227,
+            11525
+          ],
+          "new": [
+            10124,
+            10237
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            11552,
+            11850
+          ],
+          "new": [
+            10264,
+            10377
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            11877,
+            12175
+          ],
+          "new": [
+            10404,
+            10517
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            12202,
+            12500
+          ],
+          "new": [
+            10544,
+            10657
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            12527,
+            12825
+          ],
+          "new": [
+            10684,
+            10797
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            12852,
+            13150
+          ],
+          "new": [
+            10824,
+            10937
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            13177,
+            13475
+          ],
+          "new": [
+            10964,
+            11077
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            13502,
+            13800
+          ],
+          "new": [
+            11104,
+            11217
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            15416,
+            15591
+          ],
+          "new": [
+            12833,
+            13072
+          ],
+          "dead_classical_differences": 4,
+          "old_hmr": 13,
+          "new_hmr": 14,
+          "common_phase_terms": 9
+        }
+      ]
+    },
+    {
+      "parent": "rank36",
+      "child": "joint14",
+      "valid_inputs": 3133452,
+      "all_measurement_coins_symbolic": true,
+      "wire_mismatches": 0,
+      "phase_mismatches": 0,
+      "rotations_changed": 0,
+      "changed_classical_bits_read_later": 0,
+      "matched_suffix": 6389,
+      "windows": [
+        {
+          "old": [
+            9235,
+            9522
+          ],
+          "new": [
+            9235,
+            9344
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            9547,
+            9845
+          ],
+          "new": [
+            9369,
+            9482
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            9872,
+            10170
+          ],
+          "new": [
+            9509,
+            9622
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            10197,
+            10495
+          ],
+          "new": [
+            9649,
+            9762
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            10522,
+            10820
+          ],
+          "new": [
+            9789,
+            9902
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            10847,
+            11145
+          ],
+          "new": [
+            9929,
+            10042
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            11172,
+            11470
+          ],
+          "new": [
+            10069,
+            10182
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            11497,
+            11795
+          ],
+          "new": [
+            10209,
+            10322
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            11822,
+            12120
+          ],
+          "new": [
+            10349,
+            10462
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            12147,
+            12445
+          ],
+          "new": [
+            10489,
+            10602
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            12472,
+            12770
+          ],
+          "new": [
+            10629,
+            10742
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            12797,
+            13095
+          ],
+          "new": [
+            10769,
+            10882
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            13122,
+            13420
+          ],
+          "new": [
+            10909,
+            11022
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            13447,
+            13745
+          ],
+          "new": [
+            11049,
+            11162
+          ],
+          "dead_classical_differences": 48,
+          "old_hmr": 29,
+          "new_hmr": 9,
+          "common_phase_terms": 7
+        },
+        {
+          "old": [
+            15361,
+            15536
+          ],
+          "new": [
+            12778,
+            13017
+          ],
+          "dead_classical_differences": 4,
+          "old_hmr": 13,
+          "new_hmr": 14,
+          "common_phase_terms": 9
+        }
+      ]
+    }
+  ]
+}
