@@ -1,0 +1,96 @@
+{
+  "parent": "8f175a39e4dfb50980a8b133b84bb34f2a8f9d7cbabead2999ed9b9b56358407",
+  "candidate": "7e380decc4b6488297c6a81e3aa1926eeab4ed1cc0f6d63f196d524d84cc3918",
+  "status": "REJECTED_NOT_ADOPTED",
+  "official_verifier": "not run",
+  "full_independent_comparison": {
+    "seed": 7,
+    "inputs": 3133452,
+    "parent_restore": 0,
+    "candidate_restore": 0,
+    "state_difference": 0,
+    "general_predicate_diff": 2,
+    "z8": [
+      3133451,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "phase_union": 2,
+    "error_inputs": [
+      1,
+      3
+    ],
+    "parent_mean_paid": 1431.493754810988,
+    "candidate_mean_paid": 1431.2438215105897
+  },
+  "exact_expectation": {
+    "parent_paid": "2863/2",
+    "candidate_paid": "5725/4"
+  },
+  "rank_certificate": {
+    "panel": 38440,
+    "seed": 17,
+    "rank_input": 36,
+    "rank_union": 38,
+    "quadratic_columns": 631,
+    "quadratic_rank": 629,
+    "kernel_dimension": 2,
+    "results": [
+      {
+        "target": "F",
+        "quadratic_fit": true,
+        "ranks": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "one_representative": [
+          [
+            19
+          ],
+          [
+            19,
+            28
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            28,
+            34
+          ]
+        ]
+      },
+      {
+        "target": "G",
+        "quadratic_fit": false
+      },
+      {
+        "target": "F+G",
+        "quadratic_fit": false
+      }
+    ]
+  },
+  "hmr_garbage_lattice": {
+    "subspaces": 67,
+    "edges": 240,
+    "free_edges": 100,
+    "min_nonquadratic": 1
+  },
+  "cswap_pair_test": {
+    "inputs": 10726,
+    "nonempty_subsets": 63,
+    "passing": 0
+  }
+}
