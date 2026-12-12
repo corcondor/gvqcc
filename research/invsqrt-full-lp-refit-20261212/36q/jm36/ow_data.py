@@ -1,5 +1,6 @@
 import sys, pickle
-D="../../../../invsqrt36-suffix-carry-20261212"
+import os
+D=os.environ["SUFFIX_CARRY_DIR"]  # commit 8c5169a: research/invsqrt36-suffix-carry-20261212
 sys.path.insert(0,D)
 import triple_shared as T
 X,Y=T.reachable()
