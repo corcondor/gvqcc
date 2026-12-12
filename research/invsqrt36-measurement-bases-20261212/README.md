@@ -19,7 +19,14 @@
 
 全3,133,452入力と記号化した測定結果に対し、各区間の出口で36本の値と符号位相が一致しました。変更で値の変わる古典ビットに後続命令からの参照がないことも確認しました。回転命令列は同一です。記号検証は `path36` との等価性を確認しています。[生成器](merge_edits.py) · [原票](receipts/merged-symbolic.json)
 
-公開検証器を直接実行して、先頭10,752入力を64回ずつ検査しました。Windows向けのチャンク並列実行でも、同じ688,128ショットで原票が完全に一致しました。全域を対象とする両saltの64ショット検証は実行中です。[直接実行の原票](receipts/official-smoke.json) · [並列実行の原票](receipts/spawn-smoke.json)
+公開検証器で全3,133,452入力を各64ショット検査し、両saltともPASSしました。入力の復元、補助線の初期化、位相の許容誤差の検査で失敗は0件です。最悪入力は716で、誤差は許容値の99.85689384%でした。回転合成の許容精度は親と一致しました。
+
+| salt | 統合版の検証ショット数 | 平均実行paid | `path36` の実測費用 | 統合版の実測費用 |
+|---|---:|---:|---:|---:|
+| default | 200,540,928 | 1,427.56321 | 59,936.48369 | [59,932.04032](receipts/default64.json) |
+| notebook | 200,540,928 | 1,427.56228 | 59,936.53583 | [59,932.00669](receipts/notebook64.json) |
+
+Windowsでは公開検証器の同じチャンク処理を別プロセスで並列実行しました。先頭10,752入力を64回ずつ検査する照合では、直接実行と並列実行の原票が完全に一致しました。[直接実行の原票](receipts/official-smoke.json) · [並列実行の原票](receipts/spawn-smoke.json)
 
 ## 公開済みのCCZ探索を、因子が張る空間で解き直す
 
@@ -55,7 +62,7 @@
 
 ## 再現手順
 
-Python 3.12、NumPy、KickMix 1.0.0を使用します。アサーションを有効にしてください。このディレクトリで、固定コミットの `joint14.kmb` を取得して以下を実行します。[移植元KMB](https://github.com/corcondor/gvqcc/blob/66f419dd2e12d405a585dfdc520ec4f457f81d07/research/invsqrt36-guarded-recovery-20261212/joint14.kmb)
+Python 3.12.10、NumPy 2.5.5、KickMix 1.0.0を使用しました。アサーションを有効にしてください。このディレクトリで、固定コミットの `joint14.kmb` を取得して以下を実行します。[移植元KMB](https://github.com/corcondor/gvqcc/blob/66f419dd2e12d405a585dfdc520ec4f457f81d07/research/invsqrt36-guarded-recovery-20261212/joint14.kmb)
 
 ```bash
 P=../invsqrt36-conditional-arithmetic-20261212
