@@ -1,0 +1,338 @@
+{
+  "status": "REJECTED_NOT_EQUIVALENT",
+  "parent_commit": "8d8824df57fb8d9d074f1f367a46c7482a13c5d6",
+  "parent_sha256": "48e30e72178d166d3a662956fb46dec0eb086d5088522e5af3f97bcaf712fbc4",
+  "candidate_sha256": "4e128dbaf41c1c494f7ce9b674f4c20fe6745bf1129b0e1baa5cb1894f019a2e",
+  "qubits": 36,
+  "precision_rotations_inherited": 33,
+  "expected_paid_structural": 1426.6875,
+  "expected_paid_parent": 1427.6875,
+  "static_paid": [
+    1713,
+    1712
+  ],
+  "num_ops": [
+    22083,
+    22100
+  ],
+  "candidate_bytes": 196337,
+  "positions": {
+    "a": 19601,
+    "b": 19625,
+    "e": 20235
+  },
+  "factors": {
+    "A": [
+      5,
+      12
+    ],
+    "B": [
+      5,
+      9,
+      10,
+      11,
+      24,
+      26
+    ],
+    "L": [
+      5,
+      8,
+      11,
+      12,
+      20
+    ]
+  },
+  "repair": "CZ q9 q8 if b87 at original first port; compensates removed first product for the existing b87 Z only",
+  "validation": {
+    "inputs": 3133452,
+    "histories": [
+      {
+        "coins_one": [],
+        "exit": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            6,
+            11
+          ]
+        },
+        "exitPhase": {
+          "count": 0,
+          "first_x": null
+        },
+        "final": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "restoration": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "finalSignDifference": 0
+      },
+      {
+        "coins_one": [
+          87
+        ],
+        "exit": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            6,
+            11
+          ]
+        },
+        "exitPhase": {
+          "count": 0,
+          "first_x": null
+        },
+        "final": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "restoration": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "finalSignDifference": 0
+      },
+      {
+        "coins_one": [
+          88
+        ],
+        "exit": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            6,
+            11
+          ]
+        },
+        "exitPhase": {
+          "count": 734409,
+          "first_x": 1
+        },
+        "final": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "restoration": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "finalSignDifference": 734409
+      },
+      {
+        "coins_one": [
+          1987
+        ],
+        "exit": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            6,
+            11
+          ]
+        },
+        "exitPhase": {
+          "count": 196001,
+          "first_x": 1
+        },
+        "final": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "restoration": {
+          "count": 608,
+          "first_x": 5809,
+          "affected_wires": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "finalSignDifference": 196001
+      }
+    ]
+  },
+  "official_candidate_shots": 0
+}
