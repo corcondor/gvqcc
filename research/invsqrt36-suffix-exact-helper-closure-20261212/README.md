@@ -1,0 +1,15 @@
+# Exact product closure for new shared helpers in the InvSqrt tail
+
+Parent: joined_merged36.kmb at 8c5169ac58c80826f87c0cefb6f90f109a4baa69. Cut [18961,19206), zero-based after declarations. Run `node verify.mjs /path/to/joined_merged36.kmb`. The verifier pins the KMB by SHA-256 and checks 768 legal witness words. Original circuit builder: Syed Asad Ali; see NOTICE and LICENSE in the pinned parent.
+
+The [previous audit](https://github.com/corcondor/gvqcc/tree/5c59486d6cea4d865583975a8f7f975903f17e49/research/invsqrt36-suffix-joint-products-20261212) showed that selecting both helper directions from the old trace cannot give 10 products. This experiment tests actual AND reachability in fixed candidate spaces with one or two **new** directions. It does not rerun the two-old-helper search.
+
+- One old plus one new: Starting with the 14 candidate spaces selected as positive by preliminary quadratic screening, exact product closure rejects all 14. Eight end at rank 16, five at 17, one at 18, versus the required 21. Selection of these 14 is not claimed to exhaust all sparse donor candidates.
+- Two new: Among all pairs from the 14 selected new donors, 87 distinct planes have both directions outside the old trace and are independent modulo it. Relaxed closure ends at rank 15 on 23 planes, rank 16 on 41, rank 17 on 10, and rank 21 on 13. Exactly those last 13 then undergo the actual-product test. Eight end at rank 16, four at 17, one at 18. No surviving trace. In the exact 13-space follow-up every quadratic-positive pair contains the donor (B5 XOR B6)(B5 XOR B8).
+- Factor labels use the original B2/B5 coordinates, not the output-adjusted B2/B5 convention used internally in some other receipts. Helper pairs and tested search paths are recorded in `receipt.json`.
+
+## Why the second screen is exact for its stated model
+
+The target space T consists of rank 11 entrance columns (including constant), eight independent output directions and two helpers. With ten binary AND operations, each can raise the span by at most one dimension; if all outputs and both helpers are available in the trace, the entire trace lies in T. Initialize S to the entrance. For each nonconstant affine first factor a in S, eliminate the columns of the map b↦ab modulo T while carrying the same columns modulo S. A kernel vector with nonzero residual modulo S adds a genuinely realizable product in T. Constants in either factor only introduce directions already in S. In Gray order only one contribution changes per first factor. After a full sweep without growth, S is product-closed within T; no different order can escape that fixed point. This is stricter than intersecting T with the span of all quadratic columns, which may require more than one product to realize a single new direction.
+
+This is local Boolean arithmetic, without borrowing other wires. A failure rules out that fixed trace in the model, independent of width or phase-repair strategy. It does not rule out untested helper spaces, a new boundary, or a differently priced 11-product trace. No KMB or score update.
