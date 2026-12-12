@@ -1,0 +1,22 @@
+{
+  "suffix_start": 14234,
+  "suffix_end": 20381,
+  "sample_size": 16384,
+  "local_words": 512,
+  "future_nonlinear_steps": 416,
+  "cross_terms": 140,
+  "tests": [
+    {
+      "model": "future",
+      "rank": 10717,
+      "rank_with_all_local_indicators": 11183,
+      "intersection": 46
+    },
+    {
+      "model": "future_and_external",
+      "rank": 10850,
+      "rank_with_all_local_indicators": 11316,
+      "intersection": 46
+    }
+  ]
+}
