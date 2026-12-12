@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "sha256": "64a11e7c7a6a66aae1269f7c672072a0f3c2e1b596d9c76fbbfb90a9c90e7533",
+    "num_ops": 19784,
+    "qubits": 36,
+    "ccx": 1347.6875,
+    "cswap": 54.0,
+    "ccz": 24.875,
+    "mean_paid": 1426.5625,
+    "mean_hmr": 1167.4375,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1427.9375,
+    "rotation_eps": 3.034714522048628e-13,
+    "expected_cost": 59896.018456151345
+  },
+  "windows": [
+    {
+      "window": [
+        18961,
+        19206
+      ],
+      "expected_paid": 13.25,
+      "inputs_and_outputs_coin_independent": true,
+      "output_rank_lower_bound": 8
+    },
+    {
+      "window": [
+        13550,
+        13567
+      ],
+      "expected_paid": 1.5,
+      "output_rank_lower_bound": 0
+    },
+    {
+      "window": [
+        639,
+        716
+      ],
+      "expected_paid": 14.0,
+      "inputs_and_outputs_coin_independent": true,
+      "output_rank_lower_bound": 9
+    },
+    {
+      "window": [
+        7431,
+        7437
+      ],
+      "expected_paid": 6.0,
+      "inputs_and_outputs_coin_independent": true,
+      "output_rank_lower_bound": 6
+    },
+    {
+      "window": [
+        8298,
+        8314
+      ],
+      "expected_paid": 11.0,
+      "inputs_and_outputs_coin_independent": true,
+      "output_rank_lower_bound": 11
+    },
+    {
+      "window": [
+        19338,
+        19522
+      ],
+      "expected_paid": 28.0,
+      "inputs_and_outputs_coin_independent": true,
+      "output_rank_lower_bound": 18
+    }
+  ],
+  "target_paid": 1400,
+  "b1403_support": {
+    "history": "all symbolic measurements",
+    "inputs": 3133452,
+    "nonzero": 91894
+  },
+  "selected_disjoint_windows_improvement_limit": 21.75,
+  "unchanged_rest_circuit_paid_lower_bound": 1404.8125,
+  "expected_cost_at_1400": 58939.768456151345
+}
