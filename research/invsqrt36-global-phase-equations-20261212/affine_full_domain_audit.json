@@ -1,0 +1,35 @@
+{
+  "parent_commit": "8d8824df57fb8d9d074f1f367a46c7482a13c5d6",
+  "op_indices": "zero-based KMB",
+  "inputs": "x=1..3133452",
+  "history_definition": "HMR outcome 1 for listed classical bit IDs when executed; all other executed HMR outcomes 0",
+  "affine_basis": "constant and all 35 wires except target; mask by active guard",
+  "tests": [
+    {
+      "op": 15833,
+      "coins_one": [
+        1384,
+        1778,
+        1387
+      ],
+      "active_inputs": 3133452,
+      "failed_x_count": 3219,
+      "first_failed_x": 1482,
+      "rank": 35,
+      "augmented_rank": 36
+    },
+    {
+      "op": 15894,
+      "coins_one": [
+        1384,
+        1387
+      ],
+      "active_inputs": 3133452,
+      "failed_x_count": 3219,
+      "first_failed_x": 1482,
+      "rank": 34,
+      "augmented_rank": 35
+    }
+  ],
+  "conclusion": "No affine replacement of either CCX at its existing position with the target excluded can be correct for all legal inputs and histories. The two explicit histories already refute it; this does not exclude changing boundaries or intermediate definitions. Neither replacement adopted."
+}
