@@ -1,0 +1,14 @@
+// node cost_audit.js path36.kmb
+const fs=require('fs');
+function parse(s){const cs="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let a=[],v=0,n=0;for(let c of s){let k=cs.indexOf(c);if(k<0)continue;v=v<<6|k;n+=6;if(n>=8){n-=8;a.push(v>>n&255)}}const data=Uint8Array.from(a),d=new DataView(data.buffer),sec={};for(let i=104;i<data.length;){let k=Number(d.getBigUint64(i,true)),n=Number(d.getBigUint64(i+8,true));sec[k]=data.slice(i+16,i+16+n);i+=16+n}const ns=Array(10).fill(0),views=Object.fromEntries(Object.entries(sec).map(([k,v])=>[k,new DataView(v.buffer)])),take=k=>views[k].getUint32(ns[k]++*4,true),cols=[[],[7],[5,6],[2,3,4]];return Array.from(sec[1],(raw,i)=>({i,k:raw&127,w:cols[(raw>>4)&3].map(take),m:raw&64?take(8):null,c:raw&128?take(9):null}))}
+
+function costs(ops){
+let nodes=[null,null],tab=new Map(),cache=new Map(),pv=new Map([[0,0],[1,1]]),nv=0;
+function node(v,l,h){if(l===h)return l;let k=`${v},${l},${h}`;if(!tab.has(k)){tab.set(k,nodes.length);nodes.push([v,l,h])}return tab.get(k)}
+function app(t,a,b){if(a>b)[a,b]=[b,a];if(t==="&"){if(!a)return 0;if(a===1||a===b)return b}else{if(!a)return b;if(a===b)return 0}if(a<2&&b<2)return t==="&"?a&b:a^b;let k=`${t},${a},${b}`;if(cache.has(k))return cache.get(k);let va=a<2?Infinity:nodes[a][0],vb=b<2?Infinity:nodes[b][0],v=Math.min(va,vb),[l,h]=va===v?nodes[a].slice(1):[a,a],[m,n]=vb===v?nodes[b].slice(1):[b,b],r=node(v,app(t,l,m),app(t,h,n));cache.set(k,r);return r}
+function pr(x){if(!pv.has(x)){let [_,a,b]=nodes[x];pv.set(x,(pr(a)+pr(b))/2)}return pv.get(x)}
+let c=Array(2146).fill(0),stack=[1],paid=[],guards=[],depth=[];
+for(let o of ops){let v=o.c===null?1:c[o.c&0x7fffffff];if(o.c!==null&&o.c>>>31)v=app("^",v,1);let g=app("&",stack.at(-1),v);guards.push(g);depth.push(stack.length-1);if(o.k===1){if(o.c===null)stack.pop();else stack.push(g);continue}if([48,49,50].includes(o.k))paid.push({i:o.i,k:o.k,prob:pr(g)});if(!g)continue;if(o.k===80){let z=node(nv++,0,1);c[o.m]=app("^",c[o.m],app("&",g,app("^",z,c[o.m])))}else if(o.k===66)c[o.m]=app("^",c[o.m],g);else if([64,65].includes(o.k))c[o.m]=app("^",c[o.m],app("&",g,app("^",o.k-64,c[o.m])))}
+if(stack.length!==1)throw Error("stack");function window(lo,hi){let a=paid.filter(o=>lo<=o.i&&o.i<hi),sum=k=>a.filter(x=>x.k===k).reduce((s,x)=>s+x.prob,0);return {lo,hi,ccx:sum(49),ccz:sum(48),cswap:sum(50),paid:a.reduce((s,x)=>s+x.prob,0),static_paid:a.length}}return {whole:window(0,ops.length),windows:[[19119,19596],[19413,19812],[19596,20053],[19812,20235],[19413,20053],[19596,20235],[19596,19812],[19812,20053],[20053,20235]].map(([a,b])=>window(a,b))}
+}
+const raw=fs.readFileSync(process.argv[2]);if(require('crypto').createHash('sha256').update(raw).digest('hex')!=='48e30e72178d166d3a662956fb46dec0eb086d5088522e5af3f97bcaf712fbc4')throw Error('SHA');console.log(JSON.stringify(costs(parse(raw.toString('base64'))),null,2));
