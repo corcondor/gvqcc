@@ -1,0 +1,845 @@
+{
+  "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+  "inputs": 3133452,
+  "single_time": [
+    {
+      "cut": 9829,
+      "distinct_without_pair": 3133452,
+      "tests": [
+        {
+          "certificate": "9829_16_d5_0.json",
+          "removed": [
+            24
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 4360,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "9829_16_d5_1.json",
+          "removed": [
+            31
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 4162,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "9829_18_d6_01.json",
+          "removed": [
+            24,
+            31
+          ],
+          "degree": 6,
+          "checks": [
+            {
+              "rows": 13886,
+              "independent_signals": 18,
+              "monomials": 31180,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 13856,
+              "independent_signals": 18,
+              "monomials": 31180,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ],
+          "min_AND": 7
+        }
+      ],
+      "encoded": [
+        {
+          "certificate": "code9829_2.json",
+          "code": "xor",
+          "degree": 5,
+          "min_AND": 5,
+          "checks": [
+            {
+              "rows": 4436,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code9829_3.json",
+          "code": "ab",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3230,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3218,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code9829_4.json",
+          "code": "ab+a",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3238,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3186,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code9829_5.json",
+          "code": "ab+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3172,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3152,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code9829_6.json",
+          "code": "ab+a+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3156,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3182,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 10829,
+      "distinct_without_pair": 3133452,
+      "tests": [
+        {
+          "certificate": "10829_16_d5_0.json",
+          "removed": [
+            24
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 4392,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "10829_16_d5_1.json",
+          "removed": [
+            31
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 4146,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "10829_17_d6_01.json",
+          "removed": [
+            24,
+            31
+          ],
+          "degree": 6,
+          "checks": [
+            {
+              "rows": 10622,
+              "independent_signals": 17,
+              "monomials": 21778,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 10740,
+              "independent_signals": 17,
+              "monomials": 21778,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ],
+          "min_AND": 7
+        }
+      ],
+      "encoded": [
+        {
+          "certificate": "code10829_2.json",
+          "code": "xor",
+          "degree": 5,
+          "min_AND": 5,
+          "checks": [
+            {
+              "rows": 4432,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code10829_3.json",
+          "code": "ab",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3186,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3126,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code10829_4.json",
+          "code": "ab+a",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3194,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3192,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code10829_5.json",
+          "code": "ab+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3192,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3224,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code10829_6.json",
+          "code": "ab+a+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3232,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3130,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 11217,
+      "distinct_without_pair": 3133452,
+      "tests": [
+        {
+          "certificate": "11217_16_d5_0.json",
+          "removed": [
+            24
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 4384,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "11217_16_d5_1.json",
+          "removed": [
+            31
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 4188,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "11217_17_d6_01.json",
+          "removed": [
+            24,
+            31
+          ],
+          "degree": 6,
+          "checks": [
+            {
+              "rows": 10738,
+              "independent_signals": 17,
+              "monomials": 21778,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 10730,
+              "independent_signals": 17,
+              "monomials": 21778,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ],
+          "min_AND": 7
+        }
+      ],
+      "encoded": [
+        {
+          "certificate": "code11217_2.json",
+          "code": "xor",
+          "degree": 5,
+          "min_AND": 5,
+          "checks": [
+            {
+              "rows": 4400,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code11217_3.json",
+          "code": "ab",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3164,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3232,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code11217_4.json",
+          "code": "ab+a",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3210,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3246,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code11217_5.json",
+          "code": "ab+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3202,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3182,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code11217_6.json",
+          "code": "ab+a+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3216,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3224,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 13231,
+      "distinct_without_pair": 3133452,
+      "tests": [
+        {
+          "certificate": "13231_16_d5_0.json",
+          "removed": [
+            24
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 4418,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "13231_16_d5_1.json",
+          "removed": [
+            31
+          ],
+          "degree": 5,
+          "checks": [
+            {
+              "rows": 3678,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ],
+          "min_AND": 5
+        },
+        {
+          "certificate": "13231_17_d6_01.json",
+          "removed": [
+            24,
+            31
+          ],
+          "degree": 6,
+          "checks": [
+            {
+              "rows": 10858,
+              "independent_signals": 17,
+              "monomials": 21778,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 10772,
+              "independent_signals": 17,
+              "monomials": 21778,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ],
+          "min_AND": 7
+        }
+      ],
+      "encoded": [
+        {
+          "certificate": "code13231_2.json",
+          "code": "xor",
+          "degree": 5,
+          "min_AND": 5,
+          "checks": [
+            {
+              "rows": 4394,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code13231_3.json",
+          "code": "ab",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3072,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3032,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code13231_4.json",
+          "code": "ab+a",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3118,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3130,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code13231_5.json",
+          "code": "ab+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 4306,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 4320,
+              "independent_signals": 17,
+              "monomials": 9402,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "certificate": "code13231_6.json",
+          "code": "ab+a+b",
+          "degree": 5,
+          "min_AND": 6,
+          "checks": [
+            {
+              "rows": 3176,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                1,
+                0
+              ]
+            },
+            {
+              "rows": 3190,
+              "independent_signals": 16,
+              "monomials": 6885,
+              "parity": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all_cuts_inclusive": [
+    9829,
+    13231
+  ],
+  "all_coins": true,
+  "cross_time": [
+    {
+      "certificate": "cross_01.json",
+      "removed": [
+        24,
+        31
+      ],
+      "checks": [
+        {
+          "rows": 5786,
+          "independent_signals": 158,
+          "monomials": 12562,
+          "parity": [
+            1,
+            0
+          ]
+        },
+        {
+          "rows": 5676,
+          "independent_signals": 158,
+          "monomials": 12562,
+          "parity": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "certificate": "cross_0.json",
+      "removed": [
+        24
+      ],
+      "checks": [
+        {
+          "rows": 5846,
+          "independent_signals": 159,
+          "monomials": 12721,
+          "parity": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "certificate": "cross_1.json",
+      "removed": [
+        31
+      ],
+      "checks": [
+        {
+          "rows": 5790,
+          "independent_signals": 159,
+          "monomials": 12721,
+          "parity": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "PASS"
+}

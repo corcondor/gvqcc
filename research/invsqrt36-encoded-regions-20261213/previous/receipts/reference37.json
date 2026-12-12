@@ -1,0 +1,48 @@
+{
+  "parent": {
+    "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+    "num_ops": 20319,
+    "qubits": 36,
+    "ccx": 1339.4375,
+    "cswap": 52.0,
+    "ccz": 30.75,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "reference": {
+    "sha256": "51ac7f6d7b4647853b116530f8c5b5b8a2e338c8e7c60901be2323a131309dc6",
+    "num_ops": 20254,
+    "qubits": 37,
+    "ccx": 1338.1875,
+    "cswap": 52.0,
+    "ccz": 24.75,
+    "mean_paid": 1414.9375,
+    "mean_hmr": 1151.9375,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1416.3125
+  },
+  "paid_saved": 7.25,
+  "windows": 14,
+  "parent_cut": [
+    9216,
+    11217
+  ],
+  "child_cut": [
+    9216,
+    11152
+  ],
+  "inputs": 3133452,
+  "sign_differences": 0,
+  "data_differences": 0,
+  "all_measurements_symbolic": true,
+  "parent_HMR": 104,
+  "reference_HMR": 102,
+  "extra_qubit_restored": true,
+  "live_classical_diffs": [],
+  "status": "PASS",
+  "adopted": false
+}
