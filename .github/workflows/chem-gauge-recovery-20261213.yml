@@ -1,0 +1,106 @@
+name: Chemistry exact gauge recovery and physical fanout
+on:
+  push:
+    branches: ['research/chem-gauge-recovery-20261213']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  joint:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [delete, fanout]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact parent and pinned verifier
+        working-directory: research/chem-gauge-recovery-20261213
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.17.0 kickmix==1.0.0
+          git init -q verifier
+          git -C verifier remote add origin https://github.com/Inzainos/quantum-circuit-compilation.git
+          git -C verifier fetch --depth=1 origin 4277c767440df9efb8a90860ae2ce47028e46ba9
+          git -C verifier checkout --detach FETCH_HEAD
+          BASE=https://raw.githubusercontent.com/corcondor/gvqcc/c2f97e8d4b47271f4842e6f47b794f33c96a4b26/research/chem_3185_verified
+          curl -fsSL "$BASE/dfthcsos_3185_verified.zip" -o parent.zip
+          echo '749475aa2bdffc399fc3401f1b13fb290efa29215655e4769b6c32a1f7d024c9  parent.zip' | sha256sum -c -
+          unzip -q parent.zip -d unpacked
+          PARENT=$(dirname "$(find unpacked -name submission.npz -print -quit)")
+          test -f "$PARENT/angle_k_14.kmb"
+          mv "$PARENT" parent
+          curl -fsSL "$BASE/SHA256SUMS.json" -o parent_manifest.json
+          python - <<'PY'
+          import hashlib,json,pathlib
+          for k,v in json.load(open('parent_manifest.json')).items():
+              if k.startswith('dfthcsos/'):
+                  p=pathlib.Path('parent')/k.split('/',1)[1]
+                  assert hashlib.sha256(p.read_bytes()).hexdigest()==v['sha256'],k
+          PY
+          LIB=https://raw.githubusercontent.com/corcondor/gvqcc/c3ac01dbc116b72c6a5617d852cd06ae20e1b543/research/invsqrt36-encoded-regions-20261213/next
+          curl -fsSL "$LIB/native_kmb.py" -o native_kmb.py
+          curl -fsSL "$LIB/LICENSE.txt" -o LICENSE.txt
+          curl -fsSL "$LIB/NOTICE" -o NOTICE
+          curl -fsSL https://raw.githubusercontent.com/corcondor/gvqcc/86c0abc609312096758b111f88ef4341ef098e4c/research/c45_3215_to_3200/NOTICE.txt -o CHEMISTRY_NOTICE.txt
+          curl -fsSL https://raw.githubusercontent.com/corcondor/gvqcc/86c0abc609312096758b111f88ef4341ef098e4c/research/c45_3215_to_3200/NOTICE_v4.txt -o CHEMISTRY_NOTICE_v4.txt
+          python -m py_compile recover.py native_kmb.py
+      - name: Run full 15-bank equation search with counterexamples
+        working-directory: research/chem-gauge-recovery-20261213
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/verifier/verifiers:$PWD"
+          mkdir -p output
+          python -u recover.py --parent parent --out output --rounds 16 --mode ${{ matrix.mode }} 2>&1 | tee output/search.log
+      - name: Official verification if a candidate exists
+        if: always()
+        working-directory: research/chem-gauge-recovery-20261213
+        run: |
+          set -euo pipefail
+          test -d output/candidate || exit 0
+          export PYTHONPATH="$PWD/verifier/verifiers:$PWD"
+          P="$PWD/verifier/verifiers/dfthcsos"
+          curl -fsSL https://raw.githubusercontent.com/zhendongli2008/Active-space-model-for-FeMoco/master/FCIDUMP.zip -o fcidump.zip
+          unzip -p fcidump.zip FCIDUMP > "$P/FeMoCo76o113e.fcidump"
+          echo "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd  $P/FeMoCo76o113e.fcidump" | sha256sum -c -
+          python - "$P" <<'PY'
+          import sys,pathlib,numpy as np,hashlib,itertools,io
+          p=pathlib.Path(sys.argv[1])/'FeMoCo76o113e.fixed_shifts.npz'
+          expected="7b7facf63fe35a9d9d3d00787ffdb700c863fa845fe4724d7f7c54778151cd87"
+          if p.is_file():
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==expected
+              raise SystemExit(0)
+          z=np.load('parent/submission.npz')
+          for keys in itertools.permutations(('H1_I','Hsym_lower')):
+              for fn in (np.savez,np.savez_compressed):
+                  b=io.BytesIO();fn(b,**{k:z[k] for k in keys})
+                  if hashlib.sha256(b.getvalue()).hexdigest()==expected:
+                      p.write_bytes(b.getvalue());raise SystemExit(0)
+          pathlib.Path('output/official_blocker.txt').write_text('Official fixed shift asset not recovered; no substitute used.\n')
+          raise SystemExit(2)
+          PY
+          python -m dfthcsos.verify output/candidate > output/official_default.json
+          python -m dfthcsos.verify output/candidate --salt notebook-verification > output/official_notebook.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chemistry-gauge-${{ matrix.mode }}-not-adopted
+          retention-days: 90
+          if-no-files-found: warn
+          path: |
+            research/chem-gauge-recovery-20261213/output/
+            research/chem-gauge-recovery-20261213/recover.py
+            research/chem-gauge-recovery-20261213/native_kmb.py
+            research/chem-gauge-recovery-20261213/LICENSE.txt
+            research/chem-gauge-recovery-20261213/NOTICE
+            research/chem-gauge-recovery-20261213/CHEMISTRY_NOTICE*.txt
+            research/chem-gauge-recovery-20261213/parent_manifest.json

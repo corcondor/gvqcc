@@ -1,0 +1,5 @@
+# Chemistry recovery — actual 3185 paid/pass family
+
+2026-12-13 JST. Independent complete reimplementation, NOT the missing bytes of the stopped nonpersistent Vercel session. Historical joint.py, retarget.py, tag_gauge.py, tag_construct.py, tree_order.py and tag_gauge_receipt.json at 06ae25d are truncated; do not execute them as a reproducible archive. This new directory integrates exact ray constraints, physical terminal-product fanout, both forward/reverse linear input constraints and counterexample-guided all-bank elimination, then emits actual KMB only after full-domain checks. Deletion-only is the control and expanded fanout a separate CI job. Exact parent 3185 family, not the older 3202 donor. No score claim until actual candidate passes both official verifiers. Original Syed Asad Ali and subsequent contributors' license/notice retained with artifacts. No submission or main change.
+
+Workflow: .github/workflows/chem-gauge-recovery-20261213.yml. Each run saves source, receipt, log and any actual generated KMB/NPZ even if verification fails. Missing official fixed-shift bytes are a strict blocker, never bypassed.
