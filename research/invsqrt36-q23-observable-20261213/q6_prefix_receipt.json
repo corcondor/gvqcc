@@ -1,0 +1,290 @@
+{
+  "entry_exit": [
+    16415,
+    17526
+  ],
+  "target_wires": [
+    6,
+    13,
+    29
+  ],
+  "replaced_windows": [
+    [
+      16415,
+      16465
+    ],
+    [
+      16698,
+      16783
+    ],
+    [
+      16814,
+      16918
+    ],
+    [
+      16951,
+      17075
+    ],
+    [
+      17110,
+      17253
+    ],
+    [
+      17438,
+      17526
+    ]
+  ],
+  "unresolved_wire_xor_q10": [
+    6,
+    10,
+    13,
+    29
+  ],
+  "phase_coefficient_support_sizes": {
+    "b144": 1567271,
+    "b529": 1567271,
+    "b87": 587439,
+    "b88": 588228,
+    "b77": 979043,
+    "b76": 587439,
+    "b7100": 1567271,
+    "b1987": 783489,
+    "b2011": 783489
+  },
+  "full_inputs": 3133452,
+  "scope": "Provisional prefix, not a correct whole circuit. Pending q10 decode, unmix and phase correction.",
+  "gross_saved_paid": 3.5,
+  "baseline": {
+    "sha256": "49fbf8fb859e21785396a6254db08e4d718f64308341d3b1b56453eda89bdee2",
+    "num_ops": 20319,
+    "qubits": 36,
+    "ccx": 1339.4375,
+    "cswap": 52.0,
+    "ccz": 30.75,
+    "mean_paid": 1422.1875,
+    "mean_hmr": 1153.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.5625
+  },
+  "provisional": {
+    "sha256": "0a0ee184ec8f051f1053c7f4a624088d6c3ba11e7a93314450954dedcfda601e",
+    "num_ops": 20264,
+    "qubits": 36,
+    "ccx": 1330.4375,
+    "cswap": 52.0,
+    "ccz": 36.25,
+    "mean_paid": 1418.6875,
+    "mean_hmr": 1137.1875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1420.0625
+  },
+  "proxy_mismatch_counts": {
+    "17529": {
+      "6": 63,
+      "7": 26,
+      "10": 63,
+      "13": 63,
+      "29": 63
+    },
+    "17534": {
+      "6": 63,
+      "7": 37,
+      "10": 63,
+      "13": 63,
+      "29": 63
+    },
+    "17540": {
+      "6": 63,
+      "7": 37,
+      "8": 24,
+      "10": 63,
+      "13": 63,
+      "29": 63
+    },
+    "17554": {
+      "6": 63,
+      "7": 37,
+      "8": 24,
+      "10": 63,
+      "13": 63,
+      "23": 37,
+      "29": 63
+    },
+    "17570": {
+      "6": 63,
+      "7": 37,
+      "8": 24,
+      "10": 63,
+      "13": 63,
+      "14": 33,
+      "23": 37,
+      "29": 63
+    }
+  },
+  "collisions": {
+    "16415": [
+      {
+        "target_wires": [
+          6,
+          29
+        ],
+        "adjacent_collisions": 1,
+        "example": [
+          47,
+          3081289
+        ]
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          17
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13,
+          17
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          17,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13,
+          17,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      }
+    ],
+    "17526": [
+      {
+        "target_wires": [
+          6,
+          29
+        ],
+        "adjacent_collisions": 1,
+        "example": [
+          47,
+          3081289
+        ]
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          17
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13,
+          17
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          17,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      },
+      {
+        "target_wires": [
+          6,
+          29,
+          13,
+          17,
+          28
+        ],
+        "adjacent_collisions": 0,
+        "example": []
+      }
+    ]
+  }
+}
