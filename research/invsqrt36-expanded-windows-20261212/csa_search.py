@@ -198,6 +198,14 @@ def lower_bound():
     base = [ONE, *DATA]
     _, outputs = truth()
     assert tuple(map(degrees,outputs)) == (2,4,5)
+    polynomial=anf(outputs[0])
+    matrix=[0]*8
+    for i,j in combinations(range(8),2):
+        if polynomial >> ((1<<i) | (1<<j)) & 1:
+            matrix[i] ^= 1<<j
+            matrix[j] ^= 1<<i
+    rank=len(basis(matrix)[0])
+    assert rank==4
     assert not list(fact(base,quadratic_rows(base),outputs[0]))
     # Any four-product circuit must reach three independent output directions.
     # Its first product is quadratic and cannot be in their span modulo affine
@@ -232,7 +240,7 @@ def lower_bound():
                 counts["can_finish"] += 1
                 found.append((i<<1,j<<1,first,second,last))
     return {"inputs": N, "output_degrees": [2,4,5], "counts": counts,
-            "four_product_solutions":found}
+            "lower_output_polar_rank":rank, "four_product_solutions":found}
 
 
 def main():

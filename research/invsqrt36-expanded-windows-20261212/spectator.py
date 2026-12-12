@@ -32,7 +32,11 @@ def partition(values, removed):
     at = int(multiplicities.argmax())
     maximum = int(multiplicities[at])
     old_values = sorted(int(x) + 1 for x in order[split[at]:split[at + 1]])
+    words=[int(values[x-1]) for x in old_values]
+    pattern=[sum(((word>>w)&1)<<j for j,w in enumerate(removed)) for word in words]
+    assert len(set(pattern))==maximum
     return {"removed": removed, "max_fiber": maximum, "example_x": old_values,
+            "example_unchanged_word": int(sorted_active[split[at]]), "example_removed_words": pattern,
             "distinct_unchanged_words": int(len(multiplicities)),
             "larger_than_capacity": int((multiplicities > (1 << (len(removed) - 1))).sum())}
 

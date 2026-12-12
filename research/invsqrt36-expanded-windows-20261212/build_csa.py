@@ -132,6 +132,11 @@ def verify(text, edited):
     old.apply(text[lo:hi], edited=True)
     new.apply(edited, edited=True)
     assert old.q == new.q and old.sign == new.sign == {} and old.rot == new.rot == []
+    for wire, table in zip(csa.OUTPUTS, csa.truth()[1], strict=True):
+        truth = np.unpackbits(np.frombuffer(table.to_bytes(32, "little"), dtype=np.uint8),
+                              bitorder="little")
+        expected = int.from_bytes(np.packbits(truth[projected], bitorder="little"), "little")
+        assert old.q[wire] == sym.scalar(expected)
     assert old.stack == new.stack == start.stack
     future = set(re.findall(r"\bb\d+\b", " ".join(text[hi:])))
     changed = {k for k in old.bits.keys() | new.bits.keys() if old.bits.get(k) != new.bits.get(k)}
@@ -142,6 +147,7 @@ def verify(text, edited):
     return {
         "full_inputs": n, "all_measurement_histories": True, "local_inputs": 256,
         "all_data_and_ancilla_wires_equal": True, "all_future_classical_bits_equal": True,
+        "truth_tables_match_parent": True,
         "old_hmr_in_window": len(old.hmr), "new_hmr_in_window": len(new.hmr),
         "initial_clean_wires": clean,
     }

@@ -79,7 +79,8 @@ def screen(rows, actual_gaps, checkpoints, minimum_rows):
     targets = {}
     starts = defaultdict(list)
     found = []
-    reports = [{"wire":w,"start":a,"end":b,"eligible_rows":[j+1 for j in ids],"checks":0}
+    reports = [{"wire":w,"start":a,"end":b,"eligible_rows":[j+1 for j in ids],"checks":0,
+                "affine_fits":0,"quadratic_fits":0,"product_fits":0}
                for w,a,b,ids in actual_gaps]
     for j,(_,start,_,_) in enumerate(actual_gaps):
         starts[start].append(j)
@@ -111,12 +112,17 @@ def screen(rows, actual_gaps, checkpoints, minimum_rows):
                     affine,_ = gf.basis(packed)
                     formula=gf.solve(affine,target)
                     if formula is not None:
+                        reports[j]["affine_fits"] += 1
                         found.append({"gap":j,"recover":i,"kind":"affine","recipe":formula,
                                       "proposed_products":0,"gross_saved":0.75})
                     continue
-                rank, recipe, cost=rank_cost(packed,target)
+                _, recipe, cost=rank_cost(packed,target)
+                if recipe is not None:
+                    reports[j]["quadratic_fits"] += 1
                 for f in (0,1):
                     k=fit_product(packed,target^(full if f else 0),full)
+                    if k is not None:
+                        reports[j]["product_fits"] += 1
                     if k is not None and max(0,len(k)-1) < 0.75*completed:
                         found.append({"gap":j,"recover":i,"kind":"conjunction","cols":k,"complement":f,
                                       "proposed_products":max(0,len(k)-1),"gross_saved":0.75*completed})
@@ -126,6 +132,7 @@ def screen(rows, actual_gaps, checkpoints, minimum_rows):
         state.step(gate,full,{},track_phase=False)
     print("gaps",len(actual_gaps),"release collisions",sum(bool(t["collision_x"]) for t in reports),
           "recovery checks",sum(t["checks"] for t in reports),
+          "fits by type",[sum(t[k] for t in reports) for k in ("affine_fits","quadratic_fits","product_fits")],
           "sample matches",len(found),flush=True)
     if found:
         print(sorted(found,key=lambda h:h["proposed_products"]-h["gross_saved"])[:8],flush=True)
