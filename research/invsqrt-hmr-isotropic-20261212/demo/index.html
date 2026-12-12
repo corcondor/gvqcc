@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e35">
+<title>決定木で位相を直す ｜ HMR の符号補正</title>
+<style>
+:root{--ink:#142e35;--muted:#53696f;--edge:#d9e3df;--paper:#f4f7f4;--sea:#006c5c;--mint:#ddf3ea;--navy:#102e35;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",sans-serif;line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}main,header,footer{width:min(1096px,calc(100% - 72px));margin:auto}header,footer,.line,.metric,.steps,.legend,.exact,.check{display:flex;align-items:center}header,footer,.line,.metric,.steps{justify-content:space-between}header{height:74px;border-bottom:1px solid var(--edge)}.brand{display:flex;align-items:center;gap:10px;font:700 14px var(--mono);letter-spacing:.075em}.brand svg{width:32px;height:32px}.exact{font-size:13px;gap:7px;color:var(--sea);font-weight:600}.exact:before{content:"";border-radius:50%;width:7px;height:7px;background:currentColor}.failed{color:#ac4118}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(28px,3.45vw,42px);line-height:1.28;letter-spacing:-.035em;margin:10px 0 15px;font-weight:750}h2{font-size:19px;letter-spacing:.005em;line-height:1.5}h3{font-size:16px;line-height:1.5}.kicker,.num,.tag{font:600 12px/1.4 var(--mono);letter-spacing:.08em}.kicker,.num{color:var(--sea)}small,.help,footer,.legend{font-size:13px;color:var(--muted)}.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:48px;padding:32px 0}.intro{color:var(--muted);max-width:38em;line-height:1.95}.bench{background:var(--navy);border-radius:16px;padding:20px 25px 21px;color:white}.bench small{font-size:13px;color:#d1e3df}.metric{font:500 14px var(--mono);gap:14px;margin-top:13px}.metric span{min-width:4.1em;font:500 13px/1.4 sans-serif;color:#e5eeeb}.metric b{font-size:16px;width:4em;text-align:right}.bar{display:block;height:8px;flex:1;background:#35515a;border-radius:2px;overflow:hidden}.bar:before{content:"";display:block;width:var(--fill,100%);height:100%;background:#a2b7be}.after .bar:before{background:#78e2be}.after b,.cut{color:#84efc9}.cut{font:600 15px var(--mono)}.panel{border:1px solid var(--edge);background:#fff;border-radius:18px;margin-bottom:18px}.select{display:grid;grid-template-columns:28% 1fr;overflow:hidden}.input,.graph,.output,.proof{padding:23px 28px}.input{border-right:1px solid var(--edge)}.num{display:inline-block;margin-right:10px;vertical-align:2px}.help{margin-top:5px}.matrix{display:grid;grid-template-columns:repeat(2,52px);gap:6px;position:relative;width:max-content;padding:2px 12px;margin:17px auto 12px}.matrix:before,.matrix:after{content:"";position:absolute;inset:0 auto 0 0;width:6px;border:2px solid var(--ink);border-right:0}.matrix:after{right:0;left:auto;transform:rotate(180deg)}button,summary{cursor:pointer}button{border:0;background:none;font:inherit;color:inherit;touch-action:manipulation;padding:0}button:focus-visible,summary:focus-visible{outline:3px solid #c16c08;outline-offset:2px}.matrix button{font:600 23px var(--mono);height:50px;border-radius:8px;color:#47616a;background:#edf1f1}.matrix button[aria-pressed=true],.toggles button[aria-pressed=true]{color:white;background:var(--sea)}button:hover{filter:brightness(.93)}.eq{text-align:center;font:italic 20px Georgia,"Times New Roman",serif}.eq sup{font-size:.65em}.tag{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--sea);padding:5px 10px;border-radius:6px;font-size:14px;letter-spacing:.12em}.legend{justify-content:space-between;margin-top:8px;gap:8px;flex-wrap:wrap}.graph{min-width:0}.graph svg{display:block;width:100%;margin:8px auto 0;overflow:visible}.leaves{display:grid;grid-template-columns:repeat(16,1fr);text-align:center}.leaves button{background:#ebf0f1;border-radius:6px;margin:0 2px;height:34px;font:700 15px var(--mono)}.leaves .r1{color:#006c5c;background:#dcf1e9}.leaves .r2{color:#36577b;background:#e1ebfa}.leaves button[aria-pressed=true]{color:white;background:var(--sea);outline:2px solid #006c5c;outline-offset:1px}.line{gap:10px}.action{border-bottom:1px solid #0e725e;color:var(--sea);font-weight:600}.output{display:grid;grid-template-columns:1.1fr 1fr;gap:38px}.steps{justify-content:start;gap:20px;margin:12px 0 11px}.cost{display:flex;align-items:baseline;gap:8px}.cost strong{font:600 35px var(--mono)}.arrow{font:400 25px var(--mono);color:#889d9d}.save,.ok{color:var(--sea);font-weight:650}.save{font-size:13px;background:var(--mint);border-radius:99px;padding:3px 11px}.products{font:italic 22px/1.5 Georgia,"Times New Roman",serif;min-height:35px;overflow-wrap:anywhere}.products sub{font-size:.65em}.test{border-left:1px solid var(--edge);padding-left:30px}.toggles{display:flex;gap:8px;margin:14px 0}.toggles button{flex:1;max-width:68px;display:flex;align-items:center;justify-content:center;gap:7px;font:600 15px var(--mono);border-radius:7px;background:#edf1f1;height:38px}.toggles i{font:italic 16px Georgia,serif}.check{gap:14px;flex-wrap:wrap;font-size:14px}.check span{display:inline-flex;align-items:center;gap:6px}.check b{font:700 19px var(--mono)}.proof{line-height:1.95}.proof summary{font-size:16px;font-weight:650}.proof p{margin:12px 0 2px;color:#39515a}.proof code{font:500 15px var(--mono);overflow-wrap:anywhere}.proof b{color:var(--ink)}footer{padding:3px 0 28px;gap:22px}.fix{white-space:nowrap}
+@media(min-width:951px){.graph svg{height:140px}}
+@media(max-width:950px){main,header,footer{width:calc(100% - 40px)}.hero{gap:20px;padding:24px 0;grid-template-columns:1.1fr 1fr}.bench{padding:19px}.select{grid-template-columns:29% 1fr}.input,.graph,.output,.proof{padding:18px}.output{gap:20px}.test{padding-left:20px}.graph svg{height:136px}.steps{gap:12px}.input .help{font-size:12px}.cost strong{font-size:29px}}
+@media(max-width:735px){body{font-size:14px}main,header,footer{width:calc(100% - 28px)}header{height:58px}.brand{font-size:12px;gap:6px}.brand svg{width:26px;height:26px}.exact{font-size:11px;gap:5px}.hero,.select,.output{grid-template-columns:1fr;gap:0}.hero{padding:22px 0 15px}.intro{font-size:14px;line-height:1.8}.bench{margin-top:16px;padding:14px 18px 16px;border-radius:13px}.metric{margin-top:9px}.kicker{font-size:11px}h1{margin:5px 0 8px}h2{font-size:17px}.input,.graph,.output,.proof{padding:16px}.input{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-content:center;align-items:center;border:0;border-bottom:1px solid var(--edge)}.matrix{grid-column:2;grid-row:1/4;margin:0;padding:0 9px;grid-template-columns:repeat(2,43px);gap:4px}.matrix button{height:42px;font-size:19px}.eq{text-align:left;margin-top:7px;font-size:19px}.graph svg{height:112px}.graph .help{font-size:12px}.leaves button{margin:0 1px;font-size:13px;height:32px;border-radius:4px}.leaves button[aria-pressed=true]{outline-offset:0}.legend{font-size:12px}.tag{font-size:13px}.panel{margin-bottom:13px;border-radius:14px}.test{border-left:0;border-top:1px solid var(--edge);padding:16px 0 0;margin-top:17px}.products{font-size:21px;min-height:28px}.steps{gap:14px}.proof summary{font-size:15px}footer{display:block;font-size:12px}.fix{display:block;margin-bottom:4px}}
+@media(max-width:365px){.brand{letter-spacing:0;font-size:11px}.input,.graph,.output,.proof{padding:13px}.num{margin-right:6px}.matrix{grid-template-columns:repeat(2,38px)}.matrix button{height:38px}.cost{gap:5px}.save{padding:3px 6px}.steps{gap:9px}.check{gap:9px}.toggles{gap:5px}.bench small{font-size:12px}.cut{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#102e35"/><path d="M8 24v-7l8-6 8 6v7M16 11V6M16 24v-7l8-6" stroke="#87e5c5" stroke-width="2" fill="none"/><g fill="#fff"><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="24" r="2.3"/><circle cx="16" cy="24" r="2.3"/><circle cx="24" cy="24" r="2.3"/></g></svg> HMR / PHASE LAB</div>
+  <span class="exact" id="verified" role="status">検証中</span>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="kicker">GF(2) &nbsp; / &nbsp; 2 × 2</div>
+      <h1>決定木で位相を直す</h1>
+      <p class="intro">4つの測定結果から、必要な符号補正をまとめて求めます。項ごとに CCZ を置くと何個必要でしょうか。共通の積をくくると、同じ符号をより少ないゲートで作れる場合があります。</p>
+    </div>
+    <div class="bench">
+      <div class="line"><small>16通りの平均 CCZ 数</small><span class="cut" id="cut"></span></div>
+      <div class="metric"><span>項ごと</span><i class="bar"></i><b id="mean0"></b></div>
+      <div class="metric after"><span>階数分解</span><i class="bar" id="bar"></i><b id="mean1"></b></div>
+    </div>
+  </section>
+  <noscript>計算と表示には JavaScript を有効にしてください。</noscript>
+  <section class="panel select">
+    <div class="input">
+      <h2><span class="num">01</span>測定結果 S</h2>
+      <p class="help">数字を押すと 0 と 1 が切り替わります。</p>
+      <div class="matrix" id="matrix" role="group" aria-label="行列 S の成分"></div>
+      <div class="eq">f = a y<sup>T</sup> S z</div>
+    </div>
+    <div class="graph">
+      <div class="line"><h2><span class="num">02</span>補正を選ぶ決定木</h2><span class="tag" id="path"></span></div>
+      <p class="help">S の上段から行ごとに読み、0 なら左、1 なら右へ進みます。</p>
+      <figure>
+        <svg id="tree" viewBox="0 0 640 138" preserveAspectRatio="none" aria-label="4回の測定による決定木と選んだ経路" role="img"></svg>
+        <div class="leaves" id="leaves" role="group" aria-label="各葉の最小 CCZ 数"></div>
+        <figcaption class="legend"><span>各葉の数字は最小 CCZ 数</span><button class="action" id="next">次の葉へ →</button></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="panel output">
+    <div>
+      <h2><span class="num">03</span>この葉の補正回路</h2>
+      <div class="steps" aria-live="polite"><span class="cost"><strong id="old"></strong><small>CCZ</small></span><span class="arrow">→</span><span class="cost ok"><strong id="new"></strong><small>CCZ</small></span><span class="save" id="save"></span></div>
+      <div class="products" id="formula"></div>
+      <p class="help">⊕ は XOR です。各積を 1 個の CCZ で実装します。</p>
+    </div>
+    <div class="test">
+      <h3>入力を変えて符号を照合</h3>
+      <p class="help">下のビットは数式の検算用です。決定木の分岐には使いません。</p>
+      <div class="toggles" id="vars" role="group" aria-label="検算用の入力"></div>
+      <div class="check" aria-live="polite"><span>元の符号 <b id="sign0"></b></span><span>補正の符号 <b id="sign1"></b></span><span class="ok" id="final"></span></div>
+    </div>
+  </section>
+  <details class="panel proof">
+    <summary>なぜ階数が最小 CCZ 数になるのか</summary>
+    <p><b>モデルの範囲</b>　HMR で補助ビットを X 基底で測定して消すとき、測定結果に応じて符号が残ります。ここでは既知の測定結果を S とし、残る符号を (−1)<sup>f</sup>、<i>f = a y<sup>T</sup> S z</i> と置きます。5つの入力ビットは独立で、ほかの非線形な中間値は使えないとします。X、CX、Z、CZ、古典制御の費用は 0、アフィン線形式を引数にとる CCZ だけを 1 と数えます。</p>
+    <p><b>上界</b>　GF(2) 上で S の 1 をひとつ選び、その列 u と行 v の外積 uv<sup>T</sup> を S に XOR します。選んだ列と行が消え、階数が 1 下がります。これを繰り返すと、各段で <i>a (u<sup>T</sup>y)(v<sup>T</sup>z)</i> を 1 個の CCZ で作れます。パリティを作る CX は CCZ の直後に逆順で戻します。</p>
+    <p><b>下界</b>　a を 0 と 1 に固定した式の XOR を取ると、二次式 <i>g = y<sup>T</sup> S z</i> が残ります。極形式 <i>B(x,w) = g(x⊕w) ⊕ g(x) ⊕ g(w) ⊕ g(0)</i> の行列は、対角ブロックが 0、非対角ブロックが S と S<sup>T</sup> なので階数は 2 rank(S) です。1 個の CCZ の差分は最大 3 個の線形式を通る二次以下の式です。対応する交代行列の階数は偶数で高々 2。無料の符号の差分は一次以下で寄与は 0 です。階数の劣加法性から最低でも rank(S) 個が必要です。</p>
+    <p><b>平均費用</b>　4測定が独立かつ公平なとき、階数が 0、1、2 の葉は順に <span id="counts"></span> 個。平均は <code>(0 × 1 + 1 × 9 + 2 × 6) / 16 = 21/16</code> です。各成分に個別に CCZ を使うと平均 2 個です。</p>
+  </details>
+</main>
+<footer><span class="fix">HMR 符号補正の理論例</span><span>一般角回転、測定前の計算、回路全体の費用は含みません。実回路の削減率は別途検証が必要です。</span></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const bits=(n,len)=>Array.from({length:len},(_,i)=>(n>>(len-1-i))&1);
+const dot=(a,b)=>(a[0]&b[0])^(a[1]&b[1]);
+function decompose(s){
+  const w=s.slice(), terms=[];
+  while(w.includes(1)){
+    const p=w.indexOf(1), i=p>>1,j=p&1;
+    const u=[w[j],w[j+2]],v=[w[2*i],w[2*i+1]];
+    terms.push([u,v]);
+    for(let r=0;r<2;r++) for(let c=0;c<2;c++) w[2*r+c]^=u[r]&v[c];
+  }
+  return terms;
+}
+function run({s,terms},[a,b,c,d,e]){
+  const f=a&((b&s[0]&d)^(b&s[1]&e)^(c&s[2]&d)^(c&s[3]&e));
+  const g=terms.reduce((v,[u,w])=>v^(a&dot(u,[b,c])&dot(w,[d,e])),0);
+  return [f,g];
+}
+const states=Array.from({length:16},(_,id)=>{
+  const s=bits(id,4),terms=decompose(s),weight=s.reduce((x,y)=>x+y,0);
+  return {s,terms,weight,rank:terms.length};
+});
+let pass=0,base=0,opt=0,counts=[0,0,0];
+for(const t of states){
+  const [a,b,c,d]=t.s;
+  if(t.rank!==(!t.weight?0:1+((a&d)^(b&c)))) throw Error("rank");
+  for(let n=0;n<32;n++){
+    const [f,g]=run(t,bits(n,5)); if(f===g) pass++;
+  }
+  base+=t.weight; opt+=t.rank; counts[t.rank]++;
+}
+$("verified").textContent=pass+" / 512 件一致";
+if(pass!==512) $("verified").classList.add("failed");
+$("mean0").textContent=base/16;
+$("mean1").textContent=opt/16;
+$("bar").style.setProperty("--fill",100*opt/base+"%");
+$("cut").textContent=(100-100*opt/base)+"% 減";
+$("counts").textContent=counts.join("、");
+let id=15,input=[1,1,0,0,1];
+function add(group,title,click){
+  const b=document.createElement("button"); b.type="button"; b.title=title;
+  b.setAttribute("aria-label",title); b.addEventListener("click",click); $(group).appendChild(b);
+  return b;
+}
+const matrix=Array.from({length:4},(_,k)=>add("matrix","S の "+(1+(k>>1))+" 行 "+(1+(k&1))+" 列",()=>choose(id^(8>>k))));
+const leaves=states.map(({s,rank},n)=>{
+  const b=add("leaves",s.join("")+"、CCZ "+rank+" 個",()=>choose(n));
+  b.textContent=rank;b.className="r"+rank;return b;
+});
+const names=["a","y₁","y₂","z₁","z₂"];
+const toggles=names.map((x,n)=>add("vars",x,()=>{input[n]^=1;check();}));
+$("next").onclick=()=>choose((id+1)%16);
+function tree(){
+  let paths="",active="",nodes="";
+  for(let d=0;d<=4;d++){
+    for(let k=0;k<(1<<d);k++){
+      const x=(k+.5)*640/(1<<d),y=7+31*d,hit=k===(id>>(4-d));
+      if(d>0){
+        const px=((k>>1)+.5)*640/(1<<(d-1));
+        const edge="M"+px+" "+(y-31)+"V"+(y-21)+"H"+x+"V"+y;
+        if(hit)active+=edge;else paths+=edge;
+      }
+      nodes+='<circle cx="'+x+'" cy="'+y+'" r="'+(hit?5.4:3.9)+'" fill="'+(hit?"#006c5c":"#b7c9c7")+'"/>';
+    }
+  }
+  $("tree").innerHTML='<g fill="none" stroke-linejoin="round"><path stroke="#cad8d6" stroke-width="1.6" d="'+paths+'"/><path stroke="#00816b" stroke-width="3.4" d="'+active+'"/></g>'+nodes;
+}
+function linear(v,name){
+  const parts=v.flatMap((bit,n)=>bit?[name+"<sub>"+(n+1)+"</sub>"]:[]);
+  return parts.length===2?"("+parts.join(" ⊕ ")+")":parts[0];
+}
+function choose(n){
+  id=n;const {s,terms,weight,rank}=states[n];
+  matrix.forEach((b,i)=>{b.textContent=s[i];b.setAttribute("aria-pressed",Boolean(s[i]));});
+  leaves.forEach((b,i)=>b.setAttribute("aria-pressed",i===n));
+  $("path").textContent=s.join(""); $("old").textContent=weight; $("new").textContent=rank;
+  $("save").textContent=weight===rank?"同じ費用":(weight-rank)+" 個削減";
+  $("formula").innerHTML="f = "+(terms.map(([u,v])=>"a "+linear(u,"y")+" "+linear(v,"z")).join(" ⊕ ")||"0");
+  tree();check();
+}
+function check(){
+  toggles.forEach((b,n)=>{b.innerHTML="<i>"+names[n]+"</i> "+input[n];b.setAttribute("aria-pressed",Boolean(input[n]));});
+  const [f,g]=run(states[id],input);
+  $("sign0").textContent=f?"−1":"+1"; $("sign1").textContent=g?"−1":"+1";
+  $("final").textContent=f===g?"積は +1":"積は −1";
+  $("final").className=f===g?"ok":"failed";
+}
+choose(id);
+</script>
+</body>
+</html>
