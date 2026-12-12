@@ -6,7 +6,7 @@ This independent reconstruction reproduces the one-paid saving reported by Gemin
 - Physical candidate csa5_merged36.kmb, SHA-256 f5f462889794905dc385d7c46a7f7b74b3275da1f98440b7b022dfdfd2facf1f. 36 qubits, 33 general rotations, expected paid 1425.5625 (was 1426.5625), expected HMR 1164.4375 (was 1167.4375), 19,780 operations (was 19,784), reaction depth 1,374 unchanged. Expected synthesis-inclusive cost 59,860.01846.
 - Two-row window: six to five CCX, six to three HMR, 88 to 84 operations, free CZ only for measurement phase corrections. This is not Gemini's reported 71-operation implementation.
 - Exact symbolic data, phase, rotation table and measurement-history equivalence: all 3,133,452 legal inputs. No later references to any of the six old internal measurement keys.
-- Both salts passed with one shot for each legal input. The 64-shot run is separate; its receipts are not included here unless added later. No Kaggle submission.
+- Both salts passed with one shot for each legal input. The official 64-shot runs also both passed (200,540,928 shots per salt). Default: 59,860.05218781934; notebook: 59,860.00639897168. See [default64.json](default64.json) and [notebook64.json](notebook64.json). No Kaggle submission.
 
 ## Reproduce
 
