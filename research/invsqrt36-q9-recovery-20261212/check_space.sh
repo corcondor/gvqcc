@@ -19,6 +19,7 @@ for f in transport cubic; do
 done
 python "$root/joint/obstruction.py" | cmp - "$root/joint/obstruction.json"
 python "$root/joint/three.py" | cmp - "$root/joint/three.json"
+python "$root/joint/boundary.py" | cmp - "$root/joint/boundary.json"
 python "$root/joint/joint.py" | cmp - "$root/joint/joint.json"
 cmp "$root/joint/joint36.kmb" joint36.kmb
 echo 'PASS. Mixed q10/q33 restoration and lower bound.'
