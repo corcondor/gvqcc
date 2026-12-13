@@ -1,0 +1,51 @@
+name: InvSqrt36 coupled interval and Boolean optimization
+on:
+  push:
+    branches:
+      - research/openai-math-global-circuit-geometry-20261213
+    paths:
+      - 'research/openai-math-global-geometry-20261213/interval-joint/**'
+      - '.github/workflows/invsqrt36-interval-joint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        pair: ['16,10', '16,27']
+        cut: [7712, 7844]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MIP_SECONDS: '90'
+      CEGIS_ROUNDS: '3'
+      FACTOR_BUDGET: '3'
+      PAIR: ${{ matrix.pair }}
+      CUT: ${{ matrix.cut }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical solvers
+        run: pip install numpy==2.2.6 scipy==1.15.3
+      - name: Download pinned real parent ancestor and run optimization
+        working-directory: research/openai-math-global-geometry-20261213/interval-joint
+        run: |
+          curl --fail --retry 3 -L 'https://raw.githubusercontent.com/corcondor/gvqcc/c52d42ca4337b531fc0b99ce0d0922c59b9de034/research/invsqrt36-encoded-regions-20261213/next/early36.kmb' -o early36.kmb
+          python -u optimize.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interval-joint-${{ matrix.pair }}-${{ matrix.cut }}
+          path: |
+            research/openai-math-global-geometry-20261213/interval-joint/result.json
+            research/openai-math-global-geometry-20261213/interval-joint/candidate.kmb
+            research/openai-math-global-geometry-20261213/interval-joint/NOTICE
+            research/openai-math-global-geometry-20261213/interval-joint/LICENSE.txt
+          if-no-files-found: error
