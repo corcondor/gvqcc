@@ -1,0 +1,26 @@
+{
+  "bank": 2,
+  "table_sha256": "b11431443065a3a608113e94442a731925f050961093f4385183a678243c97b0",
+  "inputs_used": "0..1215",
+  "inputs_excluded": "1216..1218",
+  "address_grid": {
+    "high_count": 76,
+    "low_count": 16,
+    "encoding": "x = 16h + l"
+  },
+  "delta": "Y(x) = angle_words_bank_1(x) XOR angle_words_bank_2(x)",
+  "mixed_difference": "T[h,l] = Y(16h+l) XOR Y(16h) XOR Y(l) XOR Y(0)",
+  "contraction": "For every nonzero c in GF(2)^15, rows of M(c) are XOR_{l=1..15} c[l]*T[h,l], h=1..75.",
+  "contraction_rows": 75,
+  "contraction_columns": 35,
+  "output_span_rank": 24,
+  "nonzero_low_combinations": 32767,
+  "rank_histogram": {
+    "24": 32767
+  },
+  "separate_basis_slices_minimum_rank_one_terms": 360,
+  "independent_output_rank": 15,
+  "independent_output_polar_ccx_lower_bound": 192,
+  "proof": "The global output span and the row space of every M(c), c nonzero, have the same rank 24. For any nonzero linear functional b on this output span, its scalar high-by-low matrix must have trivial right kernel. A nonzero c in that kernel would annihilate every row of M(c) under b, contrary to those rows spanning the entire output space.",
+  "scope": "A decomposition treating the 15 low basis slices separately needs 360 rank-one terms. With the same address split, a decomposition treating the 24 output basis elements separately needs at least 192 terminal CCX if each CCX contributes at most two of the 15 required rank-one terms for one output basis element. Neither bound applies to general coupled reversible circuits."
+}

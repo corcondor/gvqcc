@@ -1,0 +1,63 @@
+{
+  "parent": {
+    "sha256": "b1bf192354e906b5f4dde5d3efb1f5baa58fedd314f9613e65c832739cefe183",
+    "num_ops": 20616,
+    "qubits": 36,
+    "ccx": 1332.9375,
+    "cswap": 52.0,
+    "ccz": 37.0,
+    "mean_paid": 1421.9375,
+    "mean_hmr": 1140.6875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.3125
+  },
+  "candidate": {
+    "sha256": "30ef11ff868771c6f6e6c64f2165872b24e577c4286e427c56f2d3cb182b85d8",
+    "num_ops": 20680,
+    "qubits": 36,
+    "ccx": 1332.9375,
+    "cswap": 52.0,
+    "ccz": 35.0,
+    "mean_paid": 1419.9375,
+    "mean_hmr": 1140.6875,
+    "mean_T": 19.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1424.8125
+  },
+  "expected_cost_delta": "54",
+  "changed_gates": [
+    {
+      "op_index": 7642,
+      "operation": "CCZ q18 q22 q0 if b474",
+      "probability": "1/2"
+    },
+    {
+      "op_index": 8249,
+      "operation": "CCZ q13 q17 q1 if b522",
+      "probability": "1/2"
+    },
+    {
+      "op_index": 9051,
+      "operation": "CCZ q24 q0 q34 if b602",
+      "probability": "1/2"
+    },
+    {
+      "op_index": 9373,
+      "operation": "CCZ q18 q22 q32",
+      "probability": "1/2"
+    }
+  ],
+  "identities_checked": 128,
+  "reaction_depth": 1337,
+  "optimum_scope": "whole 7T expansion of chosen existing CCZ instructions",
+  "verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+  "exact_proof": {
+    "substitutions_are_exact_on_arbitrary_local_quantum_register": true,
+    "signed_phase_identity_checked_rationally": true,
+    "guards_checked_on_all_outer_and_explicit_classical_values": true,
+    "all_other_serialized_operations_identical_after_reversing_substitutions": true,
+    "arbitrary_measurement_history_equivalence_to_parent": true,
+    "legal_input_count": 3133452
+  }
+}

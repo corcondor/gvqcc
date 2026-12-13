@@ -1,0 +1,60 @@
+{
+  "source": {
+    "sha256": "d41766b808f4c603dfd244c749cd46b735943d4c891ac37e5a6be429146a55ea",
+    "num_ops": 20695,
+    "qubits": 36,
+    "ccx": 1321.625,
+    "cswap": 52.0,
+    "ccz": 48.3125,
+    "mean_paid": 1421.9375,
+    "mean_hmr": 1140.6875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.3125
+  },
+  "candidate": {
+    "sha256": "d6fe9f7419fdfa407411d37dc7df80c20acf01bc735c36df17763b2fba20c665",
+    "num_ops": 20755,
+    "qubits": 36,
+    "ccx": 1321.625,
+    "cswap": 52.0,
+    "ccz": 47.984375,
+    "mean_paid": 1421.609375,
+    "mean_hmr": 1140.6875,
+    "mean_T": 7.796875,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1423.55859375
+  },
+  "guarded_gate": "CCZ q18 q22 q0 if b474",
+  "index": 7642,
+  "used_measurements": [
+    [
+      15,
+      "b0"
+    ],
+    [
+      37,
+      "b1"
+    ],
+    [
+      59,
+      "b2"
+    ],
+    [
+      81,
+      "b3"
+    ],
+    [
+      103,
+      "b4"
+    ],
+    [
+      125,
+      "b5"
+    ]
+  ],
+  "arithmetic_phase_identity_cases": 512,
+  "total_delta_vs_paid": "567/64",
+  "total_delta_vs_joint5": "-9/64",
+  "reaction_depth": 1328
+}
