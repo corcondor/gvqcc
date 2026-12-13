@@ -1,0 +1,39 @@
+name: InvSqrt 9051 independent exact reproduction
+on:
+  push:
+    branches: [research/invsqrt-9051-repro-20261213]
+    paths:
+      - 'research/invsqrt-temporal-guard-tensor-20261213/reproduce9051.py'
+      - '.github/workflows/invsqrt-9051-repro.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: python3 -m pip install --disable-pip-version-check numpy==2.5.4 kickmix==1.0.0
+      - name: Rebuild pinned parent
+        run: |
+          set -euo pipefail
+          path=research/invsqrt-mythos-handoff-20261213/rebuild_parent.sh
+          pin=984a9884b15a266afef8888c5f8f2eea45eba128
+          curl -fLsS --retry 2 "https://raw.githubusercontent.com/corcondor/gvqcc/$pin/$path" -o /tmp/rebuild-parent.sh || gh api -H 'Accept: application/vnd.github.raw+json' "repos/corcondor/gvqcc/contents/$path?ref=$pin" > /tmp/rebuild-parent.sh
+          bash /tmp/rebuild-parent.sh "$PWD/work"
+      - name: Reproduce exact guarded product relation and lifetime
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -u research/invsqrt-temporal-guard-tensor-20261213/reproduce9051.py --parent work/parent.kmb --native-dir work/pinned/research/invsqrt36-encoded-regions-20261213/next/base --out results 2>&1 | tee results/audit.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: invsqrt-9051-audit
+          path: results/
+          if-no-files-found: error
