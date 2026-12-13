@@ -1,0 +1,68 @@
+{
+  "parent_sha256": "be74d28cb413fa6fd5592fe9a413b1e9dd8a0ba54d965904b0b3c23709d42e8d",
+  "parent_bytes": 184332,
+  "expected_paid": 1420.5,
+  "expected_cost": 59677.768456,
+  "initial": {
+    "cuts": 58,
+    "rank": 1005,
+    "phase_terms": 34,
+    "inputs": 3133452,
+    "errors": [
+      111482,
+      445928,
+      478646,
+      1344791,
+      1478238,
+      1517525,
+      1596090,
+      1783712,
+      1914584,
+      2027183,
+      2142999
+    ],
+    "all_errors_q11_zero_p4_zero": true
+  },
+  "joint": [
+    {
+      "cuts": 58,
+      "rank": 1005,
+      "systems": 81900,
+      "solutions": 0
+    },
+    {
+      "cuts": 208,
+      "rank": 2097,
+      "systems": 81900,
+      "solutions": 0
+    }
+  ],
+  "restricted": {
+    "p3_gauge": 0,
+    "p3_p4_gauge": 0,
+    "care_p4": 0,
+    "direct_y9": 0,
+    "joint_cubic_planes": 651,
+    "joint_cubic_solutions": 0,
+    "flag_phase_bases": 58,
+    "flag_dp_states": 33,
+    "flag_solutions": 0
+  },
+  "quotient": {
+    "groups": 2049,
+    "dimensions": {
+      "1": 1,
+      "2": 4,
+      "4": 1017,
+      "28": 1,
+      "32": 5,
+      "33": 1013,
+      "34": 8
+    },
+    "local_completed_m_support": 1,
+    "local_pairs": 20490,
+    "status": "timeout before full support-3 scan"
+  },
+  "status": "NO_ACCEPTED_CANDIDATE",
+  "official_candidate_shots": 0
+}

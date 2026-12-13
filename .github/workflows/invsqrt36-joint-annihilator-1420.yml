@@ -1,0 +1,83 @@
+name: InvSqrt 1420 joint annihilator
+on:
+  push:
+    branches: [research/invsqrt36-joint-annihilator-1420-20261213]
+    paths:
+      - 'research/invsqrt36-joint-annihilator-1420-20261213/**'
+      - '.github/workflows/invsqrt36-joint-annihilator-1420.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Exact parent and 11-counterexample regression
+        working-directory: research/invsqrt36-joint-annihilator-1420-20261213
+        run: |
+          echo 'be74d28cb413fa6fd5592fe9a413b1e9dd8a0ba54d965904b0b3c23709d42e8d  parent.kmb' | sha256sum -c -
+          python -u joint_search.py --regression-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-1420
+          path: research/invsqrt36-joint-annihilator-1420-20261213/receipt.json
+  joint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        stop: [14500, 15250]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned verifier and guard implementation
+        run: |
+          git fetch --no-tags --depth=1 origin 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194
+          d=research/invsqrt36-joint-annihilator-1420-20261213
+          for f in inv_guard.py native_kmb.py verify_submission_invsqrt.py; do
+            git show 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194:research/invsqrt36-encoded-regions-20261213/next/base/$f > "$d/$f"
+          done
+          python -m pip install numpy==2.2.6 kickmix==1.0.0
+      - name: Joint synthesis and full-domain CEGIS
+        working-directory: research/invsqrt36-joint-annihilator-1420-20261213
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -o pipefail
+          python -u joint_search.py --stop ${{ matrix.stop }} --m-support 3 --iterations 4 | tee search.log
+      - name: Save candidate and symbolic receipt before official verification
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joint-${{ matrix.stop }}-candidate-and-search
+          path: |
+            research/invsqrt36-joint-annihilator-1420-20261213/receipt.json
+            research/invsqrt36-joint-annihilator-1420-20261213/search.log
+            research/invsqrt36-joint-annihilator-1420-20261213/candidate.kmb
+            research/invsqrt36-joint-annihilator-1420-20261213/NOTICE
+            research/invsqrt36-joint-annihilator-1420-20261213/LICENSE.txt
+      - name: Official verifier only for an actual candidate
+        working-directory: research/invsqrt36-joint-annihilator-1420-20261213
+        run: |
+          if [ ! -f candidate.kmb ]; then echo 'No accepted candidate; no score claim'; exit 0; fi
+          python verify_submission_invsqrt.py candidate.kmb --shots-per-x 64 --batch-size 6132 --max-workers 2 > default64.json
+          python verify_submission_invsqrt.py candidate.kmb --salt notebook-verification --shots-per-x 64 --batch-size 6132 --max-workers 2 > notebook64.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joint-${{ matrix.stop }}-official
+          if-no-files-found: ignore
+          path: |
+            research/invsqrt36-joint-annihilator-1420-20261213/default64.json
+            research/invsqrt36-joint-annihilator-1420-20261213/notebook64.json
