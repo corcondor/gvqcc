@@ -41,7 +41,10 @@ def run_walker(binary, parent, prefix, inputs=None):
     args = [str(binary), str(parent), str(HMR_SEED), str(prefix)]
     if inputs is not None:
         args.append(str(inputs))
-    return list(map(int, subprocess.check_output(args, text=True).split()))
+    lines = subprocess.check_output(args, text=True).splitlines()
+    geometry = tuple(map(int, lines[0].split()))
+    probes = [tuple(map(int, row.split())) for row in lines[1:]]
+    return geometry, probes
 
 
 def summarize_hmr(path):
@@ -77,9 +80,9 @@ def main():
         subprocess.run(["c++", "-O3", "-std=c++20", str(source), "-o", str(binary)], check=True)
         fixture = work / "official_inputs.bin"
         make_fixture(fixture)
-        q, ops, unconstrained, unconstrained_in_scope = run_walker(binary, args.parent, work / "arbitrary")
-        q2, ops2, official_support, official_in_scope = run_walker(binary, args.parent, work / "official", fixture)
-        if (q, ops) != (q2, ops2):
+        (q, ops, unconstrained, unconstrained_in_scope), probes = run_walker(binary, args.parent, work / "arbitrary")
+        (q2, ops2, official_support, official_in_scope), probes2 = run_walker(binary, args.parent, work / "official", fixture)
+        if (q, ops, probes) != (q2, ops2, probes2):
             raise RuntimeError("Parent geometry changed between passes.")
         total_moves, span_moves = summarize_hmr(work / "official.hmr")
     payload = {
@@ -97,6 +100,11 @@ def main():
         },
         "hmr_moves_across_more_than_eight_operations_within_one_lexical_segment": total_moves,
         "selected_pressure_spans": span_moves,
+        "zero_test_window_spectator_screen": [
+            {"operation": op, "next_non_diagonal_use_is_hmr_or_reset": next_reset,
+             "no_later_non_diagonal_reference": unseen}
+            for op, next_reset, unseen in probes
+        ],
     }
     result = json.dumps(payload, indent=2) + "\n"
     if args.output:

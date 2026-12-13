@@ -64,6 +64,9 @@ int main(int argc, char** argv) {
     std::vector<std::pair<uint64_t, Word>> scopes;
     std::vector<int64_t> previous_q(width,-1), previous_b(cbits,-1);
     int64_t latest_scope_change=-1;
+    const std::vector<uint64_t> probes{144701113,146008426,151152149,151847411};
+    std::vector<std::vector<bool>> observed(probes.size(),std::vector<bool>(width));
+    std::vector<unsigned> next_reset(probes.size());
     std::ofstream advances(std::string(argv[3])+".hmr");
     advances<<"start,end,q,b,current_scope,prev_q,prev_b\n";
     Word scope = ~Word(0);
@@ -119,7 +122,17 @@ int main(int argc, char** argv) {
             }
         }
         if (opcode&64) previous_b[bit]=k;
-        for(size_t operand=0;operand<qubit_count;++operand) previous_q[get(operand)]=k;
+        for(size_t operand=0;operand<qubit_count;++operand) {
+            const auto lane=get(operand);
+            previous_q[lane]=k;
+            const bool diagonal=base==0x10||base==0x13||base==0x20||base==0x30;
+            if(diagonal||k<probes.front()) continue;
+            for(size_t i=0;i<probes.size()&&probes[i]<=k;++i) {
+                if(observed[i][lane]) continue;
+                observed[i][lane]=true;
+                next_reset[i] += base==0x12 || base==0x50;
+            }
+        }
         if (opcode==0x81) {
             latest_scope_change=k;
             scopes.push_back({k,scope});
@@ -157,4 +170,7 @@ int main(int argc, char** argv) {
     }
     if(in_interval) report << interval_begin << '\t' << num_ops << '\n';
     std::cout<<width<<" "<<num_ops<<" "<<maximum_count<<" "<<maximum_scoped_count<<"\n";
+    for(size_t i=0;i<probes.size();++i) {
+        std::cout<<probes[i]<<" "<<next_reset[i]<<" "<<std::count(observed[i].begin(),observed[i].end(),false)<<"\n";
+    }
 }
