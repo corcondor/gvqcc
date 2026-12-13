@@ -1,0 +1,79 @@
+name: InvSqrt causal temporal guard-tensor synthesis
+on:
+  push:
+    branches: [research/invsqrt-temporal-guard-tensor-20261213]
+    paths:
+      - 'research/invsqrt-temporal-guard-tensor-20261213/**'
+      - '.github/workflows/invsqrt-temporal-guard-tensor-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthesize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [none, joint5]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install native verifier
+        run: python3 -m pip install --disable-pip-version-check kickmix==1.0.0 numpy==2.5.4
+      - name: Recover exact parent with provenance
+        run: |
+          set -euo pipefail
+          path=research/invsqrt-mythos-handoff-20261213/rebuild_parent.sh
+          pin=984a9884b15a266afef8888c5f8f2eea45eba128
+          curl -fLsS --retry 2 "https://raw.githubusercontent.com/corcondor/gvqcc/$pin/$path" -o /tmp/rebuild-parent.sh || gh api -H 'Accept: application/vnd.github.raw+json' "repos/corcondor/gvqcc/contents/$path?ref=$pin" > /tmp/rebuild-parent.sh
+          bash /tmp/rebuild-parent.sh "$PWD/work"
+      - name: Search and prove exact candidates
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp work/NOTICE work/LICENSE.txt results/
+          python3 -u research/invsqrt-temporal-guard-tensor-20261213/optimize.py --parent work/parent.kmb --native-dir work/pinned/research/invsqrt36-encoded-regions-20261213/next/base --out results --variant ${{ matrix.variant }} --sample 2048 --rounds 2 --depth 8 --beam 64 2>&1 | tee results/search.log
+      - name: Persist candidate before official evaluation
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tensor-search-${{ matrix.variant }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Official verifier, full domain and 64 shots per salt
+        run: |
+          set -euo pipefail
+          if [ ! -f results/candidate.kmb ]; then
+            echo "No certified candidate; no official PASS claimed."
+            exit 0
+          fi
+          for salt in default notebook-verification; do
+            args=()
+            if [ "$salt" != default ]; then args=(--salt "$salt"); fi
+            python3 -u work/verify_submission_invsqrt.py results/candidate.kmb --shots-per-x 64 --batch-size 6132 --max-workers 2 "${args[@]}" | tee "results/official-$salt.json"
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("results")
+          s=json.loads((p/"result.json").read_text())
+          a=[json.loads((p/f"official-{x}.json").read_text()) for x in ("default","notebook-verification")]
+          assert all(r["status"]=="PASS" and r["verified_shots"]==200540928 and r["circuit_sha256"]==s["candidate_sha256"] for r in a)
+          assert all(r["num_qubits"]==36 for r in a)
+          s["official"] = a
+          s["status"] = "OFFICIAL_BOTH_SALTS_PASS"
+          s["beats_reported_gemini_cost_both"] = all(r["score"]<59711.50 for r in a)
+          (p/"result.json").write_text(json.dumps(s,indent=2))
+          PY
+      - name: Persist full verifier receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tensor-official-${{ matrix.variant }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 14
