@@ -1,0 +1,71 @@
+name: InvSqrt eight-product lift exhaustive rank cosets
+on:
+  push:
+    branches: [research/openai-math-global-circuit-geometry-20261213]
+    paths:
+      - 'research/invsqrt-8lift-20261213/**'
+      - '.github/workflows/invsqrt-8lift-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {part: 0, begin: 0, end: 16}
+          - {part: 1, begin: 16, end: 32}
+          - {part: 2, begin: 32, end: 48}
+          - {part: 3, begin: 48, end: 63}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - name: Enumerate the complete 25-dimensional kernel for each target
+        working-directory: research/invsqrt-8lift-20261213
+        run: |
+          python compile.py prepare
+          g++ -O3 -march=native rank_coset.cpp -o rank_coset
+          ./rank_coset 25 ${{ matrix.begin }} ${{ matrix.end }} < rank_input.txt > rank_output_${{ matrix.part }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rank-${{ matrix.part }}
+          path: research/invsqrt-8lift-20261213/rank_output_*.txt
+          if-no-files-found: error
+  physical:
+    needs: exhaustive
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank-*
+          path: research/invsqrt-8lift-20261213
+          merge-multiple: true
+      - name: Reconstruct pinned competitive parent template
+        working-directory: research/openai-math-global-geometry-20261213/interval-joint
+        run: curl --fail --retry 3 -L 'https://raw.githubusercontent.com/corcondor/gvqcc/c52d42ca4337b531fc0b99ce0d0922c59b9de034/research/invsqrt36-encoded-regions-20261213/next/early36.kmb' -o early36.kmb
+      - name: Compile all three widths and replay every legal input and formal measurement debt
+        working-directory: research/invsqrt-8lift-20261213
+        run: python -u compile.py compile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-8lift-COEFFICIENT-ONLY
+          path: |
+            research/invsqrt-8lift-20261213/*.kmb
+            research/invsqrt-8lift-20261213/receipt.json
+            research/invsqrt-8lift-20261213/rank_output_*.txt
+            research/openai-math-global-geometry-20261213/interval-joint/LICENSE.txt
+            research/openai-math-global-geometry-20261213/interval-joint/NOTICE
+          if-no-files-found: error
