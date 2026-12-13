@@ -285,7 +285,7 @@ def row_plan(p,guards,d,mode):
             j=len(rows);rows.append(f);bitbasis_add(B,f,1<<j)
         coeff.append((m,bitbasis_solve(B,f)))
     r=len(rows)
-    if r>10:return None
+    if r>10 or (mode==2 and r>6):return None
     combos=[]
     for v in range(1,1<<r):
         f=0
@@ -349,7 +349,7 @@ def find_plans(k,meta,d,targets,base_debt,base_gain,max_depth,beam_size):
     prioritized=[]
     if base_gain>0:prioritized.append(((),base_debt,base_gain))
     near.sort(key=lambda a:a[:4])
-    prioritized.extend((ids,p,gain) for _,_,_,ids,p,gain in near[:96])
+    prioritized.extend((ids,p,gain) for _,_,_,ids,p,gain in near[:48])
     for ids,p,gain in prioritized:
         if ids in seen:continue
         seen.add(ids);c,bad=guards.split(p)
@@ -434,7 +434,7 @@ def selftest():
         def __init__(self):
             self.B=BDD();g=self.B.fresh();h=self.B.fresh()
             self.stable={1:(0,()),g:(3,(0,)),h:(7,(1,))}
-            self._a={1:frozenset([0]),g:frozenset([1]),h:frozenset([2])}
+            self._a={0:frozenset(),1:frozenset([0]),g:frozenset([1]),h:frozenset([2])}
         def anf(self,g):
             if g not in self._a:
                 v,l,h=self.B.nodes[g];a,b=self.anf(l),self.anf(h)
