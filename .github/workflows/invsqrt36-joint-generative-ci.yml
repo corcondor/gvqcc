@@ -1,0 +1,121 @@
+name: InvSqrt joint generative long CI
+on:
+  push:
+    branches: [research/invsqrt36-joint-generative-ci-20261214]
+    paths:
+      - 'research/invsqrt36-joint-generative-ci-20261214/**'
+      - '.github/workflows/invsqrt36-joint-generative-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned native parser and guard model
+        run: |
+          git fetch --no-tags --depth=1 origin 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194
+          d=research/invsqrt36-joint-generative-ci-20261214
+          for f in native_kmb.py inv_guard.py; do
+            git show 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194:research/invsqrt36-encoded-regions-20261213/next/base/$f > "$d/$f"
+          done
+          python -m pip install numpy==2.2.6 z3-solver==4.15.4.0
+          cd "$d"
+          python -u joint_generate.py --selftest
+  synth:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        plan: [division-triple, division-upper, division-lower, division-full, square-pair, suffix, early]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies and exact parent
+        run: |
+          git fetch --no-tags --depth=1 origin 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194
+          d=research/invsqrt36-joint-generative-ci-20261214
+          for f in native_kmb.py inv_guard.py; do
+            git show 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194:research/invsqrt36-encoded-regions-20261213/next/base/$f > "$d/$f"
+          done
+          python -m pip install numpy==2.2.6 z3-solver==4.15.4.0
+      - name: Long joint reversible synthesis and exact CEGIS
+        working-directory: research/invsqrt36-joint-generative-ci-20261214
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          mkdir -p out
+          set -o pipefail
+          timeout --signal=INT --kill-after=60s 17100s python -u joint_generate.py --plan ${{ matrix.plan }} --seconds 15800 --degree 2 --extra --out out 2>&1 | tee out/search.log
+      - name: Preserve model, receipt, actual KMB and source before verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joint-gen-${{ matrix.plan }}
+          path: |
+            research/invsqrt36-joint-generative-ci-20261214/out/
+            research/invsqrt36-joint-generative-ci-20261214/joint_generate.py
+            research/invsqrt36-tensor-geometry-invariants-20261214/gemini/LICENSE.txt
+            research/invsqrt36-tensor-geometry-invariants-20261214/gemini/NOTICE
+          retention-days: 90
+  official:
+    needs: synth
+    if: ${{ always() && needs.synth.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        plan: [division-triple, division-upper, division-lower, division-full, square-pair, suffix, early]
+        salt: [default, notebook-verification]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: joint-gen-${{ matrix.plan }}
+          path: incoming
+      - name: Check for exact candidate
+        id: gate
+        run: |
+          candidate="$(find incoming -name candidate.kmb -print -quit 2>/dev/null || true)"
+          if [ -z "$candidate" ]; then echo 'candidate=false' >> "$GITHUB_OUTPUT"; exit 0; fi
+          cp "$candidate" candidate.kmb
+          echo 'candidate=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.candidate == 'true'
+        with:
+          python-version: '3.12'
+      - name: Full official verification, one salt
+        if: steps.gate.outputs.candidate == 'true'
+        run: |
+          git fetch --no-tags --depth=1 origin 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194
+          git show 6c870e02012b6e41e44fdfa7d2b4cdb974cd7194:research/invsqrt36-encoded-regions-20261213/next/base/verify_submission_invsqrt.py > verify.py
+          python -m pip install numpy==2.2.6 kickmix==1.0.0
+          sha256sum candidate.kmb
+          if [ "${{ matrix.salt }}" = default ]; then
+            python -u verify.py candidate.kmb --shots-per-x 64 --batch-size 6132 --max-workers 2 > official.json
+          else
+            python -u verify.py candidate.kmb --salt notebook-verification --shots-per-x 64 --batch-size 6132 --max-workers 2 > official.json
+          fi
+          cat official.json
+          python -c 'import json; j=json.load(open("official.json")); assert j["score"] < 59677.768456, j'
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outputs.candidate == 'true'
+        with:
+          name: joint-gen-official-${{ matrix.plan }}-${{ matrix.salt }}
+          path: |
+            candidate.kmb
+            official.json
+          retention-days: 90
