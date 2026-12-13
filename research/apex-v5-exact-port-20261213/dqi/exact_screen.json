@@ -1,0 +1,208 @@
+{
+  "parent_sha256": "1a854030307cec0b0df744ad4be285ca61dac6a7fb8ad0bdea4a8466d4f760c5",
+  "num_qubits": 900,
+  "num_operations": 159390997,
+  "num_bits": 693816,
+  "conditional_costs": [
+    {
+      "anchor": 144701113,
+      "scope": [
+        2842068,
+        144688828
+      ],
+      "zero": [
+        103,
+        131,
+        210,
+        217,
+        328,
+        347
+      ],
+      "classical_nonconstant": [],
+      "phase_gate_sha256": "00ef42954cd27dc11d9d5732eac9ff939f52ddb3b62e51f97989f515a1138a5d",
+      "phase_inputs": [
+        2,
+        5,
+        7,
+        44,
+        54,
+        69,
+        72,
+        81,
+        83,
+        97,
+        112,
+        115,
+        121,
+        156,
+        163,
+        179,
+        189,
+        215,
+        232,
+        243,
+        276,
+        277,
+        280,
+        359
+      ],
+      "local_paid_parent": "29.5",
+      "local_paid_debt_search": "29.5",
+      "phase_degree": 24
+    },
+    {
+      "anchor": 146008426,
+      "scope": [
+        2842068,
+        145996496
+      ],
+      "zero": [
+        63,
+        112,
+        115,
+        179,
+        189,
+        243
+      ],
+      "classical_nonconstant": [],
+      "phase_gate_sha256": "74b91f0d05dfd5ca97d2a2f269df638a7fc40b647fd61317144d79580ca00886",
+      "phase_inputs": [
+        5,
+        15,
+        30,
+        44,
+        48,
+        67,
+        98,
+        103,
+        121,
+        123,
+        131,
+        146,
+        156,
+        162,
+        163,
+        190,
+        210,
+        255,
+        261,
+        276,
+        307,
+        328,
+        379,
+        837
+      ],
+      "local_paid_parent": "29.5",
+      "local_paid_debt_search": "29.5",
+      "phase_degree": 24
+    },
+    {
+      "anchor": 151152149,
+      "scope": [
+        2842068,
+        151101280
+      ],
+      "zero": [
+        146,
+        151,
+        168,
+        277,
+        280,
+        359,
+        379
+      ],
+      "classical_nonconstant": [],
+      "phase_inputs": [
+        2,
+        7,
+        15,
+        26,
+        40,
+        48,
+        63,
+        69,
+        72,
+        83,
+        85,
+        156,
+        179,
+        188,
+        189,
+        210,
+        217,
+        219,
+        261,
+        276,
+        291,
+        307,
+        385,
+        429
+      ],
+      "q168_exit": "(not q15) AND (not q63)",
+      "requires_output_permutation": true,
+      "local_paid_parent": "29",
+      "local_paid_debt_search": "29",
+      "phase_degree": 24
+    },
+    {
+      "anchor": 151847411,
+      "scope": [
+        2842068,
+        151835648
+      ],
+      "zero": [
+        44,
+        78,
+        131,
+        163,
+        168,
+        328
+      ],
+      "classical_nonconstant": [],
+      "phase_gate_sha256": "eaaa4f913e12a00f2e4256c7455b1fb789a0c77abfbab4e9e3b7a43807cf9ef1",
+      "phase_inputs": [
+        1,
+        9,
+        26,
+        30,
+        54,
+        72,
+        81,
+        85,
+        97,
+        146,
+        151,
+        162,
+        179,
+        188,
+        189,
+        219,
+        232,
+        243,
+        277,
+        280,
+        287,
+        347,
+        359,
+        379
+      ],
+      "local_paid_parent": "29.5",
+      "local_paid_debt_search": "29.5",
+      "phase_degree": 24
+    }
+  ],
+  "batched_debt_search": {
+    "source": "https://github.com/corcondor/gvqcc/pull/597",
+    "controls": 24,
+    "clean": 6,
+    "visited_states": 200472,
+    "considered_retirement_edges": 9776955,
+    "minimum_local_paid_within_search": "29.5"
+  },
+  "full_tape_exact_simple_paid_checks": {
+    "paid_operations": 317734,
+    "identity_or_clifford_by_propagated_constants": 0,
+    "unchanged_physical_held_product": 0
+  },
+  "dqicandidate_generated": false
+}
