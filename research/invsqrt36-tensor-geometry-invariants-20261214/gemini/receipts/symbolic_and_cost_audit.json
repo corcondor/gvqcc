@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "all_3133452_inputs_all_histories_symbolic_equivalence": true,
+  "parent_1421_4375": {
+    "sha256": "aac3cb2d1db273279a6e3478812b65b3333e8028f604414745c81d5581c7715f",
+    "num_ops": 20703,
+    "qubits": 36,
+    "ccx": 1332.9375,
+    "cswap": 52.0,
+    "ccz": 36.5,
+    "mean_paid": 1421.4375,
+    "mean_hmr": 1140.6875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1422.8125,
+    "reaction_depth": 1337,
+    "expected_official_cost": 59711.518456
+  },
+  "candidate_1420_5000": {
+    "sha256": "be74d28cb413fa6fd5592fe9a413b1e9dd8a0ba54d965904b0b3c23709d42e8d",
+    "num_ops": 20551,
+    "qubits": 36,
+    "ccx": 1332.125,
+    "cswap": 52.0,
+    "ccz": 36.375,
+    "mean_paid": 1420.5,
+    "mean_hmr": 1140.875,
+    "mean_T": 5.5,
+    "mean_rot": 33.0,
+    "paid_plus_T_over_4": 1421.875,
+    "reaction_depth": 1334,
+    "expected_official_cost": 59677.768456
+  },
+  "delta": {
+    "mean_paid": -0.9375,
+    "expected_official_cost": -33.75,
+    "num_ops": -152,
+    "reaction_depth": -3
+  },
+  "official_verifier_64shots": {
+    "total_verified_shots": 401081856,
+    "default": {
+      "status": "PASS",
+      "salt": "default",
+      "score": 59677.76565204544,
+      "toffoli_equivalent": 1657.7157125568178,
+      "toffoli_count": 1420.4998519304747,
+      "max_toffoli_count": 1534,
+      "t_count": 5.500280710778401,
+      "rotation_count": 33.0,
+      "rotation_eps": 3.034714522048628e-13,
+      "num_qubits": 36,
+      "reaction_depth": 1334,
+      "num_ops": 20551,
+      "verified_shots": 200540928,
+      "worst_error_over_tolerance": 0.9985689384124458,
+      "worst_x": 716,
+      "circuit_sha256": "be74d28cb413fa6fd5592fe9a413b1e9dd8a0ba54d965904b0b3c23709d42e8d"
+    },
+    "notebook": {
+      "status": "PASS",
+      "salt": "notebook",
+      "score": 59677.790340985746,
+      "toffoli_equivalent": 1657.7163983607152,
+      "toffoli_count": 1420.5005061011784,
+      "max_toffoli_count": 1534,
+      "t_count": 5.5004072435527975,
+      "rotation_count": 33.0,
+      "rotation_eps": 3.034714522048628e-13,
+      "num_qubits": 36,
+      "reaction_depth": 1334,
+      "num_ops": 20551,
+      "verified_shots": 200540928,
+      "worst_error_over_tolerance": 0.9985689384124458,
+      "worst_x": 716,
+      "circuit_sha256": "be74d28cb413fa6fd5592fe9a413b1e9dd8a0ba54d965904b0b3c23709d42e8d"
+    }
+  }
+}
