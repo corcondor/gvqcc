@@ -1,0 +1,75 @@
+{
+  "status": "EXACT_LOCAL_REORDER_DIAGNOSTIC_NOT_ADOPTED",
+  "parent_sha256": "34176c1ee08bbabf941123ceb78665bdba2eef33d29bcfe3a0b8392bb0d36ba6",
+  "candidate_sha256": "6ceb399fc85cfba0929201f11d7a81e78ab69d5cb980a1b05f1b4ed9ad03ef85",
+  "source_sha256": "de53cf1c3e9bf87e18c4648b04e1a94644f652d93c1b18d6431b569f31f499b0",
+  "qubits": 36,
+  "ops": 21270,
+  "expected_paid_delta": 0,
+  "local_checks": 1024,
+  "formal_clean_check": {
+    "domain": 3133452,
+    "formal_coins": 813,
+    "active_q30_zero": true,
+    "prefix_reset_failures": 0
+  },
+  "old_hmr": 13489,
+  "new_hmr": 13479,
+  "conditional_rank": 6,
+  "witness": {
+    "fixed_history": "HMR op13448=1; other raw HMR=0",
+    "panel": 16384,
+    "affine_rank": 35,
+    "cubic_rank": 6231,
+    "monomial_columns": 7807,
+    "witness_size": 2588,
+    "data_witness_size": 14,
+    "target_support": 526,
+    "full_witness_generated_by": "verify_mediator.py --receipt"
+  },
+  "screens": {
+    "single_product_arbitrary": {
+      "windows": 772,
+      "multi_direction": 770,
+      "not_rank2_quadratic": 2,
+      "candidates": 0
+    },
+    "affine_exit_panel": {
+      "panel": 8192,
+      "trials": 2273,
+      "candidates": 0
+    },
+    "common_selector": {
+      "windows": 79,
+      "rank_pairs": {
+        "2_to_2": 29,
+        "3_to_3": 20,
+        "4_to_4": 15,
+        "5_to_5": 10,
+        "6_to_6": 5
+      },
+      "reachable_panel": 8192,
+      "candidates": 0
+    },
+    "signed_interaction": {
+      "windows": 12,
+      "common_selector_trials": 24,
+      "reachable_panel": 16384,
+      "candidates": 0
+    },
+    "recoupling": {
+      "panel": 16384,
+      "planes": 35,
+      "ordered_complementary_pairs": 560,
+      "trials": 2240,
+      "base_quadratic_rank": 586,
+      "fits": 16,
+      "different_mediator_plane_fits": 0
+    }
+  },
+  "native_verifier": "not run",
+  "official_verifier": "not run",
+  "latest_parent_retested": false,
+  "main_changed": false,
+  "submission": false
+}
