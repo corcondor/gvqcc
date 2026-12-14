@@ -1,0 +1,66 @@
+{
+  "status": "research_only_not_adopted",
+  "parent564_sha256": "1695ebfff38d27ad5962b0009e8225c4991379296a0ada24616e7e06f78e3c22",
+  "parent578_sha256": "51f6f98d17c09eda66188bb9239e11bae5de9a55f2b9b1391e6a2f45a35abaed",
+  "candidate_sha256": "2e5bc1cf8ab1efc3615c51d8f954e37b483bf052d4b5ed7ec3926f488e6ac46e",
+  "archive": "GVQCC_QV2_889_MaskPortfolio_RESEARCH.zip",
+  "archive_sha256": "955aaa91f694d28ce789f7d2634cafb556026a3f78a8a2f63a274f6c008fcc80",
+  "qubits": 889,
+  "ops": 69275058,
+  "bits": 155799,
+  "static": {
+    "paid": 333648,
+    "CCX": 324805,
+    "CCZ": 8003,
+    "CSWAP": 840,
+    "HMR": 65290
+  },
+  "physical": {
+    "cells": 4026,
+    "plans": 26,
+    "unique_relations": 602,
+    "code_rank": 631,
+    "kernel_dimension": 3395,
+    "bank_width": 14,
+    "matrix_updates": 34563115,
+    "mask_bits": 48312,
+    "mask_writes": 879793,
+    "invalid_writes": 0
+  },
+  "coupled": {
+    "shots": 2048,
+    "parent564": 682401091,
+    "parent578": 681944793,
+    "candidate": 681941668,
+    "saved": 3125,
+    "mean_saved": 1.52587890625,
+    "value_diff": 0,
+    "phase_diff": 0,
+    "mask_diff": 0
+  },
+  "native": {
+    "version": "KickMix 1.0.0 alternate runtime",
+    "shots": 2048,
+    "ordinary_shots": 1024,
+    "ordinary_errors_both": 0,
+    "stress_value_errors_both": 214,
+    "raw_value_diff": 0,
+    "raw_mask_diff": 0,
+    "raw_phase_diff": 115,
+    "outside_shared_value_errors": 0,
+    "parent_mean_paid": 332979.5556640625,
+    "candidate_mean_paid": 332977.38623046875,
+    "parent_mean_CCX": 324183.02490234375,
+    "candidate_mean_CCX": 324180.85302734375,
+    "parent_mean_HMR": 64820.14794921875,
+    "candidate_mean_HMR": 64818.01708984375
+  },
+  "official_score": null,
+  "source_hashes": {
+    "portfolio_py": "5aa8729ca86b1911eeafd7327464518d060a39ceaf60c45e88c931ee85300703",
+    "portfolio_native_cpp": "497a7d4b2c39cc38f1801896571e4bea38a2e62a8a418aa82cd71cf44194eaab",
+    "mask_audit_cpp": "90424678a1d86a18a03c2ea9286bb2a34c3657c4cce5a0b99892c97714396ef9",
+    "portfolio_txt": "21ee110020eb7667d0e8eaa5549b4b326324b848a15b425a1ef6a8e3472b345d",
+    "lean": "d421481adbb3134983654505ee284a1a0be835be1fd65b25dc7103c8b1d32d65"
+  }
+}
