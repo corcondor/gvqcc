@@ -1,0 +1,16 @@
+setup 0s, candidate times 841
+debt 13764 (wire q23): linear dim 433, tested 394 times, hits 0  [253s]
+debt 13058 (wire q15): linear dim 453, tested 416 times, hits 0  [575s]
+debt 20484 (wire q28): linear dim 20, tested 0 times, hits 0  [575s]
+debt 13679 (wire q15): linear dim 434, tested 395 times, hits 0  [864s]
+debt 17433 (wire q15): linear dim 189, tested 146 times, hits 0  [923s]
+debt 20389 (wire q17): linear dim 29, tested 3 times, hits 0  [923s]
+debt 20401 (wire q30): linear dim 27, tested 2 times, hits 0  [923s]
+Traceback (most recent call last):
+  File "C:\Users\81808\.openclaw\gvqcc\isq36\p1420\tspan\quadspan.py", line 117, in <module>
+    ok, comb = in_span(Y, vr); tested += 1
+               ^^^^^^^^^^^^^^
+  File "C:\Users\81808\.openclaw\gvqcc\isq36\p1420\tspan\quadspan.py", line 58, in in_span
+    A = np.zeros((m, W + E), np.uint64); A[:, :W] = Y
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 361. KiB for an array with shape (624, 74) and data type uint64

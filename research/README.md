@@ -35,3 +35,7 @@
 - 提出ZIPの18ファイルハッシュとKaggleに実際に提出したか
 
 既存の研究資料はルートREADMEと、research_anthropic_dqi.md、research_chemistry_qrom.md、research_dqi_ibm_microsoft.md、chemistry_affine_loader_v3_report.mdを参照。今回の横断ノートはこれらの代替ではなく、検索可能な入口として整備したものです。
+
+## 2026-12-14 追記
+
+- [InvSqrt 36Q 1,420.5 親（`be74d28c…`）の負債返済スパン・係数表上限・回転下限（未達）](invsqrt36_p1420_debt_payment_span_20261214/REPORT_JA.md): 条件付き Toffoli を起動する負債 116 件の Clifford 返済（多時刻 Z＋1 時刻 CZ、全時刻）と CCZ 追加・負債どうしの XOR 合併を全数で閉鎖、係数表の作り直しの上限 margin ×1.405（2.27 paid 相当）、回転 33 面は実数階数 34/34 で合併不可・方式上の下限 R≥33 に親が一致。回路は含めない（親は SHA 参照）。

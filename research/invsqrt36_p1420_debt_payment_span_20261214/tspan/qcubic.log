@@ -1,0 +1,20 @@
+setup 1s, candidate times 449
+debt 13303: tested 414 times, 1-CCZ hits 0, 2-CCZ hits 0  [127s]
+debt 19640: tested 25 times, 1-CCZ hits 0, 2-CCZ hits 0  [130s]
+debt 12316: tested 431 times, 1-CCZ hits 0, 2-CCZ hits 0  [264s]
+debt 12733: tested 422 times, 1-CCZ hits 0, 2-CCZ hits 0  [390s]
+debt 13058: tested 417 times, 1-CCZ hits 0, 2-CCZ hits 0  [517s]
+debt 13764: tested 394 times, 1-CCZ hits 0, 2-CCZ hits 0  [628s]
+debt 20484: tested 1 times, 1-CCZ hits 0, 2-CCZ hits 0  [628s]
+debt 11332: tested 449 times, 1-CCZ hits 0, 2-CCZ hits 0  [782s]
+debt 13679: tested 395 times, 1-CCZ hits 0, 2-CCZ hits 0  [903s]
+   1-CCZ HIT debt 13623 t=13631 triple (8, 19, 23)
+   1-CCZ HIT debt 13623 t=13686 triple (8, 19, 23)
+Traceback (most recent call last):
+  File "C:\Users\81808\.openclaw\gvqcc\isq36\p1420\tspan\quadcubic.py", line 102, in <module>
+    Phi = functionals(VR, Vp); T = sig_tables(Phi)
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81808\.openclaw\gvqcc\isq36\p1420\tspan\quadcubic.py", line 36, in functionals
+    bits = np.unpackbits(R.view(np.uint8), axis=1, bitorder='little').astype(bool)   # rows x Sbits
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 3.46 MiB for an array with shape (886, 4096) and data type uint8

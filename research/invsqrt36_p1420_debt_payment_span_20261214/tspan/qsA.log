@@ -1,0 +1,10 @@
+setup 0s, candidate times 832
+debt 19640 (wire q14): linear dim 64, tested 24 times, hits 0  [2s]
+debt 12316 (wire q14): linear dim 467, tested 431 times, hits 0  [304s]
+debt 12733 (wire q9): linear dim 459, tested 422 times, hits 0  [632s]
+debt 11332 (wire q30): linear dim 484, tested 448 times, hits 0  [1006s]
+Traceback (most recent call last):
+  File "C:\Users\81808\.openclaw\gvqcc\isq36\p1420\tspan\quadspan.py", line 116, in <module>
+    Y = np.stack(Y); nzr = Y.any(axis=1); Y = Y[nzr]; keys = [kk for kk, z in zip(keys, nzr) if z]
+                                              ~^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 276. KiB for an array with shape (552, 64) and data type uint64
