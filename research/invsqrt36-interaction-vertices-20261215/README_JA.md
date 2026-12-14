@@ -12,9 +12,9 @@
 
 ## 1. 理論から実ゲートへの翻訳
 
-OpenAIの[積分交差恒等式の原証明](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/crossing-appendix.tex)はCARとWick縮約を使う。(J=iY=ZX=-XZ)。占有射影 (n=(I-Z)/2) に対し CCX = (I+n_an_b(X_t-I))、CCZ = (I-2n_an_bn_t)。これは符号を含めた厳密な演算子同定であり、物理的なスピンやテンソル価格をpaidと同一視しない。
+OpenAIの[積分交差恒等式の原証明](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/crossing-appendix.tex)はCARとWick縮約を使う。$J=iY=ZX=-XZ$。占有射影 $n=(I-Z)/2$ に対し CCX = $I+n_an_b(X_t-I)$、CCZ = $I-2n_an_bn_t$。これは符号を含めた厳密な演算子同定であり、物理的なスピンやテンソル価格をpaidと同一視しない。
 
-このコンパイラの正確な頂点型は、可逆データ更新 (T_{d,f}:x\mapsto x+d f(x))、対角位相 (D_p=(-1)^{p(x)})、HMRのKraus射影。Booleanの (f(x+d)=f(x)) でTは対合。一般に (D_p T=T D_p D_{f\Delta_d p})。非可換な順序交換で生じる高次項を必ず付ける。CAR由来のfSWAP=SWAP CZは局所2モードの規約。非隣接物理モードを固定した場合は中間占有パリティも必要。3417の全52 CSWAPでは局所符号関数の階数51、固定物理順の符号関数の階数52（既存監査）。局所符号が一致する682番 CSWAP q23 q12 q13 と20719番 CSWAP q23 q2 q10 も、固定順のフェルミオン置換符号まで同じとは限らない。2個のCCZを足す診断はpaidを減らさない。
+このコンパイラの正確な頂点型は、可逆データ更新 $T_{d,f}:x\mapsto x+d f(x)$、対角位相 $D_p=(-1)^{p(x)}$、HMRのKraus射影。Booleanの $f(x+d)=f(x)$ でTは対合。一般に $D_p T=T D_p D_{f\Delta_d p}$。非可換な順序交換で生じる高次項を必ず付ける。CAR由来のfSWAP=SWAP CZは局所2モードの規約。非隣接物理モードを固定した場合は中間占有パリティも必要。3417の全52 CSWAPでは局所符号関数の階数51、固定物理順の符号関数の階数52（既存監査）。局所符号が一致する682番 CSWAP q23 q12 q13 と20719番 CSWAP q23 q2 q10 も、固定順のフェルミオン置換符号まで同じとは限らない。2個のCCZを足す診断はpaidを減らさない。
 
 ## 2. 実例A：b1380=1 の四体有効相互作用（13474..13490）
 
@@ -49,7 +49,7 @@ OpenAIの[積分交差恒等式の原証明](https://github.com/openai/math/blob
 ```
 入口13474直前で a=q9,b=q7,t=q30,u=q15,v=q34,z=q23。全合法3,133,452入力・813個の独立形式HMR変数で、発火ガード b1380=1 上の t=0 を確認。接頭辞のR命令違反0。CCX後 t'=t+ab、CCZ符号 t'uv=tuv+abuv。加算はXOR。交換恒等式は CCZ(t,u,v) CCX(a,b;t)=CCX(a,b;t) CCZ(t,u,v) C^3Z(a,b,u,v)（作用は右から左）。作業線が媒介する四体項を捨ててはならない。
 
-局所全体の符号は (L_2+ab(uv+u+v+z))。(L_2=1+q1+q27+q1 q27+av+ab+a+az+u q1+au)。b1381のHMR符号と条件付きCZは相殺する。したがってこの部分では測定した q30 を後段の実データとして復元する必要はない。b1381を読む命令は13490のみ。
+局所全体の符号は $L_2+ab(uv+u+v+z)$。$L_2=1+q1+q27+q1 q27+av+ab+a+az+u q1+au$。b1381のHMR符号と条件付きCZは相殺する。したがってこの部分では測定した q30 を後段の実データとして復元する必要はない。b1381を読む命令は13490のみ。
 
 ### 2a. 四体相互作用の下界（有限・再現可能）
 
@@ -122,6 +122,16 @@ PUSH/POPは不変。8量子線の全256代入×ガード2×生測定2=1024局所
 
 13468/13471のCCXが作るq9,q15の生成式と、13474/13475の4次相互作用を同一境界の問題とする。入口を13473に固定して2→1を反復しない。q30の早期解放を別の積の保持に使う場合、(i)対象q30はそのガードでclean、(ii)値が復元されるまでq30の他の読出しなし、(iii)HMR後の全位相を消せる、(iv)全ガードは使用時刻で確定、(v)親の全回転制御と出力が一致、を確認。交換子が作る4体項・測定位相も統合する。
 
-数理としては、符号付き頂点の再結合（CAR由来の符号と、Booleanの (D_p T=T D_pD_{f\Delta_d p})）、相互作用の次数の双対証人、条件付きGLランク、作業線の生存区間を同じ実命令に紐付けた。算術テンソル幾何学の切断価格はこの比較の補助量であって、paidに換算しない。最新20d30376の実バイナリ取得・SHA照合後、同じ方程式を出口の観測量に対して立て直す。新規paid削減0、Kaggle提出なし、公式検証なし。
+数理としては、符号付き頂点の再結合（CAR由来の符号と、Booleanの $D_p T=T D_pD_{f\Delta_d p}$）、相互作用の次数の双対証人、条件付きGLランク、作業線の生存区間を同じ実命令に紐付けた。算術テンソル幾何学の切断価格はこの比較の補助量であって、paidに換算しない。最新20d30376の実バイナリ取得・SHA照合後、同じ方程式を出口の観測量に対して立て直す。新規paid削減0、Kaggle提出なし、公式検証なし。
 
-再現用の親は所有者提供の34176c1e実KMB。追加の簡潔な再現器・原票は同ディレクトリに記録する。
+## 5. 再現器と原票
+
+- [verify_mediator.py](./verify_mediator.py): 標準ライブラリのみ。SHA256固定の親を読み、独立に局所1024チェック、全域形式clean証明、16384行からの双対証人再生成、rank6、候補KMBのバイト一致を再現する。
+- [receipt_summary.json](./receipt_summary.json): 実行済み結果と限定探索の件数。探索全体のソースではなく、上記再現器が扱うのは主要な具体例と証明。
+- 実行時はassertを無効にしない。元ZIPは別途所有者から取得。
+
+```bash
+python verify_mediator.py /path/to/InvSqrt36_34176c1e_for_Gemini.zip --out reproduced.kmb --receipt reproduced.json
+```
+
+ローカルの独立再生成で候補SHA256が一致。リポジトリに格納した再現器のGit blob SHAは b0c835b49e796df267447e093118cb9b6975c500（ローカル実行済みファイルと一致）。
