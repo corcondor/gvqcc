@@ -1,0 +1,64 @@
+{
+  "parent_sha256": "40dc0aa0e1258251e112697fb117f69c072cf680738ee09c811d803d2fc5dd39",
+  "candidate": null,
+  "paid": 1419.375,
+  "official_rerun": false,
+  "exact_col2": {
+    "care_words": 1024,
+    "variables": 10,
+    "target_rank": 4,
+    "planes": 174251,
+    "cosets": 174241,
+    "rank_one": 174231,
+    "rank_two": 10,
+    "exact_factor_tests": 40950,
+    "unprocessed": 0,
+    "feasible_5_AND": false
+  },
+  "fixed_hyperplane": {
+    "sample": 4346,
+    "forward_masks": 31,
+    "reverse_masks": 31,
+    "forward_max_rank": 6,
+    "reverse_max_rank": 13,
+    "first_factor_tests": [
+      21736,
+      31872
+    ]
+  },
+  "dense_terminal": {
+    "sample": 8427,
+    "mask": 49280,
+    "first_factor_tests": 60174,
+    "rank": 13,
+    "missing": 2
+  },
+  "variable_split": {
+    "sample": 8427,
+    "forward_masks": 121,
+    "reverse_masks": 121,
+    "reverse_prefix_log": 110,
+    "reverse_resumed": 11,
+    "complete_mask_loop": true,
+    "winner": null
+  },
+  "terminal_one_external": {
+    "sample": 16593,
+    "checked": [
+      400,
+      300
+    ],
+    "total": [
+      10785,
+      43053
+    ],
+    "witnesses": 0
+  },
+  "coefficient": {
+    "full_inputs": 3133452,
+    "selector_rank": 4,
+    "product_count": 28,
+    "product_innovation_rank": 28
+  },
+  "status": "no new physical circuit; not adopted"
+}
