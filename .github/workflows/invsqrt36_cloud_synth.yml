@@ -1,0 +1,102 @@
+name: InvSqrt36 Cloud SAT Synthesis (05ce1650)
+
+on:
+  push:
+    branches:
+      - research/invsqrt36-cloud-synth-20261214
+  workflow_dispatch:
+
+jobs:
+  synth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: m69_k6_cms_s1
+            job: isqrt_m69
+            k: 6
+            solver: cmsat
+            seed: 1
+          - id: m69_p4_k6_cms_s2
+            job: isqrt_m69_p4
+            k: 6
+            solver: cmsat
+            seed: 2
+          - id: m69_k6_cad_s3
+            job: isqrt_m69
+            k: 6
+            solver: cadical195
+            seed: 3
+          - id: s13_k6_cms_s1
+            job: isqrt_s13
+            k: 6
+            solver: cmsat
+            seed: 1
+          - id: s03_k8_cms_s1
+            job: isqrt_s03
+            k: 8
+            solver: cmsat
+            seed: 1
+          - id: b1b2_fwd_h2_k8_cms_s1
+            job: b1b2_fwd_h2_p2q23
+            k: 8
+            solver: cmsat
+            seed: 1
+          - id: b1b2_fwd_h2_k8_cad_s2
+            job: b1b2_fwd_h2_p2q23
+            k: 8
+            solver: cadical195
+            seed: 2
+          - id: b1b2_fwd_all5_k9_cms_s1
+            job: b1b2_fwd_all5
+            k: 9
+            solver: cmsat
+            seed: 1
+          - id: b1b2_rev_b1407_k8_cms_s1
+            job: b1b2_rev_h0_and_b1407
+            k: 8
+            solver: cmsat
+            seed: 1
+          - id: b1b2_rev_p2all10_k8_cms_s1
+            job: b1b2_rev_h0_p2all10
+            k: 8
+            solver: cmsat
+            seed: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CryptoMiniSat and PySAT
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-sat pycryptosat || pip install python-sat
+      - name: Run CEGAR SAT synthesis
+        run: |
+          mkdir -p out
+          SOLVER="${{ matrix.solver }}"
+          python -c "import pycryptosat" 2>/dev/null || {
+            if [ "$SOLVER" = "cmsat" ]; then
+              echo "pycryptosat unavailable, falling back to cadical195"
+              SOLVER="cadical195"
+            fi
+          }
+          timeout 2200 python research/invsqrt36-cloud-synth-20261214/cegar_synth.py \
+            --targets research/invsqrt36-cloud-synth-20261214/targets.json \
+            --job "${{ matrix.job }}" \
+            --k "${{ matrix.k }}" \
+            --solver "$SOLVER" \
+            --threads 4 \
+            --seed "${{ matrix.seed }}" \
+            --time-limit 2100 \
+            --max-sols 3 \
+            --out "out/${{ matrix.id }}.json" || true
+          ls -la out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synth-${{ matrix.id }}
+          path: out/
+          retention-days: 7
