@@ -16,4 +16,10 @@
 2. 固定した [上流の補助コード](https://github.com/corcondor/gvqcc/blob/86c0abc609312096758b111f88ef4341ef098e4c/research/c45_3215_to_3200/head_search_source.zip) を `head/` に配置。ライセンスと帰属は [上流NOTICE](https://github.com/corcondor/gvqcc/blob/86c0abc609312096758b111f88ef4341ef098e4c/research/c45_3215_to_3200/NOTICE_v4.txt) と親の記載に従ってください。Python 3.12、NumPy、KickMix 1.0.0、`native_kmb.py` と公開 Chemistry verifier が必要です。
 3. `PYTHONPATH=deps:verifiers:. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B build_recovered3179_27.py` を空の出力先で実行。出力は `recovered3179/`、照合結果は `independent_checks_recovered3179.json`。元の3179ファミリーを作るスクリプトはここでは使いません。
 
-このコミットはまずソースと確定マスクを保存します。実回路のZIPが別コミットに載るまでは、このディレクトリをバイナリ保管済みとは扱いません。
+## 実回路のZIP
+
+[`Chemistry_3179R_dfthcsos.zip`](Chemistry_3179R_dfthcsos.zip) に **ANGLEの全15 KMBと `submission.npz`** を収録。新規解探索や検証器の再実行をせず、確定マスクから回路を再生成し、ファミリーSHAを上記の認定値に照合しました。
+
+- 今回保存したZIP SHA-256: `aaf5aad0522fbbb35ba6fb3a701abaa141bf7a094ba58838d865f839269833f2`（1,596,125 bytes）。ZIPコンテナのハッシュは以前の保全用パッケージと異なります。
+- [16ファイルのSHA-256](CIRCUIT_SHA256SUMS.txt)。ZIP展開先で `sha256sum -c CIRCUIT_SHA256SUMS.txt` で確認できます。
+
