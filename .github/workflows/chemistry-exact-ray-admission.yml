@@ -1,0 +1,28 @@
+name: Chemistry exact ray admission
+on:
+  pull_request:
+    paths:
+      - 'research/chemistry_exact_ray_admission/**'
+      - '.github/workflows/chemistry-exact-ray-admission.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/chemistry_exact_ray_admission/Admission.lean | tee lean.log
+          if grep -E 'sorryAx|Lean.ofReduceBool' lean.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-ray-proof-log
+          path: lean.log
