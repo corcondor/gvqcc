@@ -1,0 +1,25 @@
+name: Rithvik890 local affine transfer laws
+on:
+  pull_request:
+    paths:
+      - 'research/rithvik890_affine/**'
+      - '.github/workflows/rithvik890-affine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Local laws only
+        shell: bash
+        run: |
+          set -euo pipefail
+          LEAN="$HOME/.elan/bin/lean"
+          "$LEAN" --version
+          "$LEAN" -DwarningAsError=true research/rithvik890_affine/PhaseFusion.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
