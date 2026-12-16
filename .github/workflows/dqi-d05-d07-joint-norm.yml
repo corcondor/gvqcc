@@ -1,0 +1,34 @@
+name: DQI D05-D07 joint norm certificate
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_d05_d07_joint_norm/**'
+      - '.github/workflows/dqi-d05-d07-joint-norm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify quotient certificate
+        run: python3 research/dqi_d05_d07_joint_norm/verify_norm_kernel.py --full
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check local identities and audit axioms
+        working-directory: research/dqi_d05_d07_joint_norm
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true JointNorm.lean | tee lean.log
+          python3 - <<'PY'
+          import re
+          s=open("lean.log").read()
+          rows=re.findall(r"depends on axioms: \[([^\]]*)\]",s)
+          assert len(rows)+s.count("does not depend on any axioms")==8,s
+          for row in rows:
+              assert {x.strip() for x in row.split(",") if x.strip()} <= {"propext","Classical.choice","Quot.sound"},row
+          PY
