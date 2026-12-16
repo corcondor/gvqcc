@@ -1,0 +1,41 @@
+{
+  "status": "research_only_not_adopted",
+  "original_sha256": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
+  "parent_pr": 546,
+  "parent_sha256": "61df70fd1e21d1a84edee7e79b91f498342442fe7a63271316113e48889a8b1a",
+  "hmr_pass_pr": 547,
+  "child_sha256": "3d5cb90ba3abbc48b40c5ee3e2a320798971588d18dae3eeefccf8a8d47bd98b",
+  "width": 889,
+  "ops": 58413260,
+  "static": {
+    "CCX": 324831,
+    "CCZ": 8003,
+    "CSWAP": 840,
+    "HMR": 65299,
+    "paid": 333674
+  },
+  "new_HMR_removed": 38,
+  "new_paid_removed_vs_PR546": 0,
+  "native_matched": {
+    "engine": "KickMix 1.0.0 alternate",
+    "shots_each": 1024,
+    "base_mean_paid": 333238.90625,
+    "child_mean_paid": 333229.9501953125,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "mask_errors": 0,
+    "raw_output_mismatches": 0
+  },
+  "coupled_matched_PR546": {
+    "shots": 2048,
+    "weights": "ordinary 1024, uniform 512, dense 512",
+    "value_differences": 0,
+    "phase_differences": 0,
+    "mask_differences": 0,
+    "parent_total_paid": 682456371,
+    "child_total_paid": 682456371
+  },
+  "official_102400": false,
+  "official_score": false,
+  "absolute_stress_correctness": false
+}
