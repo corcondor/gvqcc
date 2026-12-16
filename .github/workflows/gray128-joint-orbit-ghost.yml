@@ -1,0 +1,55 @@
+name: Gray128 joint orbit ghost transport strict and native
+on:
+  pull_request:
+    paths:
+      - 'research/gray128_joint_orbit_ghost/**'
+      - '.github/workflows/gray128-joint-orbit-ghost.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          lean -DwarningAsError=true research/gray128_joint_orbit_ghost/Proof.lean | tee proof.log
+          python3 - <<'PY'
+          import re
+          s=open('proof.log').read()
+          rows=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(rows)+len(re.findall(r'does not depend on any axioms',s))==10,s
+          for row in rows:
+              assert {x.strip() for x in row.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'},row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joint-orbit-ghost-lean
+          path: proof.log
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install kickmix==1.0.0 numpy==2.2.6
+      - run: |
+          set -euo pipefail
+          cd research/gray128_joint_orbit_ghost
+          python verify_sparse_chart.py | tee chart.json
+          python native_chart.py | tee chart_native.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joint-orbit-ghost-native
+          path: |
+            research/gray128_joint_orbit_ghost/chart*.json
+            research/gray128_joint_orbit_ghost/*.kmb
