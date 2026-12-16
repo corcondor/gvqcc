@@ -1,0 +1,49 @@
+name: Rithvik 890 public source and branch-local proof
+on:
+  pull_request:
+    paths:
+      - 'research/rithvik890_branch/**'
+      - '.github/workflows/rithvik890-branch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/rithvik890_branch/Branch.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+  upstream-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire public source without credentials and inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          url='https://www.kaggle.com/api/v1/datasets/download/rithvikredrouthu/qcc-milestone-generators'
+          if curl --fail --location --retry 1 --max-time 300 "$url" -o work/source.zip && python research/rithvik890_branch/source_inventory.py work/source.zip work/source_inventory.json; then
+            echo 'Public source inventoried; exact KMB not yet built.'
+          else
+            python -m pip install kagglehub==1.0.3
+            python -c 'import kagglehub; print(kagglehub.dataset_download("rithvikredrouthu/qcc-milestone-generators",output_dir="work/dataset"))'
+            python research/rithvik890_branch/source_inventory.py work/dataset work/source_inventory.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rithvik890-public-source-inventory
+          path: work/source_inventory.json
+          if-no-files-found: warn
