@@ -1,0 +1,19 @@
+name: QV2 889 width frontier Lean
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_width_frontier_20261202/**'
+      - '.github/workflows/qv2-889-width-frontier-lean.yml'
+  workflow_dispatch:
+jobs:
+  local-laws:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          set -o pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_width_frontier_20261202/WidthFrontier.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
