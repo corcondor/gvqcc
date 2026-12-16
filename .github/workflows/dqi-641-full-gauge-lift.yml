@@ -1,0 +1,27 @@
+name: DQI 641 full gauge lift local certificates
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_641_full_gauge_lift/**'
+      - '.github/workflows/dqi-641-full-gauge-lift.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 concrete CRT and ledger laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_641_full_gauge_lift/Local.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-gauge-lift-lean
+          path: lean.log
