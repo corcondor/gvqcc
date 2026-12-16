@@ -1,0 +1,26 @@
+name: General895 V19 local algebra
+on:
+  pull_request:
+    paths:
+      - 'research/general895_v19/**'
+      - '.github/workflows/general895-v19.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/general895_v19/PrefixComparator.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v19-local-algebra
+          path: lean.log

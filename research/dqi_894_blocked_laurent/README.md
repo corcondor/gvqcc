@@ -1,0 +1,10 @@
+# Blocked Laurent solve on exact #503
+Research only: fixed weight-35 Padé/unit-gap profiles; no all-legal-input DQI, official score or submission. Replace the two magnitude conversion stages of the four exact #503 tapes; preserve the prefix, dual-gauge scan, reverse prefix and register mapping. Recursive middle-product blocks solve the 18-term triangular Laurent recurrence in-place, retaining the original 71 inverse cache lifetimes per direction. Dynamic programming selects 17 blocks, covering each of the 153 strict triangular pairs exactly once. Rank sum 59 rather than 153 field products per Laurent pass; each field product costs 42 CCX. The recurrence and its reversal appear in each converter, hence (153-59)*42*4=15792 fewer unconditional executed paid gates. Two converter stages each 89778 -> 81882 paid. Actual four complete fixed-profile tapes:
+| profile | #503 dense | new dense | ops |
+|---|---:|---:|---:|
+|34|245801|230009|19998154|
+|33|250181|234389|20090552|
+|30|265409|249617|20515048|
+|26|296453|280661|21539012|
+Profile34 uniform 230002.519531, mixed 223330.371094; same panel definitions as #503. 7168 independent complete-tape checks (four dense, profile34 uniform+mixed), all five error counts zero. 79 admitted randomized word-level comparisons and reversals passed. Full splice verifies 18 serialized operand streams per tape. #504 is a separate local norm-closing result (118 to 103/97/94 at 54/57/60Q); its integration contract is not verified here. #505 and #506 were unavailable (404) during lookup. No claim of integration or adoption of those PRs.
+Reproduce using the previous #503/#500 working tree, place blocked_laurent.py and fuse_blocked.py at its root, run PYTHONPATH=base:base/parent python blocked_laurent.py then python fuse_blocked.py; run the independent C++ replays as in #503 with the Blocked_ prefix. Exact KMBs, scripts and receipts accompany this change. Lean verifies the finite partition and resource arithmetic, not general circuit correctness. Literature: Giorgi/Grenet/Roche (ISSAC 2020, doi:10.1145/3373207.3404061), Dumas/Grenet (Fast in-place accumulation, JSC). Inherited Apache-2.0 and NOTICE.

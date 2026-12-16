@@ -1,0 +1,24 @@
+name: 894Q live convolution cache laws
+on:
+  pull_request:
+    paths:
+      - 'research/dqi_894_liveconv/**'
+      - '.github/workflows/dqi-894-liveconv.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Local algebra and resource identities
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/dqi_894_liveconv/LiveConv.lean | tee lean.log
+          ! grep -E 'sorryAx|uses .sorry.' lean.log

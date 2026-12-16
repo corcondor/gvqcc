@@ -1,0 +1,25 @@
+name: General DQI flag erase Lean
+on:
+  pull_request:
+    paths:
+      - 'research/general895/**'
+      - '.github/workflows/general895-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check local phase and comparator certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/general895/GeneralFlagErase.lean | tee /tmp/lean.log
+          if grep -E 'sorryAx|Lean.ofReduceBool|error:' /tmp/lean.log; then exit 1; fi

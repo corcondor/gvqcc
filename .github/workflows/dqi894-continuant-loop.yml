@@ -1,0 +1,33 @@
+name: 894Q continuant loop cancellation certificate
+on:
+  pull_request:
+    paths:
+      - 'research/dqi894_continuant_loop/**'
+      - '.github/workflows/dqi894-continuant-loop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 local algebra
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/dqi894_continuant_loop/ContinuantLoop.lean | tee axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axioms.log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python research/dqi894_continuant_loop/audit.py | tee audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-continuant-certificate
+          path: |
+            axioms.log
+            audit.json
