@@ -1,0 +1,22 @@
+name: QV2 889 exact coin-debt local Lean
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_889_coin_debt_retire/**'
+      - '.github/workflows/qv2-889-coin-debt-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_889_coin_debt_retire/CoinDebt.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
