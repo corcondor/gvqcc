@@ -1,0 +1,34 @@
+name: Pure address DAG strict Lean
+on:
+  pull_request:
+    paths:
+      - 'research/chemistry_pure_address_dag/**'
+      - '.github/workflows/chemistry-pure-address-dag.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict proofs and axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -j1 -DwarningAsError=true research/chemistry_pure_address_dag/PureAddress.lean | tee lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('lean.log').read_text()
+          assert not re.search(r'sorryAx|native_decide|error:',s), s
+          assert s.count('does not depend on any axioms')+s.count('depends on axioms:') == 9,s
+          for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in ax.split(',')) <= {'propext','Quot.sound','Classical.choice'}, ax
+          print('All nine axiom reports checked')
+          PY
