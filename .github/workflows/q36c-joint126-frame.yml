@@ -1,0 +1,24 @@
+name: q36c joint126 local algebra and rank certificate
+on:
+  pull_request:
+    paths:
+      - 'research/q36c_joint126_frame/**'
+      - '.github/workflows/q36c-joint126-frame.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean 4.35.0 local identities
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/q36c_joint126_frame/Joint126.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - name: Exhaustive rank certificate
+        run: |
+          g++ -O3 -std=c++17 research/q36c_joint126_frame/rank.cpp -o rank
+          ./rank research/q36c_joint126_frame/matrix12.txt
