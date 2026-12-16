@@ -1,0 +1,32 @@
+name: Rithvik 890 exact public build and full tape scan
+on:
+  pull_request:
+    paths:
+      - 'research/rithvik890_branch/branch_product.cpp'
+      - 'research/rithvik890_branch/native.hpp'
+      - 'research/rithvik890_branch/build_scan.sh'
+      - '.github/workflows/rithvik890-exact-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify bundled runtime pins, reconstruct and scan
+        shell: bash
+        run: bash research/rithvik890_branch/build_scan.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rithvik890-build-and-scan-receipts
+          path: |
+            work/*.json
+            work/*.log
+            work/tape_hashes.txt
+          if-no-files-found: warn
