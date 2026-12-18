@@ -4,6 +4,10 @@
 
 ## 最新の検証結果
 
+**[36Q 1,386.140625 と化学 3,156](joint-q7-bank5/README_ja.md)**　往路と復路の位相を組み合わせ、前版から −0.25 paid、費用 −9。全入力・全測定履歴と公式両 salt で確認した。[q7 の 8 通りの保持基底の下界](joint-q7-bank5/affine/README_ja.md)、[Bank 5 の 128Q 実装済み部分と 165Q 全回路](joint-q7-bank5/bank5/life/README_ja.md)、指定 6 教材の読解記録と再現コードを追加。Bank 5 の変更は未採用。
+
+## 先行版の検証結果
+
 **[化学3,156・逆平方根36Q 1,386.390625の検証と探索](verified-3156-qrom/README_ja.md)**。いずれも公式検証器の両saltでPASS。期待費用はそれぞれ241,677,551.841763、58,498.205956。新目標は3,150と1,380。以下の第1〜4節はこの更新より前の比較条件・診断結果を残した。
 
 [実験台帳](EXPERIMENT_LEDGER_ja.md) ・ [ATG切断と配線](ATG_CUT_REWIRING_ja.md) ・ [化学の再生成](verified-3156-qrom/chemistry/README_ja.md) ・ [逆平方根の再生成](verified-3156-qrom/invsqrt/README_ja.md) ・ [全域プロファイル](verified-3156-qrom/experiments/profile/README_ja.md)

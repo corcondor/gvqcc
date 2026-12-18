@@ -1,0 +1,42 @@
+8 flags, common D and full Y: 128
+dimensions 5867 5789 78
+mask 0 [59, 78, 77, 77, 72, 0, 0, 0] 78
+wedge False tested [127, 1524, 0, 0, 0, 0, 0, 0] alive [12, 0, 0, 0, 0, 0, 0, 0]
+mask 1 [65, 65, 77, 77, 0, 0, 0, 0] 78
+wedge False tested [127, 1524, 0, 0, 0, 0, 0, 0] alive [12, 0, 0, 0, 0, 0, 0, 0]
+mask 2 [65, 78, 64, 77, 0, 0, 0, 0] 78
+wedge False tested [127, 1524, 0, 0, 0, 0, 0, 0] alive [12, 0, 0, 0, 0, 0, 0, 0]
+mask 3 [65, 78, 77, 64, 0, 0, 0, 0] 78
+wedge False tested [127, 1524, 0, 0, 0, 0, 0, 0] alive [12, 0, 0, 0, 0, 0, 0, 0]
+mask 4 [61, 0, 0, 0, 62, 0, 0, 0] 68
+no obstruction at this slice
+inclined affine slice 4 support 5216 dual 59
+wedge True tested [23, 313, 431, 71, 67, 64, 64, 64] alive [3, 4, 1, 1, 1, 1, 1, 1]
+mask 5 [0, 74, 0, 0, 75, 0, 0, 0] 77
+no obstruction at this slice
+inclined affine slice 5 support 5827 dual 77
+wedge False tested [127, 1524, 0, 0, 0, 0, 0, 0] alive [12, 0, 0, 0, 0, 0, 0, 0]
+mask 6 [0, 0, 73, 0, 75, 0, 0, 0] 76
+no obstruction at this slice
+inclined affine slice 6 support 5826 dual 76
+wedge False tested [127, 1524, 0, 0, 0, 0, 0, 0] alive [12, 0, 0, 0, 0, 0, 0, 0]
+mask 7 [0, 0, 0, 73, 75, 0, 0, 0] 76
+no obstruction at this slice
+inclined affine slice 7 support 5817 dual 76
+wedge False tested [127, 1524, 0, 0, 0, 0, 0, 0] alive [12, 0, 0, 0, 0, 0, 0, 0]
+15 variables 10418
+rank6 7909
+h 2509
+d 7 nz 3807
+d 8 nz 8333
+dimension mod degree <= 7 593 nonzero columns 1547
+cnt [33, 66, 99, 802, 0, 0, 0, 0] tried [200, 5492, 9731, 13117, 0, 0, 0, 0]
+final [44, 80, 120, 976, 0, 0, 0, 0] [255, 6986, 11584, 15904, 0, 0, 0, 0]
+tested 200 alive 0
+tested 400 alive 0
+tested 600 alive 0
+tested 800 alive 0
+two layers 976 survivors 1 [(223, 328, 547, 1149)]
+fifth extensions [2054, 2059, 2065, 2076, 2087, 2090, 2096, 2109, 2118, 2123, 2129, 2140, 2151, 2154, 2160, 2173]
+two layers 16 survivors 0 []
+PASS: all eight masks exclude restoration with seven or fewer ANDs on the stated coordinates
