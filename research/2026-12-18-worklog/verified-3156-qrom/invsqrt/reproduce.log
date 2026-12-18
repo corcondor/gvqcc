@@ -1,0 +1,24 @@
+uncompute 12 [(0, 3, 14), (0, 3, 28), (0, 7, 14), (0, 7, 28), (0, 28, 31), (0, 28, 33)]
+uncompute 11 [(11, 0, 14), (11, 0, 28)]
+uncompute 9 [(0, 3, 14), (0, 11, 28), (0, 14, 33), (0, 28, 33)]
+uncompute 8 [(0, 3, 14), (0, 14, 28), (0, 14, 33), (0, 17, 17), (0, 28, 33), (0, 36, 36), (11, 0, 14)]
+uncompute 4 [(0, 3, 14), (0, 3, 28), (0, 11, 14), (0, 11, 28), (0, 14, 28), (0, 14, 31), (11, 0, 14)]
+51424 339 6112 36 1363
+d174b5ad0d2fbfd60f4af03559b5472be634095168368596e285b7f5d21b6e4b
+['CZ q1 q14 if b513', 'CZ q1 q14 if b474', 'CZ q1 q14 if b512']
+START 5b16f31a32f9e3d1272e9c76d3a7c321c5cc90ca4b5549471baf299c9d480efa d174b5ad0d2fbfd60f4af03559b5472be634095168368596e285b7f5d21b6e4b 51292 51424
+head 555 1 2.315
+angle 1.999999999070151974295592 mask 7 all changed activations 0 to 1
+angle 1.999999985098613737041389 mask 1 all changed activations 0 to 1
+PASS all 3133452 inputs, all child measurement histories, exact data and sign parity, predicates agree except x=1,2,3
+reaction depth 1364 1363 wall 4.679
+q=36 shots 65536 paid 1386.7703247070312 worst_ratio 0.9985689384124458
+first three signed errors in 2^-64 turns [-551952537987, -87672693485, -27801033463]
+first three margins [547559089789, 689799434508, 607002300810]
+q=36 shots 65536 paid 1386.4086456298828 worst_ratio 0.9985689384124458
+first three signed errors in 2^-64 turns [-697969901634, -96249027764, -36377367742]
+first three margins [401541726142, 681223100229, 598425966531]
+PASS changed inputs [1, 2, 3]
+5b16f31a32f9e3d1 36 6112 51269 1364 Counter({'CCX': Fraction(41845, 32), 'CCZ': Fraction(2567, 64), 'CSWAP': Fraction(39, 1), 'angle': Fraction(33, 1), 'T': Fraction(87, 8)}) 88753/64 1386.765625
+d174b5ad0d2fbfd6 36 6112 51401 1363 Counter({'CCX': Fraction(41845, 32), 'CCZ': Fraction(2543, 64), 'CSWAP': Fraction(39, 1), 'angle': Fraction(33, 1), 'T': Fraction(87, 8)}) 88729/64 1386.390625
+paid delta -3/8 fee delta for equal angle margin -27/2
