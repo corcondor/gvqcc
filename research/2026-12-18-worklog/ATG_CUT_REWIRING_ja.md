@@ -51,3 +51,19 @@ rank(flat Z) ≥ (1−ε²) rank(flat Y)
 - [kentoo8 ペンローズの図式記法](https://github.com/kentoo8/penrose-cards)
 
 次へ進める条件：切断を選び直した候補で**実際の受渡し線と書込み時刻**を指定し、位相・復元・オラクル誤差を保った完全KMBで期待paidと公式費用の純減を測れること。数学上の棄却を実KMBの認定値と混同しない。
+
+### 読解範囲の更新
+
+| 資料 | 確認した本文・使う箇所 | 今回はしないこと |
+|---|---|---|
+| [OpenAI原論文](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) | §2の切断、§3の輸送、§4の読み出し可能なラベル、[§17の複数のマスクを異なる観測点で扱う配線](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6448-L6632)、[付録Aの有限アーベル部分群の射影公式](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7039) | §17の漸近定数を36Qに移さない。付録Aのアフィン剰余類仮定を、AND／HMR後の任意到達集合に当てない。全証明の逐行完了とはしない |
+| [岡本健太郎・数論的テンソル幾何入門](https://github.com/Zeta-walker/math-notes/tree/aba65268d6e11a6d3b635e06fdcb94042bbc93b1) | 日本語v5、214頁、TeX本文の本編1〜20章＋付録A–Dの対応箇所。§9のmod 2 minorと§17–18の応用案 | 英訳を重複して読まず、研究案を性能の証明として使わない |
+| [Arithmetic Tensor Geometry Done Right](https://github.com/perelmanai/atg/blob/825b7bf33a6f3350139af589a95504cb11153941/book.pdf) | PDF126頁を取得、0〜17章の核・仮定を本文と照合。pp.38–46のreadability/transport、pp.47–50の配置LP | 全練習問題を解いたわけではない。配置LPを有料ゲート数の下界にしない |
+| [林祐輔：ATGとファインマン図](https://hayashiyus.github.io/books/atg-feynman.pdf) | 作者公開PDF全28頁の本文を確認。pp.12–15の4点図は切断方向によりrank 2または4、pp.19–20の同じテンソルに対する配置変更 | 物理的伝播の長さや図形の導線費用をKickMixのpaidに換算しない |
+| [Unaoya：数論テンソル幾何](https://unaoya.github.io/tensor-geometry/arithmetic-tensor/) | 本文§1〜11。共有ラベル複写、輸送、境界flux。関連するLean例と[平均切断価格の和の反例](https://unaoya.github.io/tensor-geometry/euclidean-geometry/sec-price-sums.html) | 別ノート全章・全96実験の再実行は未実施。反例があるので分岐の平均切断価格をpaid下界にはしない |
+| [岸氏の読解PDF](https://github.com/takehirokishi/arithmetic-tensor-geometry/blob/a2a5043a1db4b1c3af31d5cf64eed05c6ffd8adc/Arithmetic_tensor_geometry_%E8%AA%AD%E8%A7%A3%E8%B3%87%E6%96%99.pdf) | 全10頁。算術誤差とノルム誤差、切断ランクが同じでも空間的評価が異なる例（pp.7–9） | 全切断rank一致を、同じpaid・同じ配置の証明にしない |
+| [Penrose Cards](https://github.com/kentoo8/penrose-cards/blob/93296a493f745c761c0125748e69f6ae3a07e585/README.md) | 全11章・1,746行。縮約順と部分置換、方向積分、[二部切断の容量積](https://github.com/kentoo8/penrose-cards/blob/93296a493f745c761c0125748e69f6ae3a07e585/README.md#L1459-L1477) | 後段がXORだけ読んでも、個別値が測定位相・復元で観測されるなら短縮は不可 |
+
+### §17を配線探索に移すときの判定
+
+後段Aが (E\oplus\mu) と (F\oplus\nu) だけを読み、後段Bが別の縮約 (g(C,E)) だけを読むなら、Aの直後に旧E/Fを両方復元する必要があるとは限らない。AとBの読出し宛先と時刻を別々に置き、Fを最後に必要とする点で先に解放し、EのマスクはBの直前にだけ解除する候補を作る。A/Bそれぞれに入口の共通側情報と確定コインを固定し、サフィックス観測の衝突がないこと, (\operatorname{rank} T\le\prod_e d_e) となること、測定位相・作業線の返済・ 実命令での幅を別々に検証する。読み出し写像を変えたときは全関数を再観測する。同じ数の線で渡せても、実行paid純減は別の認定条件。
