@@ -1,0 +1,10 @@
+x-register instances: 1438, affine hits on projection: 0
+stretches with no candidate at all (scratch rebuildable or any x-register): []
+== scratch rebuildable only: LB 1000000000.0 paid, 0 evictions (0 x-register)
+== scratch rebuildable + ALL x-register (x not tested for determinedness: optimistic): LB 6.0 paid, 6 evictions (5 x-register)
+   s q28   244..  419 covers   312..  312 LB 1
+   x q13   923.. 9084 covers  1624.. 9074 LB 1
+   x q13  9084..13203 covers  9146..11319 LB 1
+   x q5  15879..16378 covers 15911..16278 LB 1
+   x q16 16088..18414 covers 16091..18311 LB 1
+   x q13 17593..48263 covers 17742..47669 LB 1

@@ -1,0 +1,58 @@
+iter 1: LB 23.0, 23 evictions, 15 x-register untested in the optimum, uncovered [] (0s)
+   tested: q6@4273:bad/103675 q1@7273:bad/35720 q0@8160:bad/45218 q7@9034:ok/0 q16@9289:ok/0 q13@13203:bad/573636 q5@16378:bad/39722 q16@18414:bad/2589 q7@21010:ok/0 q0@27025:bad/45220 q1@29524:bad/38130 q5@30974:bad/100970 q8@32958:bad/56533 q6@36215:bad/35819 q0@48909:bad/1435653
+iter 2: LB 25.0, 23 evictions, 11 x-register untested in the optimum, uncovered [] (34s)
+   tested: q10@4277:bad/23890 q3@6998:bad/21396 q2@7866:bad/71183 q20@15868:bad/42408 q3@27040:bad/37981 q18@29518:bad/71498 q6@30989:bad/99531 q20@32670:bad/81051 q0@33788:bad/107804 q10@36217:ok/0 q2@48287:bad/1558528
+iter 3: LB 27.0, 23 evictions, 8 x-register untested in the optimum, uncovered [] (69s)
+   tested: q11@4271:bad/103110 q4@7008:bad/75680 q4@8013:bad/13777 q4@27026:bad/13777 q21@29512:bad/73540 q8@30990:bad/56533 q12@32357:bad/89279 q3@48345:bad/1435653
+iter 4: LB 28.0, 24 evictions, 8 x-register untested in the optimum, uncovered [] (95s)
+   tested: q2@4269:bad/104727 q14@7261:bad/38128 q19@7939:bad/71969 q19@27041:bad/71975 q16@29497:bad/77875 q10@30976:bad/98974 q10@31776:bad/98974 q4@48286:bad/1533952
+iter 5: LB 32.0, 27 evictions, 8 x-register untested in the optimum, uncovered [] (120s)
+   tested: q15@7251:bad/71498 q11@7792:bad/70864 q2@27027:bad/71193 q0@27448:bad/23132 q8@29108:bad/35940 q11@30933:bad/99040 q5@31519:bad/100970 q5@48344:bad/1564672
+iter 6: LB 37.0, 31 evictions, 7 x-register untested in the optimum, uncovered [] (142s)
+   tested: q16@7218:bad/77874 q12@7309:bad/31223 q3@8086:bad/37977 q5@19636:bad/36442 q3@27448:bad/19765 q12@30977:bad/89279 q6@48895:bad/1564672
+iter 7: LB 37.0, 31 evictions, 7 x-register untested in the optimum, uncovered [] (165s)
+   tested: q18@7241:bad/73537 q14@7300:ok/0 q6@7718:bad/70126 q6@19463:bad/37300 q4@27442:bad/13919 q20@30979:bad/81051 q10@48905:bad/1566208
+iter 8: LB 41.0, 33 evictions, 4 x-register untested in the optimum, uncovered [] (185s)
+   tested: q5@27247:bad/68715 q11@27753:bad/71373 q2@30699:bad/93929 q11@48293:bad/1558528
+iter 9: LB 43.0, 35 evictions, 3 x-register untested in the optimum, uncovered [] (197s)
+   tested: q6@27246:bad/70129 q4@30237:bad/46595 q19@48292:bad/1533952
+iter 10: LB 43.0, 35 evictions, 2 x-register untested in the optimum, uncovered [47669] (206s)
+   tested: q7@27223:ok/0 q19@30235:ok/0
+iter 11: LB 43.0, 35 evictions, 0 x-register untested in the optimum, uncovered [47669] (213s)
+== FINAL (exact for stretch-level, rebuild-at-next-use, reads ignored): LB 43.0 paid, 35 evictions, uncovered stretches [47669]
+   s q28   244..  419 covers   312..  312 LB 1
+   s q27  1609.. 1652 covers  1624.. 1624 LB 1
+   s q27  3017.. 3162 covers  3022.. 3138 LB 1
+   s q27  3220.. 3362 covers  3225.. 3334 LB 1
+   s q33  3373.. 4279 covers  3429.. 4201 LB 2
+   s q27  6727.. 7007 covers  6742.. 6986 LB 2
+   s q27  7138.. 7148 covers  7143.. 7143 LB 1
+   x q14  7261.. 7300 covers  7272.. 7272 LB 1
+   s q22  7283.. 8307 covers  7294.. 8287 LB 2
+   x q7   7716.. 9034 covers  7737.. 8992 LB 1
+   x q16  8885.. 9289 covers  8889.. 9146 LB 1
+   s q34  9402..13213 covers  9404..11319 LB 2
+   s q24 13212..18232 covers 15911..17878 LB 3
+   x q7  18191..21010 covers 18311..20914 LB 1
+   s q24 19275..27024 covers 19334..26645 LB 2
+   x q7  27174..27223 covers 27179..27198 LB 1
+   s q30 27197..27432 covers 27198..27312 LB 1
+   s q23 27492..27685 covers 27529..27572 LB 1
+   s q23 27950..28378 covers 27978..28054 LB 1
+   s q24 28522..28590 covers 28531..28531 LB 1
+   s q24 28810..28918 covers 28824..28824 LB 1
+   s q24 29128..29274 covers 29142..29142 LB 1
+   x q19 29496..30235 covers 29538..30042 LB 1
+   s q24 30266..30373 covers 30280..30280 LB 1
+   s q23 30724..30826 covers 30738..30738 LB 1
+   s q23 30965..31131 covers 31026..31026 LB 1
+   s q23 31282..31399 covers 31296..31296 LB 1
+   s q25 31510..33893 covers 31565..33004 LB 2
+   x q10 33629..36217 covers 33881..35958 LB 1
+   s q30 36493..36541 covers 36502..36502 LB 1
+   s q24 39895..39988 covers 39954..39954 LB 1
+   s q25 42872..43175 covers 42900..42900 LB 1
+   s q23 43725..43911 covers 43774..43774 LB 1
+   s q23 44988..45074 covers 44997..44997 LB 1
+   s q26 47533..47674 covers 47606..47606 LB 1
+x-register instances tested: 77 (ok 7, bad 70)

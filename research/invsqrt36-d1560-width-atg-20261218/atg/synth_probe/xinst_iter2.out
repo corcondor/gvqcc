@@ -1,0 +1,52 @@
+iter 1: LB 43.0, 35 evictions, 7 x-register to test, uncovered [47669] (0s)
+    q14@7300:ok/cls1 q7@9034:ok/cls2 q16@9289:ok/cls2 q7@21010:ok/cls2 q7@27223:ok/cls1 q19@30235:ok/cls1 q10@36217:ok/cls2
+iter 2: LB 43.0, 36 evictions, 6 x-register to test, uncovered [47669] (1s)
+    q9@9033:ok/cls2 q0@9088:bad/cls? q17@10081:bad/cls? q7@15874:bad/cls? q8@20502:bad/cls? q11@36212:bad/cls?
+iter 3: LB 45.0, 35 evictions, 2 x-register to test, uncovered [47669] (20s)
+    q8@9029:bad/cls? q10@19813:bad/cls?
+iter 4: LB 45.0, 35 evictions, 2 x-register to test, uncovered [47669] (25s)
+    q20@9028:bad/cls? q11@19276:bad/cls?
+iter 5: LB 45.0, 35 evictions, 2 x-register to test, uncovered [47669] (32s)
+    q12@9027:bad/cls? q12@20152:bad/cls?
+iter 6: LB 45.0, 35 evictions, 2 x-register to test, uncovered [47669] (40s)
+[heavy] waiting for a free slot (synth-xiter2) ...
+[heavy] waiting for a free slot (synth-xiter2) ...
+[heavy] waiting for a free slot (synth-xiter2) ...
+    q10@9025:bad/cls? q20@20334:bad/cls?
+iter 7: LB 47.0, 35 evictions, 0 x-register to test, uncovered [47669] (197s)
+== FINAL: LB 47.0 paid, 35 evictions, uncovered stretches [47669]
+   s q28   244..  419 covers   312..  312 cls 1 LB 1
+   s q27  1609.. 1652 covers  1624.. 1624 cls 1 LB 1
+   s q27  3017.. 3162 covers  3022.. 3138 cls 1 LB 1
+   s q27  3220.. 3362 covers  3225.. 3334 cls 1 LB 1
+   s q33  3373.. 4279 covers  3429.. 4201 cls 2 LB 2
+   s q27  6727.. 7007 covers  6742.. 6986 cls 2 LB 2
+   s q27  7138.. 7148 covers  7143.. 7143 cls 1 LB 1
+   x q14  7261.. 7300 covers  7272.. 7272 cls 1 LB 1
+   s q22  7283.. 8307 covers  7294.. 8287 cls 2 LB 2
+   s q30  7865.. 9032 covers  7884.. 8992 cls 2 LB 2
+   s q24  9004.. 9347 covers  9041.. 9146 cls 2 LB 2
+   s q34  9402..13213 covers  9404..11319 cls 2 LB 2
+   s q24 13212..18232 covers 15911..17878 cls 2 LB 3
+   x q7  18191..21010 covers 18311..20914 cls 2 LB 2
+   s q24 19275..27024 covers 19334..26645 cls 2 LB 2
+   x q7  27174..27223 covers 27179..27198 cls 1 LB 1
+   s q30 27197..27432 covers 27198..27312 cls 1 LB 1
+   s q23 27492..27685 covers 27529..27572 cls 1 LB 1
+   s q23 27950..28378 covers 27978..28054 cls 1 LB 1
+   s q24 28522..28590 covers 28531..28531 cls 1 LB 1
+   s q24 28810..28918 covers 28824..28824 cls 1 LB 1
+   s q24 29128..29274 covers 29142..29142 cls 1 LB 1
+   x q19 29496..30235 covers 29538..30042 cls 1 LB 1
+   s q24 30266..30373 covers 30280..30280 cls 1 LB 1
+   s q23 30724..30826 covers 30738..30738 cls 1 LB 1
+   s q23 30965..31131 covers 31026..31026 cls 1 LB 1
+   s q23 31282..31399 covers 31296..31296 cls 1 LB 1
+   s q25 31510..33893 covers 31565..33004 cls 2 LB 2
+   x q10 33629..36217 covers 33881..35958 cls 2 LB 2
+   s q30 36493..36541 covers 36502..36502 cls 1 LB 1
+   s q24 39895..39988 covers 39954..39954 cls 1 LB 1
+   s q25 42872..43175 covers 42900..42900 cls 1 LB 1
+   s q23 43725..43911 covers 43774..43774 cls 1 LB 1
+   s q23 44988..45074 covers 44997..44997 cls 1 LB 1
+   s q26 47533..47674 covers 47606..47606 cls 1 LB 1

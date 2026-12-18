@@ -1,0 +1,23 @@
+smallest rotations (j, op, q, angle/tol_min): [(16, 16449, 25, np.float64(-0.39)), (25, 16911, 31, np.float64(-0.836)), (10, 16176, 25, np.float64(-1.732)), (0, 15892, 31, np.float64(-3.54)), (17, 16456, 15, np.float64(-6.932)), (31, 17144, 18, np.float64(-13.807))]
+config S16: min slack (plane removed, nothing added) -1.835e+08
+config S25: min slack (plane removed, nothing added) -4.607e+08
+config S10: min slack (plane removed, nothing added) -1.017e+09
+config S0: min slack (plane removed, nothing added) -2.14e+09
+config S17: min slack (plane removed, nothing added) -4.247e+09
+config S31: min slack (plane removed, nothing added) -8.518e+09
+config D2: min slack (plane removed, nothing added) -7.03e+08
+config A: min slack (plane removed, nothing added) 5.88e+07
+critical subset |R| = 181867
+branch zero: 17956 modifications, 10828 unique planes screened so far, 328s
+branch ones: 18949 modifications, 10828 unique planes screened so far, 332s
+branch s7: 18432 modifications, 10828 unique planes screened so far, 334s
+deterministic positions: 17595
+S16  need 5.88e+07  candidates 10653  meeting need (optimistic) 0  best [(58.8, 16448, 25), (-107.17, 590, 21), (-107.17, 232, 21), (-145.94, 7470, 21), (-152.57, 29493, 4), (-152.57, 5768, 4)]
+S25  need 5.88e+07  candidates 10653  meeting need (optimistic) 0  best [(58.8, 16910, 31), (-200.93, 16106, 15), (-381.51, 18213, 31), (-381.51, 9001, 31), (-381.51, 929, 1), (-402.75, 48280, 15)]
+S10  need 5.88e+07  candidates 10653  meeting need (optimistic) 0  best [(58.8, 16175, 25), (-478.96, 17087, 15), (-478.96, 16625, 15), (-478.96, 15992, 15), (-876.2, 16001, 18), (-876.2, 15857, 17)]
+S0   need 5.88e+07  candidates 10653  meeting need (optimistic) 0  best [(58.8, 15891, 31), (-1040.7, 17087, 15), (-1040.7, 16106, 15), (-2061.04, 929, 1), (-2104.59, 48280, 15), (-2107.52, 27499, 8)]
+S17  need 5.88e+07  candidates 10653  meeting need (optimistic) 0  best [(58.8, 16455, 15), (-2094.03, 16106, 15), (-4170.49, 16129, 18), (-4170.49, 590, 21), (-4170.49, 232, 21), (-4187.3, 4261, 23)]
+S31  need 5.88e+07  candidates 10653  meeting need (optimistic) 0  best [(58.8, 17143, 18), (-4229.36, 16521, 14), (-4229.36, 16106, 15), (-4229.36, 15992, 15), (-8077.26, 16625, 15), (-8126.66, 16001, 18)]
+D2   need 1.82e+07  candidates 10653  meeting need (optimistic) 0  best [(-183.54, 16910, 31), (-322.1, 16106, 15), (-391.38, 929, 1), (-440.29, 17087, 15), (-460.66, 16448, 25), (-585.8, 48280, 15)]
+A    need 1.72e+08  candidates 10653  meeting need (optimistic) 0  best [(58.8, 50283, 31), (58.8, 50282, 31), (58.8, 50281, 31), (58.8, 50280, 31), (58.8, 50279, 31), (58.8, 50278, 31)]
+done

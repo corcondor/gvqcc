@@ -1,0 +1,24 @@
+  it 0 |set| 6000  LP m 5.88033e+07  true min slack -1.01385e+10  violators 48575  3s
+  it 1 |set| 12000  LP m 5.88033e+07  true min slack 5.88033e+07  violators 0  4s
+{'spec': {'remove': [], 'add': [[16106, 15]]}, 'status': 'optimal', 'm_lp': 58803291.8776337, 'm_int': 58803291.0, 'n_set': 12000, 'n_rot': 34, 'te_rot_new': 243.19248818450993, 'te_rot_old': 235.84079044864853, 'delta_cost': 264.66111849101014, 'sec': 4.0}
+  it 0 |set| 6000  LP m -2.86628e+07  true min slack -3.50005e+10  violators 785169  2s
+  it 1 |set| 12000  LP m -2.86628e+07  true min slack -3.12383e+09  violators 642287  3s
+  it 2 |set| 18000  LP m -2.86628e+07  true min slack -1.98068e+08  violators 263  5s
+  it 3 |set| 18263  LP m -3.89875e+07  true min slack -1.07195e+10  violators 13  6s
+  it 4 |set| 18276  LP m -3.89875e+07  true min slack -3.89875e+07  violators 0  8s
+{'spec': {'remove': [16], 'add': [[590, 21]]}, 'status': 'optimal', 'm_lp': -38987481.801825665, 'm_int': -38987483.0, 'n_set': 18276, 'n_rot': 33, 'te_rot_new': None, 'te_rot_old': 235.84079044864853, 'sec': 8.3}
+  it 0 |set| 6000  LP m 5.27349e+08  true min slack -4.00143e+12  violators 2696374  2s
+  it 1 |set| 12000  LP m 5.27349e+08  true min slack -3.97321e+12  violators 2785244  4s
+  it 2 |set| 18000  LP m 5.27349e+08  true min slack -7.1809e+09  violators 2718443  6s
+  it 3 |set| 24000  LP m 1.18338e+07  true min slack -1.36088e+09  violators 1330667  8s
+  it 4 |set| 30000  LP m -1.82049e+08  true min slack -2.33151e+08  violators 21  10s
+  it 5 |set| 30021  LP m -1.86261e+08  true min slack -1.27587e+09  violators 56  13s
+  it 6 |set| 30077  LP m -1.86261e+08  true min slack -1.86261e+08  violators 0  15s
+{'spec': {'remove': [25], 'add': [[16106, 15]]}, 'status': 'optimal', 'm_lp': -186261392.97592616, 'm_int': -186261394.0, 'n_set': 30077, 'n_rot': 33, 'te_rot_new': None, 'te_rot_old': 235.84079044864853, 'sec': 15.6}
+  it 0 |set| 6000  LP m 5.14334e+08  true min slack -7.98785e+12  violators 2683637  2s
+  it 1 |set| 12000  LP m 5.14334e+08  true min slack -1.0604e+10  violators 2846563  4s
+  it 2 |set| 18000  LP m 5.14334e+08  true min slack -2.55712e+09  violators 2350148  5s
+  it 3 |set| 24000  LP m -2.8811e+08  true min slack -1.15239e+09  violators 75178  8s
+  it 4 |set| 30000  LP m -2.8811e+08  true min slack -5.73098e+10  violators 668  11s
+  it 5 |set| 30668  LP m -2.8811e+08  true min slack -2.8811e+08  violators 0  13s
+{'spec': {'remove': [16, 25], 'add': [[16106, 15]]}, 'status': 'optimal', 'm_lp': -288110492.1870497, 'm_int': -288110493.91064453, 'n_set': 30668, 'n_rot': 32, 'te_rot_new': None, 'te_rot_old': 235.84079044864853, 'sec': 13.7}

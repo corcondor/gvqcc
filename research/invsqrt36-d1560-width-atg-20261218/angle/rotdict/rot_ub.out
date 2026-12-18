@@ -1,0 +1,29 @@
+A    subset 3000 inputs, optimum 58803291.9 (cert 58803291.9)  1s
+S16  subset 3000 inputs, optimum -38987481.8 (cert -38987481.8)  8s
+S25  subset 3000 inputs, optimum -186261393.0 (cert -186261393.0)  16s
+S10  subset 3000 inputs, optimum -466468934.2 (cert -466468934.2)  27s
+S0   subset 3000 inputs, optimum -1023790591.8 (cert -1023790591.8)  33s
+S17  subset 3000 inputs, optimum -2085392869.4 (cert -2085392869.4)  40s
+S31  subset 3000 inputs, optimum -4213440881.8 (cert -4213440881.8)  52s
+D2   subset 3000 inputs, optimum -288110492.2 (cert -288110492.2)  59s
+branch zero replayed  61s
+branch ones replayed  63s
+branch s7 replayed  65s
+distinct deterministic planes: 10676
+   A base subset LP 58803291.9 (status HighsModelStatus.kOptimal)
+A    need 1.72e+08: zero-rc 396, LPs 7000, best UB 8.05e+07 at (5758, 4), planes with UB >= need: 0  635s
+   S16 base subset LP -38987481.8 (status HighsModelStatus.kOptimal)
+S16  need 5.88e+07: zero-rc 506, LPs 6902, best UB 2.56e+08 at (16362, 25), planes with UB >= need: 7  1240s
+   S25 base subset LP -186261393.0 (status HighsModelStatus.kOptimal)
+S25  need 5.88e+07: zero-rc 459, LPs 6939, best UB 5.425e+08 at (16910, 31), planes with UB >= need: 2  1757s
+   S10 base subset LP -466468934.2 (status HighsModelStatus.kOptimal)
+S10  need 5.88e+07: zero-rc 532, LPs 6897, best UB 5.425e+08 at (15884, 25), planes with UB >= need: 2  2318s
+   S0 base subset LP -1023790591.8 (status HighsModelStatus.kOptimal)
+S0   need 5.88e+07: zero-rc 505, LPs 6903, best UB 5.399e+08 at (15884, 31), planes with UB >= need: 2  2872s
+   S17 base subset LP -2085392869.4 (status HighsModelStatus.kOptimal)
+S17  need 5.88e+07: zero-rc 499, LPs 6913, best UB 5.37e+08 at (16455, 15), planes with UB >= need: 2  3431s
+   S31 base subset LP -4213440881.8 (status HighsModelStatus.kOptimal)
+S31  need 5.88e+07: zero-rc 364, LPs 6999, best UB 5.446e+08 at (16376, 3), planes with UB >= need: 4  4135s
+   D2 base subset LP -288110492.2 (status HighsModelStatus.kOptimal)
+D2   need 1.82e+07: zero-rc 499, LPs 6907, best UB 5.356e+08 at (16363, 31), planes with UB >= need: 14  4644s
+done
