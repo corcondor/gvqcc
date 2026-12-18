@@ -4,7 +4,7 @@
 
 ## 最新の検証結果
 
-**[36Q 1,386.140625 と化学 3,156](joint-q7-bank5/README_ja.md)**　往路と復路の位相を組み合わせ、前版から −0.25 paid、費用 −9。全入力・全測定履歴と公式両 salt で確認した。[q7 の 8 通りの保持基底の下界](joint-q7-bank5/affine/README_ja.md)、[Bank 5 の 128Q 実装済み部分と 165Q 全回路](joint-q7-bank5/bank5/life/README_ja.md)、指定 6 教材の読解記録と再現コードを追加。Bank 5 の変更は未採用。
+**[36Q 1,386.140625 と化学 3,156](joint-q7-bank5/README_ja.md)**　往路と復路の位相を組み合わせ、前版から −0.25 paid、費用 −9。全入力・全測定履歴と公式両 salt で確認した。[q7 の 8 通りの保持基底の下界](joint-q7-bank5/affine/README_ja.md)、[Bank 5 の 128Q 実装済み部分と 165Q 全回路](joint-q7-bank5/bank5/life/README_ja.md)、指定 6 教材の読解記録と再現コードを追加。Bank 5 の変更は未採用。同一の 228 積分解で先頭 124 積と終端 38 積を 128Q で実装。間の 66 積は未実装。[q7 の線形結合 174,251 平面の検査](joint-q7-bank5/sharing/planes/README_ja.md)と [b1180 の位相検査](joint-q7-bank5/b1180/README_ja.md)も追加した。
 
 ## 先行版の検証結果
 
