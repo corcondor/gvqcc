@@ -60,10 +60,20 @@ rank(flat Z) ≥ (1−ε²) rank(flat Y)
 | [岡本健太郎・数論的テンソル幾何入門](https://github.com/Zeta-walker/math-notes/tree/aba65268d6e11a6d3b635e06fdcb94042bbc93b1) | 日本語v5、214頁、TeX本文の本編1〜20章＋付録A–Dの対応箇所。§9のmod 2 minorと§17–18の応用案 | 英訳を重複して読まず、研究案を性能の証明として使わない |
 | [Arithmetic Tensor Geometry Done Right](https://github.com/perelmanai/atg/blob/825b7bf33a6f3350139af589a95504cb11153941/book.pdf) | PDF126頁を取得、0〜17章の核・仮定を本文と照合。pp.38–46のreadability/transport、pp.47–50の配置LP | 全練習問題を解いたわけではない。配置LPを有料ゲート数の下界にしない |
 | [林祐輔：ATGとファインマン図](https://hayashiyus.github.io/books/atg-feynman.pdf) | 作者公開PDF全28頁の本文を確認。pp.12–15の4点図は切断方向によりrank 2または4、pp.19–20の同じテンソルに対する配置変更 | 物理的伝播の長さや図形の導線費用をKickMixのpaidに換算しない |
-| [Unaoya：数論テンソル幾何](https://unaoya.github.io/tensor-geometry/arithmetic-tensor/) | 本文§1〜11。共有ラベル複写、輸送、境界flux。関連するLean例と[平均切断価格の和の反例](https://unaoya.github.io/tensor-geometry/euclidean-geometry/sec-price-sums.html) | 別ノート全章・全96実験の再実行は未実施。反例があるので分岐の平均切断価格をpaid下界にはしない |
+| [Unaoya：数論テンソル幾何](https://unaoya.github.io/tensor-geometry/arithmetic-tensor/sec-copy-label.html) | 本文§1〜11。共有ラベル複写、輸送、境界flux。関連するLean例と[平均切断価格の和の反例](https://unaoya.github.io/tensor-geometry/euclidean-geometry/sec-price-sums.html) | 別ノート全章・全96実験の再実行は未実施。反例があるので分岐の平均切断価格をpaid下界にはしない |
 | [岸氏の読解PDF](https://github.com/takehirokishi/arithmetic-tensor-geometry/blob/a2a5043a1db4b1c3af31d5cf64eed05c6ffd8adc/Arithmetic_tensor_geometry_%E8%AA%AD%E8%A7%A3%E8%B3%87%E6%96%99.pdf) | 全10頁。算術誤差とノルム誤差、切断ランクが同じでも空間的評価が異なる例（pp.7–9） | 全切断rank一致を、同じpaid・同じ配置の証明にしない |
 | [Penrose Cards](https://github.com/kentoo8/penrose-cards/blob/93296a493f745c761c0125748e69f6ae3a07e585/README.md) | 全11章・1,746行。縮約順と部分置換、方向積分、[二部切断の容量積](https://github.com/kentoo8/penrose-cards/blob/93296a493f745c761c0125748e69f6ae3a07e585/README.md#L1459-L1477) | 後段がXORだけ読んでも、個別値が測定位相・復元で観測されるなら短縮は不可 |
 
 ### §17を配線探索に移すときの判定
 
-後段Aが (E\oplus\mu) と (F\oplus\nu) だけを読み、後段Bが別の縮約 (g(C,E)) だけを読むなら、Aの直後に旧E/Fを両方復元する必要があるとは限らない。AとBの読出し宛先と時刻を別々に置き、Fを最後に必要とする点で先に解放し、EのマスクはBの直前にだけ解除する候補を作る。A/Bそれぞれに入口の共通側情報と確定コインを固定し、サフィックス観測の衝突がないこと, (\operatorname{rank} T\le\prod_e d_e) となること、測定位相・作業線の返済・ 実命令での幅を別々に検証する。読み出し写像を変えたときは全関数を再観測する。同じ数の線で渡せても、実行paid純減は別の認定条件。
+後段Aが $E\oplus\mu$ と $F\oplus\nu$ だけを読み、後段Bが別の縮約 $g(C,E)$ だけを読むなら、Aの直後に旧E/Fを両方復元する必要があるとは限らない。AとBの読出し宛先と時刻を別々に置き、Fを最後に必要とする点で先に解放し、EのマスクはBの直前にだけ解除する候補を作る。A/Bそれぞれに入口の共通側情報と確定コインを固定し、サフィックス観測の衝突がないこと、$\operatorname{rank} T\le\prod_e d_e$ となること、測定位相・作業線の返済・実命令での幅を別々に検証する。読み出し写像を変えたときは全関数を再観測する。同じ数の線で渡せても、実行paid純減は別の認定条件。
+
+### 位相単位を混ぜない
+
+二進符号Pの対象ビットzをz⊕fに変えると、符号係数の差は f·(P(z=0)⊕P(z=1))。もとの補正がm·Pのときは、この差に確定済みの生測定ビットmが掛かる。一般角では異なる。位相を整数単位・周期Mで記録する場合、
+
+```text
+Φ(x,z⊕f) − Φ(x,z) = f(1−2z)[Φ(x,1) − Φ(x,0)] mod M.
+```
+
+従って符号の計算式をそのまま一般角のキャンセルに使わず、実際の角度単位で比較する。アフィン符号化を変える場合も、共通側情報を固定したとき相異なる観測署名を持つ差分の集合Δに対し、符号化Aの核はΔと交わってはならない。後段が区別する情報を落とさない条件であり、これだけでpaidの節約を約束しない。
