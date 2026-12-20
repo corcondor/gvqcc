@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Constant signs on Hamilton cycles across a tight vertex cut}
+\newcommand{\shortTitle}{Constant signs on Hamilton cycles}
+\input{layout}
+\begin{document}
+\heading{Constant signs on Hamilton cycles\\across a tight vertex cut}
+\begin{abstract}
+We classify the signings constant on Hamilton cycles for the join of an independent $q$-set with a disjoint union of $q$ nontrivial cliques of order at least three. Modulo switching, there is exactly one independent sign per clique. These graphs have arbitrarily high vertex connectivity and every edge lies on a Hamilton cycle. They give counterexamples to the proposed exhaustive list of exceptions in Zaslavsky's Conjecture 6.1. We also state a binary rank test for both signs at a prescribed length and apply it to every feasible length of complete bipartite graphs. For fixed $0<p<1$, with high probability every nonbalanced, nonantibalanced signing of $G(n,p)$ realizes both signs at every length.
+\end{abstract}
+
+\section{The question and a twelve-vertex example}
+All graphs are finite, simple and undirected. A signing assigns $\pm1$ to every edge; cycle signs are products. Switching replaces $\sigma_{uv}$ by $d_u\sigma_{uv}d_v$ with $d_u\in\{\pm1\}$. It preserves cycle signs. A signed graph is balanced if all cycles are positive and antibalanced if negating all edges makes it balanced. A balancing vertex belongs to every negative cycle of an unbalanced graph.
+
+Zaslavsky \cite[Question and Conjecture 6.1]{Z} asks which signs occur among Hamilton cycles. The proposed exception list for signings that fail to realize both signs consists of balanced graphs, antibalanced graphs (with the sign dictated by the order), and unbalanced necklaces of balanced blocks. We test the exhaustiveness of this list and separately give one precise probabilistic interpretation of ``most''. In the definition of such a necklace \cite[Section 1]{Z}, every junction vertex is balancing: deleting it opens the necklace into a chain of balanced pieces.
+
+Small counterexamples already exist. On vertices $0,\ldots,4$ take edges $01,02,04,13,14,23,34$, with only $14,23$ negative. Vertex 2 forces the segment $023$. The only Hamilton cycles, $023140$ and $023410$, are positive. The negative cycles $0140,1341,01320,02340$ have no common vertex, and a negative even cycle rules out antibalance. Our aim is a classification in an infinite family with unbounded connectivity and no forced or unused edges.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\foreach \i in {0,1,2}{
+  \node[draw=ink,fill=ink!7,rounded corners=3pt,minimum height=.86cm,minimum width=2.45cm] (c\i) at (4*\i,0) {};
+  \node[circle,draw=ink,fill=white,inner sep=3pt] (s\i) at (4*\i,-2.05) {$s_{\i}$};}
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\draw[teal,opacity=.72] (s\i)--(c\j);}}
+\node[brick] at (c0) {$K_3$ : all $-$};
+\node[ink] at (c1) {$K_3$ : all $+$};
+\node[ink] at (c2) {$K_3$ : all $+$};
+\end{tikzpicture}
+\caption{Each line stands for all three positive edges from a vertex to a clique. There are no edges between the boxes or within the bottom row.}
+\end{figure}
+
+In Figure~1 a Hamilton cycle visits each box in one segment: its three gaps between consecutive bottom vertices must cover three nonempty boxes, and each gap stays in one box. Thus it uses exactly two negative edges. Both a positive and a negative triangle exist. No vertex is balancing, since any vertex can be avoided by a triangle using two vertices of the negative box and one bottom vertex. All Hamilton cycles are therefore positive in a graph outside the proposed list.
+
+\newpage
+\section{Classification on a family}
+For $q\ge3$ let $G$ consist of an independent set $S$ of size $q$ and pairwise disjoint cliques $C_1,\dots,C_q$ of sizes $m_i\ge3$. Join every vertex of $S$ to every vertex of every clique. Add no other edges. The graph is $q$-connected: deleting fewer than $q$ vertices leaves a vertex of $S$ and a vertex outside $S$, and the remaining join is connected. Deleting $S$ disconnects it.
+
+\begin{theorem}\label{t:constant}
+All Hamilton cycles of $G$ have one common sign if and only if the signing is switching equivalent to one with all join edges positive and with a constant sign $\gamma_i$ on the edges inside each $C_i$. For fixed labels there are exactly $2^q$ such switching classes and their Hamilton sign is
+\[
+                        \prod_{i=1}^q\gamma_i^{m_i-1}.
+\]
+Every edge occurs in a Hamilton cycle, and no edge is forced into every Hamilton cycle.
+\end{theorem}
+
+\begin{proof}
+As in the example, each Hamilton cycle alternates between the $q$ vertices of $S$ and $q$ nonempty segments, one spanning path in each clique. Conversely any alternating cyclic order of vertices and boxes, with any ordered list of each box's vertices, is a Hamilton cycle. This proves sufficiency and the sign formula. By varying the order inside a box, any given internal edge can be included or avoided, and the same holds for a given join edge.
+
+Assume now that the sign is constant. Fix $s\in S$, a box $C_i$, and distinct $u,v,w\in C_i$. One can begin the segment leaving $s$ by $u,v,w$. Interchange $u,v$ and keep everything else fixed. The two signs agree, so
+\begin{equation}\label{e:rect}
+                \sigma_{su}\sigma_{vw}=\sigma_{sv}\sigma_{uw}.
+\end{equation}
+Fix $s_0\in S$ and switch the vertices of $C_i$ to make their edges to $s_0$ positive. In~\eqref{e:rect} with $s=s_0$, this gives $\sigma_{vw}=\sigma_{uw}$. Any two incident internal edges therefore agree, so all have one sign $\gamma_i$. Returning to~\eqref{e:rect} shows that $\sigma_{su}=\sigma_{sv}$ for all $s$, giving a single join sign $a_{si}$ per vertex and box.
+
+It remains to remove the signs of the $q\times q$ matrix $a$. The internal contribution is now fixed, so every Hamilton cycle on the quotient $K_{q,q}$ has the same sign. For any two vertices $s,t$ and boxes $i,j$, realize a cyclic segment $s,i,r,j,t$, where $r$ is a third vertex of $S$. Complete it by alternating the remaining boxes and vertices back to $s$; the counts are $q-2$ boxes and $q-3$ vertices. Replace this segment by $s,j,r,i,t$. Comparing the products gives $a_{si}a_{tj}=a_{sj}a_{ti}$. Thus every rectangle is positive. Fixing a reference row and column factors $a_{si}$ as a row sign times a column sign. Switch each vertex of $S$ and each entire box accordingly; the $\gamma_i$ remain unchanged. A triangle inside $C_i$ reads off $\gamma_i$, so different labeled choices are switching inequivalent.
+\end{proof}
+
+\newpage
+\section{Consequences and a rank criterion}
+If exactly $C_1$ has negative internal edges, a positive and a negative triangle exist, and there is no balancing vertex, by the same argument as on page 1. All Hamilton cycles are positive for $m_1$ odd and negative for $m_1$ even. This supplies both kinds of unlisted exceptions for arbitrarily large connectivity. Tight vertex cuts also occur in constructions concerning the span of Hamilton cycles, for example \cite[proof of Propositions 1.5, 1.7 and 1.14]{HK}. Here the gap constraint fixes the number of internal edges used in each box, not the presence of any particular edge.
+
+Let $Z$ be the binary cycle space of a connected graph. Write $Z^{\rm ev}$ for its subspace of edge sets of even cardinality. For each occurring length $j$ fix one $j$-cycle $C_0$ and define
+\[
+ W_j=\operatorname{span}_{\FF}\{\mathbf1_C+\mathbf1_{C_0}: |C|=j\}\subseteq Z^{\rm ev}.
+\]
+\begin{proposition}\label{p:test}
+All signings other than balanced and antibalanced ones realize both signs on $j$-cycles if and only if $W_j=Z^{\rm ev}$. There are precisely $2^{\dim Z-\dim W_j}$ labeled switching classes constant in sign at length $j$.
+\end{proposition}
+\begin{proof}
+Writing a negative edge as 1, a signing defines a functional on $Z$. The kernel of this map consists of cuts: switch a spanning tree positive and use the fundamental cycles to see that all other edges must be positive in a signing vanishing on $Z$. Every functional on $Z$ extends to the edge space. Thus switching classes correspond to $Z^*$. Constancy on $j$-cycles means annihilating $W_j$. The annihilator of $Z^{\rm ev}$ is the span of the parity functional, giving the balanced and antibalanced classes, which coincide for bipartite graphs. Duality proves both claims.
+\end{proof}
+
+This addresses the nontrivial reading of \cite[Question 6.2]{Z}. With the literal quantifier over \emph{all} signatures, the all-positive signing already excludes every graph with a cycle. For the graphs of Theorem~\ref{t:constant}, $W_{|V|}$ has codimension $q$ in $Z$. The span of the Hamilton cycles themselves has codimension $q$ if all $m_i$ are odd and $q-1$ otherwise: imposing common sign $+1$ gives exactly the parity constraint in the theorem.
+
+\begin{corollary}
+In $K_{a,b}$, $a,b\ge2$ and $\max(a,b)\ge3$, every unbalanced signing realizes both signs at every occurring length.
+\end{corollary}
+\begin{proof}
+For $j=2k\ge6$ extend any specified rectangle to a $K_{k,k}$ on the same sides. The segment exchange in the proof of Theorem~\ref{t:constant} shows that constancy at length $j$ forces that rectangle positive. For $j=4$, three rectangles on two rows and three columns (or the transpose) have product $+1$, so a common rectangle sign must be positive. In either case row and column factorization gives balance.
+\end{proof}
+
+\newpage
+\section{A precise sense in which most graphs work}
+
+\begin{theorem}\label{t:random}
+Fix $0<p<1$. With probability tending to one, $G\sim G(n,p)$ has the following property \emph{simultaneously} for all signings. If the signing is neither balanced nor antibalanced, then for every $3\le j\le n$ both signs occur among the $j$-cycles.
+\end{theorem}
+\begin{proof}
+We first record two properties that hold with high probability. The constants in the proof may depend on $p$.
+\begin{enumerate}
+\item Every set of one to four vertices has at least $cn$ common neighbors for some $c>0$. Use a binomial lower-tail bound with $c=p^4/3$ and a union bound over $O(n^4)$ sets.
+\item For every three forbidden vertices and any two other distinct vertices $x,z$ there is an $x,z$-path avoiding the forbidden vertices of each length $2,\ldots,n-4$.
+\end{enumerate}
+For the second property, for every choice of the forbidden triple, endpoints, and order $m\in[C\log n,n-3]$, take a \emph{deterministic} set of $m$ allowed vertices including the endpoints, before exposing the edges. Each induced graph has distribution $G(m,p)$. Except with probability $O(e^{-c' m})$ every pair in it has at least $p^2 m/3$ common neighbors, and no independent set has size $\lceil p^2 m/4\rceil$. The latter bound follows by multiplying the number of candidate subsets by the probability that all their internal edges are absent. The common-neighbor bound ensures that deleting fewer than $p^2 m/3$ vertices leaves a connected graph. Hence for large $m$ the connectivity exceeds the independence number, and the graph is Hamilton-connected by Chv\'atal--Erd\H{o}s \cite{CE}. Choose $C$ large enough for a union bound over $O(n^6)$ choices. This supplies paths of length $m-1$. For any shorter desired length $l\ge2$, grow a simple path of length $l-2$ from $x$, avoiding $z$ and the forbidden set. Finish with a fresh common neighbor of its last vertex and $z$, using property 1.
+
+Now fix a signing constant at length $j$. We show that every rectangle (four-cycle) $xyzwx$ is positive. For $j=3$ multiply the four triangle signs through a common outside neighbor of its vertices. For $j=4$ take three common neighbors of $x,z$; the three rectangles so formed have product positive, so the common sign is positive. For $j\ge6$, take a fresh common neighbor $r$ of $y,w$. Close both segments $xyrwz$ and $xwryz$ by the same path from $z$ to $x$ of length $j-4$ avoiding $y,r,w$. The product of the two cycle signs is the rectangle sign. For $j=5$ the same argument works if $xz$ is an edge. Otherwise split the rectangle into $xyuwx$ and $uyzwu$ using a common neighbor $u$ of all four vertices. Each new rectangle has the required diagonal, and their product is the original sign.
+
+Two triangles sharing an edge now have the same sign. For two incident edges, a common neighbor of their three vertices gives two triangles sharing an edge, one on each incident edge. By connectivity, all triangles have one common sign. Negate the entire signing if necessary to make them positive; this preserves the rectangle signs. For any two distinct vertices define a virtual edge sign by the product along a two-edge path between them. This is well-defined by rectangle positivity and agrees with every existing edge by triangle positivity. Every virtual triangle is positive, by using the same common neighbor for its three paths. Fixing a reference vertex thus factors all signs as $d_ud_v$. Undoing the possible negation proves the claim.
+\end{proof}
+
+\newpage
+\section{A direct check on small graphs}
+The gap argument implies that the number of unoriented Hamilton cycles in the construction is
+\[
+        \frac{(q-1)!\,q!}{2}\prod_i m_i!.
+\]
+Indeed one fixes a starting vertex in $S$, orders the remaining vertices of $S$, permutes the boxes in the gaps, chooses a linear order within each box, and forgets direction. To test the classification without assuming it, one can instead traverse the original graph by depth-first search, start at a fixed vertex, and count only traversals for which the second vertex precedes the last. Retain the edge-incidence vectors over $\FF$ and perform binary elimination on them and on their differences from the first vector.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Box sizes & $|V|$ & $|E|$ & Hamilton cycles & $\dim Z$ & $\dim W_{|V|}$\\\midrule
+$(3,3,3)$ &12&36&1,296&25&22\\
+$(4,3,3)$ &13&42&5,184&30&27\\\bottomrule
+\end{tabular}
+\end{center}
+For the first row, all eight constant-sign switching classes give positive Hamilton cycles. In the second row four give each sign. The numbers count classes modulo vertex switching, not modulo permutations. As a further check on the word ``most'', for a uniform random signing of any graph in the family the probability of a constant Hamilton sign is exactly
+\[
+                     2^{q-(|E|-|V|+1)}.
+\]
+The switching classes have equal size, and Theorem~\ref{t:constant} counts exactly the exceptional ones. This proportion tends to zero along the family as the order grows, so even this explicit infinite set of exceptions is compatible with a high-probability statement.
+
+\tagline{Scope and related work}
+Theorem~\ref{t:constant} treats precisely the specified joins, not all Hamiltonian graphs. The general linear criterion uses a potentially large set of cycles, not a polynomial-time assertion. Results for complete graphs \cite{Yan} do not apply directly to this family. Our counterexamples concern the exception list in the 2018 text. Theorem~\ref{t:random} treats one explicit distribution, not all graph models. In particular $p=2/3$ followed by independent fair signs is uniform on labeled ternary edge assignments; a connected graph with $m$ edges has at most $2^n$ balanced or antibalanced signings among $2^m$, and here $m$ is typically quadratic in $n$. The random graphs are Hamiltonian with high probability by the same connectivity criterion, so conditioning on Hamiltonicity preserves this conclusion. All arguments in this note are mathematical proofs; the accompanying computations are checks, not a Lean formalization of this note.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CE} V. Chv\'atal and P. Erd\H{o}s, A note on Hamiltonian circuits, \emph{Discrete Math.} \textbf{2} (1972), 111--113. \doi{10.1016/0012-365X(72)90079-9}.
+\bibitem{Z} T. Zaslavsky, Negative (and positive) circles in signed graphs: A problem collection, \emph{AKCE Int. J. Graphs Comb.} \textbf{15} (2018), 31--48. \doi{10.1016/j.akcej.2018.01.011}. See in particular Section 6, Conjecture 6.1.
+\bibitem{HK} D. Hefetz and M. Krivelevich, On graphs whose cycle space is spanned by their Hamilton cycles, preprint, \arx{2606.05835v2}.
+\bibitem{Yan} X. Yan, Hamiltonian cycles in signed and multisigned complete graphs, preprint, \arx{2502.10612v1}.
+\end{thebibliography}
+\end{document}
