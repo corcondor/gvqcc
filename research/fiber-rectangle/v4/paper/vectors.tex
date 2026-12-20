@@ -5,7 +5,7 @@
 \begin{document}
 \heading{Negative cycle vectors: dimension, collisions\\and a four-point hull}
 \begin{abstract}
-We prove that the real span of the negative cycle vectors of a graph has one dimension for each occurring cycle length. Nevertheless, for every $n\ge8$, two switching-nonisomorphic signings of $K_n$ have identical negative cycle vectors. For $n\ge12$ one fiber contains at least $\lfloor n/12\rfloor+1$ switching-isomorphism classes. The proofs use coordinate extraction on the sign cube and an extension count for disjoint unions of paths. They address Conjectures 1.1 and 5.1 of Schaefer and Zaslavsky. We also describe all negative cycle vectors of $K_{3,n}$ and determine their convex hull and cone. The dimension result is formalized in Lean; for the collision result we give a mathematical proof and separately identify the machine-checked parts.
+We prove that the real span of the negative cycle vectors of a graph has one dimension for each occurring cycle length. Nevertheless, for every $n\ge8$, two switching-nonisomorphic signings of $K_n$ have identical negative cycle vectors. For $n\ge12$ one fiber contains at least $\lfloor n/12\rfloor+1$ switching-isomorphism classes. The proofs use coordinate extraction on the sign cube and an extension count for disjoint unions of paths. They address Conjectures 1.1 and 5.1 of Schaefer and Zaslavsky. We also describe all negative cycle vectors of $K_{3,n}$ and determine their convex hull and cone. Both conjectures are formalized in Lean, with an independent directed deletion--contraction argument for the collision theorem.
 \end{abstract}
 
 \section{Two different questions about the same map}
@@ -184,7 +184,7 @@ Indeed $n^3>12n+43$ for $n\ge5$. Thus the three-part candidate is exposed as wel
 \noindent\textbf{Example.} At $n=5$ the hull has vertices $(0,0),(12,36),(16,32),(18,26)$. It contains the integer point $(6,18)$, not realized by a signing: the smallest positive $e_2$ occurs at $(4,1,0,0)$ and is 4. This distinguishes integer feasibility from convex membership.
 
 \tagline{Scope of the verification}
-The accompanying Lean development proves Theorem~\ref{thm:dim} for simple graphs using edge sets of cycle walks. For Theorem~\ref{thm:coll} the algebraic subset transform and arithmetic certificates are checked separately. In particular, we do not treat the executable counting recurrence as a formal proof of the path contraction bijection. Theorem~\ref{thm:hull} is a paper proof. The accompanying verification map lists the exact endpoints and trust assumptions. We do not claim priority for the component techniques.
+The accompanying Lean development proves Theorem~\ref{thm:dim} for simple graphs using edge sets of cycle walks. For the pair assertion in Theorem~\ref{thm:coll}, Lean proves the result at every order by directed arc contraction and a two-to-one map to unoriented cycles. It also checks the extension sum for the chosen lists. The larger multiplicity bound is a paper argument. Theorem~\ref{thm:hull} is a paper proof. The accompanying verification map lists the exact endpoints and trust assumptions. We do not claim priority for the component techniques.
 
 \begin{thebibliography}{9}\small
 \bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} \textbf{16} (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}. The conjecture numbers refer to the journal version.

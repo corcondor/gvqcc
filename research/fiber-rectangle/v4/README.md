@@ -1,6 +1,6 @@
 # 第IV部　負閉路数とハミルトン閉路：英文原稿・Lean形式化・再現実験
 
-[第III部](../v3/README.md)の二つの予想を、独立に読める英文原稿に整理した。**次元予想は単純グラフからLeanで証明済み。衝突予想は数学的証明と部分形式化であり、Leanでの全証明ではない。** さらに、符号付きグラフに関する別の問題集から、ハミルトン閉路の例外と負閉路数の凸包を扱った。いずれも投稿前の草稿である。
+[第III部](../v3/README.md)の二つの予想を、独立に読める英文原稿に整理した。**第V部で形式化を完了。次元予想と衝突予想の両方をLeanで証明済み。** さらに、符号付きグラフに関する別の問題集から、ハミルトン閉路の例外と負閉路数の凸包を扱った。いずれも投稿前の草稿である。
 
 | 原稿 | PDF | TeX |
 |---|---|---|
@@ -19,7 +19,7 @@
 
 1. [Expansion](lean/NCV/Expansion.lean)・[Transfer](lean/NCV/Transfer.lean)：実際の負閉路数と、選択した負辺を含む閉路数を使った包除和が等しい。
 2. [Certificates](lean/NCV/Certificates.lean)・[TreeSeparation](lean/NCV/TreeSeparation.lean)・[Witnesses](lean/NCV/Witnesses.lean)：全 $n\ge8$ で、具体的な二つの辺リストの計算式の値が等しく、かつ任意の頂点置換と頂点符号で同値にはならない。12頂点以上の非同型性には、紙上のカット評価とは別の四近傍による証明を使った。
-3. **残る接続**：[Reduction](lean/NCV/Reduction.lean) の `BlockCount n`。道をブロックに縮約する全単射と、端点を追跡する列挙器が正しいことを形式化し、1の和と2の計算式を結ぶ必要がある。`collision_of_blockCount` はこの命題を引数とする条件付き定理。原稿の補題3と有限証明書が対応する。この条件はLeanの公理にはしていない。
+3. **第V部で接続済み**：[Reduction](lean/NCV/Reduction.lean) の `BlockCount n`。以前は `collision_of_blockCount` の前提に残っていた。[Completion.lean](lean/NCV/Completion.lean) の `NCV.Tour.blockCount` で、指定した証明書についてこの命題を全 $n\ge8$ で証明した。さらに `NCV.Tour.collision` は元の表の意味付けに頼らず、有向閉路の削除・縮約から実際の無向閉路数の一致を直接示す。証明したのは予想の全範囲と、指定した辺リストについての接続であり、古い列挙器の任意入力に対する正当性ではない。
 
 ## 2　追加問題 A：負閉路数の可能値と凸包
 

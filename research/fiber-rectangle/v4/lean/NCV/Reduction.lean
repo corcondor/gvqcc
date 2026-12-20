@@ -3,9 +3,9 @@ import NCV.Transfer
 
 /-!
 The precise remaining obligation in the collision proof. `BlockCount` equates
-an extension sum on graph cycles with the finite-list calculation. It is not an
-axiom or a proved theorem in this development. See vectors.tex, Lemma 3, and
-the recurrence in Certificates.lean for its mathematical justification.
+an extension sum on graph cycles with the finite-list calculation. It is proved for all n ≥ 8 by
+`NCV.Tour.blockCount` in NCV.Completion, via a separate, verified directed
+recursion. This file preserves the original statement of the reduction.
 -/
 noncomputable section
 namespace NCV.Reduction
@@ -31,7 +31,7 @@ def Collision (n : ℕ) : Prop :=
   ∃ g h : Certificates.Graph, Certificates.simple n g ∧ Certificates.simple n h ∧
     graphVector n g = graphVector n h ∧ Witnesses.Separate n g h
 
-/-- The remaining path-contraction and enumerator correctness obligation.
+/-- The original path-contraction and enumerator correctness obligation.
 It suffices to establish it for the ten specific lists (and padded trees). -/
 def BlockCount (n : ℕ) : Prop :=
   ∀ g : Certificates.Graph, g = (Witnesses.pair n).1 ∨ g = (Witnesses.pair n).2 → ∀ j : Index n,
