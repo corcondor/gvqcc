@@ -30,9 +30,10 @@
 
 ## ソースからの再現
 
-Python、NumPy、SciPy、KickMix 1.0.0。安全のため新しい作業フォルダで実行。前回の非公開Braid26 ZIPを前回Delta27の restore.py に渡し、ANGLE27環境を復元した後、本ディレクトリで次を実行する。
+Python、NumPy、SciPy、KickMix 1.0.0。安全のため新しい作業フォルダで実行。[ANGLE27の復元ソース](angle27/)を同梱。非公開Braid26 ZIPとDelta27の係数差分だけを入力とし、GitHubのコードから再構成する。前回の復元コードを別途取り出す必要はない。
 
-    bash run.sh /path/to/restored-angle27
+    python angle27/prepare_angle28.py /path/to/Braid26.zip /path/to/Delta27.tar.xz restored
+    bash run.sh "$PWD/restored"
     python verify_digest.py Research3144
 
 run.sh の第2引数に公式検証器のパスを指定すると公式再検査を呼ぶ。この公開作業では公式検証を再走していない。reg.hex と bank.hex は元の小型生成パラメータを可読な16進テキストにしたもの（KMBではない）。生成された二つのBank 1のSHA-256は SHA256SUMS を参照。公開側は研究ノート、生成・検算コード、生成パラメータのみ。非公開の親・子のKMB、NPZ、公式原票は転載しない。
