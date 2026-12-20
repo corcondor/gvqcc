@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Which spin targets are blind to every cubic parity twist?}
+\newcommand{\shortTitle}{Cubic parity and the orthogonal null cone}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Alt}{\operatorname{Alt}}
+\begin{document}
+\heading{Which spin targets are blind to every cubic parity twist?}
+\begin{abstract}
+Wang asks which spin matrices of rank at least three have identically zero parity response on all cubic bases of the Cai--F\"urer--Immerman construction. We give a finite necessary and sufficient test using the orthogonal null cone of a symmetric cubic tensor obtained from the target. It gives the same answer if only simple bipartite cubic bases are tested. At rank three it becomes a linear-factor condition for a ternary cubic. We give small exact examples where positivity of the metric matters, a high-temperature expansion by two half-edge frequencies, and a single-interaction formulation of the four-color theorem. The last formulation is an equivalence, not a new proof of that theorem.
+\end{abstract}
+
+\section{Question and answer}
+Wang \cite[Section 9, final sentence]{W} asks which targets of rank at least three have zero response on every cubic base. Here a base is a connected, loopless cubic multigraph, parallel edges allowed, as in \cite[Section 2]{W}. The graph is uncolored. The target consists of an $s$-vector of activities $h$ and a symmetric $s\times s$ matrix $A$, both over $\CC$. In particular we cover real targets and unit activities. For a graph $G$ the spin sum is
+\[
+ \mathcal P(G;h,A)=\sum_{\sigma:V(G)\to[s]}\prod_v h_{\sigma(v)}\prod_{uv\in E(G)} A_{\sigma(u),\sigma(v)}.
+\]
+In the CFI graph each base incidence has two outer vertices indexed by bits. At each base vertex use four middle vertices indexed by even bit triples. Each joins the three outer vertices selected by its triple. A base edge connects the corresponding outer pairs straight or crossed according to its twist bit. Write $\Delta_B$ for the spin sum on even total twist minus that on odd total twist. Swapping the two outer vertices within each of two incidence pairs at a vertex and toggling the same two bits on the middle labels transports a twist between incident edges, so the two sums are well-defined.
+
+For $i<j$ and $k<l$ the edge operator is the rectangle
+\begin{equation}\label{eq:rect}
+ K_{ij,kl}=A_{ik}A_{jl}-A_{il}A_{jk},\qquad K=\bigwedge^2 A.
+\end{equation}
+Write $r=\operatorname{rank} A$, $d=\binom r2$. Factor $K=RR^t$ with $R$ having $d$ independent columns. This is a complex symmetric factorization, not a Hermitian one. It exists by congruence diagonalization, and $\operatorname{rank}K=d$ by taking exterior squares of a rank factorization. The case $d=0$ is automatically blind. From now on take $d>0$.
+
+\newpage
+For three pair labels $p_i=(a_i,b_i)$ with $a_i<b_i$, let $z_i(S)=a_i$ for $i\in S$ and $b_i$ otherwise. Put
+\begin{align*}
+ f(x,y,z)&=\sum_j h_j A_{jx}A_{jy}A_{jz},\\
+ L_e&=\prod_{S\subseteq[3],\ |S|\equiv e\, (2)}f(z_1(S),z_2(S),z_3(S)),\\
+ H(p_1,p_2,p_3)&=\left(\prod_{i=1}^3h_{a_i}h_{b_i}\right)(L_0-L_1),\qquad
+ T=(R^t)^{\otimes3}H\in\Sym^3(\CC^d).
+\end{align*}
+The bit convention here assigns bit one to $a_i$. For $V=\CC^d$ use the nondegenerate symmetric form $x^ty$. Put $m_0=\lfloor d/2\rfloor$. A hyperbolic basis consists of pairs $e_i,f_i$ with $e_i^tf_j=\delta_{ij}$ and all same-side products zero, plus, for odd $d$, an orthogonal unit vector $z$. Assign these vectors weights $w_i,-w_i$ and zero, respectively.
+
+\begin{theorem}[Finite classification]\label{th:main}
+For a fixed target the following are equivalent.
+\begin{enumerate}
+\item $\Delta_B=0$ for every connected loopless cubic base.
+\item $\Delta_B=0$ for every connected simple bipartite cubic base.
+\item $T$ belongs to the null cone for $O_d(\CC)$ on $\Sym^3 V$, i.e. all homogeneous invariant polynomials of positive degree vanish there.
+\item In some hyperbolic basis there are integers $|w_i|\le4^{m_0}$ such that every nonzero component of $T$, expanded as a sum of basis tensors, has strictly positive total weight.
+\end{enumerate}
+\end{theorem}
+Condition 4 is a finite test on the target, with no quantified graph variable. For each integer list solve the equations for a basis matrix $C$ with the indicated Gram matrix and zero coefficients of $(C^{-1})^{\otimes3}T$ on the nonpositive slots. Inversion is polynomial on that locus since $C^{-1}=(C^tC)^{-1}C^t$ there. Over algebraic inputs this is an exact polynomial feasibility test over $\CC$; no claim of practical complexity in $s$ is made. All choices of $R$ give the same answer: they have common column space $\operatorname{im}K$ and differ by right multiplication by a complex orthogonal matrix, by applying a left inverse to the two factorizations.
+
+\newpage
+\section{Why testing simple bipartite bases suffices}
+For a symmetric cubic tensor $T$ let $Z_B(T)$ denote its closed contraction, one copy at every vertex, with the standard bilinear pairing on every edge. Allow loops in this auxiliary contraction, each using two slots. The empty graph has value one and is never a vanishing test. Wang's exterior-square transform \cite[Theorem 4.1]{W} gives, for $m$ edges and $n$ vertices in the original connected loopless base,
+\begin{equation}\label{eq:CFI}
+             \Delta_B=2^{1+m-n} Z_B(T).
+\end{equation}
+Indeed take the alternating sum over the $m$ independent edge twists and divide by $2^{m-1}$. Each straight-minus-crossed pair gives~\eqref{eq:rect}. Alternating at a vertex replaces its local function by $H/2$. Summing over ordered incidence pairs instead of increasing ones gives $2^{2m}$, since each reversal changes both factors' signs. Absorb the two copies of $R$ into the adjoining tensors. The scalar is $2^{1-m-n+2m}$ as claimed.
+
+\begin{lemma}[Trace lifting]\label{lem:lift}
+If some nonempty cubic multigraph, loops allowed, has $Z_B(T)\ne0$, some connected simple bipartite cubic graph has nonzero value. It can have arbitrarily large girth.
+\end{lemma}
+\begin{proof}
+Work with a connected component of nonzero value, using multiplicativity. Orient any selected edges, cut them open and regard the remaining contraction as a matrix $M$, with the two ordered lists of open ends as row and column indices. Thus $Z_B(T)=\Tr M$. Gluing $k$ copies cyclically along those cuts gives $\Tr M^k$: an oriented cut edge goes from sheet $j$ to $j+1$ modulo $k$, and all other edges remain within a sheet.
+
+Nonzero trace guarantees a nonzero trace at some arbitrarily large even power. In fact $\Tr M^{2k}$ is the sum of $k$th powers of the distinct nonzero squared eigenvalues with positive integral multiplicities. Vanishing on a run as long as their number contradicts the invertible Vandermonde system. Diagonalizability is unnecessary. First cut all edges and choose even $k\ge4$. The result is bipartite by sheet parity, with no loops. In this bipartite graph choose shifts $0,1,-1$ as needed to distinguish the at most three parallel edges between each pair, by leaving one uncut and orienting the others oppositely. A second lift of sufficiently large degree with nonzero value is simple and still bipartite by the old bipartition. Choose a component.
+
+\newpage
+For the girth assertion, fix the shortest cycle length $l$. Cycles of length $l$ upstairs project to cycles of length $l$ downstairs: a reduced closed walk of that length cannot have a repeated interior vertex at girth $l$. List all length-$l$ cycles at the current level. To eliminate one listed cycle and its length-$l$ lifts, cut a single one of its edges or, at a later stage, all preimages of that edge. Every surviving length-$l$ lift of the listed cycle crosses exactly one such edge, so it does not close in the next cyclic cover of degree greater than one. No previously eliminated cycle reappears. Keep a nonzero component at each step. Iterating over the finite list raises the girth; repeat to any fixed bound.
+\end{proof}
+
+\section{From contractions to a local certificate}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Clearly 1 implies 2. By Lemma~\ref{lem:lift} and~\eqref{eq:CFI}, condition 2 forces every positive-size cubic contraction to vanish, even disconnected ones and those with loops. The first fundamental theorem for the orthogonal group \cite{FFT} says that invariant multilinear forms on vector slots are spanned by products of pairings. Polarize any invariant homogeneous polynomial of degree $b>0$ in $T$, then extend from symmetric cubes to full tensor cubes by symmetrizing each triple of slots. The resulting invariant multilinear form on $3b$ slots is a linear combination of pairings. Each pairing is precisely a cubic graph with $b$ vertices, allowing loops and multiple edges. Evaluating on equal copies of $T$ proves 3.
+
+For 3 implies 4, apply the affine Hilbert--Mumford null-cone criterion \cite{GIT}: for a complex reductive group a vector in the null cone is sent to zero in the limit by some algebraic one-parameter subgroup. For clarity, using the identity component $SO_d$ suffices. If an $SO_d$-invariant homogeneous polynomial were nonzero at $T$, take the sum of its two translates over the components, or the sum of their squares. One is nonzero in characteristic zero and is an $O_d$ invariant. The zero tensor is immediate.
+
+The weight spaces of the subgroup are mutually orthogonal except for opposite weights, since the form is preserved. Choose dual bases for each positive and negative pair. On the nondegenerate weight-zero space take hyperbolic pairs and at most one unit vector, possible over $\CC$. The limit at zero forces every occupied tensor slot to have strictly positive total weight.
+
+\newpage
+To bound the integers, let $L$ have as rows the weight forms for the occupied triples in that basis. Each has integer coefficients of $\ell_1$ norm at most three. If there are none, take zero weights. Otherwise $Lw\ge\one$ is feasible by rescaling. Retain a basis of $k$ columns of $L$, setting all other unknowns to zero without changing the column space. The reduced polyhedron has a vertex: starting from any feasible point with fewer than $k$ independent tight rows, move in a direction annihilating them and choose the sign to decrease some slack, possible by full column rank. Move until a new independent row is tight. At a vertex solve $k$ independent equalities by Cramer's rule and multiply by the absolute denominator. Each numerator is bounded by $(\sqrt{10})^k$ by Hadamard's inequality, since a column is replaced by ones. This proves the stated bound.
+
+Finally a nonzero term in a closed contraction under condition 4 would have strictly positive total weight when counted vertex by vertex. Every nonzero edge pairing joins opposite weights, giving total zero. This contradiction proves 1 and completes the equivalence.
+\end{proof}
+
+\begin{corollary}[Rank three]\label{cor:three}
+If $\operatorname{rank} A=3$, so $d=3$, put $F(x)=\langle T,x^{\otimes3}\rangle$. Universal blindness holds precisely if $F=0$ or
+\[
+             F(x)=(p^t x)Q(x),\qquad p\ne0,\quad p^t p=0,\quad Q(p)=0
+\]
+for a complex quadratic form $Q$. Thus one can test the linear factors of an explicit ternary cubic.
+\end{corollary}
+\begin{proof}
+For a nonzero null tensor take weights $1,0,-1$ with respective basis $p,z,b$ and $p^tb=1$. The only allowed symmetric monomials are $p^3,p^2z,p^2 b,pz^2$, using vector names for the associated linear forms. Exactly these are divisible by $p$ with the coefficient of $b^2$ absent from the quotient. This coefficient is $Q(p)$. Conversely extend any such isotropic $p$ to this basis and reverse the argument.
+\end{proof}
+
+\begin{corollary}[Real semidefinite targets]\label{cor:psd}
+For real $h$ and real semidefinite $A$ of either sign, a single base, two vertices joined by three parallel edges, suffices. The criterion is $T=0$ in a real factorization. With $A$ invertible and all activities nonzero this amounts to $L_0=L_1$ at all triples of pairs.
+\end{corollary}
+\begin{proof}
+$K$ is positive semidefinite, so take real $R$. The two-vertex contraction is $\sum T_{ijk}^2$. For invertible $A$, the matrix $R$ is square and invertible.
+\end{proof}
+
+\newpage
+\section{Examples where the metric matters}
+When $f>0$ and the hypotheses of the last sentence of Corollary~\ref{cor:psd} hold, blindness is equivalent to $\log f(x,y,z)$ being a sum of functions each missing at least one of its three arguments. Indeed the alternating log sum on every box is zero; anchoring all three coordinates at one fixed state and expanding the three differences gives the claimed decomposition. This interpretation requires positivity, unlike Theorem~\ref{th:main}.
+
+For an indefinite example use
+\[
+ A=\begin{pmatrix}0&1&1\\1&1&0\\1&0&0\end{pmatrix},\qquad
+ K=\begin{pmatrix}-1&-1&-1\\-1&-1&0\\-1&0&0\end{pmatrix}
+\]
+in pair order $12,13,23$. The interaction has determinant $-1$. At $h=(1,1,1)$ the only nonzero entry of $H$ is $H(23,23,23)=-1$ by direct substitution. Thus $T\ne0$ but every edge in an otherwise nonzero summand has weight $K_{23,23}=0$. The rank-three criterion really can have a nonzero null tensor.
+
+At $h=(3,1,1)$ the only nonzero entries of $H$ are now $54$ at the constant pair triple $12$ and $-27$ at the constant triple $23$. Contraction reduces to two labels, with respective vertex weights $2,-1$, an overall $27^{|V|}$, and interaction $\left(\begin{smallmatrix}-1&-1\\-1&0\end{smallmatrix}\right)$. Thus
+\[
+    Z_B(T)=27^{|V|}(-1)^{|E|}2^{|V|} I_B(-1/2),
+\]
+where $I_B$ is the independent-set polynomial. The two-vertex triple-edge test gives zero, but $K_4$ and $K_{3,3}$ give respectively $-16\cdot27^4$ and $48\cdot27^6$. This rules out a universal single sum-of-squares test with the same two-vertex graph in the indefinite case.
+
+\paragraph{A consequence for graph tests.}
+By Lemma~\ref{lem:lift}, if a target is not blind then there are witnesses of unbounded girth. The companion note \cite{T} strengthens this to a tower of bipartite cubic expanders and discusses the corresponding indistinguishability by bounded-dimensional color refinement. These are statements about a \emph{fixed} target, not about choosing different weights after each lift.
+
+\newpage
+\section{All degrees by an exact frequency expansion}
+We record a direct formula for the branching configurations mentioned in \cite[Section 9]{W}. This is a finite Fourier expansion, not an assertion that every permitted coefficient is nonzero. Here allow any connected loopless base with at least one edge. Take $h=\one$, $A=J+vI$ on $\mathbb Z/q$. Define $H_k$ by the same alternating product on $k$ positions with $f_k(z)=\sum_j\prod_{i=1}^k A_{jz_i}$. Let $\psi_a(x)=q^{-1/2}\exp(2\pi i ax/q)$. Fix an ordering of the residues. A half-edge label is a pair $a<b$ with basis vector $u_{ab}=\psi_a\wedge\psi_b$. The dual for the bilinear form is $u^*_{ab}=\psi_{-a}\wedge\psi_{-b}$, keeping the written order, even if reversed. The determinant pairing gives $\langle u_{ab},u^*_{cd}\rangle=\delta_{ac}\delta_{bd}$ for ordered labels. With $\lambda_0=q+v$, $\lambda_a=v$ otherwise,
+\[
+                  K=\sum_{a<b}\lambda_a\lambda_b\,u_{ab}(u^*_{ab})^t.
+\]
+Orient the edges arbitrarily. Sum over one ordered pair $a_e<b_e$ per edge, inserting $u$ at its tail and $u^*$ at its head. At a vertex contract $H_k$ against those incident vectors; multiply the resulting entries and all $\lambda_{a_e}\lambda_{b_e}$, sum and multiply by $2^{1+|E|-|V|}$. This is exactly the parity gap by Wang's transform. Reversing an edge changes only the labeling convention. Simultaneous translation by one fixes $H_k$ under the exterior action (including reordering signs), so a necessary condition at every vertex is
+\[
+       \sum_{\rm out}(a_e+b_e)-\sum_{\rm in}(a_e+b_e)=0\pmod q.
+\]
+The exterior labels keep more information than this conserved charge, which may itself be zero. The formula requires no reduction to disjoint cycles at high-degree vertices.
+
+For example, at $q=3$ the three possible wedges have distinct charges. The channel with both frequencies nonzero is $u_{12}$, of charge zero. At degree four the entry on $u_{12}^{\otimes4}$ is not identically zero: the computation below uses a simple alternating vector. This gives a genuine four-leg channel rather than a union of vertex-disjoint cycles. It does not decide when different global configurations cancel.
+
+\newpage
+\noindent In increasing pair order $01,02,12$, $u_{12}$ is a nonzero scalar multiple of $w=(1,-1,1)$. At $v=1$ direct evaluation gives
+\[
+ \langle H_4,w^{\otimes4}\rangle=-33188631.
+\]
+For reproducibility, enumerate the $3^4$ ordered lists of four pair labels, multiply each even-minus-odd product of eight factors by $(-1)^{\#02}$, and sum. Each factor on a list of four colors with multiplicities $n_0,n_1,n_2$ is $\sum_i 2^{n_i}$. This illustrates why the disjoint-cycle rule for cubic bases should not simply be assumed in other degrees.
+
+\section{A fixed-temperature version of the four-color problem}
+For a connected loopless cubic base, let $F_B(4)$ be the number of nowhere-zero $\mathbb F_2^2$ flows, equivalently the number of proper three-edge-colorings with named colors. Indeed the three nonzero values sum to zero and any triple with a repetition has nonzero sum. Write $E_B(z)=\sum_D z^{|D|}$ summed over all even edge subsets, including the empty one. Wang's four-state formula \cite[Theorem 7.3]{W} reads
+\begin{equation}\label{eq:potts}
+ \Delta_B(4,v)=2^{1+n/2}v^{3m}a^n b^n(4+v)^m F_B(4)
+ E_B\left(\frac{-v^3}{b(4+v)}\right),
+\end{equation}
+where $a=(4-v)(v+2)^2$ and $b=16+12v+3v^2$. Use polynomial continuation at denominator zeros: an even subset has at most $n$ edges. The formula is an input from the literature.
+
+\begin{proposition}[No hidden cancellation in the physical interval]\label{prop:4}
+For every $v\in[-1,\infty)\setminus\{0,4\}$, the sign of $\Delta_B(4,v)$ is zero if $F_B(4)=0$ and otherwise equals $\operatorname{sgn}(v)^m$. If $F_B(4)>0$, the orders of vanishing at $0$ and $4$ are respectively $3m$ and $n$.
+\end{proposition}
+\begin{proof}
+Here $n$ is even. For $-1\le v\le0$ the argument of $E_B$ is nonnegative, and for $v>0$ it lies strictly between $-1/3$ and zero since $b(4+v)>3v^3$. For $|z|<1$ the elementary Ising expansion
+\[
+ E_B(z)=2^{-n}\sum_{\sigma\in\{\pm1\}^n}\prod_{uv\in E(B)}(1+z\sigma_u\sigma_v)
+\]
+is strictly positive term by term. Apply~\eqref{eq:potts}, including at the two excluded points to determine their exact multiplicities.
+\end{proof}
+
+\newpage
+\paragraph{Where planarity enters.}
+Let $B$ be a connected bridgeless cubic plane graph, with dual triangulation $D$. Color the vertices of $D$ by $\mathbb F_2^2$. Differences along dual edges of a proper coloring form a nowhere-zero flow on $B$: the three differences around every triangle add to zero. Conversely, the flow condition makes the label sum zero on each face of $D$. Face boundaries generate the mod-two cycle space on the sphere, by summing the faces inside a simple cycle and decomposing closed walks. Integration from one base vertex therefore recovers exactly four colorings, one per initial color. This proof permits repeated edges in the dual. Consequently
+\[
+                    \#\mathrm{Col}_4(D)=4 F_B(4).
+\]
+Every simple planar graph on at least three vertices can be completed to a plane triangulation after choosing a planar embedding appropriately, so testing all such duals suffices.
+
+\begin{corollary}
+The four-color theorem is equivalent to each of the following tests on every connected bridgeless cubic plane base:
+\begin{enumerate}
+\item At unit activities with the single entrywise positive interaction $J+I$, the even CFI graph has strictly larger spin sum than the odd one.
+\item If $P_4(Y)$ denotes the number of proper four-colorings of $Y$, then
+\[
+ (-1)^m\big(P_4(Y^+(B))-P_4(Y^-(B))\big)>0.
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:4} at $v=1$ and $v=-1$, respectively. The known theorem \cite{Four} gives both inequalities. Conversely either inequality yields a flow, hence a coloring by the preceding argument.
+\end{proof}
+
+\paragraph{What would constitute a new proof?}
+One would need a strict inequality on all such planar bases \emph{without} assuming a coloring or the four-color theorem. The null-cone test decides whether every base has zero response, not whether an individual base does. For example, the same target at $v=1$ detects $K_4$ but not the Petersen graph. The expander covers in the companion result are not required to be planar. None of the arguments above asserts a faster general algorithm for finding a four-coloring.
+
+\begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{W} Y. Wang, Exact CFI Parity Formulas for Spin Models, Zenodo preprint, version 1.0, Sections 2, 4, 7, 9. \doi{10.5281/zenodo.23230668}.
+\bibitem{FFT} A. Schrijver, Tensor subalgebras and first fundamental theorems in invariant theory. \doi{10.1016/j.jalgebra.2007.10.039}.
+\bibitem{GIT} D. Mumford, J. Fogarty and F. Kirwan, \emph{Geometric Invariant Theory}, third ed., Springer, 1994, Chapter 2 (numerical criterion).
+\bibitem{T} Companion note, Nonvanishing tensor contractions on high-girth expander covers, \texttt{v10/towers.tex}.
+\bibitem{Four} G. Gonthier, \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/gonthier-4colproof.pdf}{A computer-checked proof of the Four Colour Theorem}, Microsoft Research report.
+\end{thebibliography}
+\end{document}

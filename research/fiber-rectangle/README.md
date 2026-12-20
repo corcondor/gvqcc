@@ -6,6 +6,7 @@
 
 これは有限回路に対する理論案である。従来の位相多項式や演算子 Schmidt 分解そのものを新発見とはしない。組み合わせた極値式と復元法を本稿の提案とし、先行研究に対する優先権は主張しない。実 DQI 回路の変更、誤り修復、費用改善、公式検証の報告ではない。
 
+- **[第X部：長方形の消失判定、五つの課題と四色問題](v10/README.md)** ― [偶奇応答と四色問題（PDF）](v10/parity.pdf)・[森と k-木の復元（PDF）](v10/trees.pdf)・[負閉路数（PDF）](v10/distant.pdf)・[二重被覆（PDF）](v10/links.pdf)。
 - **[第IX部：最大次数3でのスピン状態数の識別階層](v9/README.md)** ― [一般定理（PDF）](v9/cubic.pdf)・[24～1,034頂点の例（PDF）](v9/examples.pdf)・[Lean監査原票](v9/lean-audit.txt)。
 - **[第VIII部：統計力学と長方形不変量](v8/README.md)** ― [分配関数の指数的な識別（PDF）](v8/rings.pdf)・[二次サイズのグラフ対と変数変換（PDF）](v8/gates.pdf)・[108例の検算表](v8/necklaces.csv)。
 - **[第VII部：負閉路数の多項式規模の局所剛性](v7/README.md)** ― [表現論・高階差分・自己回避経路行列（PDF）](v7/rigidity.pdf)・[Lean の検査範囲](v7/lean-audit.txt)。

@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{The leaf cost of alternating dimension drop}
+\newcommand{\shortTitle}{Size bounds for alternating formulas}
+\input{../v4/paper/layout}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Dword}{\mathcal D}
+\begin{document}
+\heading{The leaf cost of alternating dimension drop}
+\begin{abstract}
+A common alternating bilinear operation can lower the dimension of a list of messages by one. Iterating this with disjoint copies gives a vanishing expression with $2^D$ leaves in dimension $D$. Excluding terms already zero by formal alternation, we prove that this size is optimal among single binary terms with independently assignable operations at different depths, even for trees of unequal branch lengths. With unrestricted reuse of operations across depths, we still prove a lower bound of $2^{\Omega(\sqrt{D/\log D})}$. The second proof separates long unbalanced branches by linear representations of words. These are limitations of a dimension argument, not lower bounds for graph homomorphism polynomial collisions.
+\end{abstract}
+
+\section{The question and the model}
+For a graph $G$, activities $h$ and a symmetric matrix $A$ with unrestricted diagonal, the full $q$-state polynomial is
+\[
+ \mathcal P_q(G)=\sum_{\sigma:V(G)\to[q]}\prod_{v\in V(G)}h_{\sigma(v)}
+                        \prod_{uv\in E(G)}A_{\sigma(u),\sigma(v)}.
+\]
+Markstr\"om \cite[Problem 5.3]{M} asks how small two nonisomorphic graphs of the same order with equal $\mathcal P_q$ can be. Wang \cite[Section 6]{W} asks about successive state levels under a uniform bound on maximum degree. The companion construction in Part IX \cite{IX} uses cubic graphs. Its low-state argument starts with messages whose alternating parts span dimension at most $q-1$. At each layer an alternating bilinear operation $B$ takes a list to
+\begin{equation}\label{eq:pivot}
+ (X_1,\ldots,X_m)\longmapsto
+       (B(X_1,X_2),\ldots,B(X_1,X_m)).
+\end{equation}
+If the pivot $X_1$ is nonzero, the map $v\mapsto B(X_1,v)$ has a nonzero kernel on the old span; otherwise the map is zero. This lowers any positive span dimension by at least one. The construction makes disjoint copies of the pivot, doubling the leaf count per expression at every round. Could a different tree use only polynomially many copies, relying just on alternation and the initial dimension bound?
+
+\paragraph{Terms and evaluations.}
+Fix an infinite field of characteristic zero. A term is an ordered rooted full binary tree. Each leaf bears a symbol $a$, each internal node an operation name $b$. On a $D$-dimensional space $V$ freely assign vectors $v_a$ and alternating bilinear maps $B_b:V\times V\to V$. Identical names always mean identical assignments. Evaluate the tree from leaves to root. A \emph{universal zero in dimension $D$} vanishes for every such assignment. We count leaf occurrences $N$, not distinct symbols; we do not allow sums of terms. Depth is distance from the root.
+
+\paragraph{Excluding trivial zeros.}
+Each leaf has its symbol as unsigned type. A node with a zero child or two identical unsigned child types is formally zero. Otherwise its unsigned type is $(b,\{x,y\})$ for the two distinct child types. Fixing a canonical order for each pair fixes a representative; the actual evaluation differs at most by a sign, since every swap negates the product. The number $\size{x}$ of leaves of a type $x$ is well defined. We call a term \emph{nontrivial} if not formally zero. We use only the unsigned types of nontrivial subterms, with vectors in their canonical orientations.
+
+\begin{theorem}[Independent depths]\label{thm:sharp}
+Suppose no operation name occurs at two different depths. At a single depth, any sharing is allowed; leaf symbols may be shared anywhere. For every $D\ge1$ the smallest nontrivial universal zero in dimension $D$ has exactly $2^D$ leaves.
+\end{theorem}
+
+\begin{theorem}[Arbitrary reuse]\label{thm:reuse}
+Without the depth restriction, let $H$ be the following rank of the term. A leaf has rank zero; a node with children of unequal ranks takes the larger rank, and a node with children of equal rank takes that rank plus one. Every nontrivial term admits a nonzero evaluation in dimension
+\begin{equation}\label{eq:dimension}
+ \Dword(H)=H+1+\sum_{d=1}^H d\big(1+\lfloor\log_2 d\rfloor\big).
+\end{equation}
+In particular, even allowing just one operation name throughout, a nontrivial universal zero in dimension $D$ requires $N\ge 2^{\Omega(\sqrt{D/\log D})}$ as $D\to\infty$.
+\end{theorem}
+
+This rank is the usual Strahler number with the leaf convention zero. The bound in Theorem~\ref{thm:reuse} depends on branching, not on the number of internal nodes along a path. For example, an arbitrarily long chain formed by adjoining one leaf at a time to a first pair has rank one, and three dimensions suffice for every nontrivial such term.
+
+\section{Dependences among pairs}
+An indexed list of vectors is in $d$-wise general position if every subset of at most $d$ indices gives independent vectors. A circuit is a minimal dependent subset of indices. In particular a zero vector alone is a circuit. We identify alternating maps with linear maps from the exterior square.
+
+\begin{lemma}\label{lem:rank}
+If $\sum_{i=1}^t c_i x_i\wedge y_i=0$ with every $c_i\ne0$, the $2t$ vectors occurring in these pairs span dimension at most $t$. Consequently, from a list in $(d+1)$-wise general position, the wedges indexed by distinct unordered pairs of distinct indices are in $d$-wise general position, with either orientation chosen for each pair.
+\end{lemma}
+\begin{proof}
+Let $M$ have columns $x_1,y_1,\ldots,x_t,y_t$ in coordinates. The relation says
+\[
+ M\,\operatorname{diag}(c_1J,\ldots,c_tJ)\,M^{\mathsf T}=0,
+ \qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Thus the row space is contained in its orthogonal complement for a nondegenerate alternating form on a $2t$-dimensional space. Its dimension is at most $t$. In the second assertion a relation on $t\le d$ pairs with nonzero coefficients can therefore involve at most $t$ distinct indices. But those vectors are independent, and their distinct pair wedges are independent by extending to a basis.
+\end{proof}
+
+We use the following elementary genericity fact. If each of finitely many desired rank conditions on polynomial matrices in common parameters can be attained separately, in the sense of attaining at least the required rank, then they can all be attained together. For each choose a witnessing minor. Their product is a nonzero polynomial and does not vanish everywhere over an infinite field.
+
+\section{Unequal branch lengths at independent depths}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+At each depth take the distinct unsigned types occurring there and augment this list with the entire pool of leaf symbols, without duplicates. Working upwards, we construct an evaluation for which every circuit of $t\le D+1$ types at a depth satisfies
+\begin{equation}\label{eq:weight}
+             \size{x}\ge 2^{D+1-t}\qquad\text{for every member }x.
+\end{equation}
+The case $t=D+1$ is automatic. Fix the leaf pool once in $D$-wise general position; this suffices at the deepest level.
+
+Suppose the next deeper level has been evaluated. At the present depth put the leaves and the new wedges first in a source space
+\[
+             V\ \oplus\ \bigoplus_b \Lambda^2 V,
+\]
+with one exterior square per operation name at this depth. The leaves are in the first summand and each wedge of child vectors in its own name's summand. Evaluate by a linear map to $V$ that is the identity on the first summand and arbitrary on each of the others. This choice is free because no operation name is shared across depths. We can preserve every independent subset of size at most $D$ simultaneously: for one such subset the independent vectors in each exterior square can be sent to arbitrary vectors completing the listed leaves to an independent family, and then we use genericity.
+
+Consequently, any circuit of size $t\le D$ in the result was a circuit in the source: independence of the whole set would have been preserved, and a dependence on a proper subset would also persist. It lies in one summand, necessarily an exterior square. Its pairs form the $t$ distinct edges of a simple graph on the involved child types, since we listed distinct types with the same operation name. In the relation among these wedges all coefficients are nonzero. By Lemma~\ref{lem:rank} the involved child vectors have rank at most $t$.
+
+Fix any edge $\{x,y\}$. Call a child type essential if its vector is not in the span of the other involved child vectors. If neither endpoint is essential, each belongs to a circuit of size at most $t+1$: express the vector in a basis of the others and retain only the nonzero coefficients. Such a circuit is also a circuit of the full list at the child depth. By induction each endpoint has size at least $2^{D-t}$, so their sum satisfies~\eqref{eq:weight}.
+
+If $x$ is essential, choose a linear functional taking value one on its vector and zero on all the other involved vectors. Contract the wedge relation with this functional, using $u\wedge v\mapsto \ell(u)v-\ell(v)u$. The result is a relation with every coefficient nonzero among the neighbors of $x$, since the graph has no repeated edges. Hence $y$ belongs to a circuit of size at most $\deg(x)\le t$. By induction $\size{y}\ge 2^{D+1-t}$ already. The same reasoning applies if $y$ is essential. This proves~\eqref{eq:weight} even for a zero wedge, which constitutes a circuit of size one.
+
+A zero root is a one-element circuit, giving $N\ge2^D$. Conversely, start with $D+1$ distinct symbols and perform $D$ rounds of~\eqref{eq:pivot}, using a fresh name per round and copying the pivot as a tree. All types in each list remain distinct and nontrivial. The final term has $2^D$ leaves and is a universal zero by the span argument. In fact one can use the \emph{same} name in every round if names may be shared across depths, and still get a nonzero evaluation in dimension $D+1$. On an ordered basis $e_1,\ldots,e_{D+1}$ let $B(e_i,e_j)=e_j$ for $i<j$ and extend by alternation and bilinearity. Start with the ordered basis as the list. Each round then deletes just the first entry, leaving $e_{D+1}$ at the end.
+\end{proof}
+
+\section{Long branches with a common operation}
+The proof above cannot choose a fresh map when the same name recurs at several depths. Instead we separate the equal-rank products from the chains of unequal-rank products. Along a chain a single matrix pencil must read a whole word, including any repetitions.
+
+\newpage
+\begin{lemma}[Separating a finite list of words]\label{lem:words}
+Let the seed vectors $s$ in a space $S$ and the letter vectors $x$ in a space $T$ each be indexed by finite sets and in $d$-wise general position, for $d\ge1$. Consider finitely many distinct pairs of a seed index and a word of letter indices, allowing the empty word. If
+\[
+                 \dim U=d(1+\lfloor\log_2 d\rfloor),
+\]
+there exist linear maps $C:S\to U$ and $L:T\to\End(U)$ for which the vectors
+\begin{equation}\label{eq:word}
+                 L(x_m)\cdots L(x_1)C(s)
+\end{equation}
+are in $d$-wise general position. The letter $x_1$ acts first.
+\end{lemma}
+\begin{proof}
+Fix $t\le d$ of the pairs. We order them and specify tests one at a time. Among the remaining pairs choose any length $m$, and consider only those of this length. While the candidate words are not all identical, choose a position where they differ and keep a smallest nonempty class of equal letters there. Each such step at least halves the number of candidates. Once the word is fixed, select any surviving seed. This gives a target pair distinguished among all remaining pairs by its length, at most $\lfloor\log_2 t\rfloor$ marked positions with their specified letters, and its seed. Remove only the target from the remaining pairs and repeat. For each target it is enough to eliminate the pairs later in this order.
+
+Use a separate block of coordinates of $U$ for each target. In the block for a target of length $m$, put its marked positions in increasing order $p_1<\cdots<p_a$. Use coordinates $0,\ldots,a$; all blocks fit since $t\le d$. Choose a functional $c$ on $S$ taking value one on the target seed and zero on the other distinct seeds in the $t$ pairs. For $1\le j\le a$ choose a functional $f_j$ on $T$ taking value one on the specified letter at $p_j$ and zero on the different letters there among the length-$m$ words. These choices use only $d$-wise general position. Choose another functional $f_0$ nonzero on all letters of the target word, avoiding finitely many proper hyperplanes.
+
+In this block set $C(s)=c(s)e_0$. Make $L$ block diagonal, with these transitions in the block and no others:
+\[
+ \begin{array}{lll}
+ j\to j & z_j f_0(x) & (0\le j\le a),\\
+ j-1\to j & f_j(x) & (1\le j\le a).
+ \end{array}
+\]
+The $z_j$ are indeterminates private to this block. Unused coordinates may be set to zero. In output coordinate $a$ take the coefficient of
+\begin{equation}\label{eq:mark}
+     \prod_{j=0}^a z_j^{p_{j+1}-p_j-1},\qquad p_0=0,\quad p_{a+1}=m+1.
+\end{equation}
+Any contributing path must make exactly $a$ forward steps. The total exponent forces the length to be $m$, and each individual exponent counts the loops between consecutive steps, forcing the steps to be precisely at the marked positions. Thus the target coefficient is nonzero and all later coefficients are zero. This includes $a=0$ and the empty word.
+
+Use the last coordinate in each of the $t$ blocks as the rows of a minor on the $t$ pairs. The coefficient of the product of the monomials~\eqref{eq:mark} is the determinant of the row coefficient vectors, since the variable sets of different rows are disjoint. This determinant is triangular with nonzero diagonal. Therefore the minor can be nonzero. Genericity now gives a common $C,L$ for all subsets. Only the separate tests required block diagonal choices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reuse}]
+Orient unequal-rank products with the higher rank first. For the distinct unsigned subtypes of the term, we will realize those of rank $k$ in a space $V_k$ in $d_k$-wise general position, where
+\[
+ d_k=H+1-k,\quad V=\bigoplus_{k=0}^H V_k,\quad
+ \dim V_0=H+1,\quad \dim V_k=d_k(1+\lfloor\log_2 d_k\rfloor)\quad(k\ge1).
+\]
+Choose the leaf pool accordingly in $V_0$. For each name $b$ the map on $\Lambda^2 V$ can be prescribed independently on the summands $\Lambda^2 V_i$ and $V_i\otimes V_j$ for $i>j$, the latter identified by $u\otimes v\mapsto u\wedge v$.
+
+At rank $k\ge1$, set $d=d_k$. Descending from a rank-$k$ type along its unique rank-$k$ child whenever possible, we end at a product of two rank-$(k-1)$ children. This is the seed. Read the path back up as a word of letters, each recording the operation name and the lower-rank child type. A seed and a word uniquely determine a type.
+
+For a seed use its oriented wedge in the summand for its name in $S$; for a letter use its lower-rank vector in the summand for its name and rank in $T$, where
+\[
+ S=\bigoplus_b\Lambda^2 V_{k-1},\qquad
+ T=\bigoplus_b\bigoplus_{j<k}V_j .
+\]
+The seeds are in $d$-wise general position by Lemma~\ref{lem:rank}, since $d_{k-1}=d+1$. The letters are as well, by induction and the direct sums. Distinct names give distinct summands even if the other data coincide.
+
+The as yet unused components on $\Lambda^2 V_{k-1}$ of the various operations allow any seed map $C:S\to V_k$. Those on $V_k\otimes V_j$ for $j<k$ allow any $L:T\to\End(V_k)$: with higher-rank input $u$ and letter $x$, output $L(x)u$. These choices are independent of each other and of all previously assigned components. Lemma~\ref{lem:words} realizes the desired general position for the rank-$k$ types. This completes the induction using only a single map per name. Set unused components to zero. Since $d_H=1$, the root is nonzero.
+
+A rank-$H$ type has at least $2^H$ leaves by induction. A nonzero evaluation extends to any larger dimension by inclusion and projection, so a universal zero requires $D<\Dword(H)$. As $\Dword(H)=O((H+1)^2\log(H+2))$, we obtain $H=\Omega(\sqrt{D/\log D})$ (if $H>D$ this is immediate). This proves the stated size bound.
+\end{proof}
+
+\section{What the bounds do and do not say about spin models}
+The pivot expression of Part IX for $q\ge2$ has $2^{q-1}$ leaf occurrences. Theorem~\ref{thm:sharp} matches that count under the sole assumptions of independently assignable layers, alternation, and an initial dimension bound $D=q-1$. Indeed, even if later messages are allowed in larger spaces, the special case of all operations taking values in one $D$-space must pass any argument based only on those assumptions. Theorem~\ref{thm:reuse} rules out polynomial size for the same single-term approach even with identifications of operation names across layers. The sharp exponent in that model is not established here.
+
+The assignments witnessing nonvanishing are abstract. A common spin target may impose further identities among the input vectors, the gates and the readout. We do not show that our assignments arise from graph fragments. Sums of terms, contractions with shared subgraphs, and proofs that exploit more than alternation and the dimension bound are outside the model. In particular these results neither exclude polynomial-order cubic collision pairs nor determine the growth of the unrestricted minimum in \cite{M}.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, Problem 5.3, \arx{1401.6335v2}.
+\bibitem{W} Y. Wang, Strict State Hierarchies for Graph Homomorphism Polynomials, Zenodo, version 1.0, Section 6, \doi{10.5281/zenodo.23235575}.
+\bibitem{IX} Companion Part IX, A strict spin hierarchy on cubic bipartite graphs, Section 2, \texttt{v9/cubic.tex}.
+\end{thebibliography}
+\end{document}

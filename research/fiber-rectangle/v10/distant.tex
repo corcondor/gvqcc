@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Negative cycle counts under arbitrary fixed sign changes}
+\newcommand{\shortTitle}{Negative cycle counts under fixed sign changes}
+\input{../v4/paper/layout}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sq}{\mathbin{\triangle}}
+\begin{document}
+\heading{Negative cycle counts under arbitrary fixed sign changes}
+\begin{abstract}
+For a uniformly signed complete graph we bound the probability that a prescribed change of signs preserves the negative cycle vector. Unless the change is a vertex switching, the bound is $n^{-\Omega(n^\alpha)}$ for every fixed $0<\alpha<1/10$, uniformly in the change, with no restriction on its support. The estimate allows deterministic shifts and positive error tolerances. It gives simultaneous separation for preassigned families of size $n^{o(n^\alpha)}$, including polynomial-radius edit balls. For a uniformly chosen switching-isomorphism type, with high probability every other type sharing the vector lies at edit distance $\Omega(n^\alpha)$ even after optimizing switchings and relabelings. The proof uses one star at a vertex of large changed degree or two stars at the ends of a single changed edge. Pairings of edges in simple paths control both a random Gram matrix and the contribution of cycles visiting the two stars nonconsecutively. This does not settle the asymptotic proportion of switching-isomorphism types distinguished by the vector.
+\end{abstract}
+
+\section{The question and the bound}
+Let $E=E(K_n)$. Let $X_e$ be independent uniform signs, and write $X^A_e=(-1)^{\one_{e\in A}}X_e$ for $A\subseteq E$. A cycle is simple, unoriented and counted once. With $\chi_C(X)=\prod_{e\in C}X_e$, put
+\[
+ b_j(X)=\frac12\sum_{|C|=j}(1-\chi_C(X)),\qquad
+ Z_j(A)=n^{-(j-2)/2}\big(b_j(X^A)-b_j(X)\big).
+\]
+Thus the raw difference is the sum of $\chi_C(X)$ over cycles meeting $A$ oddly. A switching is multiplication of the signs by $s_us_v$ on $uv$, where $s_u\in\{1,-1\}$. Its support is a cut, including possibly the empty cut. A cut preserves every cycle sign identically.
+
+Schaefer and Zaslavsky \cite[Section 5.5]{SZ} ask whether the number of different negative cycle vectors divided by the number of switching-isomorphism types tends to one, or possibly to zero. Here we compare a signing with fixed translates, not with all possible partners. Earlier approaches in the companion drafts \cite{VI,VII} used modular path tensors and real small boxes on sparse edit balls, respectively. We give the probabilistic argument in full, independently of their estimates.
+
+\begin{theorem}[Uniform fixed change]\label{th:main}
+Fix $0<\alpha<1/10$ and $0<\beta<1/5-2\alpha$. Put $M=\lfloor n^\alpha\rfloor$ and $h=n^{-\beta}$. For all sufficiently large $n$, uniformly over all noncuts $A$ and deterministic $z\in\RR^M$,
+\[
+ \Pr\left(\max_{3\le j\le M+2}|Z_j(A)-z_j|\le h\right)
+ \le n^{-\beta M/3}.
+\]
+The coordinates of $z$ are indexed from $3$ to $M+2$. The same bound holds, in particular, for exact equality of the full integer vectors.
+\end{theorem}
+
+\begin{corollary}[Simultaneous comparisons]\label{cor:family}
+For every deterministic family of $n^{o(M)}$ masks, with probability tending to one any two members whose symmetric difference is not a cut give vectors separated by more than $h$ in at least one normalized coordinate. In particular for every fixed $0<\delta<1/10$, with high probability all changes of at most $\lfloor n^\delta\rfloor$ edges give distinct integer vectors, already on the first $M$ lengths if $\delta<\alpha<1/10$.
+\end{corollary}
+\begin{proof}
+For a fixed pair $A,B$, the signing $X^B$ is uniform and the comparison is a change by $A\sq B$. Take a union bound over the pairs. The ball has size at most $(1+\binom n2)^{\lfloor n^\delta\rfloor}$ and a nonempty cut has size at least $n-1$.
+\end{proof}
+
+The family must be chosen independently of the signing; the pair inside it can be chosen afterwards. The number of masks modulo switching is $2^{\binom n2-n+1}$, far larger than the range of this union bound. In particular the result does not exclude a distant partner selected from all signed graphs after seeing $X$.
+
+\paragraph{Strategy.}
+We may switch a mask without altering the comparison, and on even lengths we may also complement it. Minimize its size under these operations. If its maximum degree is large we expose all signs except one star. The comparison is then exactly quadratic in the star, and a suitable cut of the star leaves many coefficients. If the maximum degree is small and positive, expose all but two stars at the ends of a changed edge. The important bilinear term comes from cycles using that edge. A separate moment bound controls cycles meeting both ends but not using the edge. A single Cauchy--Schwarz inequality on a characteristic function works in both regimes.
+
+The change of regime occurs at maximum degree $n^{3/5}$. With $d_0=n^{-2/5}$, the relative Gram error in the one-star case will be bounded in a high moment by a constant times $M^3/\sqrt{nd_0}$. The main error scale in the two-star case will be $M^2\sqrt{d_0}$. Both tend to zero at polynomial rates for $\alpha<1/10$.
+
+\section{Path and cycle estimates}
+Throughout, $p$ is even with $p\asymp M$, and constants can depend on the fixed bounds for $p/M$. Probability norms are denoted by $\|\cdot\|_p$. All sign variables in this section are independent fair signs, one per unordered edge.
+
+\paragraph{Paths.}
+Let $O$ be a set of at most $n$ outside vertices, let $I\subseteq O$ with $|I|=an>0$, and take two distinct terminals $t,t'$ outside $O$. They can represent independent copies of a star. For $1\le m\le M+1$ consider words $P=(i_1,\ldots,i_m,\tau)$ with distinct $i_k\in O$, $i_1\in I$ and $\tau\in\{t,t'\}$. Let $c_P$ be deterministic real numbers of absolute value at most one. Define vectors indexed by $I$ by
+\[
+ F_m(i)=n^{-m/2}\sum_{P:\ i_1=i} c_P\chi_P(X),\qquad
+ \lambda_m=n^{-m}\sum_{P:\ |E(P)|=m}c_P^2,
+\]
+where the first sum uses length $m$ and $\chi_P$ is the product of the edge signs on the path. The same outside signs are used for every word and length. The Gram matrix $G_{ml}=\langle F_m,F_l\rangle$ has expectation $\Lambda=\operatorname{diag}(\lambda_m)$: the terminal fixes the orientation, so distinct words have different edge sets.
+
+\paragraph{Cycles.}
+Fix two vertices $u,v$ of $K_n$. For $2\le m\le M$, take any deterministic selection of $(m+2)$-cycles meeting $u,v$ nonconsecutively, each containing at least one edge of a fixed graph $L$ of maximum degree at most $nd_0$, where $d_0=n^{-2/5}$. For deterministic $|c_C|\le1$ put
+\[
+ R_m=n^{-m/2}\sum_{C\ \mathrm{selected}} c_C\chi_C(X).
+\]
+No selected cycle contains $uv$.
+
+\begin{lemma}[Diagram bounds]\label{lem:diagram}
+If $a\ge d_0$, for any deterministic unit vector $y\in\RR^{M+1}$,
+\begin{align}
+ \big\|y^T(G-\Lambda)y\big\|_p &\le C a\,\frac{M^3}{\sqrt{na}}, \label{eq:gram}\\
+ \|F_m(i)\|_p &\le C\sqrt{M/n}. \label{eq:entry}
+\end{align}
+The cycle sums satisfy
+\begin{equation}\label{eq:remainder}
+ \|R_m\|_p\le C M^{3/2}\max\{(M d_0)^{1/2},\,M^3/\sqrt n\}.
+\end{equation}
+\end{lemma}
+
+\subsection{Formal vertices from edge pairings}
+Expand the $p$th powers. In \eqref{eq:gram} subtract the identical word pairs before expanding: their sum is exactly $y^T\Lambda y$ because all squared edge signs are one. Each remaining factor has two different paths with a common start, weighted by the two corresponding entries of $y$. In \eqref{eq:entry} regard the fixed initial vertex as an additional terminal, not an outside vertex. For \eqref{eq:remainder} use the two marked vertices $u,v$ as terminals; write each cycle starting at $u$ in one canonical direction. Paths or cycles are called words. The respective numbers $w$ of words are $2p,p,p$.
+
+Independence and zero mean imply that in every term with nonzero expectation each random edge must occur an even number of times. Pair its occurrences in any way, matching corresponding endpoints. The following convention matters for the count. Form equivalence classes of outside positions using \emph{only} the endpoint identifications of these pairings and the prescribed equalities of the two starts in each Gram factor. Call the classes formal vertices. Distinct classes need not have different actual labels. For an upper bound we count all possible paired patterns and allow independent assignments of labels to the formal vertices, imposing only specified restrictions below. This counts every contributing term at least once after absolute values. A pattern arising from a contributing term still has simple words as formal words, and two paths different before splitting coincident labels are different afterwards.
+
+Let $T$ be the total number of outside positions and $v_*$ the number of formal vertices. Every formal vertex occurs at least twice, since each position touches a paired edge and a simple word uses no edge twice. Write
+\[
+ D=T-2v_*,\qquad H=\#\{\text{positions at formal vertices occurring at least three times}\}.
+\]
+Call these latter vertices high. Summing $r\le3(r-2)$ for multiplicities $r\ge3$ gives $H\le3D$. Assignments cost at most $n^{v_*}$. Including the normalizations, the resulting factor is $n^{-D/2}$ for the Gram and cycle cases and $n^{-(p+D)/2}$ for a fixed path coordinate, since the fixed start has been removed from each word.
+
+\paragraph{The Gram defect.}
+For each prescribed pair follow its common formal prefix to the first disagreement in the next vertex. Such a disagreement exists, since the only terminal of each path is its last vertex. The final common vertex must be high: with just two occurrences the outgoing edges would have to agree by evenness, since any incoming edges agree. Here evenness holds also on formal edges by the definition of the classes. A high vertex of multiplicity $r$ can pay for at most $\lfloor r/2\rfloor\le r-2$ disagreements, whence $D\ge p$. Also the $2p$ start positions occupy at least $p-D/2$ distinct formal vertices, since their total multiplicity is at most twice their number plus $D$. Their labels lie in $I$. The resulting extra factor is at most $a^{p-D/2}$, a valid upper bound even if its exponent is negative.
+
+\subsection{Encoding the segments}
+Mark each terminal and each high position; for the Gram case mark all starts too. A start not high occurs only in its prescribed pair, so all visits to a given formal vertex have the same marking status. A segment runs from a mark to the next mark, including the intervening edges. In a cycle take the marks in cyclic order. Adjacent marks give a one-edge segment.
+
+The edge pairing pairs whole segments, up to reversal. Indeed an unmarked position occurs just twice as a formal vertex, both times internally. The two edges there must be matched to the corresponding edges of the other visit, forcing continuation in both directions to the marked endpoints. A one-edge segment also pairs with a one-edge segment since both endpoints are marked. Mates lie in different words. Once the segment matches, orientations and lengths have been given, the edge pairing is known, hence so are all formal vertices. In particular there is no further partition of the high positions to count.
+
+Let $g$ denote the number of segments before pairing. In the Gram case let $f$ be the number of prescribed pairs with non-high start; otherwise put $f=0$. At such a start the two first segments are forced mates. Thus
+\[
+\begin{array}{c|ccc}
+ &\text{Gram}&\text{entry}&\text{cycle}\\ \hline
+ g & H+2f & H+p & H+2p \\
+ w & 2p & p & p
+\end{array}
+\]
+In the Gram column a high start is already counted in $H$. In all cases $w\le g\le C pM$. Record the ordered lists of marks, but not their positions in the words. Distributing the $H$ high slots among the words by weak compositions, specifying start types, terminal choices and the position of the second terminal among the cycle marks costs at most $C^{p+H}$. For example the second terminal simply separates two lists of high slots. We need not name any high vertices. Pairing the segments, with orientations, costs at most $C^g g^{g/2-f}$ by successively choosing the mate of the first unpaired segment after the forced pairs.
+
+\paragraph{Counting lengths with weights.}
+Give each segment pair one positive integer length. Each variable occurs in exactly two distinct words. In the Gram calculation the weight per word of total length $l$ is $|y_l|$, taken to be zero off $[1,M+1]$. For the other calculations use the indicator of the required total length per word. All these weight sequences have squared sum one. For $\xi=g/(pM)$ multiply each weight by $\exp(-\xi l)$; this loses at most $\exp(Cg)$ since the total length is $O(pM)$.
+
+The sum of the product of the modified weights over all length variables is bounded by the product of their word-wise $\ell_2$ norms as functions of the incident variables. Indeed sum out one variable at a time by Cauchy--Schwarz on the two factors containing it, replacing each by its partial $\ell_2$ norm. Subsequent eliminations give the full norms. A word with $r$ segments has squared norm at most $(C/\xi)^{r-1}$: sum over one length using the squared-sum bound and use geometric series for the others. Thus including the pairing cost we obtain at most
+\begin{equation}\label{eq:code}
+ C^g g^{g/2-f}(pM/g)^{(g-w)/2}\le C^g M^{g-w/2-f}.
+\end{equation}
+For the inequality use $p\asymp M$ and absorb $(g/M)^{w/2-f}$ in $C^g$, as $0\le w/2-f\le p$. The total bound is valid for any fixed $D,H,f$ by overcounting lengths; inconsistent patterns are immaterial. Summing over the possible $H,f$ costs at most $C^{p+D}$.
+
+\subsection{Completion of the moment estimates}
+For the Gram calculation the exponent of $M$ in \eqref{eq:code} is $H+f-p\le3D$. The $p$th moment is bounded by
+\[
+ C^p a^p\sum_{D\ge p}\left(\frac{CM^3}{\sqrt{na}}\right)^D.
+\]
+The ratio tends to zero since $a\ge n^{-2/5}$ and $3\alpha<3/10$. This proves \eqref{eq:gram}. For an entry the exponent is $H+p/2$, so the moment is at most
+\[
+ (CM/n)^{p/2}\sum_{D\ge0}(CM^3/\sqrt n)^D,
+\]
+proving \eqref{eq:entry}.
+
+For the cycle estimate we must use that each word meets $L$. On a contributing label assignment, choose an occurrence of one such edge in each word. Regard these edges as constraints on the formal vertices, identifying $u,v$ to a single fixed root for the purpose of computing forest sizes only. There are no loops: the words are simple and do not contain $uv$. Ignore repeated edges when computing a maximal forest. If it has $r$ edges, there is a vertex cover by $r$ outside vertices: in each component omit just one vertex, the root if present. These vertices cover all $p$ chosen occurrences, and each word uses each of its vertices only once. Hence $p\le2r+D$ by the total number of their visits.
+
+It suffices to specify $r_0=\lceil(p-D)_+/2\rceil$ occurrences giving forest edges, where $x_+=\max(x,0)$. They can be selected from $O(pM)$ positions in at most $C^p M^{r_0}$ ways by the binomial bound, using $(p/r_0)^{r_0}\le e^p$ for $r_0>0$. For a specified forest, label outwards from the root, or from one free vertex in a component without the root. Each new constrained vertex has at most $nd_0$ choices instead of $n$; an edge incident to the fixed root specifies whether its actual endpoint was $u$ or $v$. Thus the cost relative to unrestricted labeling is at most $d_0^{r_0}$. This argument does not assume that labels of distinct formal vertices are distinct.
+
+Here \eqref{eq:code} has exponent $H+3p/2$. The moment is at most
+\[
+ (CM^{3/2})^p\sum_{D\ge0}(CM^3/\sqrt n)^D
+                (M d_0)^{(p-D)_+/2}.
+\]
+For $D\le p$ bound each summand by the larger of the endpoint values, and for $D>p$ sum the geometric tail. This proves \eqref{eq:remainder} and finishes Lemma~\ref{lem:diagram}.
+
+\section{One cut and a real small box}
+We record the consequence needed of the lemma. Take $K$ coordinates with distinct indices $m\in[1,M+1]$ and $M/2-1\le K\le M$. Suppose a vector $Y$ has, conditionally on other independent randomness, coordinates of the form
+\begin{equation}\label{eq:cutform}
+ Y_m=f_m(r)+g_m(s)+B_m(r,s),
+\end{equation}
+where $r,s$ are independent vectors of independent fair signs and $B_m$ is bilinear. If $s'$ is an independent copy, suppose
+\begin{equation}\label{eq:coeff}
+ B_m(r,s)-B_m(r,s')=\sum_{i\in I}r_i F_m(i),\qquad
+ \lambda_m\ge c b,
+\end{equation}
+with $F_m$ as above, based on randomness independent of $r$, $a\ge d_0$, absolute $c>0$, and a common scale $d_0\le b\le1$ satisfying either $b=a$ or $b\ge1/(20M)$. Here the random terminal signs in the path model are supplied by $s,s'$; unused entries may be filled by independent signs. One common independent sign multiplying all $F_m$ is harmless.
+
+\begin{proposition}\label{prop:box}
+Under \eqref{eq:cutform}--\eqref{eq:coeff}, for every deterministic $z\in\RR^K$,
+\[
+ \Pr(\|Y-z\|_\infty\le 2h\sqrt b)\le (Ch)^K+n^{-2M}.
+\]
+\end{proposition}
+\begin{proof}
+For any fixed $D_1>0$ and sufficiently small fixed $\epsilon>0$ the following event has failure probability at most $n^{-D_1M}$:
+\begin{equation}\label{eq:good}
+ \|G-\Lambda\|_{\op}\le cb/2,\qquad
+ \max_{m,i}|F_m(i)|\le n^\epsilon\sqrt{M/n}.
+\end{equation}
+Here take the indicated principal submatrices. Indeed, apply \eqref{eq:gram} on a $1/4$-net of the unit sphere of size at most $9^K$ (disjoint balls of radius $1/8$ about a maximal separated set lie in the ball of radius $9/8$). The maximum absolute quadratic form on this net is at least half the operator norm by approximating a maximizing vector. Markov's inequality with $p$ the next even integer above a large constant times $M$ works since the norm bound in \eqref{eq:gram} divided by $b$ is at most $CM^3/\sqrt{na}\le Cn^{3\alpha-3/10}$ if $b=a$, and at most $CM^4/\sqrt n$ if $b\ge1/(20M)$. Apply \eqref{eq:entry} in the same way with a union bound. Choose $\epsilon>0$ small enough that $\epsilon+3\alpha/2+\beta<3/10$.
+
+Let $\phi(\theta)=\E\exp(i\theta\cdot Y)$. By Cauchy--Schwarz on the randomness other than $s$, expanding the resulting squared conditional expectation using $s'$, and then taking an absolute value after integrating $r$,
+\[
+ |\phi(\theta)|^2\le \E\left|\prod_{i\in I}\cos\left(\sum_m\theta_m F_m(i)\right)\right|.
+\]
+Indeed the $f_m$ cancel and the $g_m$ contribute only an $r$-independent phase. On \eqref{eq:good}, if $\|\theta\|_\infty\le 1/(h\sqrt b)$, each argument is bounded by $M n^\epsilon\sqrt{M/n}/(h\sqrt b)=o(1)$ and the sum of their squares is at least $cb\|\theta\|_2^2/2$. For $|x|\le1$ use $|\cos x|\le\exp(-x^2/2)$. Consequently
+\[
+ |\phi(\theta)|\le \exp(-cb\|\theta\|_2^2/8)+n^{-D_1M/2}.
+\]
+For a box of halfwidth $2h\sqrt b$, majorize its indicator by a constant to the power $K$ times the product of $\operatorname{sinc}^2((Y_m-z_m)/(2h\sqrt b))$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Use its positive minimum on $[-1,1]$ and the identity
+\[
+ \operatorname{sinc}^2(x)=\tfrac14\int_{-2}^{2}(2-|t|)\exp(itx)\,dt.
+\]
+Integration bounds the probability by $(Ch)^K+C^K n^{-D_1M/2}$, since the Gaussian integral contributes $(C/\sqrt b)^K$ while rescaling the frequencies gives a factor $(2h\sqrt b)^K$. Take $D_1=6$.
+\end{proof}
+
+\section{A star with many selected cycles}
+Represent the change $A$ by its sign matrix on distinct vertices. Among all matrices obtained by switching and optionally multiplying every off-diagonal entry by $-1$, choose one with as few negative edges as possible. Write $L$ for its graph of negative edges, $\Delta$ for the maximum degree of $L$, and $d=\Delta/n$. Switching at one vertex shows $\Delta\le(n-1)/2$. Every even cycle has the same mask sign as before. Unless $L$ is empty we use just the even lengths in $[3,M+2]$.
+
+\begin{lemma}[Density through a vertex]\label{lem:density}
+Suppose $d\ge d_0$ and take $u$ of degree $\Delta$ in $L$. There is a partition $I,J$ of the other vertices with $a=|I|/n\ge d_0$ such that, for every even $4\le j\le M+2$, at least $c d n^{j-1}$ ordered lists $(i_1,\ldots,i_{j-1})$ of distinct vertices different from $u$ have $i_1\in I$, $i_{j-1}\in J$ and yield a negative mask sign around $u,i_1,\ldots,i_{j-1},u$. If $d\le1/(20M)$ the partition has $a=d$. Here $c>0$ is absolute.
+\end{lemma}
+\begin{proof}
+First suppose $d\le 1/(20M)$. Use the neighbors of $u$ in $L$ for $I$, so $a=d$. Start with any $i_1\in I$ and sample the remaining entries successively without replacement from the available vertices other than $u$. Each successive edge within the list is negative with conditional probability at most $\Delta/(n-M-2)$, and the probability the final vertex belongs to $I$ has the same upper bound. A union bound shows that a positive constant fraction of lists have just the initial negative edge. The number of available lists before this restriction is $(1-o(1))a n^{j-1}$, uniformly since $M^2=o(n)$.
+
+Now assume $d>1/(20M)$. Let $S$ be the minimizing sign matrix with diagonal entries set to $+1$, $T=S/n$, $q_i=S_{ui}/\sqrt n$, and $\eta=2|E(L)|/n^2$. With $j-1$ independent uniform vertices, allowing repetitions, the expected product along the closed list starting at $u$ is $q^T T^{j-2}q$. Since $\|T\|_{\mathrm F}=1$ and $\|q\|_2=1$, its absolute value for $j\ge4$ is bounded by $\|Tq\|_2^2$.
+
+There are two bounds for this last quantity. First $\|T\|_{\op}^2\le1-\eta$. Indeed take a unit eigenvector $v$ for an eigenvalue $\mu$ of maximum modulus. The squared Frobenius error of $\mu vv^T$ as an approximation to $T$ is $1-\mu^2$. The signs $\operatorname{sign}(\mu)\operatorname{sign}(v_i)\operatorname{sign}(v_k)$ (choose either sign at zero) disagree with $S$ on at least $2|E(L)|$ ordered off-diagonal entries by minimality. Each disagreement costs at least $1/n^2$ in squared error, even at a zero entry of the approximation. Second,
+\[
+ \|Tq\|_2^2\le (1-2d)^2+4\eta.
+\]
+In fact $\sqrt n(Tq)_i$ is an average of signs differing from the all-positive-row average $1-2d$ by at most $2\deg_L(i)/n$; squaring on $[-1,1]$ costs at most twice this error. Averaging gives the bound. If $\eta\ge d/4$ use the first bound, and otherwise the second, using $d\le1/2$. Thus the expected product is at most $1-d/4$.
+
+The probability of a repeated vertex or a visit to $u$ in the sampled list is $O(M^2/n)=o(d)$. Consequently at least $c_1 d n^{j-1}$ admissible distinct lists have negative sign before the partition. Color the vertices other than $u$ independently into $I,J$ with equal probabilities. The expected number of these lists with first vertex in $I$ and last in $J$ is one quarter of the total. The variance is $O(n^{2(j-1)-1})$: disjoint endpoint sets give independent indicators and for each list at most $4n^{j-2}$ other lists share an endpoint. Chebyshev's inequality and a union bound give failure probability $O(M/(nd^2))=o(1)$ for retaining at least half the expectation simultaneously. Also $|I|\ge n/3$ with probability tending to one. This proves existence of the partition.
+\end{proof}
+
+\section{Proof of Theorem~\ref{th:main}}
+We use one parity of the lengths, hence $K\ge M/2-1$ in Proposition~\ref{prop:box}. The two ways in which paths enter the proof differ by one in their length and by a factor $\sqrt n$ in normalization.
+
+\paragraph{A large changed degree.}
+Suppose $d\ge d_0$. Take $u,I,J$ from Lemma~\ref{lem:density} and use the even $j$. Set $O=[n]\setminus\{u\}$, $m=j-1$ and
+\[
+ Y_m=n^{-1/2}Z_j(A),\qquad r_i=X_{ui}\ (i\in I),\qquad s_k=X_{uk}\ (k\in J).
+\]
+Once the signs inside $O$ are fixed, each cycle avoiding $u$ gives a constant and every cycle through $u$ uses exactly two star entries. Terms involving only one block (and the constant) give $f_m,g_m$ of \eqref{eq:cutform}. For the crossing terms the order beginning at $u$ and going first to $I$ is unique. Explicitly,
+\[
+ B_m(r,s)=n^{-m/2}\sum_{(i_1,\ldots,i_m)} r_{i_1}
+    \left(\prod_{k=1}^{m-1}X_{i_k i_{k+1}}\right)s_{i_m},
+\]
+where the lists are exactly those counted by Lemma~\ref{lem:density}. In the difference with $s'$ these are the paths in \eqref{eq:coeff} with last outside vertex in $J$ and coefficients $+1$ for terminal $t$, $-1$ for terminal $t'$, zero on other words. In particular $\lambda_m$ is twice the number of lists divided by $n^m$, so $\lambda_m\ge 2cd$. We may take $b=d$ by the last assertion of the density lemma. The target box for $Y$ has halfwidth $h/\sqrt n\le 2h\sqrt b$. This proves the required bound in this case by Proposition~\ref{prop:box}.
+
+\paragraph{An empty minimized graph.}
+If $d=0$ then $A$ is not a cut by hypothesis, so its sign matrix off the diagonal is the negative of a switching. All odd cycles have negative mask sign. Use the odd lengths and the same calculation with any $u$ and a balanced partition of the other vertices. There are at least $c n^{j-1}$ crossing lists of distinct vertices for each such length, by choosing the two endpoints first and excluding repeated labels. Thus $b=1$ works.
+
+\paragraph{A small positive changed degree.}
+Suppose $0<d<d_0$. Take an edge $uv$ of $L$ and set $O=I=[n]\setminus\{u,v\}$. Write $r_i=X_{ui}$ and $s_i=X_{vi}$ on $O$. Use even $j$, now with $m=j-2$. Partition the cycles contributing to $Z_j(A)$ by their visits to $u,v$. Those missing at least one of the two vertices give a sum of functions of one block at a time, conditionally on the signs inside $O$ and the sign $X_{uv}$. Those using $uv$ give
+\[
+ B_m(r,s)=X_{uv}n^{-m/2}\sum_{(i_1,\ldots,i_m)} r_{i_1}
+    \left(\prod_{k=1}^{m-1}X_{i_k i_{k+1}}\right)s_{i_m},
+\]
+with distinct entries in $O$ and a negative mask sign around $u,i_1,\ldots,i_m,v,u$. The direction from $u$ to $v$ avoiding $uv$ counts the cycles once. In a uniformly sampled ordered list the probability of any further edge of $L$ along this path is $O(Md)$: each endpoint attachment has probability at most $\Delta/(n-2)$ and each internal edge probability at most $\Delta/(n-3)$. Thus at least $(1-o(1))n^m$ lists are included, since $M^2/n=o(1)$ as well. As before the two terminal copies give \eqref{eq:coeff}, now with a common independent sign $X_{uv}$, and $\lambda_m\ge1$ for large $n$.
+
+The remaining cycles meet $u,v$ nonconsecutively and contain an edge of $L$. Their contribution is precisely of the form $R_m$ in Lemma~\ref{lem:diagram}. Put $Y_m=Z_j(A)-R_m$. Then $Y$ satisfies \eqref{eq:cutform}--\eqref{eq:coeff} with $b=1$. By \eqref{eq:remainder},
+\[
+ \|R_m\|_p\le C\max\{M^2n^{-1/5},M^{9/2}n^{-1/2}\}=O(n^{-\beta-\epsilon'})
+\]
+for some $\epsilon'>0$, since $\beta<1/5-2\alpha$ and $\alpha<1/10$. Markov's inequality with $p$ the next even integer above a sufficiently large constant times $M$ and a union bound give $\Pr(\max_m |R_m|>h)\le n^{-2M}$. Thus the desired event implies either this exception or a box for $Y$ of halfwidth $2h$. We use the unconditional box estimate and do not condition the stars on the size of $R_m$.
+
+In all cases the probability is bounded by $(Ch)^K+2n^{-2M}\le n^{-\beta M/3}$ for sufficiently large $n$. This proves Theorem~\ref{th:main}.\hfill$\square$
+
+\section{Uniform switching-isomorphism types}
+Define the distance between two switching-isomorphism types to be the minimum number of disagreements between representatives on the same labeled vertices. This permits both switching and relabeling. The distance can be computed keeping one representative fixed, since both operations act by isometries of Hamming distance.
+
+\begin{corollary}[Separation in the quotient]\label{cor:quotient}
+Take $\alpha,\beta,M$ as in Theorem~\ref{th:main}. Choose a switching-isomorphism type uniformly among all types on $n$ vertices. With probability tending to one, every different type agreeing on the first $M$ counts has distance greater than $\lfloor\beta M/12\rfloor$ from the chosen type.
+\end{corollary}
+\begin{proof}
+First choose a random labeled signing. For $t=\lfloor\beta M/12\rfloor$, a different type at distance at most $t$ can be represented by $X^A$ with $|A|\le t$ and $A$ not a cut. There are at most $(1+\binom n2)^t\le n^{2t}$ masks to test. By Theorem~\ref{th:main} the failure probability is at most $n^{-\beta M/6}$.
+
+It remains to change the sampling law. The group of switchings and permutations has order $2^{n-1}n!$, with switch vectors identified up to global sign. Write $S(X)$ for the stabilizer size. For a permutation moving $k$ vertices, a switch that could fix the signing in combination with this permutation must be constant on its fixed vertices, by the edges between them. Thus there are at most $2^k$ possible switches, including the cases of zero or one fixed vertex. The permutation moves at least
+\[
+ \binom n2-\binom{n-k}2-k/2=k(2n-k-2)/2
+\]
+edges, since a fixed edge not pointwise fixed is a transposition. For a specified switch and permutation, an edge orbit of length $l\ge2$ allows at most two assignments of its $l$ signs, so its probability of satisfying the constraints is at most $2^{1-l}\le 2^{-l/2}$. These orbits use disjoint sign variables. The identity permutation fixes a signing only with the trivial switching, and at most $n^k$ permutations move $k$ vertices. Thus
+\[
+ 0\le \E S(X)-1\le\sum_{k=2}^n(2n)^k 2^{-k(n-2)/4}=\exp(-\Omega(n)).
+\]
+By orbit-stabilizer, the uniform type law reweights the law induced by $X$ by $S(X)/\E S(X)$. Thus any exceptional set of types has uniform probability at most its induced probability plus $\E S(X)-1$. This proves the corollary.
+\end{proof}
+
+\paragraph{What remains of the global question.}
+Let $I_n$ be the number of types, $r_n=|\NCV(K_n)|/I_n$, and $p_n$ the fraction of types having some other type with the same full vector. A fiber of size $s\ge2$ contributes $s$ to $I_np_n$ and $s-1$ to $I_n(1-r_n)$, so $p_n/2\le1-r_n\le p_n$. Corollary~\ref{cor:quotient} allows us to replace $p_n$, up to $o(1)$, by the fraction with a partner at distance greater than $\lfloor\beta M/12\rfloor$. We have no bound tending to zero on that latter fraction. The fixed-change estimate cannot simply be summed over all distant masks, and the limit in \cite[Section 5.5]{SZ} remains undetermined.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} 16 (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}.
+\bibitem{VI} Companion review draft, \emph{From rectangle parity to a local collision law for signed cycle counts}, Part VI, \texttt{v6/tensors.tex}.
+\bibitem{VII} Companion review draft, \emph{Polynomial edit rigidity for negative cycle counts}, Part VII, \texttt{v7/rigidity.tex}.
+\end{thebibliography}
+\end{document}

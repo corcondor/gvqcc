@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Identifying trees and k-trees by spin polynomials}
+\newcommand{\shortTitle}{Spin polynomials of trees and $k$-trees}
+\input{../v4/paper/layout}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\comp}{\operatorname{comp}}
+\begin{document}
+\heading{Identifying trees and $k$-trees by spin polynomials}
+\begin{abstract}
+The full three-state homomorphism polynomial identifies every forest among finite simple graphs. Two states do not suffice even for trees. The extra state marks a large component outside a connected set, recovering a rooted subtree polynomial at the centroid without a prescribed root. For every fixed $k$, a constant number of states also identifies every $k$-tree among finite simple graphs. We recognize $k$-trees by clique links, find a canonical clique using their incidence tree, and recover the branches at that clique by factorization. These statements concern the full interaction matrix. They do not settle the chromatic symmetric function question for trees or the state count for arbitrary graphs of bounded treewidth.
+\end{abstract}
+
+\section{Results and measurement}
+For a finite simple graph $G$ use the polynomial of Markstr\"om~\cite{M}
+\[
+ \PP_q(G)=\sum_{\sigma:V(G)\to[q]}
+  \prod_{v\in V(G)}h_{\sigma(v)}
+  \prod_{uv\in E(G)}A_{\sigma(u),\sigma(v)},
+\]
+with independent activity variables and independent entries on and above the diagonal of a symmetric matrix $A$. To say it \emph{identifies} $G$ means that equality with $\PP_q(H)$ for any finite simple $H$ implies $H\cong G$. No vertex is precolored. A $k$-tree starts with a $k$-clique and repeatedly adds a new vertex adjacent to exactly the vertices of an existing $k$-clique. We take $k\ge1$.
+
+\begin{theorem}\label{th:trees}
+The polynomial $\PP_3$ identifies every forest. The number three is best possible even for connected trees.
+\end{theorem}
+\begin{theorem}\label{th:ktrees}
+Put $D=(k+1)!$ and $Q_k=4(k+1)\binom{D+2}{2}$. Then $\PP_{Q_k}$ identifies every $k$-tree. In fact, $\PP_5$ alone determines whether a graph is a $k$-tree.
+\end{theorem}
+
+The second bound is a sufficient count, not an estimate of the optimal dependence on $k$. It concerns the full $k$-trees, not their arbitrary subgraphs. Computing $\PP_q$ for fixed $q$ on bounded treewidth graphs~\cite[Theorem~7.1]{M} is different from recovering the graph. In particular the examples in the companion Part~IX~\cite{IX} concern bounded treewidth graphs that need not be $k$-trees.
+
+\paragraph{Reading a coefficient.}
+A monomial gives the sizes $n_i$ of the color classes and the edge counts $m_{ij}$ between them, counting an internal edge once in $m_{ii}$. Its coefficient is the number of assignments giving these data. We may therefore sum any function of the data over assignments, imposing any tests on the data. A color may consist of several tags: the required number of states is the number of possible tuples. Counts for unions of classes are obtained by addition. We write $e(S)$ for internal edges and $e(S,U)$ for edges between disjoint sets. Smaller palettes come from setting unused activities to zero.
+
+\paragraph{Organization.}
+The tree proof needs only one extra color beyond a two-class cut. For $k$-trees the corresponding outside components can attach along several vertices. We first detect those components by a tight edge count, then use a proper coloring to specify where each branch attaches. The last step recovers a single colored branch polynomial from sums over all proper colorings.
+
+\newpage
+\section{A centroid without a prescribed color}
+For a rooted tree $(T,r)$ let
+\[
+ F_{T,r}(x,y)=\sum_{r\in S,\ T[S]\text{ connected}}x^{|S|}y^{b(S)},
+ \qquad b(S)=e(S,V(T)\setminus S).
+\]
+The completeness of this kind of rooted information is classical. Indeed, grouping edge sets by their root component in the branching greedoid polynomial of Gordon and McMahon~\cite[Theorem~2.8]{GM} gives
+$\sum_S t^{n-|S|}(1+z)^{n-|S|-b(S)}$ for $n=|T|$: all edges in the root subtree are required, the boundary is forbidden and the rest are free. We give the factorization argument in the variables used here.
+
+\begin{lemma}\label{lem:rooted}
+The polynomial $F_{T,r}$ determines the rooted tree.
+\end{lemma}
+\begin{proof}
+For the child trees rooted at the neighbors of $r$ write $F_1,\ldots,F_d$. Then
+\[
+ F_{T,r}=x\prod_{i=1}^d(y+F_i).
+\]
+For any rooted tree of order $a$, $y+F$ is monic in $x$ of degree $a$, is $x^a$ modulo $y$, and has constant coefficient $y$ in $x$. Eisenstein at $y$ gives irreducibility in $\Q[y,x]$. Thus factoring $F_{T,r}/x$ and taking monic factors recovers the child polynomials with multiplicities, and induction proves the claim.
+\end{proof}
+
+A centroid of a tree with nonnegative node weights of positive total $W$ is a node whose removal leaves no component of weight greater than $W/2$. Such a node exists: walk toward a component heavier than half while one exists; the reverse direction is then lighter than half, so no edge is retraced. For unit weights there are either one or two centroids. Indeed, for distinct centroids the two components in the directions toward each other each have at most half the weight and together cover the tree. Thus they have equal half weights and no positive-weight intersection. With unit weights the centroids must be adjacent, and conversely an edge splitting the tree equally has both endpoints as centroids. There cannot be three pairwise adjacent nodes in a tree.
+
+\begin{lemma}\label{lem:centroid}
+For a tree $T$ of order $n$, $\PP_3(T)$ gives the sum of $x^{|S|}y^{b(S)}$ over nonempty connected sets $S$ containing \emph{all} centroids. In the two-centroid case it also gives the sum of the two rooted polynomials on the halves of the equal split, rooted at the endpoints of its edge.
+\end{lemma}
+\begin{proof}
+A nonempty connected $S$ contains all centroids exactly when every component outside it has order strictly less than $n/2$. If $S$ contains a centroid, each outside component lies in a branch there of size at most half; equality would put the other centroid outside. Conversely, for a centroid outside $S$, the branch toward $S$ has size at most half, so its complement is a connected set of size at least half disjoint from $S$.
+
+First sum over all such connected $S$ without the centroid condition, using colors $1,2$ with $S$ the first color, $n_1>0$ and $m_{11}=n_1-1$. This last condition is connectivity since the induced subgraph is a forest. Subtract the sum using three colors with the same first-class tests and
+\[
+ n_3\ge n/2,\qquad m_{13}=1,\qquad m_{23}=0,
+ \qquad b(S)=m_{12}+m_{13}.
+\]
+Indeed the third class is a union of components outside $S$, and each such component has precisely one edge to $S$. The tests mark exactly one component of size at least half; since $S$ is nonempty, there is at most one. Thus the subtraction counts every excluded $S$ exactly once.
+
+The two-centroid case is detected by two classes of size $n/2$ with one crossing edge. In the subtracted sum restrict to $n_3=n/2$. The unique edge leaving the third class must be the equal-split edge. The set $S$ is any connected set in the opposite half containing its endpoint of that edge, with one extra boundary edge. Dividing this sum by $y$ gives the asserted sum of rooted polynomials.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:trees}]
+For a unique centroid the first sum of Lemma~\ref{lem:centroid} is the rooted polynomial there. With two centroids it is the product of the two rooted polynomials of the halves, since the joining edge is internal. Their sum and product determine the unordered pair by factoring a monic quadratic over $\Q(x,y)$. Apply Lemma~\ref{lem:rooted} and, if necessary, join the two roots.
+
+To pass to arbitrary comparison graphs, for every nonempty connected graph $C$ the polynomial $\PP_3(C)$ is irreducible over $\Q$. To see this, specialize off-diagonal entries to zero and diagonal entries to one, obtaining $h_1^a+h_2^a+h_3^a$ for $a=|C|$. This form is irreducible even over $\mathbb C$: apply Eisenstein in $h_1$ at any linear factor of the squarefree binary form $h_2^a+h_3^a$. Any factorization before specialization has factors homogeneous in total activity degree (compare lowest and highest degrees). An activity-independent factor would divide all three coefficients $A_{ii}^{|E(C)|}$ of $h_i^a$, hence is constant. Thus both nonconstant factors would survive with positive degree, impossible. Component polynomials multiply, and associates are equal by the coefficient-one monochromatic terms. Consequently the multiset of component polynomials is known. Each records order and size, so any connected component matching a tree must itself be a tree. The empty graph gives the empty product.
+
+For sharpness take the two caterpillars of Liu and Tang~\cite[Figure~1]{LT}: on a path of five vertices attach respectively
+\[
+ (1,1,0,2,2)\qquad\text{and}\qquad (1,2,1,0,2)
+\]
+leaves at successive vertices. Removing all leaves recovers the path, and the lists are not equal up to reversal. Here is a direct check of the two-state identity. Write $A_{11}=a$, $A_{12}=b$, $A_{22}=c$ and temporarily take independent leaf-sum variables $d_1=u,d_2=v$. For each list $p$ form
+\[
+ L(p)=\sum_{i_1,\ldots,i_5\in\{1,2\}}
+ \prod_{j=1}^5 h_{i_j}d_{i_j}^{p_j}\prod_{j=1}^4 A_{i_j i_{j+1}}.
+\]
+Expanding the two 32-term sums, the first minus the second is
+\[
+ h_1^2h_2^2 b u^2v^2(v-u)(b^2-ac)
+ \bigl[u(bh_1+ch_2)-v(ah_1+bh_2)\bigr].
+\]
+It vanishes for $d=Ah$, which sums out exactly the pendant leaves.
+\end{proof}
+
+\paragraph{Why this is not a chromatic symmetric function argument.}
+In Liu and Tang's order-two generalized degree polynomial~\cite[Definition~5.1]{LT} the classes $1,2$ are the two named sets and $3$ is the remainder. The variable for boundary edges records $m_{12}+m_{13}+m_{23}$, not its summands. For example, on the five-vertex path the words $33312$ and $13332$ give the same monomial there, but only the former passes the large-component test above. This shows a loss of information term by term, not that the entire specialized polynomial fails to distinguish trees. We do not resolve their Questions~1.1 or~5.4.
+
+\section{Recognizing a \texorpdfstring{$k$}{k}-tree}
+Call a $k$-clique a \emph{front} and a $(k+1)$-clique a \emph{hedron}. We use the incidence tree and color coding of Gainer-Dewar and Gessel~\cite[Section~3]{GG}. Write $N=n-k$. For a $k$-tree with $N\ge1$ there are $N$ hedra and $1+kN$ fronts. Their inclusion graph $T$ is a tree: each insertion attaches a hedron to an old front and creates $k$ new fronts incident to this hedron. The nodes containing any fixed graph vertex form a connected subtree, also by insertion.
+
+\begin{lemma}\label{lem:recognition}
+Membership in the class of $k$-trees is determined by $\PP_5$.
+\end{lemma}
+\begin{proof}
+Orders $n\le k$ are immediate from order and size. Otherwise require $kN+\binom{k}{2}$ edges and the stated numbers of fronts and hedra. Clique counts of any prescribed order are read by testing the size and internal edge count of one color class. For a clique $C$ let its link be the graph induced by the common neighbors outside $C$, with the link of the empty clique equal to $G$. Require the link to be nonempty for $0\le |C|\le k$ and connected for $0\le |C|<k$. These conditions hold in a $k$-tree: starting with its first hedron the links in question are nonempty cliques. At subsequent insertions the link of a newly created clique starts as a nonempty clique; an old link gaining a vertex for $|C|<k$ gains it adjacent to at least one old member, from the attachment front outside $C$.
+
+For each prescribed order of $C$, use five tags $C,X,Y,B,$ and remainder. Require $C$ a clique, $e(X,Y)=0$ and
+\[
+ e(C,X\cup Y\cup B)=|C|\,|X\cup Y\cup B|.
+\]
+Sum $(-1)^{|B|}$, first with $X,Y$ both empty and separately with both nonempty. For fixed $C,X,Y$ the sum over $B$ vanishes unless $X\cup Y$ exhausts the link, when it is one. The first sum counts empty links and the second counts ordered nontrivial separations of links with no crossing edge. Thus zero tests enforce the requirements.
+
+Conversely every clique of size at most $k$ extends to a hedron. For each clique $C$ of size at most $k$ the hedra containing it are connected by steps sharing fronts. Prove this by decreasing $|C|$: for size $k$ it is immediate. Otherwise the families through $C\cup\{x\}$ for link vertices $x$ are connected by induction. For adjacent $x,y$ they overlap in a hedron extending $C\cup\{x,y\}$ (possibly that clique itself). The connected link joins all families. Taking $C$ empty shows that the inclusion graph is connected; every front occurs in it attached to a hedron. Its $(k+1)N$ edges and $1+(k+1)N$ nodes make it a tree.
+
+Traverse from any front, parents before children. Each hedron adds at most one graph vertex beyond its parent front, and every vertex occurs. Since $k+N=n$, each added vertex must be fresh. The initial front and the $k$ edges from each fresh vertex to its parent front already account for all edges by the size test. This is precisely a $k$-tree construction.
+\end{proof}
+
+\section{Selecting the root clique}
+Assume now we have a $k$-tree with $N\ge1$. Root $T$ at any front or hedron $R$, identified also with its graph vertex set. Every hedron $H$ other than the root introduces a fresh vertex $v_H$ beyond its parent front $P_H$. This follows by the traversal count above, starting with $k+1$ vertices and $N-1$ remaining hedra for a hedron root. Every edge outside the root clique is thus charged to a fresh vertex and one of its $k$ earlier neighbors. Contracting the intervening front in the description of ancestry, a hedron's children are the next hedra away from the root through its child fronts. In particular, if $H$ is a child of a nonroot hedron $K$, then $P_H$ contains $v_K$.
+
+\begin{lemma}\label{lem:tight}
+For $S\supseteq R$ call $S$ tight if $e(S)=k|S|-\binom{k+1}{2}$. This is equivalent to choosing an ancestor-closed set of nonroot hedra via $v_H\in S$. Each component of $G-S$ corresponds to a first omitted hedron and all its descendants. Exactly one vertex of each component has $k$ neighbors in $S$, and all others have fewer.
+\end{lemma}
+\begin{proof}
+The displayed bound holds with equality on $R$. Each selected new vertex contributes at most $k$ edges to earlier selected vertices, with equality exactly when its whole parent front is selected. The preceding hedron's fresh vertex belongs to this front when that hedron is not the root, and every member of the front is from the root or an ancestor. This proves the equivalence. Each omitted branch is connected by the edges to preceding fresh vertices, and there are no edges across branches since every parent front lies on the ancestral chain in the stated sense. Its first vertex has its entire parent front in $S$; every later one has at least one earlier neighbor outside $S$ and no later neighbor in $S$.
+\end{proof}
+
+\begin{lemma}\label{lem:canonical}
+There is a unique root selected by the following rule. First try fronts $R$ such that every component of $G-R$ has size at most $N/2$. Only if no front qualifies, try hedra with the same test. The selection can be made using four tags, also in conjunction with any further tags and measurements.
+\end{lemma}
+\begin{proof}
+Weight each hedron of $T$ by one and each front by zero. For a front $R$, Lemma~\ref{lem:tight} says the test is exactly the centroid condition. Two distinct centroid fronts are impossible: the two sides toward one another cover total weight $N$ and their intersection contains a hedron. If there is no such front, a centroid hedron $H$ exists. Every side at $H$ weighs strictly less than half, since equality would give an adjacent centroid front. Hence $H$ passes: its outside components split these sides into individual branches through the next hedra. For any other hedron $R$, the last front on the path from $H$ to $R$ has a component toward $H$ of weight greater than half, containing $H$ and all sides at $H$ except the first direction of the path. This component gives a single omitted branch for root $R$, so $R$ fails.
+
+For either trial size, count all candidate cliques $R$ and subtract the failing ones. Mark $U\subseteq V\setminus R$ of size greater than $N/2$ with no edges to $V\setminus(R\cup U)$. Mark also $B\subseteq U$ satisfying $e(B,R)=k|B|$. The four tags are $R,B,U\setminus B,$ and remainder. For fixed $R,U$, summing $(z-1)^{|B|}$ over $B$ gives $z^b$ where $b$ is the number of components in $U$, by Lemma~\ref{lem:tight} with $S=R$. Taking $[z^1]$ marks just one large component, unique if it exists since $|V\setminus R|\le N$. The subtraction therefore works also for each fixed assignment of extra tags, provided its measurement depends on $R$ but not on $U,B$.
+\end{proof}
+
+\section{Recovering the branches}
+Fix the selected $R$. Give $G$ a proper coloring $c$ by $k+1$ colors. If $R$ is a front, require the missing color there to be $k+1$. There are respectively $k!$ and $(k+1)!$ allowed colorings for a front and a hedron root: each root coloring extends uniquely by the missing color on each successive parent front. Define
+\[
+ F_c=\sum_{S\supseteq R\text{ tight}} y^{\comp(G-S)}
+         \prod_{v\in S\setminus R}x_{c(v)},
+\]
+where $\comp$ counts connected components, zero for the empty graph.
+
+\begin{lemma}\label{lem:branch}
+Any one $F_c$ and the root size determine $G$ up to isomorphism.
+\end{lemma}
+\begin{proof}
+The first hedra are those reached from $R$ without another nonroot hedron intervening. Lemma~\ref{lem:tight} gives
+\[
+ F_c=\prod_{H\text{ first}} B_H,\qquad
+ B_H=y+x_{c(v_H)}\prod_{K\text{ child of }H} B_K.
+\]
+Indeed, omitting the entire branch contributes one outside component. Each $B_H$ is irreducible in $\Q[y,x_1,\ldots,x_{k+1}]$. Replace all $x_i$ by $t x_i$ and view the result in $\Q(x_1,\ldots,x_{k+1})[y][t]$. The leading term in $t$ comes only from selecting the entire branch and its coefficient is a monomial in the $x_i$. All lower coefficients are divisible by $y$, and the constant coefficient is $y$. Eisenstein applies. An original factor of degree zero in $t$ after substitution would be in $\Q[y]$ and divide the leading monomial, hence be a unit.
+
+Normalize each irreducible factor by its value $y$ at all $x_i=0$. Its part of total $x$-degree one is $x_{c(v_H)}y^{d_H}$ for $d_H$ children. Thus the new vertex color is known, and division of $B_H-y$ by its variable recovers the product for the next level. At a front root the first attachments are fixed. At a hedron root or a later hedron the color of the child vertex specifies the attaching front uniquely: delete the vertex of that color in the current hedron. Root vertices themselves are indexed by their distinct colors. Recursing on the multiset of factors now reconstructs every attachment.
+\end{proof}
+
+\paragraph{Removing the choice of coloring.}
+It is important not to factor a sum over colorings as if it were one product. Instead we recover the power sums $\sum_c F_c^j$, $1\le j\le D$. A direct method uses $j$ independent tight sets and one marked subset of each complement as in Lemma~\ref{lem:canonical}. We give a smaller palette by counting how often a vertex occurs rather than naming the copies.
+
+\begin{lemma}\label{lem:moments}
+For $j\ge1$ the power sum $\sum_c F_c^j$ is determined by $\PP_q$ with
+$q=4(k+1)\binom{j+2}{2}$.
+\end{lemma}
+\begin{proof}
+For $j$ ordered tight sets, write $a_v$ for the number containing $v$. Require $a_v=j$ on $R$ and each level set $\{v:a_v\ge i\}$ tight for $1\le i\le j$. By Lemma~\ref{lem:tight} this just says that the counts do not increase down the hedron branches. For $v=v_H$ let
+\[
+ p_v=\min_{u\in P_H}a_u.
+\]
+This equals $j$ for a first hedron and otherwise the count at the immediately preceding nonroot hedron, since its new vertex is in $P_H$ and every other member is earlier on the same chain or in $R$.
+
+For fixed admissible counts, assign actual subsets of the $j$ indices in ancestral order. At $v$ the available indices are the intersection of the index sets on $P_H$; by nesting on the chain this has size $p_v$. Choose $a_v$ of them freely. Each of the remaining $p_v-a_v$ indices starts one omitted branch here. Thus for fixed $c$ the contribution of these counts to $F_c^j$ is
+\[
+ \prod_{v\notin R} x_{c(v)}^{a_v} w_{a_v}(p_v),\qquad
+ w_a(p)=\binom pa y^{p-a}\quad(p\ge a).
+\]
+This also proves that the level tests suffice for the counts to be realizable.
+
+The palette does not specify the parent fronts. To implement the weights, give each vertex a pair $0\le a_v\le r_v\le j$. Put $w_a(a-1)=0$ and for each nonroot vertex multiply by $w_{a_v}(r_v)-w_{a_v}(r_v-1)$. For $r_v>a_v$, require at least $k$ neighbors $u$ with $a_u\ge r_v$. All such neighbors belong to the parent front: later neighbors have count at most $a_v$. Thus there are at most $k$ and the requirement is equivalent to $p_v\ge r_v$. It is a single aggregate test on the edge counts, namely
+\[
+ \sum_{v:\,r_v>a_v}\#\{u\sim v:a_u\ge r_v\}
+       = k\,\#\{v:r_v>a_v\}.
+\]
+Both sides are readable since the predicate on an ordered adjacent pair depends only on its two tags. With $r_v=a_v$ there is no test. The sum over $r_v$ therefore telescopes independently to $w_{a_v}(p_v)$; root vertices have $a_v=r_v=j$ and carry no weight.
+
+Use the four root-selection tags, one proper-color tag, and the $\binom{j+2}{2}$ pairs. Properness, the missing-color condition, the level tests and the aggregate test all use only class sizes and edge counts. Lemma~\ref{lem:canonical} retains exactly the selected root, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:ktrees}]
+Apply Lemma~\ref{lem:recognition}; the initial clique alone is immediate. Otherwise Lemma~\ref{lem:canonical} gives the root size, hence the number $d\le D$ of allowed colorings. From the first $d$ power sums of Lemma~\ref{lem:moments}, Newton's identities over $\Q(x_1,\ldots,x_{k+1},y)$ recover $\prod_c(Z-F_c)$, and hence the multiset of roots with multiplicities. Lemma~\ref{lem:branch} finishes the reconstruction. No order-dependent palette was used.
+\end{proof}
+
+\begin{corollary}
+The same $Q_k$ identifies every graph each of whose components is an $i$-tree for some $1\le i\le k$, allowing different $i$ in different components.
+\end{corollary}
+\begin{proof}
+For any $q\ge3$ the component factorization argument in Theorem~\ref{th:trees} still works: in the specialization to three activity variables also set $h_4,\ldots,h_q$ to zero. Every factor of positive homogeneous activity degree survives with that degree because the specialized product is nonzero. Recover the component polynomials at $Q_k$ and use Theorem~\ref{th:ktrees} on each, since $Q_i\le Q_k$.
+\end{proof}
+
+\paragraph{Scope.}
+For example $Q_2=336$ suffices for $2$-trees; this is not an assertion about all partial $2$-trees. Edge deletion can destroy the tightness criterion already on a single triangle. The argument gives no logarithmic bound on the number of states for arbitrary graphs of fixed treewidth.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, \arx{1401.6335v2}.
+\bibitem{GM} G. Gordon and E. McMahon, A greedoid polynomial which distinguishes rooted arborescences, \emph{Proc. Amer. Math. Soc.} 107 (1989), 287--298. \doi{10.1090/S0002-9939-1989-0967486-0}.
+\bibitem{LT} R. I. Liu and M. Tang, Generalized degree polynomials of trees, \arx{2411.18972v2}, Sections~2.4 and~5.
+\bibitem{GG} A. Gainer-Dewar and I. M. Gessel, Counting unlabeled $k$-trees, \arx{1309.1429v2}, Section~3.
+\bibitem{IX} Companion Part~IX, A strict spin hierarchy on cubic bipartite graphs, \texttt{v9/cubic.tex}.
+\end{thebibliography}
+\end{document}
