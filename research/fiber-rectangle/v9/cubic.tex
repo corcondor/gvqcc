@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A strict spin hierarchy on cubic bipartite graphs}
+\newcommand{\shortTitle}{A strict spin hierarchy on cubic bipartite graphs}
+\input{../v4/paper/layout}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\alt}{\operatorname{alt}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\begin{document}
+\heading{A strict spin hierarchy on cubic bipartite graphs}
+\begin{abstract}
+Can successive state counts of the full homomorphism polynomial be separated with an absolute bound on the maximum degree? We give a construction with degree three, answering a question in Section 6 of Wang's preprint. The graphs can simultaneously be simple, cubic, bipartite, 2-connected, of prescribed minimum girth, and Tutte equivalent. A single pair needs at most $2^{O(g+q)}$ vertices for the step from $q$ to $q+1$ and girth at least $g$. For fixed $q,g$ we obtain exponentially many next-state classes at every sufficiently large even order. The treewidth bound depends on $g$ but not on the number of states. We use a fixed eight-factor alternating product, a Cayley--Hamilton rank drop and interpolation by two ordinary cubic graph fragments. The final graphs carry no edge labels or prescribed spins.
+\end{abstract}
+
+\section{Question and results}
+For a finite simple graph $G$, an activity vector $h$ and a symmetric interaction $A$ of order $s$, put
+\[
+ \PP_s(G;h,A)=\sum_{\sigma:V(G)\to[s]}\prod_{v\in V(G)}h_{\sigma(v)}
+              \prod_{uv\in E(G)} A_{\sigma(u),\sigma(v)}.
+\]
+The full polynomial uses independent variables for the activities and the entries on and above the diagonal. The same variables are used throughout the graph. Unit activities means $h=\one$. Equality without specifying parameters means polynomial identity. The $s$-state Potts targets are $h=\one$, $A=J+vI$, with $J$ all ones and $v$ arbitrary.
+
+Markstr\"om \cite[Conjecture 5.2]{M} asked for collisions at every fixed state count. Wang \cite{W} proved strict separation from the next level even within Tutte classes and asked whether an absolute maximum degree suffices. His Proposition 6.1 shows that an action on a connected graph inducing the natural alternating-group action on $r\ge6$ specified vertices forces maximum degree at least $r-1$. Our construction does not require this action: the same small group acts within each gate, not on a growing set of terminals. The question here concerns maps \emph{from} the constructed graphs into spin targets, not homomorphism counts from small test graphs into the constructed graphs.
+
+\begin{theorem}[A bounded-degree pair]\label{th:pair}
+For every $q\ge1$, $g\ge3$ there are two simple 2-connected cubic bipartite graphs on the same number of vertices, of girth at least $g$, with identical $\PP_q$ and Tutte polynomial but distinct $\PP_{q+1}$ even at unit activities. Their order is at most $2^{O(g+q)}$.
+\end{theorem}
+
+\newpage
+\begin{theorem}[Exponential amplification]\label{th:exp}
+For fixed $q,g$ as above, there are $c>0$, $n_0$ and a single entrywise positive, positive definite symmetric matrix $A$ of order $r=q+1$ such that for every even $n\ge n_0$ at least $2^{cn}$ simple 2-connected cubic bipartite graphs on $n$ vertices have the following properties:
+\begin{itemize}
+\item their full $\PP_q$ and their Tutte polynomials agree;
+\item their numbers $\PP_r(G;\one,A)$ are pairwise distinct;
+\item their girth is at least $g$ and their treewidth is bounded by a constant depending only on $g$.
+\end{itemize}
+The same treewidth assertion holds in Theorem~\ref{th:pair}.
+\end{theorem}
+The restriction to even order is necessary for cubic graphs. The exponential rate is for fixed $q,g$, not a uniform rate. At any fixed positive activity vector $h$ the same graphs are separated by replacing $A_{ij}$ by $A_{ij}(h_i h_j)^{-1/3}$: each vertex contributes three half-edges. No such rescaling is needed on the lower-state side, where the identities are formal.
+
+\begin{proposition}[Sharp maximum degree]\label{prop:two}
+The full two-state polynomial distinguishes all simple graphs of maximum degree at most two. Thus three is the smallest uniform degree bound for successive-level separation for all $q$.
+\end{proposition}
+\begin{proof}
+At $A=I$ and $h=(1,x)$ the polynomial is $\prod_C(1+x^{|C|})$ over connected components. Such a product determines its multiset of positive exponents: read the smallest positive exponent and its multiplicity, divide and repeat. Next take unit activities and $A_{ij}=1+t\sigma_i\sigma_j$ for $\sigma_1=1,\sigma_2=-1$. After division by $2^{|V|}$, expansion leaves exactly the even-degree edge subsets. For maximum degree two this is the product of $1+t^{|C|}$ over cycle components alone. The two lists determine the cycles and all remaining paths, including isolated vertices. Higher state counts specialize to two by zeroing extra activities.
+\end{proof}
+
+\paragraph{Proof plan.}
+Sections 2--3 explain the algebra of the construction, first allowing independent interaction matrices on a fixed set of edge types. Sections 4--5 remove that freedom by polynomial interpolation using ordinary graph fragments. Section 6 checks all structural restrictions and closes a pair. Sections 7--8 give the exponential application and a further consequence for spin tensor networks. The matrix interpolation is existential; it should not be mistaken for a numerical approximation by positive weights.
+
+\newpage
+\section{Alternating messages instead of a large symmetry group}
+A message with three ordered boundary vertices is the conditional spin sum $F(a,b,u)$, without the activities of those vertices. For a triple $x=(a,b,u)$ put $\bar x=(b,a,u)$, and $\alt F(x)=(F(x)-F(\bar x))/2$. For two other triples write $y=(c,d,v)$ and $z=(e,f,w)$.
+
+Let $D$ be the group of eight permutations of two input triples generated by reversing either input and interchanging the two whole inputs. Every generator also reverses the output. These rules define an action: the parity of the two within-input reversals plus the input interchange is additive modulo two. This is a dihedral group of order eight. For any function $f$ of the nine colors consider the orbit product
+\begin{equation}\label{eq:orbit}
+              K(x,y,z)=\prod_{\gamma\in D} f(\gamma^{-1}(x,y,z)).
+\end{equation}
+It is invariant under the action, so that
+\[
+       K(\bar x,y,z)=K(x,\bar y,z)=K(y,x,z)=K(x,y,\bar z).
+\]
+These equalities alone, not the product formula, are needed on the lower-state side. The gate contracts two messages by
+\[
+          C(F,G)(z)=\sum_{x,y} K(x,y,z) F(x)G(y).
+\]
+Any common input activities can be included in the messages or in $K$ consistently. Taking the signed difference of two rows and two columns is the rectangle projection on the inputs.
+
+\begin{lemma}[Dimension drop]\label{lem:drop}
+With the indicated symmetries, $B(F,G)=\alt C(F,G)$ is alternating bilinear and $B(F,G)=B(\alt F,\alt G)$. If $F_1,\ldots,F_l$ have alternating parts spanning dimension $d$, the alternating parts of
+\[
+                  C(F_1,F_2),\ldots,C(F_1,F_l)
+\]
+span dimension at most $\max(0,d-1)$.
+\end{lemma}
+\begin{proof}
+Reversing one input or interchanging inputs reverses the output, by reindexing. The alternating projection therefore kills the symmetric part in either input, and interchange changes sign. On the old span the linear map $v\mapsto B(\alt F_1,v)$ has the pivot $\alt F_1$ in its kernel. If this pivot is zero the map is zero, and otherwise apply rank--nullity.
+\end{proof}
+
+At a layer we use the \emph{same} gate and the same interface maps in every comparison, with disjoint copies of the pivot. A common linear map commuting with reversal can be applied before the layer without increasing the dimension. The next span need not be contained in the previous one.
+
+\newpage
+\subsection*{Initial messages and why only $q-1$ layers are needed}
+First suppose $q\ge2$. Use a star with three arms ending in the three input pins. Two arms use the same two-port kernel $X$; write $Y$ for the third. On the first arm prepend $j$ identical units, giving
+\begin{equation}\label{eq:start}
+ F_j(a,b,u)=\sum_i h_i (P^j X)_{ai}X_{bi}Y_{ui},\qquad 1\le j\le q.
+\end{equation}
+The matrix $P$ includes the activities needed at internal joints. All pin activities are still omitted. For $s\le q$ states, Cayley--Hamilton expresses every $P^j$ in the span of $I,P,\ldots,P^{s-1}$. The $I$ term is symmetric in $a,b$ for every $u$. Thus the initial skew span has dimension at most $s-1$, not the full $s\binom s2$ of the ambient space. After $q-1$ layers the one remaining message $F$ satisfies $F=F\circ\mathrm{bar}$.
+
+At Potts targets with any state count, every initial message is invariant under simultaneous relabeling of the colors. Its alternating part is a multiple of $\one_{a=u}-\one_{b=u}$: the equality patterns with all colors equal, all different, or $a=b$ are fixed by reversal up to relabeling. Thus the first layer already kills the Potts alternating part. When $q=1$ we use two independently chosen three-arm stars followed by one gate. The one-state alternating space is zero and the same Potts argument applies.
+
+\subsection*{Preserving information at the next level}
+At $r=q+1$ take $h=\one$. Suppose $P$ has simple real spectrum and a cyclic real vector $v$, so $v,Pv,\ldots,P^qv$ form a basis. With arbitrary real arm kernels one can take $X=v e_1^T$, $Y=J$ in~\eqref{eq:start}. The messages are $(P^jv)_a v_b$, independent of $u$. Their alternating parts are independent: a combination could vanish only if the corresponding combination of $P^jv$ were proportional to $v$. For $q=1$ use two stars supported on the triples $(1,2,1)$ and $(1,2,2)$ by pinning their center and all three arm colors with matrix units. The two alternating parts are again independent.
+
+\begin{lemma}[A local pivot]\label{lem:pivot}
+For $l\ge2$ independent alternating inputs, some kernel~\eqref{eq:orbit} of the following type gives $l-1$ independent alternating outputs:
+\[
+          f(x,y,z)=1+t\one_{x=p}\one_{y=z},\qquad p=(i,j,k),\quad i\ne j.
+\]
+\end{lemma}
+\begin{proof}
+Write $U,V$ for alternating inputs. Choose $p$ with $U(p)\ne0$ for the first input $U$. In the product~\eqref{eq:orbit} each of the following indicators occurs twice as a linear coefficient:
+\[
+ [x=p][y=z],\quad [\bar x=p][y=\bar z],\quad
+ [y=p][x=\bar z],\quad [\bar y=p][x=z].
+\]
+
+\newpage
+The constant term of $B$ is zero. Summing against $U(x)V(y)$ gives linear term
+\begin{equation}\label{eq:leading}
+                  [t] B(U,V)=4\big(U(p)V-V(p)U\big).
+\end{equation}
+These vectors for $V$ the remaining inputs are independent by elimination of the pivot coordinate. Hence an $(l-1)$-row minor of the output has a nonzero coefficient at degree $l-1$, as required. The same proof applies when the actual inputs have independent alternating parts but also arbitrary symmetric parts, by Lemma~\ref{lem:drop}.
+\end{proof}
+
+\section{Building the gate with cubic vertices}
+For now an oriented edge may carry an arbitrary real matrix; the orientation just specifies which index is read first. These \emph{trial} matrices will only be used to show that certain polynomials are not identically zero. The physical graphs in the theorem have no such choices of weights.
+
+\paragraph{A nine-legged tree.}
+Inside each factor of the orbit product use two black selector vertices $s_1,s_2$ joined to a common white vertex $s_0$ by identity matrices. The third edge at $s_0$ goes to $u$. Its weight at selector value 1 is one, at value 2 is $t\one_{u=k}$, and at every other value is zero. Each black selector has two other neighbors, white center vertices. Each center has two remaining legs. Use the pairs $(a,b),(c,e)$ on the first selector and $(d,f),(v,w)$ on the second.
+
+For selector 1 the four centers must each return $J$ on their leg pair. For selector 2 the first must return $E_{ij}$ and the other three $I$. These switches are possible with $r$ states at each center. For $J,E_{ij}$ use the two rank-one summands $\one\one^T,e_i e_j^T$, selecting one by the edge from the selector. For $J,I$ take an orthonormal basis with first vector $\one/\sqrt r$, use its coordinates on both legs and choose diagonal weights $(r,0,\ldots,0)$ or $(1,\ldots,1)$. The center sums give the prescribed switch. Summing over the selectors therefore gives exactly $1+t[a=i][b=j][u=k][c=e][d=f][v=w]$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=.94]
+\foreach \i/\x/\a/\b in {1/0/a/b,2/2/c/e,3/6/d/f,4/8/v/w}{
+\node[draw=ink,circle,inner sep=2pt] (z\i) at (\x,1.15) {$z_{\i}$};
+\draw[teal] (z\i)--(\x-.54,0) node[below] {$\a$} (z\i)--(\x+.54,0) node[below] {$\b$};}
+\node[draw=ink,circle,fill=ink,text=white] (x) at (1,2.46) {$s_1$};
+\node[draw=ink,circle,fill=ink,text=white] (y) at (7,2.46) {$s_2$};
+\node[draw=ink,circle] (m) at (4,2.46) {$s_0$};
+\draw[ink] (x)--(m)--(y) (z1)--(x)--(z2) (z3)--(y)--(z4);
+\draw[teal] (m)--(4,0) node[below] {$u$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\paragraph{Eight copies without a high-degree vertex.}
+A gate has nine black boundary roots, one per position. At each use a binary tree with root at depth zero and two and four vertices at depths one and two. Each of the four bottom vertices has two outgoing stubs, for eight slots in total. Index the slots by $D$ using left cosets of a chain of subgroups of orders $8,4,2,1$. For example take the subgroup generated by the two within-input swaps, then the subgroup generated by the first, then the identity. The slots are the singleton cosets; their endpoints are at depth two. Left multiplication preserves this nested partition and acts by rooted tree automorphisms.
+
+Use one factor tree per $\gamma\in D$. The leg with role $j$ goes to slot $\gamma$ of the tree at position $\gamma j$. Direct all tree links consistently by depth, and the leg links consistently by role. Every root has degree two and every other vertex degree three. The gate has $9\cdot7+8\cdot7=119$ vertices before any edge substitutions. Assign identity matrices on the binary trees and the same trial matrices by role on all copies of the factor tree. At unit activities this yields~\eqref{eq:orbit}. At arbitrary physical parameters the binary trees need not copy spins exactly. What survives is the symmetry: sending $\gamma$ to $\tau\gamma$ and the position $j$ to $\tau j$ is an automorphism on the underlying gadget with boundary permuted, provided the same oriented replacement is used on corresponding links. It preserves depths, leg roles and all internal roles of the factor trees. This proves the identities in Lemma~\ref{lem:drop} for every physical interaction.
+
+\paragraph{Interfaces.}
+At the first layer the three star arms end directly at the two input triples of the gate (one star per triple). Their roots now have degree three. When a message from an earlier gate is used as input, join its three roots to the new triple by three identical oriented links. Choose opposite bipartitions for the two pieces. The map from the old pins to the new pins applies the same two-index kernel on each coordinate, including appropriate activities. It commutes with reversal. At the next-state target we take the link kernel invertible. At all layers include one activity for each newly internal vertex, and none for the three final output roots. Multiplying by a product of pin activities commutes with reversal as well.
+
+\paragraph{Graph structure.}
+The gate is an expansion of $K_{9,8}$ in which each vertex is replaced by a tree. Every component remaining from one such tree after deleting a vertex has a surviving external attachment: all tree leaves had external legs. The other trees remain connected through $K_{9,8}$ minus one vertex. Hence the gate is 2-connected. A star joined to three distinct roots, or a child joined by three disjoint links, preserves 2-connectivity. Each brick used below is bridgeless, and the joining edges of a replacement chain lie on a cycle expanding a cycle through the old link. Thus substitution preserves bridgelessness, which suffices for 2-connectivity here because the graphs are subcubic.
+
+\newpage
+\section{Two physical fragments for all the interaction matrices}
+We give explicit building blocks to keep the dependence on girth separate from that on the number of colors. In this section and the interpolation argument, pin activities in a two-port kernel are omitted. Matrix products are read from the first port to the second.
+
+\begin{lemma}[Bricks]\label{lem:bricks}
+For any $g\ge3$ there are two finite simple cubic bipartite 3-edge-connected graphs of girth at least $g$, with distinct orders $a,b\le 2^{O(g)}$ and $\gcd(a,b)=2$.
+\end{lemma}
+\begin{proof}
+For $c\in\{-2,0,2\}$ consider the integral involutions
+\[
+                         L_c=\begin{pmatrix}c&1-c^2\\1&-c\end{pmatrix}.
+\]
+On the real projective line they act by $x\mapsto c+1/(x-c)$. With $I_c=(c-1,c+1)$ this sends either other interval into $I_c$, since $|x-c|>1$ there. A nonempty word with adjacent generators distinct cannot be the identity: start inside an interval different from both first and last, and apply the rightmost factor first. The maximum absolute row sum of a generator is at most five. Thus every such word of length at most $g$ remains nonidentity modulo $5^g+2$, by bounding the entries of the word minus $I$. Take the Cayley graph of the subgroup generated by the three reductions. It is simple cubic, connected, has girth greater than $g$, and is bipartite by the determinant sign. Its order $a$ is at most $(5^g+2)^4$.
+
+For completeness, a minimum cut of size at most two is impossible here. Choose a smallest nonempty shore of a minimum cut. Its size is at most half the order. Two of its translates which intersect must coincide, by submodularity of the edge boundary and minimality (their union is proper). Its set stabilizer is therefore transitive on the shore, so every vertex there has the same positive external degree. This would force the shore to have at most two vertices, impossible for a cut of size at most two in a simple cubic graph.
+
+Splice two copies by deleting one vertex in each and joining their three neighbors by a matching, exchanging the bipartition of one copy as necessary. Any crossing cycle uses two matching edges and at least $g-2$ edges within each side. Each vertex-deleted piece is connected and bridgeless: disconnection or a bridge would give a shore with at most two incident edges in the original graph, by counting the three former neighbors. After deleting at most two edges of the splice, both pieces thus remain connected unless both deletions are internal to one side. In that case contract the intact side and use the original edge connectivity. This gives $b=2a-2$ and the claimed gcd.
+\end{proof}
+
+\newpage
+Delete one edge from each graph, using its endpoints as ports of a brick. The two ports are of opposite bipartition types, have degree two, and have distance at least $g-1$. The brick is connected and bridgeless. Orient it by choosing either port first. Write $K_1,K_2$ for the two kernels; they need not be symmetric. A \emph{cable} substitutes for a link from an old vertex to another: insert a nonempty sequence of bricks, using ordinary single edges at both ends and between consecutive bricks. Its kernel at unit activities is
+\begin{equation}\label{eq:cable}
+               W(P,Q) A,\qquad P=A K_1,\quad Q=A K_2,
+\end{equation}
+where $W$ is the corresponding word. For general weights put $H=\diag(h)$ and use $P=A H K_1 H$, $Q=A H K_2 H$, evaluating the interiors of the bricks at the given activities. In particular the arm $P^j X$ in~\eqref{eq:start} is implemented by prepending $j$ bricks of the first kind to the cable $X$. Opposite orientations are allowed: a physical undirected fragment with ordered ports gives its transpose when read backwards.
+
+\begin{lemma}[A common next-state target]\label{lem:target}
+For fixed $r\ge2$ and the two bricks, there is a symmetric positive definite and entrywise positive $A$ of order $r$ with the following unit-activity properties:
+\begin{enumerate}
+\item $P,Q$ have simple positive real eigenvalues, and those of $P$ are multiplicatively independent;
+\item in a real eigenbasis of $P$, every entry of $Q$ and $Q^{-1}$ is nonzero;
+\item every connected two-port graph with distinct ports has invertible kernel.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $A=\Lambda+\tau(J-I)$, where $\Lambda=\diag(d_1,\ldots,d_r)$ with distinct positive primes $d_i$. Use sufficiently small positive $\tau$. If $m,n$ are the original edge counts of the two graphs then $K_1=\Lambda^{m-1}+O(\tau^2)$ and $K_2=\Lambda^{n-1}+O(\tau^2)$, since a nonconstant coloring of a connected bridgeless brick has at least two edges with unequal endpoint colors. Consequently
+\[
+        P=\Lambda^m+\tau(J-I)\Lambda^{m-1}+O(\tau^2),\qquad
+        Q=\Lambda^n+\tau(J-I)\Lambda^{n-1}+O(\tau^2).
+\]
+Simple real roots persist analytically near zero. In a normalized eigenbasis matrix $I+\tau R+O(\tau^2)$ for $P$, the off-diagonal entries of $R$ are $R_{ij}=d_j^{m-1}/(d_j^m-d_i^m)$ by the eigenvector equation. The off-diagonal entries of $Q$ in that basis are therefore
+\[
+     \tau d_j^{n-1}\frac{x^n-x^m}{1-x^m}+O(\tau^2),\qquad x=d_i/d_j.
+\]
+
+\newpage
+The coefficient is nonzero. For the inverse the off-diagonal linear coefficients are multiplied by $-d_i^{-n}d_j^{-n}$. All diagonal entries remain nonzero. Each nontrivial integer multiplicative relation on the eigenvalues of $P$ is excluded at $\tau=0$ by primality, so its exceptional set is at most countable by analyticity. At zero every connected graph with two distinct pins has diagonal kernel $\Lambda^{|E|}$, so the determinant for any fixed such graph excludes only finitely many parameters. There are countably many finite graphs. Choose $\tau$ outside the union, retaining positivity and positive definiteness. This choice precedes the construction of any of the messages.
+\end{proof}
+
+\section{Short-word interpolation}
+\begin{lemma}[Polynomial tests by ordinary cables]\label{lem:hit}
+Use the target of Lemma~\ref{lem:target}. Given a nonzero real polynomial in a fixed finite list of independent $r\times r$ matrices of degree at most $k$ in each matrix as a group, some substitution of cable kernels keeps it nonzero. Each cable needs at most
+\[
+                  O\left(r^2\binom{r+k}{r}\right)
+\]
+bricks. In particular the length is $2^{O(r)}$ for $k=O(r)$. One matrix variable can be reused many times: count all occurrences in its degree.
+\end{lemma}
+\begin{proof}
+Right multiplication by $A$ and a change of basis are invertible substitutions. It suffices to test a polynomial on words in $P,Q$ in the eigenbasis of $P$. Write $h_0=r(r-1)+1$. For independent diagonal matrices $U_i$ consider the product
+\begin{equation}\label{eq:param}
+ U_0\prod_{i=0}^{h_0-1} P^i Q U_{i+1} Q^{-1}P^{-i}.
+\end{equation}
+At all $U_i=I$ its differential is onto. The first variable gives every diagonal direction. Taking the direction $E_{11}$ in $U_{i+1}$ gives $P^i Q E_{11}Q^{-1}P^{-i}$. Entry $(a,b)$ of this matrix is $Q_{a1}(Q^{-1})_{1b}(\lambda_a/\lambda_b)^i$, where $\lambda_j$ are the eigenvalues of $P$. The prefactors are nonzero and all off-diagonal ratios are distinct from one another and from one. Vandermonde interpolation on these ratios and one isolates every off-diagonal direction. The inverse function theorem on a full-rank slice gives an open set of matrices in the image. Substituting independent copies of~\eqref{eq:param} therefore cannot annihilate the polynomial identically.
+
+\newpage
+Choose a point where the result is nonzero. Successively replace each diagonal $U_i$ by $P^j$ with $1\le j\le N=\binom{r+k}{r}$. Indeed, as a function of its diagonal entries the test has degree at most $k$. The monomials evaluated at $P^j$ are $j$th powers of distinct nonzero numbers by multiplicative independence. A Vandermonde system shows that not all $N$ tests can vanish. At each replacement keep the other factors fixed at their current values.
+
+Remove every inverse power occurrence separately by the same rule. For a matrix $B=P$ or $Q$, a degree-$k$ polynomial evaluated on $B^j$, $j\in\mathbb Z$, is a linear combination of at most $N$ exponentials with nonzero bases by diagonalizability. Combine repeated bases. Vanishing for $1\le j\le N$ would force vanishing for the current negative exponent too. The bound on degree holds even for a placeholder repeated in the original polynomial, because each individual factor slot in~\eqref{eq:param} occurs linearly in a matrix entry of that product. Replace all prescribed $P^i$ slots by the same rule, including positive and zero exponents. Constant tests are immediate. There are $O(r^2)$ slots per product, giving the stated bound. Appending the final $A$ yields actual nonempty cables.
+\end{proof}
+
+\paragraph{What interpolation does and does not mean.}
+All physical kernels used here are positive. In particular they need not approximate the matrices with negative entries in the switch calculation. We use a trial assignment just to prove one minor is a nonzero polynomial. We then choose some ordinary cables at which the minor is still nonzero. A single successful choice is copied throughout its orbit. Varying the eight copies independently would invalidate the symmetry argument at the lower state count.
+
+\begin{proposition}[Physical alternating message]\label{prop:message}
+There is a connected bipartite three-pin graph of girth at least $g$, order $2^{O(g+q)}$, with all three pins of degree two in the same part and every other degree three, whose kernel satisfies
+\begin{align*}
+ F(a,b,u)&=F(b,a,u) &&\text{at every $s\le q$ and all Potts targets},\\
+ F(a,b,u)&\ne F(b,a,u) &&\text{for some tuple at the fixed unit $r$-state target}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+At the fixed target, choose an initial nonzero minor certifying the independence in Section 2. This is a polynomial of degree $O(q)$ per arm variable, since each of the at most $q+1$ rows uses constantly many arm factors, apart from the fixed prefix $P^j$. Lemma~\ref{lem:hit} supplies the arms. Use the same chosen $X,Y$ for all $j$ in~\eqref{eq:start}. At $q=1$ use the independent choices described there.
+
+\newpage
+Suppose that the current $l$ messages have independent alternating parts. Before any noninitial layer one can use the same nonempty invertible cable on each of the three matching links from a child to a parent. Its tensor cube, or its transpose according to orientation, is invertible and commutes with reversal. Thus independence is retained. Lemma~\ref{lem:pivot} gives an independent output at a trial assignment of the gate links. The corresponding nonzero minor has degree at most $C(l-1)$ in each matrix type, for an absolute $C$: the current messages are fixed and each new output uses only a fixed-size gate. Use Lemma~\ref{lem:hit} to choose new cables for this layer, respecting the group action. The lower-state argument holds for every such choice. Do not expand the earlier layers as variables in this interpolation.
+
+Repeat until one nonzero alternating part remains. Each final message is a binary tree of copies of depth at most $\max(1,q-1)$, not a circuit sharing vertices between copies. Each copy uses a constant number of cables besides the initial prefixes of length at most $q$. Each cable contains $2^{O(q)}$ bricks with at most $2^{O(g)}$ vertices apiece. Multiplication of these bounds gives $2^{O(g+q)}$. The degree and bipartition assertions follow from the rooted trees and the odd port-to-port parity of every cable. A cycle either lies inside a brick or traverses at least one brick between its ports, using also the external links. The distance bound after deletion of a brick edge gives girth at least $g$.
+\end{proof}
+
+\section{Closing the tensor and reading the pair}
+Attach a new vertex of color $d$ to the second and third pins by two cables $U,V$, leaving $a,d$ open. In the other graph exchange the roles of the first two pins. The two port matrices at unit activities are
+\begin{align*}
+ X_{ad}&=\sum_{b,u}F(a,b,u)U_{bd} V_{ud},\\
+ Y_{ad}&=\sum_{b,u}F(b,a,u)U_{bd} V_{ud}.
+\end{align*}
+Here $X,Y$ denote the finished letters, not the initial star arms. At arbitrary activities put $h_bh_u$ inside both sums; the two boundary activities are omitted. The matrices agree in all the lower-state and Potts tests of Proposition~\ref{prop:message}.
+
+At the fixed $r$-state target choose $a_0,b_0,u_0$ witnessing the inequality. The ideal kernels with one column selecting $b=b_0$, $u=u_0$ give different vectors on that column. They agree at $a=b_0$ with a strictly positive value. Thus the vectorized matrices are not proportional. The relevant $2\times2$ minor is nonzero for some pair of short cables by Lemma~\ref{lem:hit}. Both matrices are invertible automatically by Lemma~\ref{lem:target}, since the two pins of either letter are distinct and the graph connected.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+Join the remaining two ports by one more common cable $R$. The difference of the two unit partition functions is $\sum_{a,d}(X_{ad}-Y_{ad})R_{ad}$. This nonzero linear polynomial remains nonzero on some short cable. All lower-state equalities survive the last contraction, with the remaining vertex activities counted once. The two graphs have the same order since the construction only changes which first or second pin is exposed. Their unit evaluations certify nonisomorphism.
+
+At a Potts target expansion of the edge products gives
+\[
+            \sum_{D\subseteq E(G)} s^{k(D)}v^{|D|},
+\]
+where $k(D)$ counts components including isolated vertices. Equality for all positive integer $s$ gives polynomial equality, and hence Tutte equality for connected graphs of the same order by the random-cluster substitution \cite{S}.
+
+The two open vertices in a letter have degree two and lie in opposite parts. Closing as above gives a connected cubic bipartite graph. No parallel edges or loops are introduced, using fresh brick interiors. The same girth argument applies as in Proposition~\ref{prop:message}. A connected cubic bipartite graph has no bridge: on one side of a bridge the difference between the two bipartition degree totals would force a multiple of three to equal $\pm1$. A cut vertex in a connected cubic graph forces a bridge. Thus the graphs are 2-connected.
+\end{proof}
+
+\paragraph{A bound independent of the state count.}
+A tree decomposition can retain all 119 skeleton vertices of a gate in one bag. For a first-layer gate add the two star centers to that bag. Attach each child bag via a bag containing the two triples on the interface. For every substituted edge start at a bag containing its two old endpoints. Follow the chain by bags containing the two old endpoints, all vertices of the current brick and the previous exit, if any. Consecutive bags cover the joining edge and preserve the running-intersection property. A cap at the final triple needs a bag containing that triple and the new vertex. In particular each resulting letter has a bag containing its two ports. For rings, take a width-two decomposition of the cycle of serial junction vertices before replacing each link by a letter or cable; attach the pieces at bags containing both endpoints. Consequently the width is at most $\max(120,b+2)$ with $b=2a-2$ from Lemma~\ref{lem:bricks}. This bound is deliberately crude. If no girth beyond four is required, $K_{3,3}$ and the cube are suitable starting graphs of orders 6 and 8, giving width at most 120 uniformly in $q$ and $n$.
+
+\newpage
+\section{Exponential amplification at fixed degree}
+We adapt the transfer argument of the companion Part VIII \cite{R}. Here the letters are nonproportional rather than a distinguished transpose pair. The probe family must not increase the degrees of the vertices or change the order from one word to the next.
+
+\begin{lemma}[Disjoint projective images]\label{lem:sep}
+For the two positive invertible letters $X,Y$ just obtained there is a common cable $C$ such that the images of the nonnegative simplex under $XC$ and $YC$, each normalized to sum one, are disjoint.
+\end{lemma}
+\begin{proof}
+Let $v$ be a positive right Perron vector of $P$. Some two-row minor of $[Xz,Yz]$ is a nonzero polynomial in $z$, for otherwise every vector is an eigenvector of $X^{-1}Y$, making it scalar. Choose a word $W$ such that the minor is nonzero at $z=Wv$, by the word interpolation argument of Lemma~\ref{lem:hit} (without the final $A$). Take $C=W P^k A$. Dividing by the $k$th power of the Perron root, $P^k$ tends to a positive rank-one matrix $v u^T$ with $u^Tv=1$. Since $u^TA$ is strictly positive, the normalized images converge uniformly on the simplex to the two distinct directions of $XWv$ and $YWv$. A sufficiently large fixed $k$ suffices. Every matrix is invertible.
+\end{proof}
+
+\begin{lemma}[Probes of one size]\label{lem:probe}
+There exist $r^2$ cables whose unit matrices are a basis of all $r\times r$ matrices and whose interiors have the same order $u$.
+\end{lemma}
+\begin{proof}
+In the eigenbasis of $P$, let $N=r(r-1)$. Consider $P^i Q P^{N-i}$, $0\le i\le N$. Each word uses the same multiset of bricks. Its entries are $Q_{jk}\lambda_k^N(\lambda_j/\lambda_k)^i$. Interpolation on the off-diagonal ratios and one gives all off-diagonal units in their span and one invertible diagonal matrix (the diagonal of $QP^N$). Products of two such spans contain the diagonal units by $E_{ij}E_{ji}$, and the off-diagonal units by multiplication with that invertible diagonal. Select $r^2$ actual concatenated words forming a basis and append the final $A$. Each probe uses $u=2(Na+b)$ interior vertices. A common prefix of additional invertible brick factors preserves this basis property.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exp}]
+Products of $k$ letters chosen from $XC,YC$ are pairwise distinct. Apply a product to any positive vector and normalize: the first choice is determined by the two disjoint images. Cancel this invertible leftmost factor and repeat. Remove the common last $C$ from every product, still leaving $2^k$ distinct matrices $W$. Each now corresponds to a chain of $k$ letters with $k-1$ intervening cables.
+
+\newpage
+Write $s$ for the common number of vertices of a letter and $t$ for the interior order of $C$. A closing probe gives total order $ks+(k-1)t+u$ before padding. The letter order is even: each part has a single degree-two vertex and otherwise degree three. The brick orders $a,b$ are even with gcd two, so every even number at least some $N_0$ is a sum of nonnegative multiples of $a,b$ (use residues after dividing by two). Given any sufficiently large even $n$ take
+\[
+          k=\left\lfloor\frac{n+t-u-N_0}{s+t}\right\rfloor.
+\]
+Prepend a common word of the necessary residual order to each closing probe. Let $R_i$ be the padded probe matrices. The tuple $(\Tr(W R_i))_i$ determines $W$ since the trace pairing on matrices is nondegenerate. Hence some \emph{one} probe gives at least $2^{k/r^2}$ distinct scalar values. Select one chain per value and close all with that probe. Since $k=n/(s+t)+O(1)$, any $c<1/(r^2(s+t))$ suffices for all large even $n$.
+
+Connect the letters in the same bipartite orientation; all their interconnections are between opposite parts. No chords or extra attachments are needed. All lower-state and Potts contractions agree by equality of the conditional letter matrices and the fixed choice of cables at that order. For nonunit activities insert $\diag(h)$ once at each junction vertex. The same graph checks as in Section 6 apply. Every evaluation used for separation was at the one target from Lemma~\ref{lem:target}.
+\end{proof}
+
+\section{A consequence for tensor-network identification}
+A bounded-treewidth representation makes contraction at a fixed number of states tractable. It need not make a graph identifiable from the full collection of values of that contraction. For a class $\mathcal C$ let $s_{\mathcal C}(n)$ be the least state count distinguishing all isomorphism types of order at most $n$ in $\mathcal C$ by their full spin polynomials. It exists since a coloring by distinct states gives a labeled copy of the graph in a monomial when there are at least as many states as vertices.
+
+\begin{corollary}
+On the class of simple 2-connected cubic bipartite graphs of treewidth at most 120, $s_{\mathcal C}(n)=\Omega(\log n)$. For the same class with any fixed girth requirement and the corresponding width bound of Section 6, the conclusion still holds. No finite list of fixed-size homogeneous spin targets is complete on these classes.
+\end{corollary}
+\begin{proof}
+For fixed girth Theorem~\ref{th:pair} gives a collision of order at most $2^{C_g q}$ at every $q$. Take $q=\lfloor(\log_2 n)/C_g\rfloor$. Any smaller number of states specializes from $q$ by setting excess activities to zero. This also applies to every member of a fixed finite list.
+\end{proof}
+
+\newpage
+\section{Scope and comparison with the finite examples}
+The abstract bounds do not imply a small numerical pair for a specified $q$. The accompanying note \cite{F} gives finite examples for the step from two to three states. These include a threefold rotor, which suffices for that step but is not the general construction here. It also tests the alternating gate on actual graphs. The high-girth construction does not require those particular test instances to be optimal.
+
+\paragraph{What is responsible for degree three?}
+A single high-degree terminal cannot be split arbitrarily and expected to keep all its symmetries. The tree at each of our nine positions need only permit a fixed action of an order-eight group on its slots. The cost of raising the detection threshold is the number of layers and copies, not the fan-out of any one vertex. This is why the construction is consistent with Wang's obstruction to a natural action on a growing terminal set.
+
+\paragraph{What remains open?}
+The order estimate concerns graphs restricted to be cubic, and is much larger than the quadratic unrestricted construction in \cite{G}. It does not determine the rate of the minimum unrestricted collision order $f(q)$ of \cite[Problem 5.3]{M}, prove strict monotonicity of $f$, or show a logarithmic upper bound for identification on bounded-treewidth graphs. In particular, a circuit for contracting a graph is not a reconstruction algorithm. The change in measurement from negative simple-cycle counts to spin sums in Part VIII is retained here.
+
+\paragraph{Verification.}
+This is a proposed proof, not a certification of priority or external peer review. Selected mathematical statements are separately checked in Lean: orbit symmetry and alternation, the pivot calculation in a polynomial ring, rank drop on a list, and the skew Krylov bound. See the audit for the assumptions and exact scope. The entire interpolation, physical graph realization, growth estimates and Perron argument are paper proofs.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, \arx{1401.6335v2}.
+\bibitem{W} Y. Wang, Strict State Hierarchies for Graph Homomorphism Polynomials, Zenodo, version 1.0, Section 6, \doi{10.5281/zenodo.23235575}.
+\bibitem{S} A. D. Sokal, The multivariate Tutte polynomial (alias Potts model) for graphs and matroids, \emph{Surveys in Combinatorics 2005}, 173--226. \doi{10.1017/CBO9780511734885.009}.
+\bibitem{R} Companion Part VIII, Exponential separation of spin partition functions on rings of two-port graphs, \texttt{v8/rings.tex}.
+\bibitem{G} Companion Part VIII, Quadratic witnesses for spin polynomial collisions, \texttt{v8/gates.tex}.
+\bibitem{F} Companion note, Finite cubic witnesses and tensor checks, \texttt{v9/examples.tex}.
+\end{thebibliography}
+\end{document}

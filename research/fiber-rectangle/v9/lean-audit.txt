@@ -1,0 +1,112 @@
+NCV.OrbitIX.orbit_equivariant.{u_1} {ι : Type u_1} (σ : ι → ι) (hσ : Function.Involutive σ) (F : NCV.OrbitIX.Kernel ι) :
+  NCV.OrbitIX.Equivariant σ (NCV.OrbitIX.orbit σ F)
+NCV.OrbitIX.B_isAlt.{u_1} {ι : Type u_1} {σ : ι → ι} [Fintype ι] {K : NCV.OrbitIX.Kernel ι}
+  (h : NCV.OrbitIX.Equivariant σ K) : (NCV.OrbitIX.B σ K).IsAlt
+NCV.OrbitIX.triple_gate.{u_2} {α : Type u_2} [Fintype α] (F : NCV.OrbitIX.Kernel (α × α × α)) :
+  (NCV.OrbitIX.B NCV.OrbitIX.swap12 (NCV.OrbitIX.orbit NCV.OrbitIX.swap12 F)).IsAlt ∧
+    ∀ (x y : NCV.OrbitIX.Msg (α × α × α)),
+      (NCV.OrbitIX.anti NCV.OrbitIX.swap12) (((NCV.OrbitIX.contract (NCV.OrbitIX.orbit NCV.OrbitIX.swap12 F)) x) y) =
+        ((NCV.OrbitIX.contract (NCV.OrbitIX.orbit NCV.OrbitIX.swap12 F)) ((NCV.OrbitIX.anti NCV.OrbitIX.swap12) x))
+          ((NCV.OrbitIX.anti NCV.OrbitIX.swap12) y)
+NCV.DropIX.run_eq_singleton_zero_of_span.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V] {m : ℕ} (Bs : List (NCV.DropIX.Gate K V)) (xs : List V)
+  (hs : Module.finrank K ↥(NCV.DropIX.space K xs) ≤ m) (hB : Bs.length = m) (hx : xs.length = m + 1) :
+  NCV.DropIX.run Bs xs = [0]
+NCV.KrylovIX.finrank_star_le.{u_1, u_2, u_3, u_4} {K : Type u_1} {α : Type u_2} [Field K] [Fintype α] [DecidableEq α]
+  {S : Type u_3} {ι : Type u_4} (M X : Matrix α α K) (Y : Matrix S α K) (h : α → K) (e : ι → ℕ) :
+  Module.finrank K
+      ↥(Submodule.span K
+          (Set.range fun i g =>
+            M ^ e i * NCV.KrylovIX.starSlice X Y h g - (M ^ e i * NCV.KrylovIX.starSlice X Y h g).transpose)) ≤
+    Fintype.card α - 1
+NCV.KrylovIX.linearIndependent_star.{u_1, u_2, u_3} {K : Type u_1} {α : Type u_2} [Field K] [Fintype α] [DecidableEq α]
+  {S : Type u_3} {q : ℕ} (M : Matrix α α K) (v : α → K) (hv : LinearIndependent K fun i => (M ^ ↑i).mulVec v)
+  (Y : Matrix S α K) (h : α → K) (g : S) (x : α) (hx : Y g x * h x ≠ 0) :
+  let N := NCV.KrylovIX.starSlice (Matrix.vecMulVec v (Pi.single x 1)) Y h;
+  LinearIndependent K fun i u => M ^ (↑i + 1) * N u - (M ^ (↑i + 1) * N u).transpose
+NCV.PivotIX.pivot.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] [Fintype α] {σ : α → α}
+  (hσ : Function.Involutive σ) (p : α) (f g : α → R) (hf : ∀ (x : α), f (σ x) = -f x) (hg : ∀ (x : α), g (σ x) = -g x)
+  (z : α) : (NCV.PivotIX.output σ p f g z).coeff 1 = 4 * (f p * g z - g p * f z)
+NCV.PivotIX.survives_of_independent.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] [Fintype α]
+  [IsDomain R] [CharZero R] {σ : α → α} (hσ : Function.Involutive σ) (n : ℕ) (f : Fin (n + 1) → α → R)
+  (hf : LinearIndependent R fun i z => f i z - f i (σ z)) : NCV.PivotIX.Survives σ n f
+NCV.PivotIX.realize_split.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] [Fintype α] (o i : α)
+  (hi : i ≠ o) (p : NCV.PivotIX.Triple α) (u : R) (hu : ↑(Fintype.card α) * u = 1) :
+  ∃ B W L M V P Q,
+    ∀ (x y z : NCV.PivotIX.Triple α), NCV.PivotIX.splitFactor B W L M V P Q x y z = NCV.PivotIX.factor R p x y z
+NCV.RotorIX.join_eq.{u_1} {R : Type u_1} [CommSemiring R] (F G : Bool → Bool → Bool → R) (B : Bool → Bool → R)
+  (hc : ∀ (a b c : Bool), F a b c = F b c a) :
+  ∑ a, ∑ b, ∑ c, ∑ i, ∑ j, ∑ k, F a b c * G i j k * B a i * B b j * B c k =
+    ∑ a, ∑ b, ∑ c, ∑ i, ∑ j, ∑ k, F a b c * G i j k * B a j * B b i * B c k
+NCV.RotorIX.distinct_table :
+  NCV.RotorIX.table NCV.RotorIX.rotor = [547, 544, 544, 547, 547, 544] ∧
+    NCV.RotorIX.table NCV.RotorIX.stator = [109, 104, 120, 115, 115, 114]
+NCV.RotorIX.gap24 :
+  NCV.RotorIX.close NCV.RotorIX.rotor NCV.RotorIX.stator = 84925102 ∧
+    (NCV.RotorIX.close NCV.RotorIX.rotor fun i j k => NCV.RotorIX.stator j i k) = 84925105
+NCV.RotorIX.gap26 :
+  NCV.RotorIX.close NCV.RotorIX.rotor NCV.RotorIX.rotor = 387389922 ∧
+    (NCV.RotorIX.close NCV.RotorIX.rotor fun i j k => NCV.RotorIX.rotor j i k) = 387389949
+'NCV.OrbitIX.orbit_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.anti_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.anti_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.anti_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.anti_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.contract_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.B_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.contract_rev_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.contract_rev_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.contract_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.contract_anti_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.contract_anti_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.B_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.B_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.B_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.B_isAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.orbit_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.swap12_involutive' does not depend on any axioms
+'NCV.OrbitIX.triple_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitIX.pair_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.length_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.layer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.finrank_layer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.finrank_run_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.run_eq_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.run_eq_singleton_zero_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.run_eq_singleton_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.card_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.restrictUpper_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.finrank_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DropIX.skew_run_eq_singleton_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.pow_mem_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.map_pow_mem_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.finrank_map_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.finrank_skew_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.finrank_skew_family_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.ker_wedge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.linearIndependent_skew_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.linearIndependent_skew_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.star_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.finrank_star_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KrylovIX.linearIndependent_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.gate_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.gate_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.output_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.contrast_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.lift_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.minors_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.independent_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.exists_independent_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.survives_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.equality_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.pin_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.realize_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PivotIX.flip_involutive' does not depend on any axioms
+'NCV.PivotIX.realize_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RotorIX.binary_swap' does not depend on any axioms
+'NCV.RotorIX.join_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RotorIX.distinct_table' does not depend on any axioms
+'NCV.RotorIX.gap24' does not depend on any axioms
+'NCV.RotorIX.gap26' does not depend on any axioms
