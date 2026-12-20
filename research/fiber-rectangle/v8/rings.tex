@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Exponential separation of spin partition functions on rings of two-port graphs}
+\newcommand{\shortTitle}{Exponential separation of spin partition functions}
+\input{../v4/paper/layout}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\mad}{\operatorname{mad}}
+\begin{document}
+\heading{Exponential separation of spin partition functions on rings of two-port graphs}
+\begin{abstract}
+We answer three questions posed in Section 6 of Wang's preprint on strict state hierarchies. At every fixed state number $q$ there are exponentially many graphs of each sufficiently large order with identical full $q$-state polynomial and Tutte polynomial, yet pairwise different partition functions at $q+1$ states with unit activities. They can be simple, bipartite, 2-connected and of treewidth exactly $q+1$, with any fixed girth lower bound. A single positive interaction separates the family. The proof uses Wang's parity blocks, two pinned spins, a rectangle of conditional partition functions, and a finite set of equal-length trace probes. We also prove that Wang's separating polynomial survives the loopless restriction for $r\ge3$ and that the connectivity augmentation works with unit activities.
+\end{abstract}
+
+\section{Questions and statements}
+Let $G$ be a finite simple graph. For a symmetric matrix $A$ of order $s$ and a vector $h$, write
+\[
+ \PP_s(G;h,A)=\sum_{\sigma:V(G)\to[s]}\prod_{v\in V(G)}h_{\sigma(v)}
+                       \prod_{uv\in E(G)} A_{\sigma(u),\sigma(v)}.
+\]
+The \emph{full} polynomial has independent vertex variables and independent entries on and above the diagonal. The interactions are shared by all edges; they are not separate edge variables. We say \emph{unit} when $h=\one$. A loopless target has $A_{ii}=0$, a different condition.
+
+Markstr\"om \cite[Conjecture 5.2]{M} asked for collisions between nonisomorphic graphs at every fixed $s$. Wang \cite{W} established a strict hierarchy with simultaneous Tutte equality, including a linear number of distinct next-state values in the order of his families. We use his result and gadgets, not the fixed-state existence problem as an open conjecture. The last question of \cite[Section 6]{W} asks if this number can be exponential while maintaining Tutte equality and 2-connectivity.
+
+\begin{theorem}[Exponential refinement]\label{th:ring}
+Fix $q\ge1$, $r=q+1$, $g\ge3$ and $\varepsilon>0$. There exist $c>0$ and one real positive definite, entrywise positive symmetric matrix $A$ of order $r$ such that for every sufficiently large $n$ there are at least $2^{cn}$ simple graphs on $n$ vertices with the following properties:
+\begin{enumerate}
+\item they share $\PP_q$ as polynomials and share their Tutte polynomial;
+\item their numbers $\PP_r(G;\one,A)$ are pairwise distinct;
+\item each is bipartite and 2-connected, of treewidth $r$, girth at least $g$ and maximum average degree below $2+\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\newpage
+\noindent The matrix may depend on the fixed parameters but not on $n$. Maximum average degree means $\max_{H\subseteq G,\,|V(H)|>0} 2|E(H)|/|V(H)|$. This is not a bound on maximum degree uniform in $q$. Constants in the exponential estimate are not optimized.
+
+\begin{theorem}[Target restrictions]\label{th:restr}
+In the notation of \cite[Sections 2 and 5]{W}, defined below:
+\begin{enumerate}
+\item For $r\ge3$, $\widehat D_r(A;\one)$ does not vanish identically on symmetric matrices with zero diagonal. It vanishes identically there for $r=2$.
+\item For every $r\ge2$ one strictly positive symmetric target of order $r$ with $h=\one$ separates $B_a(X_r)$ from $B_a(Y_r)$ simultaneously for all integers $a\ge0$.
+\end{enumerate}
+\end{theorem}
+The conditions in the two items are separate. In particular the second does not constrain the target diagonal.
+
+\section{Wang's blocks and the pinned rectangle}
+Put $S=r(r+1)/2$. Fix terminals $t_1,\ldots,t_r$. For each even permutation $\pi\in S_r$ take a new center and join it to $t_{\pi(i)}$ by $i$ internally disjoint paths of length two, $1\le i\le r$. All internal vertices are new. This is Wang's $C_r^+$; use the odd permutations to get $C_r^-$. Use the same ordered terminals but otherwise disjoint copies for the gluings $X_r=(+,+)$ and $Y_r=(+,-)$. Each block has
+\[
+ b_0=r+r!(1+S)\quad\text{vertices},\qquad e_0=2r!S\quad\text{edges}.
+\]
+For a prescribed terminal tuple $z\in[s]^r$ let $U(z),V(z)$ be the two conditional partition functions \emph{omitting} terminal activities. An even permutation of positions fixes them; an odd permutation swaps them. Thus $U(z)=V(z)$ for every repeated tuple. This holds for arbitrary weights, in particular for all $z$ if $s<r$. It also holds for every $s$ at unit activities with $A=J+vI$ (all entries of $J$ are one). Indeed on injective tuples exchanging two positions can be implemented by relabeling the two colors. This is the Potts argument of \cite[Lemma 3.3]{W}.
+
+At $s=r$, $h=\one$, sum over the degree-two vertices to get $M=A^2$. With $e=(e_1,\ldots,e_r)$ the inverse permutation in one-line notation, write
+\begin{equation}\label{eq:D}
+ L_e(M)=\sum_{i=1}^r\prod_{j=1}^r M_{ij}^{e_j},\qquad
+ D_r(M)=\prod_{e\ \rm even}L_e(M)-\prod_{e\ \rm odd}L_e(M).
+\end{equation}
+Then $\widehat D_r(A;\one)=D_r(A^2)$ equals $U(1,\ldots,r)-V(1,\ldots,r)$. On any injective tuple the difference is this scalar up to sign.
+
+\newpage
+\subsection*{Leaving two tensor indices open}
+Keep $t_1,t_2$ as ordered ports. For each block sum over the other $r-2$ terminals, including their activities, leaving the two port activities out. The resulting matrices at unit activities are denoted by $X,Y$; the reverse of $X$ has matrix $X^T$. Swapping the two ports interchanges $U$ and $V$, so $Y^T=Y$. Entry $(i,j)$ of these three matrices is the sum over $z=(i,j,*)$ of $U^2,UV,V^2$, respectively, in the order $X,Y,X^T$.
+
+\begin{lemma}[Pinned rectangle]\label{lem:rect}
+At $r$ states with unit activities,
+\begin{equation}\label{eq:rect}
+            X+X^T-2Y=(r-2)!\, D_r(A^2)^2 (J-I).
+\end{equation}
+At any smaller state count the three port matrices agree even with arbitrary activities. For Potts targets with unit activities they agree at every state count.
+\end{lemma}
+\begin{proof}
+The local difference is the four-corner contrast $(U^2-UV)-(VU-V^2)=(U-V)^2$. It is zero if the pinned colors coincide. Otherwise exactly $(r-2)!$ completions are injective, and each contributes the same square. The other statements follow before summing over the free terminals.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x/\y/\label in {0/1.2/{$U^2$},2/1.2/{$UV$},0/0/{$VU$},2/0/{$V^2$}}{\node[draw=teal,fill=teal!5,minimum width=13mm,minimum height=7mm] at (\x,\y) {\label};}
+\draw[ink] (.66,1.2)--(1.34,1.2) (.66,0)--(1.34,0) (0,.36)--(0,.84) (2,.36)--(2,.84);
+\node[ink] at (1,-.72) {terminal contrast};
+\draw[->,brick,thick] (3,.6)--(4.1,.6);
+\foreach \i/\t in {0/{$X$},1/{$Y$},2/{$X^T$},3/{$R$}}{
+\node[draw=ink,fill=teal!5,minimum width=13mm,minimum height=7mm] at (5.3+1.74*\i,.6) {\t};}
+\draw[teal,thick] (5.95,.6)--(6.39,.6) (7.69,.6)--(8.13,.6) (9.43,.6)--(9.87,.6) (4.65,.6)--(4.45,.6)--(4.45,1.6)--(11.37,1.6)--(11.37,.6)--(11.17,.6);
+\node[ink] at (7.9,-.72) {cyclic contraction $\Tr(XYX^T R)$};
+\end{tikzpicture}
+\end{center}
+A ring identifies the right port of each block with the left port of its successor, including the last with the first. The sum over shared colors is the trace of the product of port matrices with one $\diag(h)$ at each junction. With unit activities these factors disappear. All words of a prescribed length over $X,X^T,Y$ therefore give the same lower-state polynomial and the same Potts evaluations. One can also insert a common closing network in all rings.
+
+For a Potts target the evaluation is $\sum_{F\subseteq E}s^{k(F)}v^{|F|}$ by expanding the edge factors, with isolated vertices counted in $k(F)$. Equality for all positive integer $s$ implies polynomial equality, hence Tutte equality for connected graphs of the same order by the random-cluster substitution \cite{S}. Scalar traces at the next state number require additional work: distinct matrix products need not have distinct traces.
+
+\newpage
+\section{Two restricted targets by one initial-form calculation}
+We prove Theorem~\ref{th:restr}. Start with $r\ge4$ and put $m=r-1$. We construct two one-parameter symmetric matrices $A(t)$ with variables $y=(y_1,\ldots,y_m)^T$. In each case $M=A(t)^2$ satisfies
+\begin{equation}\label{eq:block}
+ M_{[m],[m]}=I+cJ+O(t),\qquad M_{[m],r}=ty,\qquad M_{rr}=O(1),\qquad c>0.
+\end{equation}
+Here $O(t)$ means divisible by $t$ in the polynomial ring; $O(1)$ means regular at zero.
+\begin{enumerate}
+\item For a loopless target take $B=J_m-I_m$ and
+\[
+ A(t)=\begin{pmatrix}B&t B^{-1}y\\ t y^TB^{-1}&0\end{pmatrix}.
+\]
+The inverse exists and $B^2=I+(m-2)J$, so $c=m-2$.
+\item To fix the entire last column to one take
+\[
+ A(t)=\begin{pmatrix}-I_m+t\diag(y)&\one\\ \one^T&1\end{pmatrix}.
+\]
+Here $c=1$.
+\end{enumerate}
+For $d=e_r$, the first nonzero coefficient of $L_e$ is at $t^d$ and equals
+\begin{equation}\label{eq:forms}
+                   c^{S-d}\sum_{i=1}^m ((1+c)/c)^{e_i} y_i^d.
+\end{equation}
+The last row contributes only in order at least $S-d>d$. For each $d$, both parities have $(r-1)!/2$ such factors. Thus their products start at the same order. They have different leading coefficients, as follows.
+
+The linear forms ($d=1$) are pairwise nonproportional: their coefficients permute the same list of distinct positive entries. No such form divides any of the other forms with $d>1$. Indeed solve the linear equation for $y_m$ and substitute in~\eqref{eq:forms}; the mixed coefficient on $y_1^{d-1}y_2$ is nonzero. This uses $m\ge3$. Unique factorization now distinguishes the two products. In particular $D_r(A^2)$ is nonzero on each of the indicated affine spaces. Although the test matrices need not be positive, a nonzero real polynomial cannot vanish throughout any relatively open positive region. We may take strictly positive off-diagonal entries in the first case and strictly positive entries in the second.
+
+\newpage
+For $r=3$, a zero diagonal and $(A_{12},A_{13},A_{23})=(1,2,3)$ give $D_3(A^2)=-23290137722880$. At $r=2$ a loopless target squares to a scalar multiple of $I$ and both products vanish. In the fixed-column case $J_2+\diag(1,0)$ and $J_3+\diag(1,2,0)$ give $-36$ and $10809428797440$ respectively by direct substitution in~\eqref{eq:D}.
+
+\subsection*{Why fixing a column removes the activities}
+Recall the augmentation $B_a$ of \cite[Section 5]{W}. The terminals and centers form the left side of $X_r,Y_r$, and the internal vertices the right side. Add $a$ new vertices on each side and every opposite-side edge incident to a new vertex. This operation raises vertex connectivity to $a+2$ \cite[Lemma 5.1]{W}.
+
+With all original activities one, fix the two lists $u,v$ of new left and right colors. Old left and right activities become
+\[
+             p_i=\prod_{j=1}^a A_{i,v_j},\qquad b_i=\prod_{j=1}^a A_{i,u_j}.
+\]
+The new edges between these lists contribute $W(u,v)=\prod_{i,j} A_{u_i,v_j}$. The parity symmetry of the conditional functions is valid with separate left and right activities. Summing over terminal colors and averaging under an odd terminal permutation gives the difference between the two old blocks at these activities:
+\begin{equation}\label{eq:square}
+ \frac12\sum_z \left(\prod_{j=1}^r p_{z_j}\right)(U(z;p,b)-V(z;p,b))^2.
+\end{equation}
+Consequently for any strictly positive interaction every summand in the augmentation sum, namely $W(u,v)$ times~\eqref{eq:square}, is nonnegative. Use the fixed-column target proved above. The choice $u=v=(r,\ldots,r)$ makes $p=b=\one$ independently of $a$ and yields the positive contribution $r!D_r(A^2)^2/2$. This proves separation simultaneously for all $a$. Lower-state equality is unchanged: every tuple at the old terminals has a repetition, even if the initial activities are arbitrary. This finishes Theorem~\ref{th:restr}.\hfill$\square$
+
+\begin{remark}
+The first answer concerns exactly the unsubdivided conditional polynomial in Wang's question, not just a different gadget or a change of the target after subdividing. It also gives strict unit-activity separation of the basic pair by a loopless target, using~\eqref{eq:square}. The argument for the second answer needs no loopless restriction.
+\end{remark}
+
+\newpage
+\section{Reading noncommuting words through a scalar trace}
+Here are the two ingredients used to turn the square contrast into an exponential lower bound. All matrices in this section are real of order $r\ge2$. Write $\mathcal L=\{X,X^T,Y\}$, with $Y=Y^T$. Assume they are entrywise positive and nonsingular and
+\begin{equation}\label{eq:contrast}
+ X+X^T-2Y=\eta B,\qquad B=J-I,\quad \eta\ne0.
+\end{equation}
+Assume also that $Y$ does not have constant row sums.
+
+\begin{lemma}[Distinct products]\label{lem:pp}
+For some two letters $L_0,L_1$ and a fixed $p\ge1$, all $2^k$ products of $k$ factors chosen from $L_0^p,L_1^p$ are distinct.
+\end{lemma}
+\begin{proof}
+If all three right Perron rays were equal, their positive representative would be an eigenvector of $B$ by~\eqref{eq:contrast}, necessarily a constant vector. That contradicts the row sums of $Y$. Choose two letters with different right Perron rays. On the nonnegative simplex let a matrix act by multiplication followed by normalization to sum one. Each sufficiently large power sends the whole simplex into any chosen neighborhood of its normalized right Perron vector. Indeed after scaling by the Perron root to the same power the matrix tends to a positive rank-one matrix, whose coordinate sum on the simplex is bounded below. Choose disjoint neighborhoods and a common $p$. The first letter of a power-word can be recovered from the image of any simplex point. Cancel it by invertibility and repeat.
+\end{proof}
+
+\begin{lemma}[Fixed-length probes]\label{lem:probes}
+Suppose $Y$ has positive simple eigenvalues $\lambda_i$, all $r(r-1)$ ratios $\lambda_i/\lambda_j$, $i\ne j$, distinct. Suppose $B$ has no zero off-diagonal entry in an orthonormal eigenbasis of $Y$. Set $K=r(r-1)+1$. Products of exactly $2K$ letters span the full matrix algebra.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:contrast} the span of length-$K$ products contains $Y^a B Y^{K-1-a}$ for $0\le a<K$. In that basis their entries are $B_{ij}\lambda_j^{K-1}(\lambda_i/\lambda_j)^a$. Interpolate on the $K$ distinct ratios including $1$. This isolates every off-diagonal matrix unit $E_{ij}$ in the length-$K$ span. Thus the length-$2K$ span contains $E_{ij}E_{ji}=E_{ii}$ and $E_{ij}Y^K=\lambda_j^K E_{ij}$. This also works at $r=2$.
+\end{proof}
+
+\noindent Select $r^2$ actual length-$2K$ words $Q_i$ forming a basis. For any invertible matrix $R$, the tuple $(\Tr(WQ_i R))_{i=1}^{r^2}$ determines $W$ by nondegeneracy of the trace pairing. Among $2^k$ distinct products at least one fixed probe thus gives at least $2^{k/r^2}$ distinct scalar traces. We need not assume that the trace of a word detects its order of multiplication.
+
+\newpage
+\section{The ring construction at every sufficiently large order}
+\begin{proof}[Proof of Theorem~\ref{th:ring}]
+Take an even integer $L\ge g$ with $2L/(L-1)<2+\varepsilon$. Subdivide every edge in the blocks into a path of length $L$. Conditional on the old vertex colors the effective interaction is $A(\diag(h) A)^{L-1}$, equal to $A^L$ at unit activities. This preserves conditional equality at the lower state counts. At Potts targets, powers of $J+vI$ are linear combinations of $J,I$, which still have full color symmetry.
+
+Choose $A$ near a positive diagonal $\diag(d_i)$ with all ordered off-diagonal ratios distinct; $d_i=2^{2^i}$ works by the unique power of two dividing $2^i-2^j$. On the diagonal, connectivity forces a constant spin, so $X,X^T,Y$ all become $\diag(d_i^{L e_0})$. Near this diagonal all are invertible and $Y$ retains distinct off-diagonal ratios, positive simple eigenvalues and unequal row sums. Its orthonormal eigenbasis can be chosen near the coordinate basis, so the nonzero off-diagonal entries of $B$ persist in it.
+
+We can simultaneously take $A$ positive definite and entrywise positive with $D_r(A^{2L})\ne0$. Indeed $D_r$ is a nonzero polynomial on symmetric matrices by the fixed-column argument. Raising positive definite symmetric matrices to power $2L$ is a homeomorphism of that cone, with inverse the positive root. Hence the forbidden zero set has empty interior there. Lemma~\ref{lem:rect} now gives~\eqref{eq:contrast}. Fix this single target and the powers and probes of Lemmas~\ref{lem:pp} and~\ref{lem:probes}.
+
+Put $b=b_0+(L-1)e_0-1$. Form a ring from a power-word of $k$ factors, a probe and one filler. It has $pk+2K$ ordinary blocks. Each contributes $b$ vertices after port identifications. For given $n$ set
+\[
+ k=\left\lfloor\frac{n-2Kb-2L}{pb}\right\rfloor,\qquad
+ t=n-(pk+2K)b\in[2L,2L+pb-1].
+\]
+Use a filler with $t+1$ vertices including its two ports, contributing $t$ after identifications. For even $t$, take a path of length $t$. For odd $t$, use two internally disjoint paths of even lengths $L$ and $t+1-L$. In the second case the number of vertices is the sum of the lengths, as required. The unit transfer matrix $R$ is respectively $A^t$ or $A^L\circ A^{t+1-L}$, with $\circ$ the entrywise product. Both are positive definite, the latter by the Schur product theorem. The probe argument therefore gives $2^{k/r^2}$ values for one probe at this order. Since $k=n/(pb)+O(1)$ this suffices, for example with $c=1/(2pbr^2)$ for sufficiently large $n$.
+
+\newpage
+All words compared use the same number of blocks and the same filler. At every lower state count they have the same port tensors, with the same junction activities, so polynomial equality follows. The Potts identity gives Tutte equality. Distinct unit evaluations imply nonisomorphism.
+
+\paragraph{Graph checks.}
+Each unsubdivided block is 2-connected. Before the paths are inserted its skeleton is the complete bipartite graph on $r$ terminals and $r!$ centers with some edges repeated. Deleting a center or terminal leaves a connected underlying graph with pendant remnants; deleting an internal vertex is harmless because every underlying edge lies on a cycle. Subdivision preserves this property. Joining the blocks and the path or two-path filler in a ring creates no cut vertex: deletion of a junction opens the ring into a connected chain with attached remnants. A deletion inside a single-path filler is bridged by the rest of the ring. All pieces have disjoint interiors and distinct ports, and all paths used to replace edges have even length, so the graphs are simple and bipartite.
+
+For the upper bound on treewidth, give the cycle of junctions a width-two decomposition. At a bag containing a block's two ports attach a bag of all $r$ terminals, then a bag of the terminals and each center separately. For each length-two path attach the bag of that center, terminal and internal vertex. Longer subdivisions need only additional bags of size three along each path, starting from a bag with both endpoints. The filler paths are handled in the same way. For a lower bound, one block contains $K_{r,r}$ as a minor; contracting $r-1$ disjoint cross edges leaves a clique minor of order $r+1$.
+
+Every edge lies on a designated replacement path of length at least $L$, with all internal vertices of degree two. Every cycle contains at least one whole such path. In any subgraph of minimum degree at least two, the retained edges are unions of whole paths. For $e$ edges the number of internal vertices alone is at least $e(L-1)/L$. Thus the average degree is at most $2L/(L-1)$. A subgraph exceeding that bound would retain the violation on successively deleting vertices of degree at most one, a contradiction. This proves the graph assertions.
+\end{proof}
+
+\paragraph{Dependence on parameters.}
+The degree in these families is bounded for fixed $q$ independently of $n$; a junction combines just two fixed blocks. This does not resolve Wang's question about an absolute maximum degree valid simultaneously at all state levels. Likewise a very small constant $c$ in the theorem is consistent with the order of the original blocks being factorial in $q$. The companion note \cite{C} treats a different problem, the order of a single colliding pair.
+
+\newpage
+\section{Finite checks and interpretation}
+The spin sum is a tensor contraction: each open terminal records a color, each gluing sums a shared color, and closing the two open ends takes a trace. Keeping two ports visible rather than tracing each block separately is essential. The rectangle in~\eqref{eq:rect} gives the off-diagonal contrast, positivity makes two high powers have disjoint projective images, and spectral interpolation converts matrix separation into observable traces. None of these uses independence of block spins in the closed ring.
+
+\subsection*{Small targets}
+For $r=2$ and $A=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, $M=A^2=\left(\begin{smallmatrix}5&3\\3&2\end{smallmatrix}\right)$. On the two distinct pinned colors the factors are $5\cdot3^2+3\cdot2^2=57$ and $5^2\cdot3+3^2\cdot2=93$. The diagonal entries agree across blocks. Thus
+\[
+ X=\begin{pmatrix}152^2&57^2\\93^2&35^2\end{pmatrix},\quad
+ Y=\begin{pmatrix}152^2&57\cdot93\\57\cdot93&35^2\end{pmatrix},\quad
+ X+X^T-2Y=1296(J-I).
+\]
+The diagonal entries come from $5^3+3^3=152$ and $3^3+2^3=35$. For $r=3$ the loopless witness from Section 3 gives a three-state test on the first nontrivial transition from the full two-state polynomial. The companion code evaluates these matrices by summing over terminal tuples. For example, at $r=3$ the unsubdivided rings over $X,Y$ have 44 vertices per letter after identification. Take $A=J_3+\diag(1,2,0)$. For lengths 2 through 10 the counts of different scalar traces are respectively
+\[
+    3,\ 4,\ 6,\ 8,\ 14,\ 20,\ 36,\ 60,\ 108.
+\]
+In particular there are at least 108 different 440-vertex graphs indistinguishable by the full two-state and Tutte polynomials, separated by this one three-state evaluation. Cyclic shifts give the same trace. For length 10 even the residues modulo 10007 separate the 108 cyclic representatives. The supplied Lean certificate computes the two numerical blocks, their listed word traces modulo 10007, and absence of repetitions. These are exact checks, not the proof for all orders.
+
+\paragraph{Status.}
+The source of the questions is the indicated version of a preprint. This manuscript presents proposed proofs, not a claim of peer review or of priority over every independent solution. The Lean files in the accompanying repository address selected finite algebraic and combinatorial arguments, not the entire graph construction, the spectral argument or the existence statements.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, \arx{1401.6335v2}.
+\bibitem{W} Y. Wang, Strict State Hierarchies for Graph Homomorphism Polynomials, Zenodo preprint, version 1.0, 8 October 2026, especially Sections 2, 3, 5 and 6. \doi{10.5281/zenodo.23235575}.
+\bibitem{S} A. D. Sokal, The multivariate Tutte polynomial (alias Potts model) for graphs and matroids, \emph{Surveys in Combinatorics 2005}, 173--226. \doi{10.1017/CBO9780511734885.009}.
+\bibitem{C} Companion note, Quadratic witnesses for spin polynomial collisions, \texttt{v8/gates.tex}.
+\end{thebibliography}
+\end{document}
