@@ -1,0 +1,49 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braid26｜位相を次の段へ渡す</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f5ef;color:#162b34;font:16px/1.65 system-ui,sans-serif;max-width:970px;padding:32px 18px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(23px,4vw,36px);line-height:1.3}h2{font-size:18px;margin-top:20px}small,.sub{font-size:13px;color:#476467}header{border-top:4px solid #197367;padding-top:18px}.tag{letter-spacing:.08em;color:#156c62;font-weight:700;font-size:13px;margin-bottom:8px}button{cursor:pointer;background:white;border:1px solid #c1cecb;color:inherit;border-radius:8px;font-weight:600;font-size:14px;padding:9px 12px;margin:3px}button[aria-pressed=true]{background:#116d64;color:white;border-color:#116d64}.bits{display:grid;grid-template-columns:repeat(12,1fr)}.bits button{font-size:20px;padding:5px 2px}.bits small{display:block;font-size:12px;color:inherit;font-weight:400}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 8px}#stats section{background:#0e3641;color:white;padding:12px;border-radius:9px;font-size:13px}#stats strong{font-size:29px;display:block;font-variant-numeric:tabular-nums}.sheet{overflow:auto}table{font-size:14px;text-align:center;width:100%;border-collapse:collapse;background:white;white-space:nowrap}td,th{padding:8px 10px;border-bottom:1px solid #d8dfdc}thead{background:#ccdfda}.hit{background:#ffedbd}.dim{color:#718486}details{margin-top:16px}summary{cursor:pointer}code{font-size:14px}footer{margin-top:24px;border-top:1px solid #9eb1b0;padding-top:16px} @media(max-width:640px){.bits{grid-template-columns:repeat(6,1fr)}#stats{grid-template-columns:repeat(2,1fr)}td,th{padding:7px}body{padding-top:16px}}
+</style>
+<header><p class="tag">逆平方根　／　36Q　／　BRAID26</p><h1>3段の測定で、Tが2個消えるとき</h1><p>測定ビットを切り替えて、どの段で同じ位相が重なるか確認できます。黄色の行では2つのTが1つのSにまとまります。</p></header>
+<div><button id="three">先頭3段が発火</button><button id="all">全段が発火</button><button id="alt">交互に発火</button><button id="empty">全て0</button></div>
+<h2>12段の測定結果</h2><div class="bits" id="h"></div>
+<details><summary>変換の開始に使う5個の測定結果</summary><div id="f"></div><p class="sub">先頭2段が両方0のときだけ、第3段の結果とこの5個を使います。b2204 が1で、残り4個が全て1になる場合を除くと、開始が許されます。</p></details>
+<div id="stats" aria-live="polite"></div>
+<p id="note"></p><div class="sheet"><table><thead><tr><th>段</th><th>親の行</th><th>測定</th><th>置換</th><th>位相の処理</th><th>追加T</th></tr></thead><tbody id="grid"></tbody></table></div>
+<p class="sub">表の「追加T」はその段で実際に打つTとT†の合計です。最後の保留を閉じるTは末尾に分けています。R22の他の命令は含みません。</p>
+<h2>全履歴での比較</h2><p>測定17ビットの131,072通りで、平均5.072265625個のCCZを置換します。1項だけ持ち越すLink26に比べ、Braid26は平均1.46609497 Tを削減します。R22と比べると、平均で29.77609253 Tが増えます。</p>
+<p>元の親と比較した費用差は <code>9 × (追加T − 4 × 置換数)</code> です。角度と幅は同じです。ここでの表示は選んだ分岐の差分で、公式両saltの平均は同梱の原票にあります。</p>
+<footer class="sub">Syed Asad Ali の原回路に由来するR22とBraid26の比較。ローカル演算のみ。回路ファイルや外部通信は使用しません。</footer>
+<script id="model">
+function calc(h,f){
+ const enabled=h[0]||h[1]||(h[2]&&f[0]&&!f.slice(1).every(Boolean))
+ let m=0,c=0,T=0,first=false,second=false,rows=[]
+ for(let i=0;i<12;i++){
+  const on=!!(enabled&&h[i]),start=on&&!first,next=on&&first,hit=on&&second
+  const kept=i==11?+start:start?2:1
+  const t=on?7-kept-Number(hit):Number(first||second)
+  m+=Number(on);c+=Number(hit);T+=t
+  rows.push({i,on,t,hit,op:hit?'同じ2項をSに統合':on?(start?'新しい組を開始':'次の制御へ移す'):(first||second)?'期限が来た1項を打つ':h[i]?'元のCCZを実行':'変更なし'})
+  first=start;second=next
+ }
+ T+=+(m>0)
+ if(T!==6*m+Number(m>0)-2*c)throw Error('ledger')
+ return {m,c,T,rows,enabled}
+}
+</script>
+<script>
+const $=s=>document.getElementById(s)
+let h=[1,1,1,0,0,0,0,0,0,0,0,0],f=[1,0,0,0,0]
+const lines=[20056,20212,20369,20514,20671,20813,20963,21109,21255,21396,21550,21703]
+function buttons(a,key,n){
+ let root=$(key);root.replaceChildren()
+ a.forEach((v,i)=>{let b=document.createElement('button');b.innerHTML='<small>b'+n[i]+'</small>'+v;b.setAttribute('aria-pressed',!!v);b.onclick=()=>{a[i]^=1;paint();root.children[i].focus()};root.append(b)})
+}
+function paint(){
+ buttons(h,'h',h.map((_,i)=>2201+12*i));buttons(f,'f',[2204,2206,2205,2203,2215])
+ let {m,c,T,rows,enabled}=calc(h,f)
+ $('stats').innerHTML=[['置換したCCZ',m],['一致した組',c],['追加T',T],['R22との費用差',(m?'+':'')+9*(T-4*m)]].map(([k,v])=>'<section>'+k+'<strong>'+v+'</strong></section>').join('')
+ $('note').textContent=enabled?'単独で置換すると '+7*m+' T、1項持ち越しは '+(6*m+1)+' T、2項持ち越しは '+T+' Tです。':'今回は後続のCCZも元のまま実行します。'
+ $('grid').innerHTML=rows.map(r=>'<tr class="'+(r.hit?'hit':r.on?'':'dim')+'"><td>'+r.i+'</td><td>L'+lines[r.i]+'</td><td>'+h[r.i]+'</td><td>'+(r.on?'有':'—')+'</td><td>'+r.op+'</td><td>'+r.t+'</td></tr>').join('')+'<tr><td colspan="5">最後の保留を閉じる</td><td>'+Number(m>0)+'</td></tr>'
+}
+$('all').onclick=()=>{h.fill(1);paint()};$('three').onclick=()=>{h.fill(0).fill(1,0,3);paint()};$('alt').onclick=()=>{h=h.map((_,i)=>1-i%2);paint()};$('empty').onclick=()=>{h.fill(0);paint()};paint()
+</script></html>
