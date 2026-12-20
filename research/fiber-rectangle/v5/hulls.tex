@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Negative cycle polytopes of complete bipartite graphs}
+\newcommand{\shortTitle}{Negative cycle polytopes}
+\input{../v4/paper/layout}
+\begin{document}
+\heading{Negative cycle polytopes of complete bipartite graphs}
+\begin{abstract}
+Consider the convex hull of the vectors counting negative simple cycles of each length over signings of $K_{r,n}$. We give a finite vertex criterion and an exact support algorithm using $O_r(n^{2^{r-1}-3})$ arithmetic operations for fixed $r\ge3$. With four rows, the polytope has at least linearly many vertices, unlike the bounded list for three rows. A three-type signing asymptotically maximizes the number of negative eight-cycles, with limiting fraction $(7-13b_0)/6$, where $b_0=(\sqrt{13}-3)/2$. We give an eventual four-candidate rule for the exact maximum.
+\end{abstract}
+
+\section{Signed sums and the role of rectangles}
+We address the complete bipartite case of the questions on attainable negative cycle counts and their convex hull in \cite[Section 7]{Z} and \cite[Sections 5.2--5.4]{SZ}. Edges are signed $\pm1$; a cycle is negative when its sign product is $-1$. Count each simple cycle once, not once per orientation or starting vertex. Switching the signs in a row or column has no effect. In particular, the product around a rectangle of the sign matrix is a cycle sign, not a matrix entry. Products of rectangles give longer cycle signs by cancellation along a fan of chords. We keep labeled column multiplicities, not only the mean rectangle sign.
+
+Suppose $3\le r\le n$. Write $s_{2k}$ for the sum of the signs of all $2k$-cycles in $K_{r,n}$; the negative counts are $(N_{2k}-s_{2k})/2$ with $N_{2k}=(r)_k(n)_k/(2k)$, using falling factorials. Write $P_{r,n}$ for the hull in the negative-count coordinates $b_{2k}$. Thus all vertex and exposed-face questions transfer by an invertible affine change of coordinates.
+
+\subsection*{Two free Fourier coefficients}
+Normalize each column to start with $+1$, let $c_g$ be its multiplicity for type $g$, and put $M=2^{r-1}$. Index the Walsh coordinates by even subsets $S$ of the rows, writing $\chi_S(g)=\prod_{i\in S}g_i$. Then
+\[
+ m_S=\sum_g c_g\chi_S(g),\qquad m_\varnothing=n,\qquad M c_g=\sum_S m_S\chi_S(g).
+\]
+The last equality holds by orthogonality, since every subset of the last $r-1$ rows extends uniquely to an even set by optionally adding the first row. In particular the inverse transform being nonnegative integral is a necessary and sufficient realization test. For $k\ge3$, let $C$ range over undirected simple row $k$-cycles. Write $\partial B$ for the odd-degree vertices of an edge set. Then
+\[
+ s_{2k}=\sum_C\sum_{\pi\in\Pi(E(C))}\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!\,m_{\partial B},\qquad
+ s_4=\tfrac12\sum_{|S|=2}(m_S^2-n).
+\]
+Indeed the bipartite cycle chooses distinct columns to occupy the edges of the row cycle. For an assignment of columns, impose injectivity by summing the signs of permutations of row edges that preserve the assignment. The sum is 1 for an injection and 0 otherwise: in a repeated fiber a transposition pairs opposite signs. Grouping permutations by their cycle partitions gives the displayed block coefficient, since a cycle on $B$ has $(|B|-1)!$ orders and sign $(-1)^{|B|-1}$. Summing over the common column on that block gives $m_{\partial B}$. For rectangles choose two columns without order, yielding the factor $1/2$.
+
+If two distinct blocks have the same boundary their union is a nonempty Eulerian subgraph of a simple cycle, hence is the entire cycle. Thus a repeated variable occurs only in a pure square; the coefficients of squares of the same order are equal by symmetry of the rows. 
+
+\newpage
+\paragraph{A coefficient formula.} For $2j=|S|\le k$, the coefficient of $m_S^2$ in $s_{2k}$ is
+\[
+ \frac{(-1)^k\binom{r-2j}{k-2j}(k-1)!}{2\binom{k-1}{2j-1}}
+ \sum_{u=j}^{k-j}\binom{u-1}{j-1}\binom{k-u-1}{j-1}(u-1)!(k-u-1)!.
+\]
+Indeed in each cycle containing $S$ the blocks must be the two alternating collections of arcs between successive vertices of $S$. Root and orient at a particular vertex of $S$ and average over orders: the arc lengths are uniformly distributed over the positive compositions of $k$ into $2j$ parts. The two binomials count compositions with alternating sums $u$ and $k-u$. For $k=2$ the formula agrees with the direct count.
+
+Fix any two distinct nonempty even sets $S,T$ of the same size and all moments except $x=m_S,y=m_T$. Any linear objective on the counts becomes
+\[
+ A(x^2+y^2)+Bxy+Cx+Dy+E.
+\]
+This is separable in $u=x+y$, $v=x-y$. Each inverse-transform inequality and congruence involves only $u$ or only $v$, because $\chi_S(g)x+\chi_T(g)y$ is one of $\pm u,\pm v$. Thus feasibility is a product of two arithmetic intervals of step $M$ (or empty). No extra parity or bound conditions are needed: a feasible inverse transform automatically returns integral $x,y$ in $[-n,n]$. Each quadratic has a maximum among the endpoints and the lattice points bracketing its stationary point, when defined. This gives the exact support function in $O_r(n^{M-3})$ arithmetic operations: each of the remaining $M-3$ free moments has at most $n+1$ possible values. For even $r\ge4$, an objective-independent candidate list containing every vertex of size $O_r(n^{M-2})$ follows by fixing all but $m_{[r]}$: only $s_{2r}$ varies and its quadratic coefficient is $\frac{(r-1)!}{2}((r/2-1)!)^2$, from the two alternating blocks. Keep the endpoints and nearest lattice minimizer of that scalar quadratic.
+
+\paragraph{Implementation of the slices.}
+Take two different pair characters $\chi_S,\chi_T$. In multiplicity space the two independent step vectors are $(\chi_S+\chi_T)/2$ and $(\chi_S-\chi_T)/2$. Each has entries in $\{0,1,-1\}$ and zero sum, and their supports are disjoint. The inverse relations above show that these steps generate the entire feasible lattice in the slice. At the lower corner at least one increasing component of each step has count zero. Choose the first such zero in each group and enumerate the remaining $M-2$ counts by $M-3$ separators. This implements the bound without scanning a length-$n$ word per candidate. In each direction three successive values suffice to recover the quadratic if the interval contains that many points. No relaxation or rounding of a support value is involved.
+
+\paragraph{An exact criterion for the full vertex set.}
+Put $d=r-1$ and let $B=\max_{2\le k\le r} N_{2k}$. A count vector is a vertex if and only if it uniquely maximizes an integer linear objective, among distinct count vectors, with coefficients bounded in absolute value by
+\[
+                         d!\,B^{d-1}.
+\]
+Indeed this polytope has full dimension \cite{SZ}. A facet contains $d$ affinely independent integral vectors. Taking cofactors of the matrix of their differences produces an outward normal with coefficients of magnitude at most $(d-1)! B^{d-1}$. At a vertex take $d$ linearly independent incident facet normals and add them: equality in the sum requires equality on all those facets, so the maximizer is unique. The converse follows by linearity. For a tie test at a given objective one may maximize and minimize each coordinate on the maximizing face by multiplying the integral objective by $B+1$ and adding or subtracting one coordinate. Thus this is a finite, objective-independent prescription for all vertices, not a claim of a short list indexed by the numbers of occupied types. The displayed arithmetic cost is for a \emph{single} support query.
+
+\newpage
+\section{The four-row polytope}
+\begin{theorem}
+For four rows there is an exact $O(n^6)$ list of candidates containing every vertex, and a prescribed support direction can be optimized in $O(n^5)$ arithmetic operations. No bound independent of $n$ on the number of vertices is possible.
+\end{theorem}
+The first claim follows from the reduction below, the second from the two-moment algorithm, and the last from Section~\ref{sec:growth}.
+
+In practice we instead compute the hull of candidate vectors by incremental insertion with exact integer normals. Start with a full-dimensional simplex. Remove visible simplicial boundary faces and join the new point to their horizon ridges. A strictly visible face has its affine span disjoint from the new point, so the new simplices on its horizon are nondegenerate. Coplanar supporting planes are merged and a boundary point is retained precisely when its incident normals span dimension $d$. The program returns both the vertices and all irredundant facet inequalities $a\cdot b\le h$. For $r=2$ the single count ranges over $x(n-x)$, $0\le x\le n$; its hull has endpoints $0,\lfloor n^2/4\rfloor$. For $r=1$ there are no cycles. One can transpose when $r>n$.
+
+\paragraph{Exact coordinates.}
+For each $h\in\{\pm1\}^3$ with product $+1$, write $A_h,B_h$ for the multiplicities of $(1,h)$ and $(1,-h)$. Let $a=\sum A_h$, $b=\sum B_h$, $t=a-b$, $v=\sum A_hh$, $w=\sum B_hh$, $V=\|v\|^2$, $W=\|w\|^2$. Set
+\[
+\begin{gathered}
+ X=V+W,\qquad Y=v_1v_2v_3+w_1w_2w_3,\qquad d_i=v_i^2-w_i^2,\\
+ H=\sum_{i<j}d_i d_j,\qquad Z=H-2t(V-W)+3t^2.
+\end{gathered}
+\]
+Then
+\[
+ s_4=X-3n,\qquad s_6=4Y-4X+8n,\qquad s_8=Z-12Y+10X-18n.
+\]
+Indeed, pair correlations $g_e=m_e$ on opposite row edges are $v_i-w_i,v_i+w_i$. Hence the sum of edge squares is $2X$; the sum of products around row triangles is $4Y$; and the products around row quadrangles sum to $H$. In the partition formula for $s_8$, the terms of types $1^4,211,22,31,4$ respectively give
+\[
+ H,\quad -12Y-2t(V-W),\quad 2X+3t^2,\quad 8X,\quad -18n.
+\]
+In type $22$, two adjacent pairs have the same diagonal boundary; opposite pairs both have boundary all four rows. In type $211$, contracting an adjacent pair makes a triangle, each triangle occurring three times; an opposite pair leaves the product of the other two opposite correlations times $t$. The formulas for shorter cycles follow directly. For fixed separate multiplicity multisets, the only dependence on relative coordinate matching is $+\sum_i v_i^2 w_i^2$ in $Z$, so sorted and reverse-sorted matches suffice by rearrangement. Both are realizable by permuting the three entries of $h$ independently for the two groups.
+
+There is one more reduction. Subtract the common minimum from each quartet separately, leaving triples of counts and a zero. Adding one to all four entries of a group fixes its contrast vector. If the reduced groups have sums $a',b'$, distribute $L=(n-a'-b')/4$ increments between them. Discard pairs with $L$ negative or nonintegral. Then $t=a'-b'-4L+8i$, $0\le i\le L$. At fixed contrasts $X,Y$ are fixed and $Z$ is a convex quadratic in $t$, so the only relevant $i$ are the endpoints and a nearest admissible integer to the minimizer. Together with the two sorted matches this is an $O(n^6)$ candidate construction for the entire three-dimensional polytope. The symmetry interchanging groups permits $a'\ge b'$.
+
+\newpage
+\paragraph{A small obstruction to balanced multiplicities.}
+Already in $K_{4,6}$ the vertex $(b_4,b_6,b_8)=(48,224,576)$ uniquely maximizes $28b_4+5b_6+8b_8$. It requires multiplicities $(3,1,1,1)$ all in one parity group. Here is a small enumeration certificate. Equivalently minimize $22X-19Y+2Z$. Orient $b\le a$; for $b=0,1,2,3$ enumerate the partitions of $6-b$ and $b$ into at most four parts, padded with zeroes. For each pair match the squared contrasts in reverse order, since the coefficient of $Z$ is positive. The numbers of partition pairs are respectively $9,6,10,9$, and their two smallest distinct objective values are respectively $(136,144),(190,258),(144,224),(162,170)$. Only $(3,1,1,1)$ at $b=0$ gives $136$, with $(X,Y,Z)=(12,8,12)$. These checks can be made directly using contrasts $(p+q-r-s,p-q+r-s,p-q-r+s)$ for each ordered partition $(p,q,r,s)$. All permutations of the four parts preserve the multiset of squared contrasts and their unsquared product: the three unordered splits into pairs are permuted, with the signs of an even number of contrasts reversed (check any transposition).
+
+\section{A sharp continuum minimum}
+Allow real nonnegative masses with $a+b=1$. Up to swapping groups and permuting coordinates, the minimum of $H$ is attained exactly at
+\[
+ (|v_1|,|v_2|,|v_3|)=(a,0,0),\qquad (|w_1|,|w_2|,|w_3|)=(b,b,b),\qquad b=b_0=(\sqrt{13}-3)/2.
+\]
+These magnitudes mean two equal masses in the first group and a single mass in the second. On this family $H=h(b)=-2b^2+4b^3+b^4$, and $h(3/10)=-639/10000<-1/16$. We may therefore assume $H<-1/16$. Since the $d_i$ must have mixed signs, after symmetry write $d=(p,-q,-r')$ with $p>0$, $r'\ge q\ge0$. If $p\le r'$ then $H=-pr'+(r'-p)q\ge-pr'\ge-a^2b^2$; if $r'\le p\le b^2$ then $H\ge-p^2\ge-a^2b^2$. Both are impossible, so $p>b^2$. Increasing $v_1^2$ to $a^2$ and lowering $v_2^2,v_3^2$ to zero improves strictly unless already there: the partial derivatives in $d_2,d_3$ stay positive, and that in $d_1$ is negative. The simultaneous endpoint is feasible, by averaging the two types having common first coordinate.
+
+By rearrangement take $(|w_1|,|w_2|,|w_3|)=(z,y,x)$ with $z\le y\le x$. Necessarily $x+y-z\le b$, since $b+h\cdot w=4B_h\ge0$ for each of the four $h$; choose signs opposing the two largest entries. Now
+\[
+ H=-(a^2-z^2)(x^2+y^2)+x^2y^2.
+\]
+For a lower bound replace $z$ by $\max(0,x+y-b)$, then, holding $x+y$ fixed, increase $x$ to $\min(b,x+y)$: this increases $x^2+y^2$ and decreases $xy$, and $a^2-z^2>0$. Both bounds are strict when the corresponding quantities change (apart from the excluded all-zero case). If $x+y\le b$ the result is at least $-a^2b^2$, impossible. Otherwise the resulting triple has $x=b$ and $y=z$, giving the lower bound
+\[
+ -a^2 b^2+(2b^2-a^2)y^2+y^4,\qquad 0\le y\le b.
+\]
+If $a\le\sqrt2 b$ this is at least $-1/16$. For $\sqrt2 b\le a\le 2b$ the minimum is $-a^4/4-b^4$, concave as a function of $b$ with both endpoint values above $-1/16$. Otherwise the unique minimizing $y$ is $b$, giving $h(b)$; its minimum on $[0,1/3]$ is uniquely at $b_0$ by differentiation. All equalities at this value force the claimed magnitudes (the three $w$ magnitudes are then equal, so matching is immaterial).
+
+\newpage
+\section{Exposed vertices and the eight-cycle extremum}\label{sec:growth}
+\begin{theorem}
+There is a fixed open interval $I$ about $b_0$ such that for all sufficiently large $n$, every integer $k$ with $k/n\in I$ gives an exposed vertex of the negative cycle hull by the three multiplicities $(\lceil(n-k)/2\rceil,\lfloor(n-k)/2\rfloor;k)$ in the two parity groups. In particular the number of vertices is $\Omega(n)$, unlike the three-row case.
+\end{theorem}
+
+Indeed normalize all multiplicities by $n$ and use lowercase masses summing to one as above. The objective $Z_{\rm counts}/n^4+\lambda X_{\rm counts}/n^2$ becomes
+\[
+ F_{n,\lambda}=H-2t(V-W)/n+3t^2/n^2+\lambda X.
+\]
+By compactness and uniform convergence as $(1/n,\lambda)\to(0,0)$, every minimizer, continuous or discrete, lies in small neighborhoods of the preceding minimizers (the continuum masses can be rounded). Write $a_0=1-b_0$. At such a limiting point for $H$, the derivative in the square $v_1^2$ is $-2b_0^2$, and those in $v_2^2,v_3^2$ are $a_0^2-2b_0^2>0$; the derivatives in the three $w_i^2$ have opposite signs to their $v$ counterparts. To see why $w_1^2$ is nonetheless saturated, note that $w_1^2$ alone has a positive derivative: a decrease requires decreases in the other two squares. More precisely put $\Delta_i=b^2-w_i^2=2\sum_{h,g} B_h B_g\,\mathbf{1}_{h_i\ne g_i}$. Then $\Delta_1\le\Delta_2+\Delta_3$ exactly, since $h_1=h_2h_3$ for each type. Consequently replacing all three $|w_i|$ by $b$ decreases the objective strictly unless already there, since $a_0^2-2b_0^2>2b_0^2$ (equivalently $a_0>2b_0$). This derivative comparison holds uniformly on a small box in the squared coordinates, for all sufficiently small $1/n,|\lambda|$, by integrating along the line to the feasible target. Replacing the $v$ magnitudes by $(a,0,0)$ also improves strictly unless already there.
+
+On this continuous family $X=x(b)=1-2b+4b^2$, $x'(b_0)\ne0$ and $h''(b_0)>3$. Write $f_{n,\lambda}(b)$ for the restriction of $F_{n,\lambda}$ to it. In a fixed sufficiently small interval $J$ around $b_0$, $f''_{n,\lambda}>3$ for all sufficiently small $1/n,|\lambda|$. For $b$ in a still smaller interval $I$, choose $\lambda=-f'_{n,0}(b)/x'(b)$; this makes $b$ the unique minimizing parameter on $J$. Shrinking $I$ makes $|\lambda|$ uniformly small for all sufficiently large $n$, so all minimizers must lie in the above neighborhoods with parameter in $J$.
+
+For a discrete minimizer with parameter $b=j/n$, set $\epsilon=(n-j)\bmod 2$. By parity $|v_2|,|v_3|\ge\epsilon/n$. The same square comparison now gives magnitudes $(a,\epsilon/n,\epsilon/n)$ and $(b,b,b)$: this target is attained by splitting the $n-j$ columns as equally as possible between two types and taking just one type for the $j$ other columns. All choices of signs at these magnitudes give identical $(X,Y,Z)$, because $|v_1|=a$ forces the last two signs on that group of columns to have prescribed product, giving $v_1v_2v_3=a\epsilon/n^2$, and $w_1w_2w_3=b^3$. The rounded objective at $j$ is exactly
+\[
+ f_{n,\lambda}(j/n)+\frac{\epsilon}{n^2}\big(2a^2-4b^2+2\lambda-4t/n+1/n^2\big).
+\]
+The parenthesis is uniformly between zero and one after shrinking $J$ and the parameter bounds, since $0<2a_0^2-4b_0^2<1$. For $k/n\in I$ tune $\lambda$ at $k/n$ as above. Any $j\ne k$ with $j/n\in J$ incurs a cost at least $3/(2n^2)$ before rounding by strict convexity, more than the maximum rounding penalty. Thus the rounded point at $k$ is exposed. Distinct $k$ give distinct $X$ for large $n$, since $x'$ is bounded away from zero and rounding changes $X$ by at most $2/n^2$.
+
+
+\newpage
+\paragraph{Eventual maximum number of negative eight-cycles.}
+For all sufficiently large $n$, every maximizer of the negative eight-cycle count has multiplicities $(\lceil m/2\rceil,\lfloor m/2\rfloor;k)$ with $m=n-k$ and $k/n\to b_0$ up to the same symmetries. Indeed minimizing $s_8/n^4$ converges uniformly to minimizing $H$ and the minimizing continuum masses can be rounded, so all discrete minimizers approach the preceding set. Work now in integer units with $\epsilon=m\bmod2$. The favorable square changes to $(|v_i|)=(m,\epsilon,\epsilon)$ and $|w_i|=k$ are feasible; parity ensures $|v_2|,|v_3|\ge\epsilon$. By the strict comparison in the preceding paragraph, they decrease $Z+10X$ by at least $c n^2$ times the sum of absolute square changes for some fixed $c>0$. The remaining product term cannot compensate: $\prod w_i\le k^3$, and $\prod v_i-m\epsilon\le m(v_2^2+v_3^2-2\epsilon)/2$. Hence the magnitudes must already be as claimed. Saturation of $|v_1|$ forces the product to be $m\epsilon$ since the other two signs are correlated on that pair of types. On this family
+\[
+ X=m^2+2\epsilon+3k^2,\quad Y=m\epsilon+k^3,\quad H=(\epsilon-k^2)(2m^2-3k^2+\epsilon),\quad t=m-k.
+\]
+For each parity this gives a quartic in $k$ for $s_8$, strictly convex in a fixed small normalized neighborhood of $b_0$ with one stationary point there, $b_0 n+O(1)$, by $C^2$ convergence and $h''(b_0)>0$. Thus for large $n$ one need only compare the two integers of each parity bracketing that parity's stationary point. The limiting maximum fraction of negative eight-cycles is $(1-h(b_0)/3)/2$.
+
+\section{Effective ranges}
+The exposed-vertex assertion and the four-candidate rule hold, for example, for $n\ge10^7$ and $|k/n-b_0|\le5\cdot10^{-7}$. Here are direct bounds to avoid a non-effective neighborhood choice. Put $J=[.29,.315]$. On $J$, $3.9<h''<5$, $x'\ge.32$, and
+\[
+ f'_{n,0}-h'=(8-8b-24b^2)/n-12(1-2b)/n^2.
+\]
+Its absolute value is below $5/n$, so tuning at $k/n$ gives $|\lambda|<10^{-5}$ and $f''_{n,\lambda}>3$ on $J$. Globally $|F_{n,\lambda}-H|\le 6/n+3/n^2+3|\lambda|<.000031$. An unrounded two-plus-one family point (choose $j$ of the parity of $n$ nearest $.3 n$) has $H<-.063899$. Thus any discrete minimizer has $H<-.0638$. The preceding continuum bound, with groups oriented by $d=(p,-q,-r')$, implies $a>2b$ and $h(b)\le H$. Since $h(.29),h(.315)>-.0636$, necessarily $b\in J$. The same reasoning applies to $s_8/n^4$: its uniform difference from $H$ is at most $18/n+33/n^2+18/n^3$, using $|Y|\le1$ for normalized masses.
+
+Now $.0638<p(q+r')\le2pb^2$ gives $p>.32$ and $q+r'>.0638/a^2>.12$. When replacing the three $v$ magnitudes by $(a,\epsilon/n,\epsilon/n)$, the favorable derivatives of $H$ in the squares have magnitude at least $.12$ (the other two are at least $p-b^2>.22$). After this replacement, the difference between $H$ and its value for saturated $w$ is exactly
+\[
+ (-2b^2+2\epsilon/n^2)\Delta_1+(a^2-2b^2+\epsilon/n^2)(\Delta_2+\Delta_3)+\sum_{i<j}\Delta_i\Delta_j,
+\]
+which is at least $(a^2-4b^2)(\Delta_2+\Delta_3)>.035\sum_i\Delta_i$ for nonzero gaps. The derivatives of $F_{n,\lambda}-H$ in the squares are bounded by $2/n+|\lambda|$ at fixed $b$. For $s_8/n^4$ the same bound holds with $10/n^2$ in place of $|\lambda|$, except for $-12Y/n$ which can offset at most $6/n$ times the sum of square changes by the product estimate above. Thus the discrete replacements strictly improve unless the target magnitudes already hold. Finally $.54<2a^2-4b^2<.68$ on $J$, so the rounding penalty argument applies verbatim. For the parity quartic $S_\epsilon=s_8/n^4$ put $u=1/n$. Direct differentiation gives
+\[
+\begin{aligned}
+ S_\epsilon'-h'&=u(8-8b-60b^2)+u^2[-32+104b-4\epsilon(1+b)]+20\epsilon u^3,\\
+ S_\epsilon''-h''&=-u(8+120b)+u^2(104-4\epsilon).
+\end{aligned}
+\]
+Thus $|S_\epsilon'-h'|<u$ and $S_\epsilon''>3$ on $J$; $h'(.29)<-.05$ and $h'(.315)>.05$. This puts both stationary points inside $J$. The limiting maximum fraction is approximately $0.510652785$, since $h(b_0)=13b_0-4$.
+
+\section{Exact finite checks}
+For $K_{4,6}$, in the coordinate order $(b_4,b_6,b_8)$, all vertices are
+\[
+\begin{array}{rrrr}
+(0,0,0)&(27,216,648)&(36,288,576)&(48,224,576)\\
+(48,256,480)&(51,232,552)&(52,224,544)&(52,224,560).
+\end{array}
+\]
+The exposed point with multiplicities $(3,1,1,1)$ gives $28b_4+5b_6+8b_8=7072$. The normal is not assumed to expose a unique \emph{signing}. There are eight labeled multiplicity vectors giving this maximum.
+
+\begin{center}
+\begin{tabular}{@{}r|rrrrrrrrrrr@{}}\toprule
+$n$ &4&5&6&7&8&9&10&12&16&20&24\\\midrule
+Vertices of $P_{4,n}$&5&6&8&8&6&7&6&6&8&9&9\\
+Facets&6&8&11&12&8&10&8&8&12&14&14\\\bottomrule
+\end{tabular}
+\end{center}
+The final two columns are not an asymptotic extrapolation. For a different scale, the script \texttt{eight.py} uses the sign of the cubic derivative to bisect the interval $J$ separately in each parity. It evaluates the original count at the four bracketing integers. For $n=10^7$ the winner is $k=3027756$, giving $b_8=15319574797228975862378324576$. These are exact integer calculations using the effective bounds above, not a hull scan at $10^7$.\par
+ The support algorithm and the proof of vertex growth are independent. For example, the number of vertices need not grow monotonically. At $K_{5,5}$ the same integer code gives 14 vertices and 43 facets.
+
+The companion program \texttt{bipartite.py} uses the reduced list in four rows and a full multiplicity scan for other dimensions in hull mode. Support mode implements the two-moment method. The script \texttt{check\_hulls.py} cross-checks both algorithms against full multiplicity enumeration and, at small orders, direct cyclic traversal. The inequalities and the data in \texttt{hulls.json} are integers. The results of this manuscript are mathematical arguments supported by computations, not formal proofs in Lean.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Z} T. Zaslavsky, Negative (and positive) circles in signed graphs: A problem collection, \emph{AKCE Int. J. Graphs Comb.} \textbf{15} (2018), 31--48. \doi{10.1016/j.akcej.2018.01.011}.
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} \textbf{16} (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}.
+\end{thebibliography}
+\end{document}
