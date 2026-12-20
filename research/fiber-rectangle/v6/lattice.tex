@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A two-scale integer local limit for triangle and rectangle responses}
+\newcommand{\shortTitle}{Lattice effects in signed cycle responses}
+\input{../v4/paper/layout}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\la}{\Lambda}
+\newcommand{\gp}{\mathcal G}
+\begin{document}
+\heading{A two-scale integer local limit for triangle\\and rectangle responses}
+\begin{abstract}
+For a fixed family of edge changes on a fixed core of a random signed complete graph, we give a joint lattice local limit for the changes in negative triangle and four-cycle counts. The two scales are the square root of the outside order and the outside order itself. The leading coefficient is an arithmetic weight, not necessarily the covolume of a single lattice. It can be evaluated by lattice reduction and binary quadratic sums. For a four-edge square edit, two neighboring admissible central cells have limiting mass ratio $3:1$ despite identical limiting Gaussian factors.
+\end{abstract}
+
+\section{Decomposition by the number of outside vertices}
+All cycles are simple and counted once up to rotation and reversal. Fix $h$ core vertices, arbitrary fixed core signs $X_{ab}$, and $m$ outside vertices. All other edge signs are independent and fair. Fix $r\ge1$ subsets $F_i$ of the core edges whose incidence vectors are linearly independent over $\RR$. Write $b_j$ for the number of negative $j$-cycles, $X^{F_i}$ for the signing with those edge signs reversed, and $D_j=(b_j(X^{F_i})-b_j(X))_{i=1}^r$. This is a fixed-dimensional result as $m\to\infty$; it does not require randomization of the core.
+
+Let $c_j$ denote the same change restricted to cycles inside the core. For outside vertex $u$, its signs to the core form $z_u\in\mathcal T=\{\pm1\}^h$; write $\xi_{uv}$ for the remaining signs. Set $v_{ab}=X_{ab}(\one_{ab\in F_i})_i$ and define
+\begin{align*}
+ A(z)&=\sum_{a<b} v_{ab}z_a z_b,\qquad C(z,w)=A(z+w)-A(z)-A(w),\\
+ B(z)&=\sum_{a-b-c}X_{ab}X_{bc}z_a z_c\,(\one_{|\{ab,bc\}\cap F_i|=1})_i.
+\end{align*}
+The last sum uses three distinct core vertices with path reversal identified. We evaluate the same polynomials at integer vectors when needed. Directly,
+\begin{equation}\label{eq:d}
+ \begin{aligned}
+ D_3&=c_3+\sum_u A(z_u),\\
+ D_4&=c_4+\sum_u B(z_u)+\sum_{u<v} C(z_u,z_v)\xi_{uv}.
+ \end{aligned}
+\end{equation}
+Indeed, each cycle meeting a change oddly contributes its original sign. A contributing rectangle with two outside vertices must have them adjacent, giving exactly the two attachments in $C$; a rectangle with one outside vertex gives $B$. For independent uniform types $z,w$, Walsh orthogonality gives zero means and
+\[
+ \E A(z)A(z)^T=\Gamma:=\sum_{a<b} v_{ab}v_{ab}^T,\qquad
+ \E C(z,w)C(z,w)^T=2\Gamma.
+\]
+The rank hypothesis makes $\Gamma$ positive definite. The common random input, unlike independence of the $r$ changes, is essential to this covariance.
+
+\newpage
+\section{Which integer cells carry mass?}
+For the all-positive type $z_*$, put $A_*=A(z_*)$, $B_*=B(z_*)$. All spans in this section are integer spans. Define
+\begin{align*}
+ \la_3&=\langle A(z)-A_*:z\in\mathcal T\rangle,\qquad
+ \la_4=\langle 2C(z,w):z,w\in\mathcal T\rangle,\\
+ \gp&=\langle (A(z)-A_*,z-z_*,B(z)-B_*):z\in\mathcal T\rangle.
+\end{align*}
+The first two lattices have full rank by the covariance identities. Write $d_i=[\Z^r:\la_i]$ and $q=2d_4$, so $q\Z^r\subseteq\la_4$. For $x\in\Z^r$ put $a=x-c_3$. In the following set the first coordinate is fixed \emph{over the integers} before reducing the others:
+\[
+ R_m(x)=\{(T,V)\bmod q:(a,T,V)\in m(A_*,z_*,B_*)+\gp\}.
+\]
+This is a coset or empty, and it need not be enumerated. At this stage integral combinations can have negative coefficients. For $y\in\Z^r$ define
+\begin{equation}\label{eq:rho}
+ \rho_m(x,y)=\frac{\#\{(T,V)\in R_m(x):y\equiv c_4+V+A(T)-a\pmod{\la_4}\}}{|R_m(x)|},
+\end{equation}
+with value zero for an empty denominator. The offset is well-defined by integrality. For an actual outcome, $T=\sum z_u$ and $V=\sum B(z_u)$. Replacing each $\xi_{uv}$ by 1 changes nothing modulo $\la_4$, and the sum of the polarizations is $A(T)-a$. Thus $\rho=0$ means impossibility, not merely a small leading term.
+
+\begin{theorem}\label{th:llt}
+Let $\phi_\Gamma$ be the centered $r$-dimensional normal density with covariance $\Gamma$. Uniformly over integer targets $x,y$, for fixed core and masks,
+\begin{equation}\label{eq:llt}
+\begin{aligned}
+ m^{3r/2}\Pr(D_3=x,D_4=y)
+ &=d_3d_4\rho_m(x,y)\,
+ \phi_\Gamma\!\left(\frac{x-c_3}{\sqrt m}\right)
+ \phi_\Gamma\!\left(\frac{y-c_4}{m}\right)\\
+ &\quad+O(m^{-1/2}).
+\end{aligned}
+\end{equation}
+The implied constant may depend on the core and masks. In any fixed compact window in the displayed scaled variables, for sufficiently large $m$ every cell with positive weight is attained.
+\end{theorem}
+The last assertion follows since the positive fractions in~\eqref{eq:rho} have a fixed positive lower bound. The absolute, not relative, error in~\eqref{eq:llt} is uniform. For an unconditioned random core, average the finitely many formulas, retaining their individual offsets.
+
+\newpage
+\section{Proof of Theorem~\ref{th:llt}}
+\paragraph{First stage: a lattice and a finite group.}
+Write $G=(\Z/q)^{h+r}$, and let $K'$ be the image of $\gp$ in $\Z^r\times G$. Write $K_0=\{g:(0,g)\in K'\}$. Each nonempty fiber $R_m(x)$ is a coset of $K_0$ and hence has size $|K_0|$. The index of $K'$ is $d_3|G|/|K_0|$, by projecting onto the first factor. For $w\in R_m(x)$ one has
+\begin{equation}\label{eq:first}
+ m^{r/2}\Pr\!\left(\sum A=a,\ (\sum z,\sum B)\bmod q=w\right)
+ =\frac{d_3}{|K_0|}\phi_\Gamma(a/\sqrt m)+O(m^{-1/2}).
+\end{equation}
+Here and below sums without indices are over the outside vertices. For completeness use Fourier inversion on $[-\pi,\pi)^r$ and the dual of $G$. The one-step characteristic function has modulus one precisely at characters annihilating all step differences, hence at the annihilator of $K'$, with the above index many points. Near each peak the integrand is the one at the origin multiplied by the phase of the peak. This phase is 1 on the affine support after accounting for the target and the $m$ steps. The finite group normalization divides the peak count by $|G|$. Off small fixed neighborhoods the modulus is bounded below one by compactness. At the origin the log characteristic function in the real frequencies is $-t^T\Gamma t/2+O(\|t\|^3)$. On writing $t=u/\sqrt m$, the difference from the Gaussian integrand is bounded by $C m^{-1/2}\|u\|^3\exp(-c\|u\|^2)$ on a sufficiently small rescaled neighborhood, by the exponential difference formula. The target phase has modulus one. This proves~\eqref{eq:first}, including uniformity; outside the support the probability vanishes. In particular $\sup_a\Pr(\sum A=a)=O(m^{-r/2})$.
+
+\paragraph{Second stage: a conditional triangular array.}
+Let $H_z$ be the histogram of the types and $R=\|H-m\pi\|_1$, with $\pi$ the uniform type law. On $R\le\varepsilon m$ for sufficiently small fixed $\varepsilon$, every unordered type pair (including equal types) occurs $\gg m^2$ times. Conditional on the types, the random part of $D_4$ has characteristic function $\prod_{u<v}\cos(t^T C(z_u,z_v))$. Its modulus-one peaks are exactly the $d_4$ characters annihilating $\la_4$, because $|\cos z|=1$ precisely when $2z\in2\pi\Z$. Their phases agree on the residue in~\eqref{eq:rho}. Off fixed small neighborhoods the product is $O(\exp(-c m^2))$ since every pair has frequency uniformly bounded away from zero in this window.
+
+The conditional covariance divided by $m^2$ is
+\[
+ \Gamma_H=m^{-2}\sum_{u<v} C(z_u,z_v)C(z_u,z_v)^T
+            =\Gamma+O((1+R)/m).
+\]
+This follows by replacing the empirical frequencies by $\pi$ in the ordered double sum and removing the diagonal. The eigenvalues stay uniformly away from zero for small $\varepsilon$ and large $m$.
+
+\newpage
+Using $\log\cos v=-v^2/2+O(v^4)$ near zero with $t=u/m$ gives integrable error $O(m^{-2}\|u\|^4\exp(-c\|u\|^2))$ for the scaled density, by the same exponential difference bound. The conditional centering term $V=\sum B$ has norm $O(R)$ since $\E B=0$. Normal densities and their derivatives in the argument and covariance are uniformly bounded for these covariances. Thus on the compatible residue,
+\[
+ m^r\Pr(D_4=y\mid (z_u))=d_4\phi_\Gamma((y-c_4)/m)+O((1+R)/m),
+\]
+and on all others the left side is zero.
+
+\paragraph{Averaging without losing the rate.}
+The bad histogram event has exponentially small probability. To control the error on $D_3=x$, split the sample into two independent nearly equal halves with deviations $R_1,R_2$. Then $R\le R_1+R_2$, $\E R_i=O(\sqrt m)$, and after revealing either half the other half has triangle atom bound $O(m^{-r/2})$ by~\eqref{eq:first}. Consequently
+\[
+ \E[(1+R)\one_{D_3=x}]=O(m^{(1-r)/2}).
+\]
+Multiply the second-stage estimate by the triangle indicator, average, and sum~\eqref{eq:first} over the compatible $w$. This proves~\eqref{eq:llt}.\hfill$\square$
+
+\section{A smaller arithmetic calculation}
+Set $K=\{(u,v):(0,u,v)\in\gp\}$ and $J=\la_4+2\operatorname{pr}_V K$. If there is no lift at $a$, the weight vanishes. Otherwise take a lift $(T_0,V_0)$ at $a$. For $k=(u,v)\in K$ put
+\[
+       f(k)=c_4+V_0+v+A(T_0+u)-a.
+\]
+\begin{proposition}\label{p:bits}
+The factor $d_4\rho_m(x,y)$ equals $[\Z^r:J]$ times the proportion of $k\in K/2K$ with $f(k)=y\bmod J$. The map $f$ modulo $J$ is a translate of a binary quadratic map into the two-torsion of $\Z^r/J$.
+\end{proposition}
+\begin{proof}
+Every $u$ is even coordinatewise. The lattice $\la_4$ contains every $8v_{ab}$, by differencing $2C$ once in sign $a$ of its first argument and once in sign $b$ of its second. Hence $2A(u)\in\la_4$. Also $2C(T_0,u)\in\la_4$ by bilinearity, since both vectors are integral combinations of sign types. The same applies with $T_0$ replaced by $T_0+u'$ from another lift.
+
+Consequently $f(k+2k')-f(k)\equiv 2v'\pmod{\la_4}$ for $k'=(u',v')$. Each binary coset therefore fills one translate of $J/\la_4$ uniformly. To justify uniformity even when reduction modulo $q$ identifies binary cosets, lift the uniform measure on $K/N$ with $N=K\cap q\Z^{h+r}$ to the finite quotient $K/(N\cap2K)$, then partition by $K/2K$.
+Finally $2(f(k)-f(0))\in J$ since $f(k)-f(0)=v+C(T_0,u)+A(u)$. In binary coordinates of a lattice basis of $K$, the map has degree at most two by substitution. Its nonconstant coefficients are first and second differences of values and so lie in the same two-torsion group. This proves the formula, using $d_4/|J/\la_4|=[\Z^r:J]$.
+\end{proof}
+
+The lattices can be generated with polynomially many columns in $h$: after writing the signs as $1-2s_i$, the generators are integer-valued polynomials of Boolean degree at most two, including the $2h$ variables of $2C$. Their constant, first and mixed differences at zero suffice by inversion on subsets. Smith or Hermite reduction supplies bases and the lift. Fourier inversion on the two-torsion group uses at most $2^r$ binary quadratic sums. To evaluate one, eliminate a coupled pair by $\sum_{x,y\in\FF}(-1)^{xy+ax+by}=2(-1)^{ab}$, substituting the remaining affine forms for $a,b$. Repeat to reach a linear sum. This reduces the arithmetic calculation to integer lattice operations and quadratic elimination, without listing all type histograms. This computational observation does not make the probabilistic error bound uniform in growing $h$.
+
+\section{A universal congruence and a scalar classification}
+For any signing on $n$ vertices and any change one has coordinatewise
+\begin{equation}\label{eq:univ}
+                         D_4\equiv(n-3)D_3\pmod4.
+\end{equation}
+It suffices to flip a single edge $ab$ and telescope. For outside vertices $u$ put $t_u=X_{au}X_{bu}$. The triangle change is $X_{ab}\sum t_u$. The rectangle change is $X_{ab}\sum_{u<v}(t_u+t_v)X_{uv}X_{bu}X_{bv}$. Each $t_u+t_v$ is even, so multiplication by signs is immaterial modulo four. Each $t_u$ occurs $n-3$ times.
+
+\begin{corollary}[One nonempty mask]\label{cor:one}
+For $r=1$, $d_3=2$ if the change graph $F$ has a vertex of odd degree, and $d_3=4$ otherwise. In the central windows of Theorem~\ref{th:llt}, for all sufficiently large $m$, the support is exactly
+\[
+ x\equiv c_3+mA_*\pmod{d_3},\qquad y\equiv(n-3)x\pmod4.
+\]
+If $F$ has all degrees even and an even number of edges, the two compatible residues of $y$ modulo eight can have different weights. Writing $2s$ for the binary rank of its adjacency matrix, these two weights are $(1\pm\beta)/2$ with $|\beta|\in\{0,2^{-s}\}$.
+\end{corollary}
+\begin{proof}
+Put $S_a=\sum_{b\ne a}v_{ab}$. First and mixed sign differences give
+\[
+ \la_3=\langle 2S_a,4v_{ab}\rangle,\qquad
+ \la_4=\langle 4A_*,4S_a,8v_{ab}\rangle.
+\]
+Thus $d_3$ is as stated, and $d_4=4$ except in the specified even case when it is 8. Congruence~\eqref{eq:univ} also holds on the affine lifts in~\eqref{eq:rho}: add sufficiently large nonnegative multiples of $q$ to the signed type multiplicities so all become nonnegative, leaving all relevant residues and $n\bmod4$ unchanged. This settles $d_4=4$.
+
+When $d_4=8$, write $p_a=(m-T_a)/2\bmod2$. All bit vectors $p$ are equally likely under the uniform affine fiber at any admissible $x$. Indeed start with $m-1$ copies of the positive type and one type with these bits. The first coordinate can be adjusted in steps of 4 without changing $T$ or the total: take the mixed difference at the endpoints of any changed edge, which gives $4v_{ab}=\pm4$. Integral multiplicities of either sign are allowed. Fibers have equal sizes by the homomorphism theorem, since bit differences are additive on the even differences of $T$.
+
+In $B(z)=\sum W_{ab}z_a z_b$ each $W_{ab}$ is even: its parity is the sum of the two edit degrees modulo two. Thus $V\bmod8$ is constant plus four times a linear form in $p$. Expanding $A(T)$ gives a constant plus four times an affine-quadratic bit with quadratic part $\sum_{ab\in F}p_a p_b$, since the $S_a$ are even. This leaves one bit distinguishing the two allowed residues. The bias of a binary quadratic phase has square zero or $2^{-2s}$: average its product at $p$ and $p+w$ over $p,w$; only shifts in the radical survive, and the remaining signs form a character of the radical. Since $F$ is nonempty, $s\ge1$, so both weights are positive. Theorem~\ref{th:llt} now gives sufficiency in the indicated windows.
+\end{proof}
+
+\newpage
+\section{The two different central weights}
+\paragraph{One edge.} With $h=2$ and its sign positive, $D_3$ is a sum of $m$ fair signs. At $D_3=x$, put $l=(m+x)/2$ and $s=\binom l2+\binom{m-l}2$. Only equal-type-product pairs contribute, so $D_4$ is twice a sum of $s$ independent signs. Explicitly
+\[
+ \Pr(D_3=x,D_4=y)=2^{-m-s}\binom m l\binom s{(2s+y)/4},
+\]
+with zero probability for invalid indices, checking the lattice normalization directly.
+
+\paragraph{A four-edge square.} Take four positive core vertices (all six internal edges positive), change the four edges $12,23,34,41$, and keep the diagonals. The change is a cut on the core, so $c_3=c_4=0$. Direct substitution gives
+\[
+ A=(z_1+z_3)(z_2+z_4),\quad B=2A,\quad \Gamma=4,\quad d_3=4,\quad d_4=8.
+\]
+In particular $2C$ is always a multiple of 8 and can equal 8. At $D_3=0$ we have $V=0$. Put $P=(z_1+z_3)/2$, $R=(z_2+z_4)/2$ for a single type. The residue of the rectangle response is $4(\sum P)(\sum R)\bmod8$.
+
+
+The two parities of the sums are uniform on the four possibilities under the affine fiber measure in~\eqref{eq:rho}: the types $(P,R)=(0,0),(1,0),(0,1)$ all have $A=0$ and their differences allow the two parities to be changed independently. Hence the weights at 0 and 4 modulo 8 are $3/4$ and $1/4$. Since $\phi_4(0)^2=1/(8\pi)$, Theorem~\ref{th:llt} yields
+\begin{equation}
+ \boxed{m^{3/2}\Pr(D_3=0,D_4=0)\longrightarrow 3/\pi,\qquad
+ m^{3/2}\Pr(D_3=0,D_4=4)\longrightarrow 1/\pi.}
+\end{equation}
+Thus the Gaussian shape and the universal congruence alone cannot describe the local probabilities. Two neighboring central cells in the same mod-four class differ by a factor tending to three.
+
+\paragraph{Exact finite check.} Identify $(P,R)$ with $(-P,-R)$; absorb the sign into the independent symmetric $\xi$ on incident outside edges. The five types $0,(1,0),(0,1),(1,1),(1,-1)$ have probabilities $1/4,1/4,1/4,1/8,1/8$. For $D_3=0$ the last two types have the same count $k$. Call the counts of the second and third types $a,b$. Then $D_4/4$ is the sum of $ab+2k(a+b)$ independent signs plus twice the sum of $k(k-1)$ further independent signs. Summing the exact binomial probabilities with the multinomial weights gives:
+
+\newpage
+\section{Numerical check of the lattice multiplier}
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$m$ & scaled mass at $(0,0)$ & scaled mass at $(0,4)$ & ratio\\\midrule
+4 & 1.771484 & 0.339844 & 5.212644\\
+8 & 1.420778 & 0.409563 & 3.469011\\
+16 & 1.123331 & 0.369518 & 3.039986\\
+32 & 1.031249 & 0.342931 & 3.007160\\
+48 & 1.004499 & 0.334502 & 3.002967\\
+64 & 0.991646 & 0.330371 & 3.001613\\\midrule
+Limit & 0.954930 & 0.318310 & 3\\\bottomrule
+\end{tabular}
+\end{center}
+The scale in each column is $m^{3/2}$, not $(m+4)^{3/2}$. The ratio settles much faster here than the absolute scaled masses. These are not Monte Carlo estimates. The calculation is supplied in \texttt{checkerboard.py}; direct enumeration with four outside vertices is an independent check. The companion manuscript studies a different, growing-dimensional question with odd-modulus records. Neither argument is a full local limit theorem for all lengths simultaneously.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} 16 (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}.
+\bibitem{SSZ} A. Sah, M. Sawhney and D. G. Zhu, Local limit theorem for joint subgraph counts, \arx{2412.09535}. For related graph-count local limit methods, not as an assumption in the fixed-core proof above.
+\bibitem{SN} Companion manuscript, From rectangle parity to a local collision law for signed cycle counts, \texttt{tensors.tex}.
+\end{thebibliography}
+\end{document}

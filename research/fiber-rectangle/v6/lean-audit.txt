@@ -1,0 +1,34 @@
+'NCV.RectangleVI.closure_parity' does not depend on any axioms
+'NCV.RectangleVI.both_closure_signs' does not depend on any axioms
+'NCV.RectangleVI.allEven_iff_switchConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RectangleVI.exists_odd_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.MixedVI.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.MixedVI.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.MixedVI.singleton_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SecondMomentVI.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SecondMomentVI.union_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SecondMomentVI.union_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+NCV.RectangleVI.closure_parity.{u_1} {V : Type u_1} (s : V → V → Bool) (L R : V → Bool) (κ : Bool) (u u' v v' : V) :
+  NCV.RectangleVI.parity (NCV.RectangleVI.closure s L R κ) u u' v v' = NCV.RectangleVI.parity s u u' v v'
+NCV.RectangleVI.allEven_iff_switchConstant.{u_1} {V : Type u_1} {s : V → V → Bool} [Fintype V] (hn : 4 ≤ Fintype.card V)
+  (hs : NCV.RectangleVI.SymmetricOffDiag s) : NCV.RectangleVI.AllEven s ↔ NCV.RectangleVI.SwitchConstant s
+NCV.MixedVI.mixed.{u_1} {E : Type u_1} [DecidableEq E] (F : Finset (Finset E))
+  (j : { x // x ∈ NCV.Dimension.lengths F }) (x : E → Bool) (e f : E) :
+  NCV.Dimension.negativeVector F (NCV.MixedVI.flip e (NCV.MixedVI.flip f x)) j -
+        NCV.Dimension.negativeVector F (NCV.MixedVI.flip f x) j -
+      (NCV.Dimension.negativeVector F (NCV.MixedVI.flip e x) j - NCV.Dimension.negativeVector F x j) =
+    -2 * ∑ C ∈ {D ∈ {D ∈ F | D.card = ↑j} | e ∈ D ∧ f ∈ D}, NCV.Dimension.character C x
+NCV.MixedVI.singleton_mixed.{u_1} {E : Type u_1} [DecidableEq E] (F : Finset (Finset E))
+  (j : { x // x ∈ NCV.Dimension.lengths F }) (x : E → Bool) (e f : E) (C : Finset E)
+  (h : {D ∈ {D ∈ F | D.card = ↑j} | e ∈ D ∧ f ∈ D} = {C}) :
+  |NCV.Dimension.negativeVector F (NCV.MixedVI.flip e (NCV.MixedVI.flip f x)) j -
+          NCV.Dimension.negativeVector F (NCV.MixedVI.flip f x) j -
+        (NCV.Dimension.negativeVector F (NCV.MixedVI.flip e x) j - NCV.Dimension.negativeVector F x j)| =
+    2
+NCV.SecondMomentVI.union_lower.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [Fintype Ω] [Fintype ι] [DecidableEq Ω]
+  (A : ι → Finset Ω) {pLower pUpper pPair : ℝ} (h0 : 0 ≤ pLower)
+  (hl : ∀ (i : ι), pLower ≤ NCV.SecondMomentVI.mass (A i)) (hu : ∀ (i : ι), NCV.SecondMomentVI.mass (A i) ≤ pUpper)
+  (hp : ∀ (i j : ι), i ≠ j → NCV.SecondMomentVI.mass (A i ∩ A j) ≤ pPair) :
+  (↑(Fintype.card ι) * pLower) ^ 2 ≤
+    NCV.SecondMomentVI.mass (Finset.univ.biUnion A) *
+      (↑(Fintype.card ι) * pUpper + ↑(Fintype.card ι) * (↑(Fintype.card ι) - 1) * pPair)
