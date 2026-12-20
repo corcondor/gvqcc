@@ -6,6 +6,7 @@
 
 これは有限回路に対する理論案である。従来の位相多項式や演算子 Schmidt 分解そのものを新発見とはしない。組み合わせた極値式と復元法を本稿の提案とし、先行研究に対する優先権は主張しない。実 DQI 回路の変更、誤り修復、費用改善、公式検証の報告ではない。
 
+- **[第VII部：負閉路数の多項式規模の局所剛性](v7/README.md)** ― [表現論・高階差分・自己回避経路行列（PDF）](v7/rigidity.pdf)・[Lean の検査範囲](v7/lean-audit.txt)。
 - **[第VI部：長方形から多辺の局所剛性へ](v6/README.md)** ― [テンソル反集中と衝突閾値（PDF）](v6/tensors.pdf)・[整数格子の局所極限（PDF）](v6/lattice.pdf)。
 - **[第V部：Lean衝突予想の完証、完全二部グラフの凸包、衝突比率](v5/README.md)** ― [凸包（PDF）](v5/hulls.pdf)・[漸近問題の部分結果（PDF）](v5/asymptotic.pdf)。
 - **[第IV部：英文論文2本・Lean形式化・新たな問題](v4/README.md)** ― [負閉路数の次元・衝突・凸包（PDF）](v4/paper/vectors.pdf) と [ハミルトン閉路の符号（PDF）](v4/paper/hamilton.pdf)。

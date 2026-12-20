@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Polynomial edit rigidity for negative cycle counts}
+\newcommand{\shortTitle}{Polynomial edit rigidity for negative cycle counts}
+\input{../v4/paper/layout}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\heading{Polynomial edit rigidity for negative cycle counts}
+\begin{abstract}
+For a uniformly signed complete graph, with high probability every nonempty set of at most $n^\delta$ edge reversals changes the negative cycle vector, for every fixed $0<\delta<1/20$. We use only the original counts, not marked cycles or extra measurements. We also determine the first edit radii for two notions of approximate coincidence at a specified resolution and obtain Poisson laws in critical windows. The proof replaces length-by-length differencing by a self-avoiding path Gram estimate and at most one Cauchy--Schwarz step on the characteristic function. This is a real small-box bound, not a modular equidistribution theorem. It does not determine the global proportion of singleton fibers.
+\end{abstract}
+
+\section{The measurement and the main results}
+Let $E=E(K_n)$ and take independent fair signs $X_e$. A cycle is simple, undirected and counted once. For $A\subseteq E$ write $X^A_e=X_e(-1)^{\one_{e\in A}}$ and
+\[
+ \chi_C(X)=\prod_{e\in C}X_e,\qquad b_j(X)=\frac12\sum_{C\in\cC_j}(1-\chi_C(X)),
+\]
+where $\cC_j$ consists of the $j$-cycles. The negative cycle vector of Schaefer and Zaslavsky \cite{SZ} is $(b_3,\ldots,b_n)$. Our parameters throughout are
+\begin{equation}\label{eq:regime}
+ 0<\alpha<1/20,\quad \alpha/2<\beta<1/2-7\alpha,\quad
+ M=\lfloor n^\alpha\rfloor,\quad h=n^{-\beta+o(1)}.
+\end{equation}
+The interval for $\beta$ is nonempty. Define a comparison by the vector
+\[
+ D_m(A,B)=n^{-m/2}\big(b_{m+2}(X^A)-b_{m+2}(X^B)\big),\quad 1\le m\le M.
+\]
+Say two changes are close if $\|D(A,B)\|_\infty\le h$. This need not be a transitive relation. Let $T_1$ be the smallest radius $t$ such that a nonempty change in $\cB_t=\{A:|A|\le t\}$ is close to the empty change. Let $T_2$ be the smallest $t$ such that there exist two distinct changes in $\cB_t$ that are close. The changes may be chosen after observing $X$.
+
+\begin{theorem}\label{th:radius}
+Put $c=(\beta+\alpha/2)/(2-\alpha)$. In probability,
+\[
+                       T_1/M\longrightarrow c,\qquad T_2/M\longrightarrow c/2.
+\]
+\end{theorem}
+There is no assertion here of a sharp upper bound for the first \emph{exact} equality. The implication from closeness to equality would be false: the allowed error in the raw coordinate is $h n^{m/2}$.
+
+\newpage
+\begin{corollary}[Original integer counts]\label{cor:main}
+For every fixed $0<\delta<1/20$, with high probability the map $A\mapsto (b_j(X^A))_{3\le j\le M+2}$ is injective on $\cB_{\lfloor n^\delta\rfloor}$ if $\delta<\alpha<1/20$. The same holds for the full vector. For $\alpha=1/25$, $\beta=1/10$, any fixed constant below $3/98$ times $n^{1/25}$ is an admissible pair radius, and any fixed constant below $3/49$ times $n^{1/25}$ is admissible for comparisons to the original signing.
+\end{corollary}
+\begin{proof}
+Equality implies closeness. For the first assertion $n^\delta=o(M)$; the explicit examples use $c=3/49$.
+\end{proof}
+
+\begin{theorem}[Critical windows]\label{th:poisson}
+Let $H=\binom n2$, $q=1$ for comparisons to the center and $q=2$ for unordered pairs. Let $W_q(t)$ count close comparisons of that kind in the ball, excluding identities. Define
+\begin{equation}\label{eq:lambda}
+ K=qt,\qquad P_K=\left(\sqrt{2/\pi}\,h/\sqrt K\right)^M,\qquad
+ \lambda_q(t)=\frac{\binom Ht^q}{q!}\,P_K.
+\end{equation}
+If $K/M\to c$ and $\lambda_q(t)\to\lambda\in(0,\infty)$, then $W_q(t)$ converges in law to $\operatorname{Poisson}(\lambda)$. Still assuming $K/M\to c$, if the intensity tends to zero or infinity the probability of a hit tends to zero or one, respectively. Each first radius lies with high probability in an explicit set of two consecutive integers.
+\end{theorem}
+At any $t$ with $qt/M\to c$, choosing $h=\sqrt{\pi K/2}\,(\lambda q!/\binom Ht^q)^{1/M}$ realizes the specified critical intensity and satisfies~\eqref{eq:regime}. The windows for the two statistics need not coincide.
+
+\tagline{Why the method changes the range}
+The layered argument of the companion Part VI \cite{VI} extracts a top-degree tensor by differencing one edge group at a time. Its final Fourier estimate takes a $2^m$th root. We do not improve that bound for arbitrary tensors or all frequencies. For a sparse edit, most of the second moment comes from cycles with just two edited endpoints in the core. The dependence of these terms on the stars at the core is quadratic, whatever the length. We control the remaining terms at high moments, then need only one cut. This changes the range of the \emph{original integer rigidity conclusion} from polylogarithmic to polynomial, at the cost of requiring fair signs and proving a different small-ball statement. The estimates are asymptotic, not finite-size instructions for modest $n$.
+
+\newpage
+\section{Rectangles, representations and random matrices}
+A switching multiplies each $X_{uv}$ by $d_ud_v$. Two adjacent triangles in a fan based at one vertex multiply to a rectangle sign: the diagonal cancels. Hence any cycle product is a product of rectangle signs, with one triangle sign left over in odd length. This last factor matters because global sign reversal preserves all rectangles.
+
+\subsection*{The orbit picture}
+In additive bit notation let $\mathcal A=\FF^E/\mathcal D$, with $\mathcal D$ the cut space of vertex switches. Walsh characters of $\mathcal A$ correspond to even-degree edge sets $F$: the switch at $u$ acts on $\chi_F$ by $(-1)^{\deg_F u}$. The semidirect product $\mathcal A\rtimes S_n$ acts by translations and vertex permutations. Each orbit of characters spans an irreducible complex representation. Indeed averaging translations against any one character projects onto its line, and permutations move that line throughout its orbit. Distinct orbits are inequivalent by restriction to translations. Each orbit has a one-dimensional permutation-fixed subspace, spanned by its orbit sum. This is the elementary multiplicity-free mechanism for this finite Gelfand pair; compare \cite{CST}.
+
+For an arbitrary family $\mathcal F$ of distinct even-degree edge sets let
+\[
+ K_{\mathcal F}(A,B)=\sum_{F\in\mathcal F}\chi_F(A)\chi_F(B),\qquad
+ \chi_F(A)=(-1)^{|F\cap A|}.
+\]
+Under uniform averaging over translations, $K_{\mathcal F}K_{\mathcal G}=K_{\mathcal F\cap\mathcal G}$ as integral operators, by Walsh orthogonality. For $\mathcal F=\cC_j$ this is the unnormalized kernel of the cycle orbit. Put $b_{\mathcal F}=\sum_{F\in\mathcal F}(1-\chi_F)/2$ and $\Delta_{AB}b_{\mathcal F}=b_{\mathcal F}(X^A)-b_{\mathcal F}(X^B)$. A second rectangle, now in edit space, gives the exact covariance, with $K=K_{\mathcal F\cap\mathcal G}$:
+\begin{equation}\label{eq:rectangle}
+ 4\E[\Delta_{AB}b_{\mathcal F}\,\Delta_{CD}b_{\mathcal G}]
+       = K(A,C)-K(A,D)-K(B,C)+K(B,D).
+\end{equation}
+This is not independence. In higher moments the product rule $\chi_F\chi_G=\chi_{F\triangle G}$ means that only diagrams with even edge multiplicities survive.
+
+\subsection*{The matrix picture}
+Given a small core $S$, let $O=[n]\setminus S$, $N=|O|$, and let $W$ be the symmetric sign matrix on $O$ with zero diagonal. Write $r_b=(X_{ib})_{i\in O}$ for $b\in S$. Let $P_l(i,k)$ sum the products on simple length-$l$ paths in $O$ from $i$ to $k$, with $P_0=I$. The random frame consists of
+\[
+                      U_m^b=n^{-m/2}P_{m-1}r_b.
+\]
+For instance $P_1=W$, $P_2=W^2-(N-1)I$ and $P_3=W^3-(2N-3)W-\operatorname{diag}(W^3)$, by subtracting backtracks and closed triples. Ordinary matrix powers are not a substitute for the higher $P_l$. For related path methods see \cite{Sodin,DHS}.
+
+\newpage
+\section{The core expansion}
+Fix any bounded number $d$ of comparisons $(A_j,B_j)$, all with $O(M)$ edited edges. Implied constants may depend on this bound and on $d$, never on their actual locations. Let $S$ contain all endpoints, with $|S|=O(M)$. Condition on signs inside $S$. Define the ternary rows and their Gram matrix
+\[
+ w_{j,e}=\one_{e\in A_j}-\one_{e\in B_j},\qquad G_{jk}=\sum_e w_{j,e}w_{k,e}.
+\]
+For every $m$ we have a decomposition $D_{jm}=L_{jm}+R_{jm}$ with
+\begin{equation}\label{eq:main}
+ L_{jm}=\sum_{ab\in\binom S2} w_{j,ab} X_{ab}\,r_a^T U_m^b .
+\end{equation}
+Either order of $a,b$ can be used, once per unordered edge, by symmetry of $P_{m-1}$. A contributing cycle meets some edited edge. If just two vertices are in $S$, they must be consecutive, and the other path between them visits $m$ distinct outside vertices. Its coefficient is $w_{j,ab}$ and the direction from $a$ to $b$ counts the unoriented cycle once. All terms of $R$ have at least three core vertices. Each coefficient before normalization has modulus at most one, and every cycle in $R$ contains at least one edge of $A_j\cup B_j$.
+
+\begin{center}
+\begin{tikzpicture}[dot/.style={draw=ink,circle,fill=white,minimum size=6.5mm,inner sep=1pt},font=\small]
+\fill[teal!6,rounded corners] (1.05,-.45) rectangle (9.0,1.18);
+\node[teal] at (5,0.89) {outside: distinct vertices, random path matrix $P_{m-1}$};
+\foreach \name/\x/\lab in {a/0/a,i/1.8/i,j/3.7/{i_2},k/8.2/k,b/10/b}{\node[dot] (\name) at (\x,0) {$\lab$};}
+\draw[teal,thick] (a)--node[above]{$r_a$}(i) (i)--(j) (k)--node[above]{$r_b$}(b);
+\draw[teal,thick,dotted] (j)--(k);
+\draw[brick,thick] (a) to[bend right=19] node[below]{edited edge in the core} (b);
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}[Frame and remainder moments]\label{lem:mom}
+Let $p$ be even with $p\asymp M$ and $1\le m,l\le M$. Uniformly for fixed terminals $b,c$ and $i\in O$, with $\rho_m=(N)_m/n^m$,
+\begin{align*}
+ \|\langle U_m^b,U_l^c\rangle-\one_{m=l,b=c}\rho_m\|_p&\le C M^8/\sqrt n,\\
+ \|U_m^b(i)\|_p&\le C M/\sqrt n, & \|R_{jm}\|_p&\le C M^5/\sqrt n.
+\end{align*}
+These are probability norms conditional on the internal core signs. The first two bounds also hold when an independent copy of a terminal star is given a new terminal label, keeping the same outside matrix.
+\end{lemma}
+We give the counting details because costs exponential in the total number $pM$ of positions, rather than in the defect, would spoil the argument.
+
+\newpage
+\section{Proof of the moment lemma}
+In a product of words, a random edge must occur evenly. The core signs cost nothing. A visited outside label must occur at least twice: a singleton would have an incident random edge used just once. With $T$ outside slots and $v$ distinct outside labels write
+\[
+ D=T-2v,\qquad H_* = \#\{\text{slots at labels of multiplicity at least three}\}.
+\]
+Call those labels high. If there are $u$ of them, $H_*=2u+D\le3D$. In counting a fixed diagram pattern, assign the actual outside labels in at most $n^v$ ways.
+
+\paragraph{Why long runs are cheap.}
+Mark all high slots and all core slots. For the Gram calculation also mark both outside starts of each prescribed pair of paths. Every label is either marked at all its visits or unmarked at all of them: a non-high start occurs exactly in its prescribed pair. A nonempty maximal run of unmarked positions therefore has exactly one mate, equal or reversed. Indeed each of its vertices occurs twice, internally, with the same two neighbors by evenness. Starting at any unmarked slot and following both directions forces the two copies up to their marked boundaries. They cannot be in the same word, which is simple. Thus for $g$ such runs, pairing the first unmatched run successively costs at most $(2g)^{g/2}$ choices including orientations, with cost one for $g=0$. After pairing, all remaining equalities of unmarked labels are prescribed. We count inconsistent codes as well when upper bounding.
+
+\paragraph{Centered Gram entry.}
+Remove identical word pairs before expanding the power. For $m=l,b=c$ these pairs contribute exactly $(N)_m/n^m$ because every squared edge sign is one, and otherwise there are no identical pairs. Each of the $p$ remaining pairs starts at a common outside label. Read from there to the first disagreement of the next vertex. Such a disagreement must occur: the only terminal is the last vertex, which is not outside. At the last vertex of the common prefix, two occurrences would force the same next vertex by evenness, since the incoming neighbor, if present, agrees. This vertex is high. A high label visited $r$ times can pay for at most $\lfloor r/2\rfloor\le r-2$ such divergences. Hence $D\ge p$.
+
+Here $T=p(m+l)\le C M^2$. Choose $H_*$ positions and their partition into $u$ high labels. Recording first occurrences and referring repeats to an earlier slot costs at most
+\[
+ \binom{T}{H_*}2^{H_*} H_*^{H_*-u}\le (CT)^{H_*}H_*^{-u}.
+\]
+Non-high starts are paired already, and the terminal labels are fixed. There are at most $2p+H_*$ unmarked runs. Combining their pairing cost with this display, before assigning actual labels, gives at most
+\[
+ C^D M^{2H_*}H_*^{p+D/2}\le C^D M^{2H_*+p+D}\le C^D M^{8D}.
+\]
+Indeed $H_*^{D/2}\le(CM)^D$ and $H_*^p\le C^D M^p$ since $H_*\le3D$, $p\asymp M$ and $(D/p)^p\le e^D$. Normalization and label assignment give $n^{-D/2}$. Sum geometrically over $D\ge p$, absorbing the choices of $H_*$ into $C^D$. This proves the first bound.
+
+\newpage
+\paragraph{One coordinate.}
+Treat the prescribed outside start $i$ as an additional core vertex and condition on the enlarged core. There are $T=p(m-1)$ remaining outside slots. The two endpoints of every word are fixed. Choosing high positions and their equivalence relation costs at most $(C M^2)^{H_*}$, and the number of runs is at most $p+H_*$. The resulting cost is at most $(CM)^{p+3H_*}\le(CM)^{p+9D}$. The label factor after normalization is $n^{-(p+D)/2}$. This includes $m=1$, when no outside slots remain. Sum over $D\ge0$ using $M^9/\sqrt n=o(1)$.
+
+\paragraph{Remainder.}
+Root and orient each cycle at a canonical edited edge, using at most $CM$ choices per cycle. Let $R\ge3p$ be the number of core slots in all words. Of these, $2p$ are already determined by the chosen edges. Select and label the remaining $k=R-2p+H_*$ marked positions using at most
+\[
+ \binom{p(m+2)}k(Ck)^k\le(CM^2)^k
+\]
+possibilities: $k\ge p\asymp M$ covers all core labels and the symbolic high labels. There are at most $k+p$ runs since the first two core slots are adjacent in each cycle. The pattern cost including the root choices is at most
+\[
+ (CM)^{p+2k+k+p}=(CM)^{3R-4p+3H_*}\le(CM)^{3R-4p+9D}.
+\]
+Now $T=p(m+2)-R$, so the label factor is $n^{-(R-2p+D)/2}$. Sum over $R\ge3p$ and $D\ge0$, absorbing the choices of $H_*$ as before. This yields the last bound and proves Lemma~\ref{lem:mom}.\hfill$\square$
+
+\begin{corollary}[A high-probability frame]\label{cor:good}
+For any fixed $D_0>0$ there is $\epsilon>0$ such that, except with probability at most $n^{-D_0 M}$, the applicable entries simultaneously satisfy
+\begin{align*}
+ |\langle U_m^b,U_l^c\rangle-\one_{m=l,b=c}\rho_m|&\le n^{-2\alpha-\epsilon},\\
+ |U_m^b(i)|&\le n^{-\beta-6\alpha-\epsilon},\qquad |R_{jm}|\le h/M^2.
+\end{align*}
+\end{corollary}
+\begin{proof}
+The margins are $1/2-10\alpha$ and $1/2-\beta-7\alpha$, both positive. Choose $\epsilon$ smaller than a quarter of their minimum and $p$ the next even integer above a sufficiently large fixed multiple of $M$. Apply Markov's inequality and a union bound over polynomially many entries. This statement is for a prescribed tuple of comparisons and prescribed star copies; it is not conditioning on successful remainder estimates when exposing stars.
+\end{proof}
+
+\newpage
+\section{One cut for the entire vector}
+For $d$ fixed independent ternary comparison rows write $G=ww^T$. Its smallest eigenvalue is at least $c_d>0$: select $d$ independent columns and use the finite list of invertible $d\times d$ ternary matrices. Also $\|G\|_{\rm op}=O_d(M)$. Here and below an index $j$ in $w_{j,e}$ denotes a comparison, not a length.
+
+\begin{proposition}[Small boxes]\label{prop:boxes}
+Uniformly in the specified comparisons and deterministic shifts $z\in\RR^{dM}$,
+\begin{equation}\label{eq:upper}
+ \Pr(\|D-z\|_\infty\le h)\le (C_d h)^{dM}(\det G)^{-M/2}.
+\end{equation}
+If all active edges form a matching, then at $z=0$ this probability is
+\begin{equation}\label{eq:precise}
+ (1+o(1))(\sqrt{2/\pi}\,h)^{dM}(\det G)^{-M/2}.
+\end{equation}
+Here an active edge has nonzero column in $w$. The matching case permits an edge to occur in more than one row. In the presence of other active edges one has the upper bound in~\eqref{eq:precise} with $G$ replaced by the Gram matrix of any selected isolated active edges, provided those columns still span $\RR^d$.
+\end{proposition}
+
+\begin{proof}[Proof of the general upper bound]
+First discard the event $\|R\|_\infty>h/M^2$, enlarging the box for $L$ to halfwidth $h'=h(1+M^{-2})$. Errors $n^{-D_0M}$ can be made negligible compared to the displayed bounds, as $d$ is fixed and $\det G\le(C_d M)^d$. We never condition the star variables on the discarded event.
+
+For a frequency $\theta=(\theta_{jm})$ write
+\[
+ y_{e,m}=X_e\sum_j w_{j,e}\theta_{jm},\qquad
+ E_\theta=\sum_{e,m}y_{e,m}^2=\theta^T(G\otimes I_M)\theta.
+\]
+By averaging over cuts, choose a partition $S=U\sqcup V$ retaining at least $E_\theta/2$ on crossing edges. It may depend on the frequency, not the random stars. Conditional on core and outside--outside signs, write the phase as $f(r_U)+g(r_V)+B(r_U,r_V)$, with $B$ the crossing bilinear form. By Cauchy--Schwarz over $r_U$ and an independent copy $r'_V$,
+\begin{equation}\label{eq:cut}
+ |\E \e^{i\theta\cdot L}|^2\le
+ \E\left|\E_{r_U}\e^{i[B(r_U,r_V)-B(r_U,r'_V)]}\right|.
+\end{equation}
+The outer expectation includes the previously conditioned signs, using Jensen. In detail, $f$ cancels upon squaring the conditional expectation over $r_V$ and $g(r_V)-g(r'_V)$ drops out upon taking the absolute value. This is the only decoupling step, and it acts on the characteristic function, not on the box probability.
+
+\newpage
+For $a\in U$ the coefficients of its independent signs are the vector
+\[
+ z_a=\sum_{b\in V,m} y_{ab,m}(U_m^b-U_m^{b'}),
+\]
+where the primed stars use new terminal labels but the same outside matrix. On the frame event for the exposed terminals and their copies from Corollary~\ref{cor:good},
+\begin{align*}
+ \left|\sum_a\|z_a\|^2-2\sum_{a,b,m}\rho_m y_{ab,m}^2\right|
+ &\le 4n^{-2\alpha-\epsilon}\sum_a\Big(\sum_{b,m}|y_{ab,m}|\Big)^2\\
+ &\le O(M^2 n^{-2\alpha-\epsilon})E_\theta=o(E_\theta).
+\end{align*}
+All sums here use crossing edges. Uniformly $1-\rho_m=O(M^2/n)$ by drawing the $m$ outside vertices without replacement. If $\|\theta\|_\infty\le 2/h'$, each component of $z_a$ has magnitude $O_d(M^2 n^{-\beta-6\alpha-\epsilon}/h')=o(1)$. The inner average in~\eqref{eq:cut} is a product of cosines. Since $|\cos x|\le\exp(-x^2/2)$ for $|x|<\pi/2$, taking the square root yields, after adjusting $D_0$,
+\[
+             |\E \e^{i\theta\cdot L}|\le \exp(-c_1 E_\theta)+n^{-D_0 M}.
+\]
+This is a pointwise bound on a deterministic characteristic function. No union over a continuum of cuts or frequencies is needed.
+
+For clarity, $\sinc(x)=\sin x/x$, continuously extended at zero. The identity
+\[
+  \sinc^2(x)=\tfrac14\int_{-2}^2 (2-|u|)\e^{iux}\,du
+\]
+and its positive minimum on $[-1,1]$ majorize the box indicator by a product of $dM$ rescaled factors, times a constant to the power $dM$. Integration gives
+\[
+ (C h')^{dM}\int_{[-2/h',2/h']^{dM}}|\E\e^{i\theta\cdot L}|\,d\theta.
+\]
+Extend the Gaussian part to all frequencies to obtain~\eqref{eq:upper}. The exceptional contribution after integration is at most $C^{dM}n^{-D_0M}$, absorbed by taking $D_0$ large enough.
+\end{proof}
+
+\begin{remark}
+A direct bound on $\Pr(\|D\|_\infty\le h)^2$ in place of~\eqref{eq:cut} could lose half the exponent of the volume. The cut here changes a constant in the Gaussian exponent and preserves the power $dM$ of $h$. There is no corresponding assertion of small Fourier bias far beyond this frequency window.
+\end{remark}
+
+\newpage
+\section{Relative small-box asymptotics on isolated edges}
+\begin{proof}[Proof of the sharp assertions of Proposition~\ref{prop:boxes}]
+Select isolated active edges as in the statement, orient each from a held vertex $a$ to a terminal $b$, and condition on every sign except the held stars from $a$ to $O$. No other active edge meets such an $a$. The leading vector is now a shift plus a linear map of independent signs, with random coefficient matrix $V$ measurable in the conditioning. Write $G_0$ for the Gram matrix on selected columns of $w$, $D'=dM$, and $\Sigma=G_0\otimes I_M$. If all active edges form a matching and are selected the shift is zero.
+
+Using only the frame estimates for exposed terminal stars (not the held stars or the remainder), $V V^T$ is between $(1\pm o(M^{-1}))\Sigma$ in quadratic form order: the preceding calculation without a copy has only one terminal per held star, and $M n^{-2\alpha-\epsilon}=o(M^{-1})$. Also $1-\rho_m=o(M^{-1})$. Each entry of $V$ is bounded by $n^{-\beta-6\alpha-\epsilon}$. In particular $\det(V V^T)=(1+o(1))\det\Sigma$ even though $D'$ grows.
+
+Add independent normal noise with covariance $\sigma^2 I_{D'}$, $\sigma=h/M^3$. Its sup norm exceeds $h/M^2$ with probability at most $2D'\exp(-M^2/2)$. With $V$ fixed put $Q=V V^T+\sigma^2 I$. We show that the density of the smoothed, unshifted linear sum differs uniformly from the centered normal density with covariance $Q$ by
+\begin{equation}\label{eq:density}
+                     o\big((2\pi)^{-D'/2}(\det Q)^{-1/2}\big).
+\end{equation}
+In Fourier inversion restrict first to $\|\theta\|_\infty\le F=n^{\beta+4\alpha}$. Outside, the normal smoothing factor alone bounds the integral by $(C/\sigma)^{D'}\,2D'\exp(-\sigma^2F^2/2)$, negligible compared to $(2\pi)^{D'/2}(\det Q)^{-1/2}$ since $\sigma^2 F^2=n^{2\alpha+o(1)}\gg M\log n$. This also bounds the Gaussian tail there.
+
+Inside the cube all $z_i=(V^T\theta)_i$ are $o(1)$ by $D'F\max |V_{ki}|=o(1)$. The smoothed product of cosines lies between zero and $\exp(-\theta^T Q\theta/2)$. Within $\theta^T Q\theta\le M^2$ we have $\|\theta\|_2=O_d(M)$,
+\[
+      \sum_i z_i^4\le \max_i |z_i|^2\sum_i z_i^2
+          \le C_d M^5 (\max|V_{ki}|)^2=o(1).
+\]
+Thus $\log\cos z=-z^2/2+O(z^4)$ gives a relative $o(1)$ error there. The remaining normalized Gaussian integral is at most $D'/M^2$ by Markov. This proves~\eqref{eq:density} by the triangle inequality in Fourier inversion.
+
+\newpage
+Since $\beta>\alpha/2$, $D'h^2=o(1)$. On a centered box with halfwidth $h(1\pm2/M^2)$ the Gaussian density is uniformly $(1+o(1))$ times its value at zero; on any translated box it is at most that central value. The extra covariance changes the determinant by a factor $1+o(1)$ since $D'\sigma^2=o(1)$. Changing the volume by the indicated enlargement or shrinkage also costs a factor $1+o(1)$. Integrate~\eqref{eq:density}, remove the noise by the sup norm bound, average over the conditioning, and account for the discarded remainder by the analogous unconditional sandwich. All the additive errors outside the frame are negligible relative to the target probability, which is at least $n^{-O_d(M)}$. This proves both claims.
+\end{proof}
+
+\section{Counting dependent candidate families}\label{sec:count}
+The comparison rows have entries in $\{0,1\}$ for the first statistic and $\{0,\pm1\}$ for the second. For one change take all $t$-edge sets. For unordered pairs take all disjoint $t$-edge sets $A,B$, fixing one order to define $w=\one_A-\one_B$. Disjoint here means no common \emph{edge}. Call these principal events, and use $K=qt$ as in~\eqref{eq:lambda}. Their number is
+\[
+ N_1=\binom Ht,\qquad N_2=\tfrac12\binom Ht\binom{H-t}t
+          \sim\tfrac12\binom Ht^2.
+\]
+Every principal support is a uniform $K$-set when the event is sampled uniformly. Distinct events do not give proportional rows. No graph automorphisms are factored out in this event count.
+
+\begin{lemma}\label{lem:factorial}
+Let $Z$ be the number of principal hits. Suppose $K/M$ tends to a finite constant at least $c$. For each fixed integer $r\ge1$,
+\[
+ \E(Z)_r=(1+o(1))\lambda_q(t)^r+o(1)\sum_{d=1}^{r-1}\lambda_q(t)^d,
+\]
+where $(Z)_r=Z(Z-1)\cdots(Z-r+1)$. The first-moment estimate also holds uniformly when $K/M$ lies in any compact subinterval of $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Take an ordered tuple of distinct events of row rank $d$ and choose $d$ of its rows as a basis. Once the basis is fixed there are at most $3^d$ choices per further row, by projection onto $d$ pivot coordinates. Put $s=2dK-v$, where $v$ counts distinct vertices incident to basis edges. Occurrences of the same edge in different rows are counted separately in $dK$. For independently uniform basis candidates,
+\begin{equation}\label{eq:deficit}
+        \Pr(2dK-v=s)\le 2(C_r K^2/n)^s.
+\end{equation}
+Indeed, draw $2dK$ independent vertex names and condition each row on having no loop or repeated edge. The conditioning event has probability $1-o(1)$ by a union bound. Choose $s$ repeat positions and point each to a previous occurrence; each prescribed repeat costs $1/n$. Signs splitting the two halves do not affect this count.
+
+\newpage
+\noindent\emph{No or few repetitions.}
+If $s=0$ all edges form a matching, the row Gram matrix is $K I_d$ and the joint probability is $(1+o(1))P_K^d$. All but $o(1)$ of the ordered $r$-tuples sampled independently have zero deficit, and then their rank is $r$.
+
+If $0<s<K/4$, at most $2s$ edge occurrences fail to be isolated. In fact the total incidence at vertices visited at least twice is at most twice the number of repeats. Thus each basis row has more than $K/2$ isolated private edges. A ternary row in the span uses coefficients in $\{0,\pm1\}$ by the private coordinates. Two nonzero coefficients give support larger than $K$, and a single coefficient can only duplicate an event up to sign. Hence $r=d$. Selecting the isolated edges in Proposition~\ref{prop:boxes} gives an upper bound
+\[
+ (1+o(1))P_K^d\,(K/(K-2s))^{dM/2}\le P_K^d\exp(O_r(s)).
+\]
+Summing with~\eqref{eq:deficit} makes these terms negligible, uniformly when $K/M$ stays in a compact subinterval of $(0,\infty)$.
+
+\noindent\emph{Many repetitions.}
+Let $s\ge K/4$ and call a basis row poor if it has fewer than $K/4$ edge columns not in the preceding basis rows. With $b$ poor rows, $s\ge3Kb/2$, since a repeated edge repeats both endpoints. Choose one new column in each nonpoor row; these give a triangular minor with diagonal entries $\pm1$. Each choice extends to a basis of columns. The same completed column set can arise only $O_d(1)$ times. Cauchy--Binet, with nonzero integral minors, gives
+\[
+                      \det G\ge C_d^{-1}(K/4)^{d-b}.
+\]
+Apply~\eqref{eq:upper} to the independent rows only. Relative to $P_K^d$ the loss is at most $C_r^M K^{bM/2}$. For $b=0$ the deficit cost in~\eqref{eq:deficit} more than compensates. For $b>0$ use
+\[
+                \tfrac32(1-2\alpha)c>\alpha/2,
+\]
+which follows from~\eqref{eq:regime}. Indeed $\log_n(K^{bM/2})=(\alpha+o(1))bM/2$, whereas $\log_n((C_r K^2/n)^s)\le-(1-2\alpha-o(1))3Kb/2$. Summation over deficits costs only $O_r(M)$ terms. Thus the total at rank $d$ here is $o((N_q P_K)^d)$, including dependent completions. For $r=d=1$ a single row cannot be poor, proving the extra uniformity assertion. This completes the factorial estimate.
+\end{proof}
+
+\newpage
+\section{From a sphere to a ball}
+\begin{proof}[Proofs of Theorems~\ref{th:radius} and~\ref{th:poisson}]
+For $t/M$ in a compact subinterval of $(0,\infty)$,
+\begin{equation}\label{eq:rate}
+ \log_n\lambda_q(t)=(2-\alpha)qt-(\beta+\alpha/2)M+o(M).
+\end{equation}
+This uses $\log\binom Ht=t\log(H/t)+O(t)$. For $qt/M$ tending to a constant greater than $c$, Lemma~\ref{lem:factorial} gives $\operatorname{Var}(Z)=o((\E Z)^2)$ and hence a hit with high probability. The same holds at the boundary when $\lambda_q(t)\to\infty$. For a finite positive limiting intensity, that lemma and the factorial moment criterion give a Poisson limit for $Z$.
+
+We must still bound all comparisons omitted from $Z$. For a single comparison with $k=|A\triangle B|\ge1$, translation by $A$ preserves the fair measure, so the probability is the center probability for the symmetric difference. At fixed sizes and fixed intersection size, that difference is uniformly distributed over the $k$-edge sets when the pair is averaged. The last assertion of Lemma~\ref{lem:factorial} gives mean probability $(1+o(1))P_k$ for $k\asymp M$. At any $k$ we have the upper bound $(C h/\sqrt k)^M$ from Proposition~\ref{prop:boxes} applied after translation.
+
+Take $t/M$ near $c/q$. For $k\ge\varepsilon t$ with $\varepsilon>0$ fixed, the nonprincipal contribution to the expectation is $o(\lambda_q(t))$. Indeed for $q=1$ the level $k=t-a$ has count ratio $\le(Ct/H)^a$ and probability ratio $P_k/P_t\le\exp(O_\varepsilon(a))$. For $q=2$ put $a=t-|A|$, $b=t-|B|$, $i=|A\cap B|$. Relative to $N_2$ the number at these indices is at most
+\[
+                   C(Ct/H)^{a+b}(Ct^2/H)^i.
+\]
+This follows by choosing the two sizes then bounding overlap by a union over $i$ elements of the first set. Now $2t-k=a+b+2i$, hence the probability ratio is at most $\exp(O_\varepsilon(a+b+2i))$. Sum the geometric bounds, omitting $(0,0,0)$.
+
+For $1\le k<\varepsilon t$, the center count is at most $n^{2\varepsilon t+o(M)}$. In the birthday case the union has size $u\le t+k/2$, so the count is at most
+\[
+ \sum_{u\le(1+\varepsilon/2)t}3^u\binom Hu
+       \le n^{(2-\alpha)(1+\varepsilon/2)t+o(M)}.
+\]
+The probability factor is $\le(Ch)^M=n^{-\beta M+o(M)}$. At $t/M\to c/2$ the strict inequality $(\beta+\alpha/2)/2<\beta$ permits small fixed $\varepsilon$. These terms therefore contribute $o(1)$, also just below the critical radius. This explains the lower restriction on $\beta$.
+
+\newpage
+At bounded intensity the nonprincipal events now disappear by Markov's inequality. For radii with $qt/M$ tending to a constant just below $c$, the same first moment bounds give no hit with high probability. Monotonicity gives Theorem~\ref{th:radius}, and the critical window conclusions follow.
+
+For the two-integer assertion let $t_*$ be the first integer in $[cM/(2q),2cM/q]$ with $\lambda_q(t_*)\ge n^{-q(2-\alpha)/2}$. Equation~\eqref{eq:rate} places it at $qt_*/M\to c$. Throughout that interval
+\[
+ \frac{\lambda_q(t+1)}{\lambda_q(t)}
+ =\left(\frac{H-t}{t+1}\right)^q\left(\frac{t}{t+1}\right)^{M/2}
+ =\Theta(n^{q(2-\alpha)}).
+\]
+The intensity tends to zero at $t_*-1$ and diverges at $t_*+1$. Hence $T_q\in\{t_*,t_*+1\}$ with high probability.
+\end{proof}
+
+\section{Erasure, information and the scope of the conclusion}
+\begin{corollary}[Postselected lengths]\label{cor:erasures}
+If agreement within tolerance is required on at least $\lceil\gamma M\rceil$ of the $M$ coordinates, for a fixed $0<\gamma\le1$, the two limiting radii divided by $M$ become $\gamma c$ and $\gamma c/2$.
+\end{corollary}
+\begin{proof}
+For any prescribed set of $D=\lceil\gamma M\rceil$ coordinates, the proof applies by restricting the frame to those columns and replacing $M$ by $D$ in the volume and determinant exponents only. The large-deficit inequality uses $K/D\to c$ at the new critical values. For the upper bound on the first radius it suffices to use one prescribed set. Below threshold by any fixed positive fraction of $M$ sufficiently small, the first moment bounds are $n^{-\Omega(M)}$ uniformly in the choice of lengths, including the small-$k$ part by the same strict inequality. A union over at most $2^M$ sets proves the result.
+\end{proof}
+
+Define the resolution-$h$ record $Y(X)$ by rounding down $n^{-m/2} b_{m+2}(X)/h$ in each coordinate. For a fixed set of edits its output can be stored without knowing any hidden star signs. The next consequence concerns the randomness of the original graph itself, not only a list of competing edits.
+
+\begin{corollary}[Min-entropy]
+With logarithms in base two,
+\[
+ -\log_2\max_y\Pr(Y=y)\ \ge\ (\beta+\alpha/2-o(1))M\log_2 n .
+\]
+This also bounds the min-entropy of the unrounded integer vector from below.
+\end{corollary}
+
+\newpage
+\begin{proof}
+Fix any $l\ge2$ and a record $y$ of probability $p_y$. Let $V(X)$ be the fraction of all matchings $A$ of size $t=\lfloor2cM\rfloor$ on $[n]$ with $Y(X^A)=y$. Fairness gives $\E V=p_y$, so $p_y^l\le\E V(X)^l$. The right side is the probability that $l$ independent such uniform matchings all give $y$ on the same $X$. Draw them in order. Call a row good if it adds at least $t/2$ edges not used in earlier rows. Conditional on the past, a poor row has probability $\le n^{-(2-\alpha)t/2+o(M)}$: a fixed set of $j$ disjoint edges is present with probability $2^j(t)_j/(n)_{2j}$ and there are $\le 2^{lt}$ subsets of previous edges. The first row is always good. If $g$ rows are good, compare each good row after the first to the first. Their $g-1$ difference rows have Gram determinant at least $(t/2)^{g-1}$ by choosing one new column per row and using Cauchy--Binet. Thus by~\eqref{eq:upper} the conditional probability over $X$ of the necessary comparisons is at most $n^{-(g-1)(\beta+\alpha/2)M+o(M)}$, with the empty bound 1 when $g=1$. Since $(2-\alpha)t/2=(\beta+\alpha/2)M+o(M)$, multiplying and summing over choices of poor positions gives
+\[
+          p_y^l\le n^{-(l-1)(\beta+\alpha/2)M+o_l(M)}.
+\]
+First take the limit with fixed $l$, then let $l$ grow. The integer vector determines the rounded record, proving the last claim.
+\end{proof}
+
+\paragraph{Switching types.}
+The first-radius conclusions also hold for a uniform switching-isomorphism type, that is, after quotienting by both switching and vertex permutations. A switching changes neither the edit labels nor the records, and a relabeling acts bijectively on the ball. Uniform labeled switching classes are obtained from fair signs. Under a permutation moving $k\ge2$ vertices, at least $k(2n-k-2)/2$ edges move; a fixed switching class requires agreement up to one of at most $2^k$ switches since switches agree on fixed vertices up to global sign. A moved orbit of size $d$ costs at least $d-1$ independent bits for any such switch. Hence the expected number of nonidentity stabilizers is bounded by $\sum_{k=2}^n(2n)^k 2^{-k(n-2)/4}=2^{-\Omega(n)}$. Weighting labeled classes by their stabilizer size gives the uniform type law, so invariant event probabilities change by at most $2^{-\Omega(n)}$.
+
+\paragraph{What this does not show.}
+A near hit need not preserve even one observed coordinate exactly. For one fixed edited edge use $S$ of size two. There is no remainder. The density argument of Section 6 on $[h/2,h]^M$ (shrunk by the noise margin) gives positive probability: its volume times the central density is $n^{-O(M)}$ and $Mh^2=o(1)$. Although the lower bounds survive when all lengths are observed, the upper bounds and critical laws are only for the stated approximate comparisons. The estimates do not transfer modular equidistribution to polynomially long cycles. They also do not control a possible partner at distance of order $n^2$. The ratio question in \cite[Section 5.5]{SZ} remains open.
+
+\newpage
+\section{Transfer to other cycle measurements}
+\begin{theorem}[Dense hosts and incomplete cycle catalogues]\label{th:dense}
+Keep the edge set of experiments equal to $E(K_n)$, but for each observed length let $a_C\in[-1,1]$ be prescribed real weights, and observe
+\[
+              b_j^a(X)=\sum_{C\in\cC_j} a_C(1-\chi_C(X))/2 .
+\]
+Suppose that for each edge $e$ and $m\le M$, the average of $a_C^2$ over length-$(m+2)$ cycles containing $e$ is at least a fixed $\eta>0$. Then the subcritical noncoincidence conclusions of Theorem~\ref{th:radius} hold with the same constants. If instead these averages are $1-o(1/M)$ uniformly, Theorems~\ref{th:radius} and~\ref{th:poisson} hold unchanged.
+
+In particular the two theorems apply to fair signs on any deterministic simple host graph $F_n$ obtained by deleting edges of maximum deletion degree $\Delta=o(n/M^2)$ from $K_n$, using its actual simple cycles, allowing only edits of present edges and using $H=|E(F_n)|$ in~\eqref{eq:lambda}.
+\end{theorem}
+\begin{proof}
+For the weighted case use a separate terminal vector for each held vertex $a$ and terminal $b$. Multiply each word coefficient by the prescribed weight of its completed cycle. Only inner products at the same held vertex are needed. Removing identical pairs now subtracts
+\[
+ \rho_{ab,m}=n^{-m}\sum_{i_1,\ldots,i_m\in O}^{\rm distinct}
+                      a_{(a,i_1,\ldots,i_m,b,a)}^2
+\]
+when labels and lengths agree. The fraction of all completions lost by restricting to $O$ is $O(M^2/n)$; also $(n-2)_m/n^m=1-O(M^2/n)$. Thus the new diagonal is at least $\eta-o(1)$, or $1-o(1/M)$ under the stronger hypothesis. All surviving diagrams have coefficient of absolute value at most one. The same estimates, including the cut with cloned terminals, give~\eqref{eq:upper} with an $\eta$-dependent constant, and in the stronger case~\eqref{eq:precise}. For the subcritical result alone, for $k\ge\varepsilon t$ one may bound all ball candidates by $n^{(2-\alpha)qt+o(M)}$ and use $(Ch/\sqrt k)^M$; the strict gap absorbs $C^M$. The argument for smaller $k$ is unchanged.
+
+For a host, pad missing edges by unused independent signs. Put $a_C=\one_{C\subseteq F_n}$ and require the completion condition only for editable edges. For a present edge the fraction of lost completions is $O(M\Delta/n)$ by a union bound on the other edges of a uniform completion. In~\eqref{eq:deficit}, conditioning on present edges costs a factor $1+o(1)$ because $O_r(M)$ tested edges have total deletion probability $O_r(M\Delta/n)$. The rest of the event count depends only on $H$ and uniform selection from the present edges. No permutation symmetry of the host is used.
+\end{proof}
+
+\newpage
+\section{Higher differences and the choice of frequency window}
+Let $\partial_A f(X)=f(X^A)-f(X)$. For any $s\ge1$, even with overlapping masks, Walsh expansion gives
+\begin{equation}\label{eq:cube}
+ \partial_{A_1}\cdots\partial_{A_s} b_j^a(X)
+ =(-2)^{s-1}\sum_{C\in\cC_j}a_C\chi_C(X)
+           \prod_{i=1}^s\one_{|C\cap A_i|\text{ odd}} .
+\end{equation}
+Each translation multiplies a character by its value at the mask. Consequently the mean square of this cube difference is $4^{s-1}$ times the total squared weight of the selected cycles. For two single-edge directions it isolates cycles using both edges. This is an additive cube difference, not a Gowers uniformity norm.
+
+For a unit-modulus phase $F$ on two blocks, the multiplicative rectangle
+\[
+ F(u,v)\overline{F(u',v)}F(u',v')\overline{F(u,v')}
+\]
+has average $\E_{v,v'}|\E_u F(u,v)\overline{F(u,v')}|^2$. If $F$ is the exponential of $f(u)+g(v)+B(u,v)$ with $B$ bilinear, the rectangle is exactly $\exp(iB(u-u',v-v'))$. Thus~\eqref{eq:cut} uses one side of the very same rectangle, taking an absolute value instead of a second square. If desired, a further application of Cauchy--Schwarz bounds $|\E F|^4$ by the full rectangle average. Neither exponent grows with the path length.
+
+There are three different operations here: a fan multiplies geometric rectangle signs in the graph,~\eqref{eq:rectangle} takes a four-term difference of an orbit kernel on edit space, and the last display cancels one-block phases on star configurations. Their link is the character product on one edge space, not an identification of those three domains. It is the small remainder in~\eqref{eq:main} that permits use of a two-block argument on long cycles. The path matrix does not impose a quadratic model on the full measurement at all frequencies.
+
+\paragraph{Example of a noncomplete host.}
+Delete all edges inside groups of size at most $\lfloor n^{4/5}\rfloor$. Even if every group except the last is full, the maximum deletion degree is below $n^{4/5}=o(n/M^2)$ in~\eqref{eq:regime}. Thus the same resolution and critical constants apply to this multipartite graph despite many missing edges. This example does not include complete bipartite graphs with two comparable sides, where all odd measurements vanish and a different length count is necessary.
+
+\newpage
+\section{Checks and connections}
+The normalized frame has an exact finite-size correction. For a single edited edge in $K_n$, the number of length-$(m+2)$ cycles through that edge is $(n-2)_m$. Orthogonality gives the variance $(n-2)_m/n^m$ for the normalized difference, not exactly one. With multiple edited edges, moments of different lengths are orthogonal by~\eqref{eq:rectangle}, but higher products survive when their edge sets sum to zero over $\FF$. These dependencies are precisely what the paired-word enumeration must control.
+
+As a small diagnostic take $n=6$ and edit all three edges of a triangle. The core consists of its three vertices. For length four, the leading terms use one of three core edges and two distinct outside vertices in order. There are $3\cdot3\cdot2=18$ such cycles. Every four-cycle through all three core vertices uses exactly two edited edges, so its contribution vanishes. For length three the leading terms number nine and the core triangle supplies one additional character. Consequently the two normalized variances are $10/6$ and $18/36$, with covariance zero. In contrast, if only two edges of the triangle are edited, a four-cycle using all three core vertices can contribute; throwing out that remainder as an exact identity would be incorrect.
+
+\tagline{Verification boundary}
+The accompanying code checks exact finite identities, the diagram charge, and the single-cut inequality on finite configurations. The probabilistic moment bounds, the smoothing estimates, and the asymptotic conclusions here are mathematical arguments; they are not claimed as Lean theorems. The asymptotic window is not a numerical estimate at $n=6$. Exact evaluation of all simple-path matrices can itself be costly; a polynomial radius is not a polynomial-time counting algorithm.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} 16 (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}.
+\bibitem{CST} T. Ceccherini-Silberstein, F. Scarabotti and F. Tolli, Homogeneous spaces of semidirect products and finite Gelfand pairs. \doi{10.1007/s11139-025-01220-5}.
+\bibitem{Sodin} S. Sodin, Random matrices, nonbacktracking walks, and orthogonal polynomials, \emph{J. Math. Phys.} 48 (2007). \doi{10.1063/1.2819599}.
+\bibitem{DHS} J. Ding, S. B. Hopkins and D. Steurer, Estimating rank-one spikes from heavy-tailed noise via self-avoiding walks, NeurIPS 2020. \href{https://proceedings.neurips.cc/paper_files/paper/2020/file/3c0de3fec9ab8a3df01109251f137119-Paper.pdf}{Proceedings PDF}.
+\bibitem{VI} Companion manuscript, From rectangle parity to a local collision law for signed cycle counts, Part VI, \texttt{v6/tensors.tex}.
+\end{thebibliography}
+\end{document}
