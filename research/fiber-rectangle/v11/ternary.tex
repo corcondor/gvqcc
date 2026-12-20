@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Ten polyhedral tests for the null cone of a ternary cubic}
+\newcommand{\shortTitle}{Ten polyhedral tests for ternary cubics}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+Nine prisms and one ten-vertex graph test whether a symmetric cubic tensor of dimension at most three has zero contraction on every cubic graph. All ten tests are simple, planar and 3-vertex-connected. Prisms alone, even of unbounded size, do not suffice. The proof uses a transfer matrix on a pair of edges and two exact polynomial calculations over the rationals, with a short accompanying script.
+\end{abstract}
+
+\section{The ten graphs}
+Use the standard bilinear form $\ip{x}{y}=x^t y$ on $V=\CC^d$, not a Hermitian form. Given $T\in\Sym^3 V$, write $Z_B(T)$ for the scalar obtained by putting $T$ at each vertex of a cubic graph $B$ and pairing slots along each edge. A loop uses two slots. The orthogonal null cone is the common zero set of all homogeneous $O_d(\CC)$-invariants of positive degree on $\Sym^3 V$.
+
+Let $P_n$ consist of two $n$-cycles joined by a matching between corresponding vertices. Let $H$ be $K_4$ with three of its four vertices replaced by triangles: assign the three old incidences at each replaced vertex to distinct vertices of its triangle. This gives $1+3\cdot3=10$ vertices. Our list is
+\[
+                     P_3,P_4,\ldots,P_{11},\quad H.
+\]
+\begin{theorem}\label{th:main}
+For $1\le d\le3$, the following are equivalent.
+\begin{enumerate}
+\item $Z_B(T)=0$ for the ten graphs on the list.
+\item $Z_B(T)=0$ for every simple 3-vertex-connected planar cubic graph.
+\item $Z_B(T)=0$ for every nonempty cubic graph, including multigraphs with loops.
+\item $T$ belongs to the orthogonal null cone.
+\end{enumerate}
+\end{theorem}
+All ten graphs are simple and planar. The prisms remain connected after deleting at most two vertices: either one cycle survives intact or two paths survive with a matching edge between them. Replacing a vertex of a simple 3-connected cubic graph by a triangle preserves 3-connectivity. With no deletion on the triangle, contract it. With a deletion on it, the outside graph is connected by the original 3-connectivity, and the surviving part of the triangle is connected and still attached. This proves $2\Rightarrow1$; $3\Rightarrow2$ is immediate. The equivalence $3\Leftrightarrow4$ is the all-graph criterion of~\cite{P} (or polarize the invariants and apply the orthogonal first fundamental theorem~\cite{FFT}). We prove $1\Rightarrow3$. Padding by zero in extra orthonormal coordinates changes no contraction, so we may take $d=3$.
+
+\newpage
+\section{What the prisms force}
+Identify $T$ with the trilinear form $T(x,y,z)=\ip{T}{x\otimes y\otimes z}$. Define self-adjoint operators $L_x,M$ and a vector $v$ by
+\[
+ \ip{y}{L_x z}=T(x,y,z),\qquad \ip{x}{My}=\tr(L_x L_y),\qquad
+ \ip{v}{x}=\tr L_x.
+\]
+For an orthonormal basis $(u_i)$ write $L_i=L_{u_i}$ and let
+\[
+              R=\sum_i L_i\otimes L_i\quad\text{on }V\otimes V.
+\]
+Symmetry gives $\sum_i L_i^2=M$ by pairing both sides against $x,y$. A matching edge of the prism, with its two endpoints, gives $R$ from the previous pair of cycle edges to the next. Therefore $Z_{P_n}(T)=\tr R^n$.
+
+\begin{lemma}\label{lem:prism}
+If the nine prism tests vanish, then $R$ and $A=M-L_v$ are nilpotent, and
+\[
+           \ip{v}{v}=\tr M=\tr M^2=0.
+\]
+\end{lemma}
+\begin{proof}
+If $R$ has $s>0$ distinct nonzero eigenvalues $\lambda_j$ with algebraic multiplicities $m_j$, then $s\le9$. The first $s$ vanishing traces starting at exponent three give a Vandermonde system for $m_j\lambda_j^3$, impossible. Thus $R$ is nilpotent. We have $\tr R=\ip{v}{v}$ and $\tr R^2=\sum_{i,j}(\tr L_iL_j)^2=\tr M^2$. The flip $F(x\otimes y)=y\otimes x$ commutes with $R$, so $FR$ is nilpotent too, and $\tr(FR)=\sum_i\tr L_i^2=\tr M$.
+
+In an oriented orthonormal basis identify $\bigwedge^2 V$ with $V$ by sending $u_1\wedge u_2$ to $u_3$ and cyclically. The matrix of $\bigwedge^2 L_i$ is then the cofactor matrix of $L_i$, equal by symmetry to its adjugate. Hence the restriction of $R$ to antisymmetric tensors has matrix
+\[
+ \sum_i\operatorname{adj}(L_i)=\sum_i\left(L_i^2-(\tr L_i)L_i+
+ \tfrac12\big((\tr L_i)^2-\tr L_i^2\big)I\right)=M-L_v.
+\]
+The adjugate identity is polynomial and includes singular matrices. This restriction is nilpotent.
+\end{proof}
+
+\paragraph{Coordinates and a vanishing rule.}
+Use a Witt basis $(e,z,f)$ with Gram matrix $G$ having ones on the antidiagonal and zeros elsewhere. All entries below are \emph{covariant}: $T_{eez}=T(e,e,z)$, for instance. Give the arguments $e,z,f$ weights $-1,0,1$ respectively. Nonzero inverse Gram entries pair opposite weights. Thus if every nonzero entry has positive total weight, all nonempty contractions vanish; the same holds with negative in place of positive. We may change this basis by
+\begin{equation}\label{eq:shear}
+ e\mapsto e,\qquad z\mapsto z+s e,\qquad f\mapsto f-s z-\tfrac12s^2e.
+\end{equation}
+
+\newpage
+\section{The trace-free case and the extra graph}
+Assume all ten tests vanish and $v=0$. Then $M=A$ is nilpotent. First suppose $M=0$. The subspace spanned by the $L_x$ is totally isotropic for $(X,Y)\mapsto\tr(XY)$ inside the five-dimensional space of trace-free self-adjoint matrices. The latter pairing is nondegenerate since the scalar matrices form a nondegenerate orthogonal complement. Consequently the span has dimension at most two. Writing $W=(\ker(x\mapsto L_x))^\perp$, we have $T\in\Sym^3 W$ by symmetry and $\dim W\le2$.
+
+If $W$ is a nondegenerate plane, its symmetric square has dimension three and nondegenerate pairing. It cannot contain the totally isotropic two-dimensional span of the slices. A nondegenerate line likewise cannot support a nonzero tensor with $M=0$. An isotropic line gives vanishing immediately. For a degenerate plane write $W=\operatorname{span}(e,z)$ with $e$ in its radical. The only entry that could contribute to a contraction is $T_{zzz}$, whose square equals $\tr M=0$. This includes all possibilities, with $W=0$ trivial.
+
+Now let $M\ne0$. Its last nonzero power is self-adjoint, has square zero and hence has a totally isotropic image, a line $\CC e$. Thus $Me=0$. In a Witt basis extending $e$, self-adjointness and $\tr M=0$ give a strictly upper triangular $M$. The ten entries in the order
+\begin{equation}\label{eq:order}
+ eee,\ eez,\ eef,\ ezz,\ ezf,\ eff,\ zzz,\ zzf,\ zff,\ fff
+\end{equation}
+are $(a,t,b,-2b,c,u,-2c,-2u,g,h)$ by $v=0$. Raising the first index of each slice with $G$ and taking traces gives
+\[
+ M=\begin{pmatrix}
+ ah+7bu+2c^2+2gt & -3bg+2cu+ht & 2bh+4cg+6u^2\\
+ ag+2bc-3ut &16bu+6c^2+2gt & -3bg+2cu+ht\\
+ 2au+6b^2+4ct & ag+2bc-3ut & ah+7bu+2c^2+2gt
+ \end{pmatrix}.
+\]
+If $a\ne0$, scale $T$ to make $a=1$ and use~\eqref{eq:shear} to set $t=0$. The zero entries on and below the diagonal give $u=-3b^2$, $g=-2bc$, $c^2=8b^3$, $h=5b^3$. These make $M=0$, a contradiction. If $a=t=0$, the same entries force $b=c=0$, leaving only positive weights.
+
+If $a=0$ and $t\ne0$, scale to $t=1$ and use~\eqref{eq:shear} to set $b=0$. The same equations give $c=u=g=0$. Only $eez=1$ and $fff=h$ remain, up to permutation. We show next that $Z_H=2h^4$, so $h=0$, leaving only negative weights.
+
+\newpage
+\paragraph{Why the last graph is necessary on this list.}
+In a term for $H$, the numbers of $e$ and $f$ incidences must agree. Thus six vertices have type $eez$ and four have type $fff$. The latter form an independent set, so each of the three triangles has exactly one and the unexpanded vertex is the fourth. On each triangle, the vertex attached to the unexpanded vertex is therefore of type $eez$. Its two $eez$ vertices are joined by the unique $zz$ edge there, since their edges to the $fff$ vertex use $e$. Each edge between triangles must now have one $fff$ endpoint. Orient it away from that endpoint: the three triangles form a directed cycle, with two choices. Each gives exactly one term of value $h^4$.
+
+In fact, at $h=1$ \emph{every} prism vanishes. In the Witt basis, $R=L_e\otimes L_f+L_z\otimes L_z+L_f\otimes L_e$. Writing $xy$ for $x\otimes y$, its nonzero actions for this tensor are
+\[
+           ee\longmapsto ff,\qquad zf\longmapsto fe\longmapsto ez,
+           \qquad fz\longmapsto ef\longmapsto ze.
+\]
+Thus $R^3=0$, while $Z_H=2$. This example does not assert minimality of the ten tests.
+
+\section{Nonzero trace: two polynomial calculations}
+Now suppose $v\ne0$. By Lemma~\ref{lem:prism}, $v$ is isotropic. Choose $e=v$. In order~\eqref{eq:order} the entries are now
+\[
+                 (a,t,b,-2b,c,u,-2c,1-2u,g,h).
+\]
+Indeed the three traces are $0,0,1$. Direct contraction gives
+\begin{align*}
+ \tr M&=2ah+30bu-12b+10c^2+6gt,\\
+ \tr A^2-\tr M^2&=24b^2u-18b^2+8bc^2\qquad\text{if }a=t=0.
+\end{align*}
+When $a=t=0$ both expressions vanish. Subtracting $4b/5$ times the first from the second gives $-42b^2/5=0$, so $b=c=0$. This leaves only positive weights.
+
+For the other cases we can multiply $T$ by a nonzero scalar $\lambda$ and simultaneously replace $(e,z,f)$ by $(\lambda e,z,\lambda^{-1}f)$, preserving $e=v$ for the new tensor. This multiplies $a,t$ by $\lambda^4,\lambda^3$ respectively. After scaling, use~\eqref{eq:shear}: it sends $t$ to $t+sa$ and $b$ to $b-st-s^2a/2$. Imposing $\tr M=0$ gives exactly two remaining charts:
+\begin{align*}
+ \text{I: } &a=0,\quad t=1,\quad b=0,\quad g=-5c^2/3;\\
+ \text{II: } &a=1,\quad t=0,\quad h=-15bu+6b-5c^2.
+\end{align*}
+All scalings preserve the zero tests by homogeneity.
+
+\newpage
+\paragraph{Exact elimination.}
+For reproducibility we specify the rings, equations and reductions. Number $e,z,f$ by $0,1,2$ and write $\bar i=2-i$. In each chart form
+\[
+ L_i=G(T_{ijk})_{jk},\qquad M=G(\tr L_iL_j)_{ij},\qquad
+ A=M-L_0,\qquad R=\sum_{i=0}^2 L_i\otimes L_{\bar i}.
+\]
+Here $L_i$ refers to the indicated Witt vector. By the lemma the following five polynomials must vanish:
+\begin{equation}\label{eq:ideal}
+         \tr M^2,\qquad \tr A^2,\qquad \det A,\qquad \tr R^3,\qquad \tr R^4.
+\end{equation}
+Compute the reduced Gr\"obner basis of their ideal in graded reverse lexicographic order, with variables listed from greatest to least. The calculation over $\QQ$ in chart I, variables $(h,c,u)$, gives $[1]$. In chart II, variables $(g,c,b,u)$, it gives
+\[
+ \begin{gathered}
+ g^2+\tfrac{121801}{236196}b,\qquad cg+\tfrac{2443}{59049},\qquad
+ c^2-\tfrac{49}{243}b,\qquad bg+\tfrac{349}{1701}c,\\
+ bc-\tfrac{28}{349}g,\qquad b^2+\tfrac4{243},\qquad u-\tfrac{31}{81}.
+ \end{gathered}
+\]
+To evaluate the extra graph, put $D_{ijk}=\tr(L_iL_jL_k)$ and $U_i=G(D_{ijk})_{jk}$. The former is symmetric by cyclicity and self-adjointness and is the contraction of one triangle with its three external slots fixed. The three expanded vertices themselves form a triangle around the unexpanded one. Consequently
+\[
+      Z_H(T)=\sum_{i,j,k=0}^2 T_{ijk}\tr(U_{\bar i}U_{\bar j}U_{\bar k})
+           \equiv -\tfrac5{24}b \pmod{\text{ideal of~\eqref{eq:ideal}}}.
+\]
+Thus $Z_H=0$ contradicts $b^2=-4/243$. All ideal relations over $\QQ$ hold also at complex common zeros. This finishes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Verification.}
+The accompanying \texttt{prism\_check.py} computes these bases and the remainder using Python 3 and SymPy (tested with 1.14.0); its local symbol \texttt{d} denotes $u$. Run \texttt{python3 prism\_check.py}. Reducing triangle entries before the last contraction changes nothing modulo the ideal. This is an exact computer-assisted step, not a numerical root search. The following certificates allow the required consequences to be checked without trusting the Gr\"obner basis algorithm.
+
+\newpage
+\section{Certificates for the two charts}
+Write $p_0,\ldots,p_4$ for the expressions in~\eqref{eq:ideal}, in the displayed order. Only membership in their ideal is needed, not a proof that any proposed basis is complete.
+
+\paragraph{Chart I.}
+Expansion gives $p_1-p_0=-4(h+c(u+1))$. On substituting $h=-c(u+1)$ one finds
+\[
+         p_4-\tfrac56 p_0^2=-24c^2.
+\]
+Thus $c=h=0$. Now $p_2=(2u-1)(3u-1)^3$, whereas $p_3$ at $u=1/2,1/3$ equals $9/8,1$, respectively. This rules out the chart directly.
+
+\paragraph{Chart II.}
+Here is a straight-line certificate for the seven relations on the preceding page. All operations are rational polynomial arithmetic in the same graded reverse lexicographic order $(g,c,b,u)$. To take a remainder, cancel the leading term using the first listed divisor whose leading monomial divides it; if none does, move that term to the remainder and continue. To normalize a nonzero polynomial, divide by its leading coefficient.
+
+Start with an empty list. For $i=0,\ldots,4$ append the normalized remainder of $p_i$ by the rows already present in insertion order, giving rows $q_0,\ldots,q_4$. For each pair $i,j$ below, in reading order, put $m_i=\operatorname{LM}(q_i)$, $m_j=\operatorname{LM}(q_j)$ and $m=\operatorname{lcm}(m_i,m_j)$. Append the normalized remainder of
+\[
+                   (m/m_i)q_i-(m/m_j)q_j
+\]
+by all existing rows, now ordered by \emph{increasing} leading monomial (ties by insertion order). Row numbers always refer to insertion order, starting at zero.
+\begin{center}\begin{minipage}{0.78\linewidth}\small
+\begin{verbatim}
+ 1,0   5,4   5,1   3,1   5,3   6,0  10,6  11,7  12,8
+11,1  11,9  12,9   8,6  17,10 17,6  19,11 18,12 19,1
+18,9  19,9  20,13 20,14 20,16 24,16 28,27 28,14 28,1
+28,21 22,10 33,17 34,23 35,24 35,17 35,11 35,12 34,1
+40,17 37,26 34,4  43,12 43,26 45,22 45,17 45,1  45,11
+47,26 50,41 51,46 51,28 53,28 51,39 51,49 50,24 57,49
+53,1  59,49 60,20 61,56 62,43 63,59 64,60 65,61 65,51
+65,57 64,17 69,17 64,45 71,45 64,35 72,35 63,55 72,55
+76,75 77,70  5,2  79,76 80,77 81,64 82,64 83,65 81,74
+85,71
+\end{verbatim}
+\end{minipage}\end{center}
+The seven displayed polynomials each have remainder zero by the resulting 87 rows in increasing leading-monomial order. Since each new row is an ideal combination of earlier rows, this certifies membership. The script reconstructs the division identities. Finally one can reduce $Z_H$ directly by the seven relations: the ten entries of $D$ in order~\eqref{eq:order} reduce to
+\[
+ (3b,\tfrac67c,\tfrac{16}{81},-\tfrac5{81},\tfrac{174}{349}g,-\tfrac{85}{324}b,
+ -\tfrac{24}{349}g,-\tfrac{25}{81}b,\tfrac{421}{567}c,\tfrac{650}{19683}).
+\]
+
+\newpage
+\section{Consequence for spin targets}
+Let $S$ be a symmetric spin interaction of rank $r$ with vertex activities $h$. For a connected loopless cubic base $B$, write $\Delta_B$ for the weighted spin sum on its even Cai--F\"urer--Immerman twist minus that on its odd twist. For clarity, the cubic tensor in this application is not the interaction itself. For three increasing pairs $(a_i,b_i)$, let $z_i(J)=a_i$ if $i\in J\subseteq\{1,2,3\}$ and $b_i$ otherwise. Put
+\begin{align*}
+ F(x,y,z)&=\sum_j h_j S_{jx}S_{jy}S_{jz},\\
+ C_\epsilon&=\prod_{|J|\equiv\epsilon\ (2)} F(z_1(J),z_2(J),z_3(J)),\\
+ H_3((a_i,b_i)_{i=1}^3)&=\left(\prod_{i=1}^3 h_{a_i}h_{b_i}\right)(C_0-C_1).
+\end{align*}
+Factor $\bigwedge^2 S=QQ^t$ over $\CC$ with $\binom r2$ independent columns, using congruence diagonalization. Wang's exterior-square formula~\cite[Theorem 4.1]{W}, absorbing the two factors of $Q$ at the ends of each edge as in~\cite{P}, gives
+\[
+       \Delta_B=2^{1+|E(B)|-|V(B)|}Z_B(T),\qquad
+       T=(Q^t)^{\otimes3} H_3\in\Sym^3(\CC^{\binom r2}).
+\]
+The formula before factorization is a polynomial identity for real inputs and therefore holds over $\CC$ as well.
+
+\begin{corollary}
+For $r\le3$, the even and odd spin sums coincide on every connected loopless cubic base if and only if they coincide on the ten bases above.
+\end{corollary}
+\begin{proof}
+For $r\le1$ the edge operator is zero. Otherwise $\binom r2\le3$, and the scalar in the formula is nonzero. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+\paragraph{Scope.}
+This concerns simultaneous vanishing, not the sign or nonvanishing of any particular twist. The tensor example separating prisms from the ten tests is not asserted to come from a spin target. No conclusion for larger dimensions is drawn here. This anonymous proof draft is for review; it makes no priority, peer-review or formal-verification claim.
+
+\begin{thebibliography}{9}\footnotesize\raggedright
+\bibitem{P} Companion note, \emph{Which spin targets are blind to every cubic parity twist?} Theorem 1 and its proof, \texttt{v10/parity.tex}.
+\bibitem{FFT} A. Schrijver, Tensor subalgebras and first fundamental theorems in invariant theory. \doi{10.1016/j.jalgebra.2007.10.039}.
+\bibitem{W} Y. Wang, \emph{Exact CFI Parity Formulas for Spin Models}, Zenodo preprint, version 1.0, Theorem 4.1. \doi{10.5281/zenodo.23230668}.
+\end{thebibliography}
+\end{document}

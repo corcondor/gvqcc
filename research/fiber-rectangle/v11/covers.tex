@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{When topology hides a cubic tensor}
+\newcommand{\shortTitle}{Planar blindness and the genus of a witness}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ncal}{\mathcal N}
+\begin{document}
+\heading{When topology hides a cubic tensor}
+\begin{abstract}
+Vanishing on all planar cubic graphs is strictly weaker than vanishing on all cubic graphs. A tensor counting covers of the Heawood graph separates these conditions; a smaller example uses dimension 24. More generally every orientable genus occurs as the least genus of a nonzero contraction, even with simple bipartite 3-connected witnesses. In sharp contrast, for real tensors in a positive definite metric the cube alone suffices, with an explicit norm bound. We describe the corresponding implications for parity detection by spin models, distinguishing definiteness of the pairing from positivity of the entries.
+\end{abstract}
+
+\section{Three different questions}
+Place $T\in\Sym^3(\CC^d)$ at each vertex of a cubic graph $B$ and pair the three slots along edges using $x^t y$, without complex conjugation. In standard coordinates,
+\[
+ Z_B(T)=\sum_{a:E(B)\to[d]}\prod_{v\in V(B)} T_{a(e_1(v)),a(e_2(v)),a(e_3(v))}.
+\]
+Here $e_1(v),e_2(v),e_3(v)$ list the incident edges. Parallel edges are distinct. Test graphs are finite, connected, nonempty and loopless unless stated otherwise. For a change of coordinates the edge pairing in the new basis must be used too. All nonsingular symmetric forms over $\CC$ are equivalent; a real model with an indefinite form need not remain real in orthonormal complex coordinates.
+
+Let $\Ncal_{\rm all}(d)$ be the common zero locus for all test graphs and $\Ncal_g(d)$ that for graphs of orientable genus at most $g$. At the other extreme $Z_B=0$ is a single hypersurface for a specified $B$. We ask which inclusions
+\[
+ \Ncal_{\rm all}(d)\subseteq\cdots\subseteq\Ncal_1(d)\subseteq\Ncal_0(d)\subseteq\{T:Z_B(T)=0\}\qquad(B\text{ planar})
+\]
+are equalities. By Part X \cite{X}, $\Ncal_{\rm all}$ is the orthogonal null cone. One must not use arbitrary tensor pairings in place of the planar tests: a pairing diagram may need handles.
+
+\begin{theorem}\label{th:main}
+For $d\ge24$ one has $\Ncal_{\rm all}(d)\subsetneq\Ncal_0(d)$. For each $g\ge1$ and $d\ge78g-36$ one has $\Ncal_g(d)\subsetneq\Ncal_{g-1}(d)$. The latter separation has a simple bipartite 3-vertex-connected witness of genus exactly $g$.
+\end{theorem}
+
+\newpage
+\section{A single cube in the real definite case}
+Let $L_i$ be the symmetric matrix $T_{iab}$ in indices $a,b$ and let $P_k=C_k\mathbin{\square}K_2$ be the $k$-prism. A slice across a rung gives
+\[
+ M=\sum_i L_i\otimes L_i,\qquad Z_{P_k}(T)=\Tr(M^k),\quad k\ge3.
+\]
+Indeed the two endpoints of a rung share the index $i$ and the two rail edges on each side carry the two open indices. Closing the rails takes a trace.
+
+\begin{proposition}[Quantitative cube test]\label{prop:cube}
+For a real symmetric cubic in a real orthonormal basis, and every $j\ge2$,
+\[
+                Z_{P_{2j}}(T)\ge \left(\frac{\|T\|_F^2}{d}\right)^{2j}.
+\]
+In particular the cube ($j=2$) vanishes if and only if $T=0$.
+\end{proposition}
+\begin{proof}
+Let $w=\sum_a e_a\otimes e_a$. Then $w^tw=d$ and $w^t M w=\sum_{i,a,b} T_{iab}^2$. Some eigenvalue of the real symmetric $M$ is at least this Rayleigh quotient. All even powers of the eigenvalues are nonnegative.
+\end{proof}
+
+The cube is simple, bipartite, planar and 3-connected. It has the least possible order of a universal \emph{single} connected simple planar cubic test for real tensors in each dimension $d\ge2$. To see necessity of bipartiteness, in dimension two take $p=(1,i)/\sqrt2$, $b=\overline p$, and the real tensor $p^{\otimes3}+b^{\otimes3}$. It has value two on every connected bipartite test and zero on every nonbipartite one: only opposite choices pair. A simple cubic bipartite graph has even order at least six; at six the only possibility is the nonplanar $K_{3,3}$. This is a statement about the tensor test, not a minimality assertion for every restricted target set.
+
+\paragraph{Spin consequence.}
+For a symmetric spin interaction $A$ and activities $h$, the difference $\Delta_B$ of the even and odd CFI spin sums satisfies \cite[Theorem 4.1]{W}
+\[
+   \Delta_B=2^{1+|E(B)|-|V(B)|} Z_B(T),\qquad
+   T=(R^t)^{\otimes3}H,\qquad RR^t=\bigwedge^2 A.
+\]
+Here $H$ is the vertex contrast of \cite[(13)]{W}, recalled in \cite{X,U}. If $A$ is real positive or negative semidefinite and $h$ is real, $\bigwedge^2 A$ is positive semidefinite. Choose a real $R$ with $d$ columns for this bound. Thus the cube tests universal blindness with no parallel edges, and $\Delta_{P_4}\ge32(\|T\|_F^2/d)^4$ for $d=\binom{\operatorname{rank} A}2>0$. The case $d=0$ is identically zero.
+
+\newpage
+\section{Tensors for covers}
+For each edge of a connected cubic graph $H$ use two basis vectors indexed by its two directed versions, called arcs. An arc $a$ pairs to one with its reversal $\bar a$ and to zero otherwise. This real form is a direct sum of hyperbolic planes. If $a_v,b_v,c_v$ are the arcs leaving $v$, define
+\begin{equation}\label{eq:cover}
+ D_H=\sum_{v\in V(H)}[a_v,b_v,c_v],\qquad
+ [x_1,x_2,x_3]=\sum_{\pi\in S_3}x_{\pi(1)}\otimes x_{\pi(2)}\otimes x_{\pi(3)}.
+\end{equation}
+We identify each arc with its basis vector. For multigraphs the arc specifies the edge, not just its two endpoints.
+
+\begin{lemma}\label{lem:cover}
+$Z_B(D_H)=\#\Cov(B,H)$, counting maps with the images of all incidences, not dividing by automorphisms.
+\end{lemma}
+\begin{proof}
+At a vertex the choice of a summand specifies the image vertex and a bijection between the three outgoing arcs there and those at the original vertex. Edge weights enforce precisely that reversals correspond. Thus surviving summands are the locally bijective maps, each of weight one. They are onto by lifting paths in the connected target. Lifting an edge bijects the fibers of its endpoints, so the fiber size is a common positive integer.
+\end{proof}
+
+In particular, to classify planar vanishing even for this special family one has to decide existence of planar covers of the corresponding cubic graphs. This is related to Negami's planar cover question \cite{N}. For projective-planar $H$ the spherical double cover gives a planar witness (take a component if disconnected). We do not assume the converse or reduce the unrestricted Negami conjecture to the cubic case.
+
+\paragraph{A robust obstruction.}
+Every cyclically nonbacktracking walk projects under a cover to one of the same length. Thus a cover of a simple graph of girth at least six also has girth at least six. A plane cubic graph has no immediate reversal on a facial boundary, even when a bridge is traversed twice. Consequently each face would have length at least six, giving $6F\le 2E=3V$, contrary to $V-E+F=2$. This reasoning uses facial walks, not an assumption that face boundaries are simple.
+
+More generally, in a cellular orientable embedding of genus $h$ of a cubic graph with girth at least $l$ one has
+\[
+   2-2h\le |V|\left(-\tfrac12+\tfrac3l\right).
+\]
+For $l>6$, larger connected covers of such a target require linearly growing genus. A minimum-genus embedding may be taken cellular by thickening the graph and capping the boundary.
+
+\newpage
+\section{One handle: an exact count}
+Let $H$ be the Heawood graph with vertices $P_i,L_j$ for $i,j\in\mathbb Z/7$, where $P_i\sim L_j$ exactly for $i-j\in\{0,1,3\}$. The six ordered nonzero differences of these three residues are precisely the six nonzero residues. Hence any two points have a unique common line and dually. It follows that $H$ is connected, cubic, has no squares, and has girth six (a noncollinear triple gives a hexagon).
+
+\begin{center}
+\begin{tikzpicture}[scale=.90,font=\small]
+\foreach \i in {0,...,6}{
+ \coordinate (p\i) at ({-4+2.0*cos(90+360*\i/7)},{2.0*sin(90+360*\i/7)});
+ \coordinate (l\i) at ({-4+1.23*cos(68+360*\i/7)},{1.23*sin(68+360*\i/7)});}
+\foreach \i in {0,...,6}{\foreach \j in {0,1,3}{\pgfmathtruncatemacro{\k}{mod(\i-\j+7,7)}\draw[ink!48] (p\i)--(l\k);}}
+\foreach \i in {0,...,6}{
+ \node[draw=teal,circle,fill=white,inner sep=1.5pt] at (p\i) {$P_{\i}$};
+ \node[circle,fill=ink,text=white,inner sep=1.5pt] at (l\i) {$L_{\i}$};}
+\foreach \i/\x in {0/{P_0},1/{L_0},2/{P_1},3/{L_5},4/{P_5},5/{L_4}}{
+ \coordinate (r\i) at ({3.05+1.65*cos(90-60*\i)},{1.65*sin(90-60*\i)});}
+\draw[very thick,teal] (r0)--(r1)--(r2)--(r3)--(r4)--(r5)--cycle;
+\foreach \i/\x in {0/{P_0},1/{L_0},2/{P_1},3/{L_5},4/{P_5},5/{L_4}}{
+ \node[draw=ink,fill=white,circle,inner sep=1.8pt] at (r\i) {$\x$};}
+\node[teal] at (-4,-2.65) {14 vertices, 21 edges};
+\node[teal] at (3.05,-2.65) {one of seven torus faces};
+\end{tikzpicture}
+\end{center}
+
+The cyclic order of the three differences $0,1,3$ at every point and line gives a torus embedding. The seven translates of the displayed hexagon (clockwise from $P_0$) use every directed edge exactly once. Each vertex has one cyclic order of its three incident edges, giving a surface, with Euler characteristic $14-21+7=0$. Consequently
+\[
+  Z_B(D_H)=0\quad(B\text{ planar}),\qquad
+  Z_H(D_H)=|\operatorname{Aut} H|=336.
+\]
+Indeed a self-cover is an automorphism. The point triples on the lines form the Fano plane: labeling the seven nonzero elements of $\mathbb F_8$ by successive powers of a root of $x^3+x+1$ gives the lines $j+\{0,1,3\}$ as triples summing to zero. Preserving the parts is equivalent to an additive bijection of $\mathbb F_2^3$ (fix zero), giving $7\cdot6\cdot4=168$ choices. The duality $P_i\leftrightarrow L_{-i}$ doubles this. This calculation can also be verified with just $7!$ permutations, without enumerating cubic graphs.
+
+The tensor has dimension 42. The exact spin realization of \cite[Corollary 4]{U} then gives $\Delta_H=2^{1+21-14}\,336=86016$, whereas $\Delta_B=0$ for every planar base. The surface restriction is on the base $B$, not on the larger CFI graphs.
+
+\newpage
+\section{Every genus threshold occurs}
+\begin{proof}[Proof of the genus assertion of Theorem~\ref{th:main}]
+Take $g$ copies of the cellular torus drawing above, arranged in a chain. Each intermediate copy uses two distinct hexagonal faces for the previous and next connections, say the displayed face and its translate by one. These faces have only one common edge. In each chosen face choose three alternating edges avoiding that common edge. Subdivide each chosen edge twice. For each consecutive pair of copies, cut a disk out of the interior of each of their facing hexagons and join the boundary circles by a cylinder. Connect the six new subdivision vertices on one side to the six on the other by a noncrossing matching across the cylinder. Their colors in the bipartition alternate in cyclic order, since the three chosen directed sides all start in the same part. An order-reversing cyclic matching can thus be chosen to join opposite parts. The resulting $H_g$ is simple cubic bipartite and lies on the connected sum of the $g$ tori. It has
+\[
+                |V(H_g)|=14g+12(g-1)=26g-12.
+\]
+It is 3-edge-connected. For the original $H$, translations and duality give vertex transitivity; a smallest shore of a minimum cut of size at most two would have disjoint or identical translates by edge-cut submodularity. Its set stabilizer would therefore be transitive on the shore, giving each vertex there the same positive external degree. Its order would be at most two, impossible in a simple cubic graph. For $H_g$, a cut of size at most two cannot split the original vertices within any copy of $H$ by the edge-disjoint replacements of old edges. Adjacent copies cannot be on different sides, since three disjoint routes through their chosen edges already suffice. A separated nonempty set of subdivision vertices would have to lie on just one subdivided edge, spending two cut edges there and at least one more on the cylinder. Thus no such cut exists.
+
+A simple cubic 3-edge-connected graph is 3-vertex-connected. A cut vertex would give a bridge. If deleting two vertices separates components, each component requires at least three edges to the deleted pair. Hence the pair is nonadjacent and there are just two components with three links each. One deleted vertex sends at least two links to the first component, the other at least two to the second. Grouping each with its majority component gives an edge cut of size at most two.
+
+For any cover of $H_g$, retain the preimages of the $g$ disjoint subdivided Heawood cores. In each preimage, smoothing the subdivision vertices gives a nonempty cover of $H$, nonplanar by the face argument. An orientable surface containing $g$ disjoint nonplanar subgraphs has genus at least $g$: take disjoint connected regular neighborhoods of one nonplanar component of each; the sum of their genera is at most the ambient genus by cutting along the boundary circles and using Euler characteristic. Therefore $D_{H_g}$ has no witness of smaller genus. Its contraction on $H_g$ is positive by the identity cover. The dimension is $3|V(H_g)|=78g-36$; extending by zero in orthogonal directions preserves contractions.
+\end{proof}
+
+\newpage
+\section{A smaller planar obstruction}
+We finish Theorem~\ref{th:main} without requiring a cover of a single simple template. For each $i\in\mathbb Z/6$ take two hyperbolic pairs $(a_i,\bar a_i)$ and $(b_i,\bar b_i)$, twelve pairs in all. Distinct pairs are orthogonal, paired vectors have inner product one and all basis vectors are isotropic. In dimension 24 take the tensor
+\begin{equation}\label{eq:rim}
+      D=\sum_{i\in\mathbb Z/6}
+       \left([\bar a_{i-1},a_i,b_i]+\bar b_i^{\otimes3}\right).
+\end{equation}
+In a nonzero term each vertex is either a rim vertex of index $i$, with a predecessor of index $i-1$, a successor of index $i+1$ and a spoke to a hub of index $i$, or a hub with three spokes to rim vertices of its index. These choices are made separately at each vertex. All contributions are nonnegative integers in this basis.
+
+Rims form directed cycles of length a multiple of six. No two hubs are adjacent or have a common neighbor, and a single rim vertex has only one spoke. A cycle containing just one hub must traverse a nonempty segment of a rim between distinct vertices of the same index. Such a segment has length at least six. A cycle containing at least two hubs has length at least six by their pairwise distance. This also excludes parallel edges. Thus no planar graph can contribute.
+
+Conversely, take three disjoint hexagons and join each group of three equally indexed vertices to a new hub, one per index. This 24-vertex graph has a contributing assignment and therefore nonzero value. In fact no smaller graph can contribute: the number of rim vertices of any index is the same for all indices, and is three times the number of hubs of that index. This proves the remaining assertion, also in higher dimensions by zero extension. We do not assert that dimension 24 is necessary.
+
+\paragraph{A limitation of a single-edge grading.}
+Both examples have a closed nonzero summand. Assigning opposite weights to paired labels and strictly positive sums to all occupied triples is therefore impossible, even after changes of basis by the unrestricted criterion of \cite{X}. In contrast, flags on the \emph{whole open boundary} characterize planar vanishing \cite{F}. This shows why simply reusing the edge weights from Part X would miss some planar zeros. The examples over a real split form translate to ordinary complex tensors using an isometry on each hyperbolic plane, not to real tensors with the positive dot product.
+
+\newpage
+\section{From one planar test to infinitely many polyhedral tests}
+A nonzero contraction on a general graph can be amplified by a cyclic cover, but an arbitrary cyclic cover may require handles. For the ten tests of~\cite{T} the cut can be chosen to keep the sphere. This gives a different kind of intermediate statement between a universal identity and a single evaluation.
+
+\begin{proposition}[Two families with bounded gaps]\label{prop:amplify}
+Let $2\le d\le3$ and $T\in\Sym^3(\CC^d)$ be outside the ordinary orthogonal null cone. For at least one of the following two families, every interval of $d^2$ consecutive positive indices sufficiently far out contains a nonzero test:
+\begin{enumerate}
+\item the prisms $P_j$, $j\ge3$;
+\item the spherical $j$-sheeted cyclic lifts of the ten-vertex test of~\cite{T}, branched at the interiors of two of its expansion triangles.
+\end{enumerate}
+All graphs in these families are simple planar three-vertex-connected cubic graphs. Their orders are $2j$ and $10j$ respectively. In dimension one the nonzero case is immediate.
+\end{proposition}
+\begin{proof}
+For the prisms the transfer matrix has size $d^2$. If any prism has nonzero value, use the power-trace observation below. Otherwise the ten-test theorem implies that the graph $Q$ formed from $K_4$ by expanding three vertices to triangles has nonzero value. Two of the three triangular faces are nonadjacent; they are both adjacent to a face inherited from a common face of the tetrahedron. Draw a simple arc between their interiors through this common face, crossing exactly two edges. Cut both edges in the direction across the arc from one side to the other. Contract all remaining indices with the two input and two output ends open, giving a matrix $N$ of size $d^2$. The unslit value is $\Tr N$. Glue $j$ copies of the slit sphere cyclically, matching the two banks in order; the value is $\Tr(N^j)$. The resulting surface is a sphere: this is the usual map $z\mapsto z^j$ on the Riemann sphere with the two branch values moved to the chosen endpoints. All graph vertices and edges lift without ramification.
+
+To check connectivity and simplicity, lift the dual triangulation with the branch points as its two chosen vertices. These are nonadjacent, so each dual edge has at least one unbranched endpoint. No lifted edges are loops or parallel: at an unbranched endpoint each incident base edge has exactly one lift. No triangle contains both branch points, so all faces remain triangles. This is a simple sphere triangulation with at least four vertices. Its dual is a simple 3-connected cubic plane graph, by the polyhedral duality theorem. Equivalently, a dual cut of size one or two would give a loop or double edge in the triangulation, and cubic 3-edge-connectivity suffices as shown in Section 5.
+
+\newpage
+For any square matrix the traces of its positive powers are sums of powers of the distinct nonzero eigenvalues with their multiplicities, even with Jordan blocks. If there are $s>0$ such eigenvalues, $s$ consecutive zero traces would contradict Vandermonde invertibility. In both cases $s\le d^2$, proving the assertion.
+\end{proof}
+
+\paragraph{The second family is necessary for this pair of tests.}
+Take a Witt basis $e,z,f$ with $e,f$ paired and $z$ of length one. Use the \emph{covariant} tensor supported on permutations of $eez$ and on $fff$, all with coefficient one. The prism transfer has cube zero; its only nontrivial chains of basis states, up to reversing the transfer convention, are $ee\to ff$, $zf\to fe\to ez$ and $fz\to ef\to ze$. The ten-vertex graph instead gives 2, as in~\cite{T}. Thus even all the prisms together would miss a nonzero response. This example is real with a split pairing. The realization theorem~\cite{U} makes it a spin example in a larger ambient dimension, but does not claim that the realizing interaction has rank three.
+
+\paragraph{A wider version.}
+The same argument applies to any simple 3-connected planar cubic witness with more than four vertices, in every tensor dimension. Its dual is a simple plane triangulation on more than four vertices and therefore has two nonadjacent vertices at distance two: otherwise connectedness would make it complete. A two-edge dual path supplies the slit. The order at index $j$ is then $j$ times the initial order and the same bound on gaps applies. The tetrahedron alone has no such pair of dual vertices. This construction differs from the expanding covers of Part X: there the new graph need not be planar, while here the branch geometry preserves the sphere but does not give expansion.
+
+\section{Implications and scope}
+For spin models, the distinction between three parameters matters: the number of spin states, the rank of the interaction, and the dimension of the tensor after exterior-square compression. For rank three the latter is three. In these dimensions a small fixed family of simple planar tests already detects every tensor outside the usual null cone; see \cite{T,E}. This remains true without reality assumptions. The obstruction in~\eqref{eq:rim} does not contradict that result. We have bounded the first possible exceptional tensor dimension between 4 and 24, not located it exactly.
+
+The spin realizations of the cover examples have signs in some part of their weights. Strictly positive interaction entries with signed activities are allowed, as are signed interactions with all activities one. For strictly positive entries \emph{and} positive activities, the limiting construction in \cite{U} gives a quantitative warning instead of an exact counterexample. Take one sequence of positive interactions there, rescaled so the transformed tensors converge to a copy of $D_H$. By continuity the normalized responses $2^{|V|-|E|-1}\Delta_B$ tend to zero for every fixed planar $B$, and to 336 on $H$. Thus no fixed finite list of planar tests gives a uniform lower bound separated from zero for these rescaled positive targets with a nonvanishing Heawood response. This is a pointwise limit, not simultaneous zero for one positive target.
+
+\paragraph{Status.}
+These are proposed proofs, not an external review or a claim about priority. The finite checks and selected Lean lemmas are described separately in the companion guide. They do not certify the whole topological or invariant-theoretic argument.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{W} Y. Wang, Exact CFI Parity Formulas for Spin Models, version 1.0. \doi{10.5281/zenodo.23230668}.
+\bibitem{N} P. Hlin\v en\'y, 20 Years of Negami's Planar Cover Conjecture. \doi{10.1007/s00373-010-0934-9}.
+\bibitem{X} Companion Part X, Which spin targets are blind to every cubic parity twist?, \texttt{v10/parity.tex}.
+\bibitem{F} Companion note on flags and planar tensor contractions, \texttt{v11/flags.tex}.
+\bibitem{U} Companion note on realizing cubic tensors by spin interactions, \texttt{v11/realize.tex}.
+\bibitem{T} Companion note on ten polyhedral tests, \texttt{v11/ternary.tex}.
+\bibitem{E} Companion elementary argument for the three-connected test, \texttt{v11/elementary.tex}.
+\end{thebibliography}
+\end{document}

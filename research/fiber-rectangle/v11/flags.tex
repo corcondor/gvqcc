@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Flags on tensor powers for planar cubic contractions}
+\newcommand{\shortTitle}{Planar cubic contractions and flags}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\heading{Flags on tensor powers for planar cubic contractions}
+\begin{abstract}
+A complex symmetric cubic vanishes on all closed planar networks containing a cubic vertex exactly when the spaces of open strands admit compatible weighted flags. Bends preserve weight and cubic vertices strictly raise it. We give a single family of flags valid at all widths, a finite linear-algebra test at each width, and auxiliary tensors imposing looplessness, simplicity or absence of bridges. The proof permits cancellation. No effective bound on the width needed in general is obtained.
+\end{abstract}
+
+\section{A criterion without graph variables}
+Let $V=\CC^d$, $d\ge1$, with bilinear pairing $x^ty$. For $T\in\Sym^3 V$, write $Z_B(T)$ for the scalar obtained by placing $T$ at each vertex of a cubic graph $B$ and pairing the two slots of each edge. A loop uses two slots. With no planarity restriction, vanishing on all connected loopless cubic multigraphs is equivalent to the orthogonal null-cone condition of~\cite{P}: in a suitable hyperbolic basis all occupied triples have positive total weight, with opposite integer weights on each dual pair and zero on a possible leftover unit vector. Here we allow weights on whole spaces of strands, not necessarily sums of one-strand weights.
+
+First let $S\in\Sym^3 W$ with $W=\CC^q$, in standard coordinates, and allow loops. Later we substitute either $S=T$ or $S=T\otimes U$ with the three pairs of slots grouped. Set $X_n=W^{\otimes n}$, $X_0=\CC$. Use these arrows between the $X_n$:
+\begin{itemize}
+\item Neutral: a cup $1\mapsto\sum_i e_i\otimes e_i$ and a cap $x\otimes y\mapsto x^ty$.
+\item Marked: the four maps $S_j:X_j\to X_{3-j}$, $0\le j\le3$, whose matrix entries are $S$ with $j$ input indices and $3-j$ output indices.
+\end{itemize}
+In each case include all $\id^{\otimes a}\otimes(\cdot)\otimes\id^{\otimes b}$, $a,b\ge0$: the affected strands are consecutive. In particular an insertion may occur in any gap.
+
+\begin{theorem}[Simultaneous flags]\label{th:flag}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $Z_B(S)=0$ on every nonempty connected planar cubic multigraph, loops allowed.
+\item For every $n\ge0$ there is a choice, simultaneous in $n$, of a Hermitian orthonormal basis of $X_n$ with rational weights in $(0,1)$ such that, at each nonzero matrix entry of an arrow, the output weight equals the input weight for a neutral arrow and strictly exceeds it for a marked arrow.
+\end{enumerate}
+\end{theorem}
+The Hermitian metric is only for splitting flags. No contraction conjugates an entry of $S$. Equivalently the bases diagonalize Hermitian weight operators, and the subspaces of weight at least $t$ form decreasing flags.
+
+\newpage
+\section{Sweeps and traces}
+A path is a finite sequence of composable arrows. Call it positive if it contains a marked arrow. A closed path starts and ends at the same $X_n$; its value is the trace of the composite. Its width is the greatest level visited, including its endpoints.
+
+\begin{lemma}\label{lem:sweep}
+Condition 1 of Theorem~\ref{th:flag} is equivalent to zero value on every positive closed path.
+\end{lemma}
+\begin{proof}
+Draw each arrow in a horizontal strip, with unaffected strands going straight through. To take the trace, identify the ends of the stack in the time direction, in order. The resulting cylinder embeds in the plane as an annulus. Smooth out the bends. A vertex-free circle contributes $q$; the other components contribute their $Z_B(S)$ by the index sum. At least one component has vertices. Conversely, draw any plane cubic graph with distinct heights for all vertices and edge extrema, edges locally monotone at their ends, and no other horizontal tangencies. Such a drawing follows, for instance, by taking polygonal arcs in general position and rounding corners. Sweep from below to above, listing the cut edges from left to right. At an extremum we insert a cup or cap, and at a vertex we apply a marked arrow. Locality gives consecutive strands, and symmetry makes the order at a vertex immaterial. This is a path from $X_0$ to $X_0$ of value $Z_B(S)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:flag}]
+The weight rules give zero diagonal on every positive closed path. For the converse, take the \emph{algebraic} direct sum $X=\bigoplus_{n\ge0}X_n$. Extend each arrow by zero on the other summands. Let $A$ be the span of paths, including the level projections $p_n$ as paths of length zero. It is an algebra, not required to have a global identity. The span $J$ of positive paths is a two-sided ideal.
+
+Every $u\in J$ is nilpotent. Indeed, each $u^k$ for $k\ge1$ is a finite linear combination of positive paths. Closed ones have trace zero by the lemma, and the others are off diagonal. The operator $u$ is supported on finitely many levels, so on their finite-dimensional sum the power traces imply nilpotence by Newton's identities.
+
+Take a maximal chain $\mathcal C$ of $A$-invariant subspaces of $X$ (Zorn's lemma). It contains $0,X$ and is closed under unions and intersections of nonempty subchains by maximality. Each $x\ne0$ lies at a jump $L\subsetneq H$: take the union of chain members missing $x$ and the intersection of those containing $x$. No member intervenes. The quotient $Y=H/L$ is simple, since an intermediate invariant subspace could be inserted in the chain. In fact $JY=0$: otherwise $JY=Y$, and for $0\ne y\in Y$ one has $Ay=Y$ since a finite sum of level projections fixes a representative. Thus $Jy=JAy=Y$, so some $u\in J$ fixes $y$, impossible for a nilpotent operator.
+
+\newpage
+Every chain member splits by levels because of the $p_n$. At each jump take the spaces
+\[
+ D_n(L,H)=(H\cap X_n)\ominus(L\cap X_n),
+\]
+using the standard Hermitian inner product. For fixed $n$ the nonzero spaces are an orthogonal decomposition of $X_n$: the restricted chain is finite, and each consecutive pair in it comes from the jump of a vector in the larger but not the smaller space. Thus there are at most countably many jumps in all. Give them distinct rational weights in $(0,1)$, with \emph{larger} weight for a \emph{lower} jump in the inclusion order. This is possible by enumerating the jumps and inserting each weight between its already assigned neighbors, using $0,1$ as endpoints.
+
+A neutral arrow maps each $D_n(L,H)$ to the space for the same jump at its target: it preserves $H$ and its Hermitian adjoint, also neutral, preserves $L$. A marked arrow maps $H$ into $L$ since it belongs to $J$, so all output components have strictly larger weight. Choose orthonormal bases of the displayed spaces. These choices work on every level at once.
+\end{proof}
+
+\section{Finite width and finite witnesses}
+\begin{proposition}\label{prop:width}
+Retain only levels $0,\ldots,N$ and arrows with both ends there. Write $D=\sum_{n=0}^N q^n$. The following tests agree:
+\begin{enumerate}
+\item every positive closed path of width at most $N$ has zero value;
+\item the weight rule holds on these levels with weights in $\{0,\ldots,D-1\}$;
+\item every positive closed path of width at most $N$ and length at most $D^2$ has zero value.
+\end{enumerate}
+When the tests fail, a nonzero connected planar cubic contraction exists with at most $D^2$ vertices. The tests can be performed by linear algebra over the field of entries of $S$.
+\end{proposition}
+\begin{proof}
+The same chain proof now has at most $D$ jumps. For the length bound, let $A_k$ be the span of all paths of length at most $k$, including the projections. These subspaces of $\End(\CC^D)$ have $\dim A_0\ge1$. To pass to the next span, adjoin all left products by single arrows. Equality at one step implies stabilization, so $A_{D^2-1}=A$. Cyclically move a marked arrow $b$ in any positive closed path to the first position. Its value is $\Tr(ab)$ for a remaining path $a$, using the direct-sum matrices. It suffices to test these traces for each marked $b$ and a path basis of $A_{D^2-1}$; incompatible endpoints contribute zero. Such a basis is obtained by retaining independent products at each step. A nonzero trace gives the asserted component by Lemma~\ref{lem:sweep}.
+\end{proof}
+The width is that of an annular presentation, not treewidth. In particular, the initial level need not be zero. The linear algebra is exact, for example over algebraic input, and its matrix size can grow exponentially with $N$.
+
+\newpage
+\section{Specifying the graph class}
+For connected planar cubic graphs, choose one of the following restrictions, optionally requiring bridgelessness as well. Parallel edges are allowed unless simplicity is imposed. We give $U\in\Sym^3\CC^r$ with $Z_B(U)$ a positive integer exactly on the desired class and zero otherwise. In particular
+\begin{equation}\label{eq:filter}
+ Z_B(S)=Z_B(T)Z_B(U),\qquad S=T\otimes U,\qquad q=dr,
+\end{equation}
+by independent index sums. This changes neither the presence nor the absence of cancellation in $Z_B(T)$ on the chosen class.
+
+\paragraph{All multigraphs, loops included.} Use $r=1$ and the scalar entry $1$.
+
+\paragraph{Loopless multigraphs.} Use $r=4$ and $U=\sum_{a=1}^4 u_a^{\otimes3}$ with $u_a^tu_b=1-\delta_{ab}$. The Gram matrix is symmetric and nonsingular, so such vectors exist over $\CC$ by congruence diagonalization. This counts proper vertex colorings with four labeled colors. A loop is impossible, and otherwise a greedy coloring works because each vertex has at most three neighbors.
+
+\paragraph{Simple graphs.} Use a hyperbolic basis $u_{ab}$ indexed by ordered pairs of distinct colors among ten ($r=90$), pairing only reverse pairs, with value one. Set
+\[
+ U=\sum_{a,b,c,e\ \mathrm{pairwise\ distinct}} u_{ab}\otimes u_{ac}\otimes u_{ae}.
+\]
+A summand chooses a center color $a$ and predicts three distinct neighbor colors different from $a$. Edge pairings force the predictions to be correct. This forbids a loop or repeated neighbor. Conversely on a simple graph the count is the number of vertex colorings separating every two distinct vertices at distance at most two, since each prediction is then determined. At most $3+3\cdot2=9$ other vertices are at these distances, so ten colors suffice by greed. The hyperbolic basis can be expressed in standard coordinates by using $(e_i\pm\mathrm i e_j)/\sqrt2$ for each pair.
+
+\paragraph{Bridgelessness.} Tensor the chosen filter with the following seven-dimensional one. Index the standard basis by nonzero elements of $\mathbb F_2^3$, and give an ordered triple entry one if its sum is zero, zero otherwise. This counts nowhere-zero flows in that group. A bridge is impossible: summing the vertex equations on one side leaves just the bridge label. Conversely, in a bridgeless plane graph each edge separates distinct faces, since it lies on a cycle. The dual after suppressing parallel edges is simple planar, hence six-colorable by successively deleting a vertex of degree at most five (Euler's bound, with the cases of fewer than three vertices immediate) and greedily reinserting. Use distinct group elements for the six colors. Label each edge by the sum of its incident face colors. This is nonzero and sums to zero around every vertex by telescoping, counting incidences with multiplicity. This argument does not require the four-color theorem.
+
+\newpage
+\begin{corollary}\label{cor:filter}
+For each of these classes, universal vanishing of $Z_B(T)$ is equivalent to the simultaneous flags of Theorem~\ref{th:flag} for the indicated $S$. Equivalently, all width tests of Proposition~\ref{prop:width} pass. For fixed $d$ and fixed class there exists a finite sufficient width, independent of $T$.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:filter} and the two preceding tests give the equivalences. For the last assertion fix the filter and take the ideals generated by positive closed path traces of width at most $N$ in the polynomial ring over $\CC$ on the independent entries of $T$. The entries of the arrows involve no conjugation. These ideals form an ascending chain and hence stabilize by the Hilbert basis theorem. Their eventual common zero set is the required locus.
+\end{proof}
+This existence proof supplies no numerical cutoff. Equality of the ideals at two successive widths alone does not prove stabilization. Nor does the weight rule assert that one can use tensor powers of a single basis change on $W$.
+
+\paragraph{A small explicit test.}
+Even without filters, the width-three annulus gives useful witnesses for the most restrictive class above. Set $(L_i)_{jk}=T_{ijk}$ and $R=\sum_i L_i\otimes L_i$. One rung of a prism acts on $V^{\otimes2}$ by $R$: split the left strand and merge the new inner strand with the right. Closing $k\ge3$ rungs gives the simple bridgeless planar prism $C_k\mathbin{\square}K_2$, of value $\Tr(R^k)$. If $R$ is not nilpotent, some $3\le k\le d^2+2$ has nonzero value. Indeed for $s$ distinct nonzero eigenvalues the first $s$ such traces form a Vandermonde system on their multiplicities times their cubes, which cannot all be zero. For nonzero real $T$ the cube ($k=4$) always works: $R$ is real symmetric and nonzero since $\Tr(FR)=\sum_{ijk}T_{ijk}^2>0$ for the flip $F$. Thus $\Tr(R^4)>0$. The real argument does not extend by replacing squares by absolute squares in a complex contraction.
+
+\paragraph{Application and scope.}
+For connected loopless cubic CFI bases, Wang's exterior-square transform~\cite[Theorem 4.1]{W} gives the even-minus-odd spin difference
+\[
+ \Delta_B=2^{1+|E(B)|-|V(B)|}Z_B(T),\qquad
+ T=(P^t)^{\otimes3}H_3,\qquad \bigwedge^2 A=PP^t,
+\]
+with Wang's local tensor $H_3$ (alternating within each pair, symmetric across pairs), absorbing one factor at each incidence. The identity for real spin data extends by polynomial identity to complex data before factorization. Rank zero of the edge operator gives zero directly. Thus the loopless tests apply to parity response on planar bases, not necessarily to the planarity of the CFI graphs themselves. This is an anonymous proof draft, not a claim of priority, peer review or formal verification.
+
+\begin{thebibliography}{9}\footnotesize\raggedright
+\bibitem{P} Companion draft, \emph{Which spin targets are blind to every cubic parity twist?} Theorem 1, \texttt{v10/parity.tex}.
+\bibitem{W} Y. Wang, \emph{Exact CFI Parity Formulas for Spin Models}, Zenodo preprint, version 1.0, Theorem 4.1. \doi{10.5281/zenodo.23230668}.
+\end{thebibliography}
+\end{document}
