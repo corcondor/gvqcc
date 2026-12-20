@@ -6,6 +6,7 @@
 
 これは有限回路に対する理論案である。従来の位相多項式や演算子 Schmidt 分解そのものを新発見とはしない。組み合わせた極値式と復元法を本稿の提案とし、先行研究に対する優先権は主張しない。実 DQI 回路の変更、誤り修復、費用改善、公式検証の報告ではない。
 
+- **[第XII部：曲面の貼り合わせと境界レジスタ](v12/README.md)** ― [TQFTと長方形（PDF）](v12/sewing.pdf)・[最小次元の下界](v12/four.pdf)と[上界](v12/ten.pdf)・[非負なら最小10](v12/positive.pdf)・[種数の厳密公式](v12/rims.pdf)・[実験ページ](v12/lab.html)。
 - **[第XI部：平面三正則グラフでの消失判定](v11/README.md)** ― [十グラフ判定（PDF）](v11/ternary.pdf)・[立方体、被覆と種数の階層（PDF）](v11/covers.pdf)・[任意次元の旗（PDF）](v11/flags.pdf)・[判定ツール](v11/ten.py)。
 - **[第X部：長方形の消失判定、五つの課題と四色問題](v10/README.md)** ― [偶奇応答と四色問題（PDF）](v10/parity.pdf)・[森と k-木の復元（PDF）](v10/trees.pdf)・[負閉路数（PDF）](v10/distant.pdf)・[二重被覆（PDF）](v10/links.pdf)。
 - **[第IX部：最大次数3でのスピン状態数の識別階層](v9/README.md)** ― [一般定理（PDF）](v9/cubic.pdf)・[24～1,034頂点の例（PDF）](v9/examples.pdf)・[Lean監査原票](v9/lean-audit.txt)。

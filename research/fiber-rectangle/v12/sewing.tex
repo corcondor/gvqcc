@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Sewing and memory: what a handle restores in a cubic tensor network}
+\newcommand{\shortTitle}{Sewing, genus and boundary memory}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\bq}{\bar q}
+\newcommand{\bx}{\bar x}
+\newcommand{\byy}{\bar y}
+\newcommand{\bu}{\bar u}
+\newcommand{\bv}{\bar v}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\heading{Sewing and memory: what a handle restores in a cubic tensor network}
+\begin{abstract}
+We distinguish a topological field theory on surfaces carrying a graph from a field theory of the bare surface. The former records the full cubic contraction; the latter cannot do so in general. We give a sewing formula for the first visible genus, a criterion for the first handle using rotations of the boundary register, and an open--closed Frobenius algebra obtained from observable transfers. For an explicit ten-dimensional tensor a width-four movie produces a rank-two return map with trace eight. The same movie with either of two seam rotations removed is zero. For this tensor we determine the entire one-strand observable algebra, not just the displayed example. The two-state register admits a normalized quantum realization; we distinguish its amplitudes and success probabilities from the original bilinear partition sum.
+\end{abstract}
+
+\section{What the topology does, and does not, measure}
+Use a finite-dimensional complex space $V$ of positive dimension with nondegenerate symmetric bilinear form $b$, and $T\in\Sym^3 V$. Write $Z_B(T)$ for the full contraction on a cubic graph $B$. In a basis of $V$ put $T$ at every vertex and $b$ on every edge. The covariance of this expression under change of basis is the usual tensor transformation rule. A vertex-free wire circle has value $d=\dim V$, not zero. All curves below are drawn without crossings on oriented surfaces.
+
+A fixed embedded graph gives the same number if an unused handle is added. The reason for the genus effect is instead that a handle allows \emph{additional sewings}. Formally, for a chosen graph class, put
+\[
+  g_{\min}(T)=\min\{g:\text{some connected cubic graph on}
+                \ \Sigma_g\text{ has }Z_B(T)\ne0\},
+\]
+with $\min\varnothing=+\infty$. Here $\Sigma_g$ is the closed connected orientable surface of genus $g$. The minimum concerns the set of allowed experiments, not a change in a fixed graph's amplitude.
+
+By default for the sewing calculus allow parallel edges and loops, and require at least one cubic vertex for a witness. For loopless tests use the filter in Section 2. Our explicit example has zero on every graph with a loop, so either convention gives exactly the same minimum for it.
+
+\newpage
+\section{A field theory with embedded lines and junctions}
+Consider oriented two-dimensional bordisms with trivalent graphs as decorations. Boundary circles carry finite ordered sets of marked points (a choice of cut fixes a starting point in cyclic order). Edges meet the boundary transversely there. Changes of parametrization transport the marked points, and the graph itself is part of the bordism data. We identify drawings by orientation-preserving diffeomorphisms respecting the data, not by arbitrary moves changing the graph. This is a restricted defect bordism setting; see \cite{Car} for the general framework.
+
+Assign $V^{\otimes n}$ to $n$ outgoing marks and the dual at incoming marks. Use $b$ to identify $V$ with its dual. Assign $T$ to a junction, the inverse metric to a cup, $b$ to a cap, and the identity to a straight line. For several boundary circles take the tensor product. In particular an unmarked circle carries $\CC$. Sum over the internal slots, leaving the boundary slots open.
+
+\begin{proposition}[Decorated sewing]\label{prop:functor}
+These assignments define a symmetric monoidal functor to finite-dimensional complex vector spaces. They respect all gluings, including a nonseparating gluing of two boundary circles. Its restriction to empty decorations is the trivial oriented two-dimensional TQFT.
+\end{proposition}
+\begin{proof}
+A reparametrization only renames indices; the vertex slots are symmetric. Introducing or removing a pair of bends gives $b^{-1}b=I$. Changing the cut of a circle cyclically permutes the factors, with the inverse change on its pairing partner. Contracting the intermediate boundary is exactly composition by the finite sum over shared indices. Closing a pair of boundaries on the same piece gives the usual trace when one is an input and the other an output. Disjoint union multiplies the independent sums, and permuting boundary components acts by the corresponding symmetry. A surface without a graph has the empty product as its amplitude.
+\end{proof}
+
+A general $T$ does \emph{not} give a pair-of-pants multiplication on the bare circle. For example, the product $b(xy,z)=b^{\otimes3}(T,x\otimes y\otimes z)$ need not be associative or have a unit. In an ordinary finite-dimensional oriented 2D TQFT, the torus value is the trace of the identity of the circle space, hence its dimension. A nonzero theory of that kind cannot have first nonzero closed amplitude at genus two. Section 5 will instead extract a separate ordinary TQFT with a specified meaning.
+
+\paragraph{Filters.}
+To test loopless multigraphs, tensor $T$ with $U=\sum_{i=1}^4 u_i^{\otimes3}$ where $b_U(u_i,u_j)=1-\delta_{ij}$. This matrix is nonsingular. The extra factor counts proper vertex four-colorings, positive for a loopless cubic graph by greedy coloring, zero with a loop. This uses no planar four-color theorem. The other filters of \cite{Flags} impose, for example, simplicity. Apply the tests to the filtered space, counting all its strands in the new local dimension.
+
+\newpage
+\section{A literal genus formula by sewing a disk}
+Given an embedded trivalent tree $D$ in a disk with $2m$ legs on the boundary, put its open tensor $v_D$ in $V^{\otimes 2m}$, indexing counterclockwise from the cut. Allow $m\ge2$ so that there are $2m-2>0$ trivalent vertices. A fixed-point-free involution $\pi$ pairs the legs; write $\ell_\pi$ for the linear functional multiplying the pairings and $\rho=(1\ 2\ \ldots\ 2m)$. Write $c(\sigma)$ for the number of cycles of a permutation, including fixed points.
+
+\begin{theorem}[First visible genus]\label{th:sew}
+For the tensor, with a filter if needed,
+\[
+ \boxed{\displaystyle g_{\min}=\min_{m,D,\pi:\ \ell_\pi(v_D)\ne0}
+                \frac{m+1-c(\rho\pi)}2.}
+\]
+For fixed $m$ let $P_m$ be the span of the $v_D$, $C_{m,g}$ the span of the $\ell_\pi$ of displayed genus at most $g$. Then the rank
+\[
+               r_{m,g}=\rank\big(C_{m,g}\times P_m\to\CC\big)
+\]
+is the least linear memory dimension for answering all these completions after a tree has been prepared. The minimum genus is the first $g$ at which some $r_{m,g}$ becomes positive.
+\end{theorem}
+\begin{proof}
+Thicken the tree to a disk and attach $m$ oriented bands at the paired intervals. Following a boundary crosses a band then advances one position, giving $c(\rho\pi)$ circles. The Euler characteristic after capping is $1-m+c(\rho\pi)$, and the graph value is precisely $\ell_\pi(v_D)$. Conversely choose a spanning tree of a connected cellular witness and cut all remaining edges. The regular neighborhood of the spanning tree is a disk, retaining the cyclic orders of the exposed ends. The pairing reconstructs the original ribbon graph. One can always cap the regular neighborhood of a graph drawn on an arbitrary closed surface, never increasing genus. This proves the formula in both directions.
+
+A linear encoder followed by linear answers factors the pairing matrix, so its intermediate dimension is at least the rank. Quotienting $P_m$ by $P_m\cap C_{m,g}^{\perp}$ attains that dimension. Each rank is nondecreasing in $g$. These are exact algebraic costs, not gate counts or approximate quantum compression bounds.
+\end{proof}
+
+For instance on four legs $(12)(34)$ has genus zero and $(13)(24)$ has genus one. A crossing on the page measures the cost of a particular pairing in that boundary order, not necessarily the minimum genus of the abstract graph.
+
+\newpage
+\section{Time slices: the change from an interval to a circle}
+A register of $n$ live strands carries $X_n=V^{\otimes n}$. The allowed steps on a line are cups, caps and all bends $T_j:X_j\to X_{3-j}$, $0\le j\le3$, inserted at consecutive slots and tensored with identity wires elsewhere. Call the $T_j$ steps marked. On a circle also allow the cyclic left shift $R_n$ of the live slots. A movie is a composable word of steps. Its width is the maximum live strand count. An endomorphism movie can be closed in time by an ordinary trace.
+
+\begin{theorem}[One extra operation for the first handle]\label{th:movie}
+The following are equivalent for $g=0$ with interval movies and for $g=1$ with circular movies:
+\begin{enumerate}
+\item Every nonempty cubic contraction embeddable on $\Sigma_g$ vanishes.
+\item Every movie returning to its initial width and containing a marked step has trace zero.
+\item One can give all $X_n$ simultaneous weighted flags as in Part XI: in suitable bases each supported matrix entry preserves weight on neutral steps and strictly raises it on marked steps. For the circle, the rotations too must preserve weight.
+\end{enumerate}
+At any fixed maximum width $N$, the last two conditions are equivalent for that truncation, and every product with at least $\sum_{k=0}^N d^k$ marked steps is zero if they hold.
+\end{theorem}
+\begin{proof}
+For the interval, closing the time direction gives an annulus in the sphere. Conversely the sweep of any plane drawing is an interval movie. For the circle, sweeping a torus by parallel essential circles, transverse except at finitely many vertices and extrema, produces the same local moves with cyclic order. Changes of the starting point are rotations. In the reverse direction a rotation is drawn by parallel strands on a cylinder, and closing a cylinder in time gives a torus. Extra vertex-free circles multiply by powers of $d>0$. A nonzero disconnected value with a marked vertex therefore gives a connected witness.
+
+For the algebraic equivalence use the simultaneous flag proof of \cite[Theorem 1]{Flags}. We recall the key steps. Take the algebraic direct sum of the $X_n$, let $A$ be the span of movies extended by zero, including level projections, and $J$ the ideal spanned by marked movies. Every element of $J$ is supported on finitely many levels. All its power traces vanish by 2, so it is nilpotent. On a simple factor of a maximal chain of invariant subspaces $J$ must act by zero: otherwise $Jy$ is the full factor for each nonzero $y$ by simplicity, and some member fixes $y$. Thus marked maps lower the chain strictly. Neutral generators are closed under Hermitian adjoints in coordinates orthonormal for $b$ and declared Hermitian orthonormal, including the rotations since their inverses are rotations.
+
+\newpage
+Consequently the orthogonal splitting of the chain jumps at each level is preserved by neutral maps. There are at most countably many nonzero jumps, since each level is finite dimensional and the level projections lie in $A$. They may be assigned order-reversing rational weights in $(0,1)$ so lowering the chain increases weight. Conversely strict increase forbids nonzero diagonal entries of marked closed products. At finite width use the same proof on a space of dimension $\sum_{k=0}^N d^k$; there cannot be more distinct jumps than that dimension.
+\end{proof}
+
+The distinction is between a neutral rotation of \emph{all} current wires and an arbitrary interchange of two wires. We do not allow arbitrary interchanges. In particular a shift is not a free step of the interval calculus. Nor is a single drawing on a cylinder by itself a torus: the second sewing is the trace in time.
+
+\section{The observable open--closed theory}
+Fix a boundary size $n$ and use the algebra $A\subseteq\End(X_n)$ spanned by its return movies, including the identity. One may fix a width budget $N\ge n$ or instead take all finite movies. In either case $A$ is finite dimensional since $n$ is fixed. Denote by $I$ its two-sided ideal spanned by marked returns. Define $K(a,b)=\Tr_{X_n}(ab)$. This bilinear pairing allows a continuation $b$ before reading out a history $a$.
+
+\begin{proposition}[Memory and rectangles]\label{prop:memory}
+The radical of $K$ is the Jacobson radical $J(A)$. The visible quotient and its induced trace have the form
+\[
+       A/J(A)=\bigoplus_i M_{r_i}(\CC),\qquad
+       \epsilon_o(a)=\sum_i m_i\Tr a_i,\qquad m_i\in\mathbb Z_{>0}.
+\]
+The minimum dimension of a linear encoding answering every cyclic continuation is $\rank K=\sum_i r_i^2$. With $D=\dim X_n$, the rectangle table
+\begin{equation}\label{eq:rect}
+       D\Tr(ab)-\Tr(a)\Tr(b)
+        =\det\begin{pmatrix}\Tr(1)&\Tr(b)\\\Tr(a)&\Tr(ab)\end{pmatrix}
+\end{equation}
+has rank $\rank K-1$ on any spanning list of returns. The marked ideal survives in the quotient exactly when some marked return at this boundary has nonzero trace.
+\end{proposition}
+\begin{proof}
+Use a composition series of the faithful module $X_n$. The ideal killing all composition factors acts strictly triangularly and is nilpotent, hence is the Jacobson radical since the latter kills all simple factors. Thus every simple summand of the semisimple quotient acts on at least one factor. In an adapted basis, summing diagonal traces gives the stated multiplicities, each strictly positive. The resulting matrix pairing is nondegenerate on each simple block, proving the radical identity.
+
+\newpage
+The rank factorization argument of Theorem~\ref{th:sew} applies again. The class of the identity pairs with itself to $D\ne0$, and removing its orthogonal summand gives~\eqref{eq:rect} up to multiplication by $D$. The image of $I$ is a sum of simple blocks, so if nonzero it contains an idempotent of nonzero trace. The converse is immediate.
+\end{proof}
+
+\begin{theorem}[A genuine open--closed TQFT]\label{th:cardy}
+Put $O=A/J(A)$, $C=Z(O)$ its center. Use the preceding open trace and the maps
+\[
+ \iota(z)_i=z_i I_{r_i},\qquad
+ \epsilon_c(z)=\sum_i m_i^2 z_i,\qquad
+ \iota^*(a)_i=\Tr(a_i)/m_i.
+\]
+These data define an open--closed oriented two-dimensional TQFT. The closed weights are forced by the open trace and the Cardy relation for this choice of center and inclusion. For the central idempotent $e$ supported on the blocks in the image of $I$, its genus-$h$ closed amplitude with one $e$ insertion is
+\[
+                           \sum_{i\in\supp(e)}m_i^{2-2h}.
+\]
+\end{theorem}
+\begin{proof}
+Both traces give nondegenerate symmetric Frobenius pairings; the center is commutative. The inclusion is a central unital homomorphism. For a putative closed weight $c_i\ne0$, adjunction forces $\iota^*(a)_i=m_i\Tr(a_i)/c_i$. The other annular cut, using trace-dual matrix units, gives
+\[
+      \sum_{j,k=1}^{r_i} E_{jk}a_i E_{kj}/m_i=(\Tr(a_i)/m_i)I_{r_i}.
+\]
+Equality with $\iota\iota^*$ is precisely the Cardy relation and gives $c_i=m_i^2$. These are the knowledgeable Frobenius algebra axioms; apply the classification of Lauda and Pfeiffer \cite[Definition 2.3 and Corollary 4.3]{LP}. Each handle multiplies the primitive closed idempotent by $1/c_i$ (its coproduct is the tensor square divided by $c_i$). The formula follows.
+\end{proof}
+
+\paragraph{Do not conflate the two genera.}
+This last theory packages observable \emph{return operators}. Its surface genus $h$ is auxiliary. It is not the embedding genus of a graph in Theorem~\ref{th:sew}. The topology of the original experiment enters through the choice of allowed movies before the Frobenius algebra is formed. In particular the interval and circular observable algebras can differ even at the same boundary size.
+
+\newpage
+\section{A ten-letter example: two rotations restore one bit}
+Use five pairs $q,\bq$; $x,\bx$; $y,\byy$; $u,\bu$; $v,\bv$. Each letter pairs to one with its mate and to zero with every other letter, including itself. This basis may be chosen Hermitian orthonormal by using $(e\pm i f)/\sqrt2$ on disjoint pairs of standard coordinates. The symmetric tensor of \cite{ten} is the sum of one copy of each distinct ordered triple obtained from
+\begin{equation}\label{eq:list}
+          qx\byy,\quad \bx\bx\bx,\quad yyy,\quad \bq u\bv,\quad
+          \bu\bu\bu,\quad vvv.
+\end{equation}
+Thus there are sixteen ordered triples with weight one, and no triple contains a pair of mates. In particular there is no cancellation and a loop is impossible. Every other coefficient is zero. These letters are called \texttt{pPxXyYuUvV} in the code, with $q$ represented by \texttt{p} and upper case meaning the mate.
+
+\paragraph{Why it vanishes on the sphere.}
+In a contributing assignment, delete all edges carrying the distinguished pair $q,\bq$. The remaining pieces are subdivisions of cubic bipartite multigraphs. The first kind has hubs $\bx^3,y^3$ and every edge subdivided once by $qx\byy$; the other kind uses $\bu^3,v^3$ and $\bq u\bv$. The deleted edges match the subdivision vertices between the two kinds. Each smoothed core is bridgeless by the bipartition degree sum modulo three. In a planar drawing choose an innermost core: no other core lies in its bounded faces. Every subdivision vertex must be exposed to its exterior. This is impossible because at a vertex of a bridgeless plane cubic graph the three sectors are in distinct faces, so no face touches all three incident edges. See \cite{ten} for details and explicit word weights.
+
+\paragraph{The movie.}
+Write $(j,s)$ for a vertex acting on $j$ consecutive input slots after $s$ untouched slots, counting from zero. In the current word replace those $j$ letters by the suffix of each allowed ordered triple whose first $j$ letters are their mates. Sum all choices. Let $R_4$ be a cyclic left shift of the four slots. In the following display read the events from left to right; the name of each row is the resulting linear map. A superscript bit zero replaces the shift by the identity.
+\[
+\begin{array}{c|cccccc}
+ C_a:V\to V^{\otimes2} &(0,0)&(2,2)&(1,1)&R_4^a&(2,1)&(2,1)\\
+ D_b:V^{\otimes2}\to V &(1,1)&(1,1)&(2,0)&(1,1)&R_4^b&(3,1)
+\end{array}
+\]
+Neither row exceeds width four. The shifts are changes of the order in which strands are joined relative to later vertices. A passive relabeling of all subsequent operations would have no effect.
+
+\newpage
+\begin{theorem}[Exact handle response]\label{th:handle}
+Let $E$ project onto $U=\operatorname{span}\{q,\bq\}$ in the displayed basis. Then $C_0=D_0=0$, and the nonzero images of basis words are exactly
+\[
+\begin{array}{c|cc}
+ &\text{input}&\text{output}\\\hline
+ C_1&q&2\bq\bq\\
+    &\bq&2qq\\\hline
+ D_1&\bq\bq&2q\\
+    &qq&2\bq
+\end{array}
+\qquad
+    D_b C_a=4ab E,\qquad \Tr(D_b C_a)=8ab.
+\]
+Here a two-letter word denotes a tensor product. The two-bit alternating difference is eight, although the other three time closures are zero.
+\end{theorem}
+\begin{proof}
+The finite recurrence on a multiset of words is as follows. Initialize the input with multiplicity one. At $(j,s)$ write a current word as $lmr$ with $|l|=s,|m|=j$. For each of the sixteen triples of~\eqref{eq:list} of form $\bar m u$, add the current multiplicity to $l u r$, where bars act letter by letter. At a shift rotate the word, preserving multiplicity. This is exactly contraction against the mate pairing. For reproducibility, one contributing path for the first input, in code letters, is
+\[
+\begin{aligned}
+ \texttt{p}&\to\texttt{UUUp}\to\texttt{UUV}\to\texttt{UPVV}
+ \xrightarrow{R_4}\texttt{PVVU}\to\texttt{PvU}\to\texttt{PP}\\
+ &\to\texttt{PYx}\to\texttt{Pyyx}\to\texttt{xyx}\to\texttt{xpxx}
+ \xrightarrow{R_4}\texttt{pxxx}\to\texttt{p}.
+\end{aligned}
+\]
+Evaluating the six steps on the ten and one hundred respective inputs gives the table above. This small exhaustive step is included in \texttt{handle.py} and proved independently by kernel reduction in \texttt{NCV/HandleXII.lean} (\texttt{C\_action}, \texttt{D\_action}). The two matrix identities follow by composition.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.55cm,font=\small]
+\foreach \s/\h in {0/1,1/4,2/3,3/4,4/4,5/3,6/2,7/3,8/4,9/3,10/4,11/4,12/1}{
+\draw[fill=teal!13,draw=teal] (\s-.28,0) rectangle (\s+.28,\h);
+\node[ink] at (\s,\h+.38) {\h};}
+\foreach \j in {4,11}{\draw[brick,line width=1.3pt] (\j-.28,0) rectangle (\j+.28,4);\node[brick] at (\j,-.58) {$R_4$};}
+\draw[ink,dashed] (6,-.1)--(6,4.5);
+\node[ink] at (1,-.58) {$C$};\node[ink] at (8,-.58) {$D$};
+\end{tikzpicture}\\
+{\small Live strands after each event, including the initial strand.}
+\end{center}
+
+\newpage
+\section{The whole one-strand algebra, at unrestricted width}
+\begin{theorem}\label{th:algebra}
+For~\eqref{eq:list}, at a single input and output strand, the interval return algebra is $\CC I$ with zero marked ideal. The circular return algebra is $\CC E\oplus\CC(I-E)$, with marked ideal $\CC E$. The latter conclusion already holds with maximum width four. The open trace weights are $2,8$ and the closed Cardy weights are $4,64$.
+\end{theorem}
+\begin{proof}
+Assign charges in $\mathbb F_3^3$ by
+\[
+  q\mapsto e_1,\quad x\mapsto e_2,\quad y\mapsto e_1+e_2,\quad
+  u\mapsto e_3,\quad v\mapsto e_3-e_1
+\]
+and negate for mates. The ten charges are distinct and all triples sum to zero. Thus every one-strand return is diagonal, and its entries are nonnegative integers for a single movie. A marked interval return has zero trace by planar vanishing, so it is zero. Without vertices a one-strand diagram has one through wire and possibly closed circles, giving a scalar identity.
+
+In a contributing marked circular return close the seam in time. If the seam meets a vertex-free circle, the marked components lie on the cylinder cut open at that seam, impossible by planarity. Otherwise the seam meets one edge $f$. Removing $f$ leaves a planar graph, by capping the cut cylinder. The component containing $f$ must contain all the cubic vertices since any other component would be planar and contributing.
+
+If $f$ were not a distinguished matching edge, only one subdivided core would be damaged. It remains connected since each smoothed core is bridgeless. In the sphere drawing after deletion, send a point of this core to infinity. The damaged core lies in the exterior of every intact core. There is an intact core of the other kind, and choosing an innermost intact core again forces every one of its edges to see the same face. This contradicts the planar argument of Section 6. Unlike cutting an arbitrary graph edge, this seam is an essential circle meeting the entire network only once. Thus the seam can only carry $q$ or $\bq$. Exchanging the two systems ($q\leftrightarrow\bq$, $x\leftrightarrow u$, $y\leftrightarrow v$ and their mates) preserves the rules, so the two diagonal values are equal. Theorem~\ref{th:handle} realizes $4E$, proving the claims about the algebras. The last assertion follows from Theorem~\ref{th:cardy}.
+\end{proof}
+
+For the basis $I,E$ the continuation pairing and its pivot rectangle are
+\[
+              K=\begin{pmatrix}10&2\\2&2\end{pmatrix},
+              \qquad \det K=16.
+\]
+The observable linear memory dimension increases from one to two. This determinant differs from the mixed difference eight in Theorem~\ref{th:handle}. The marked closed amplitude of the auxiliary theory is $4^{1-h}$, the full one $4^{1-h}+64^{1-h}$.
+
+\newpage
+\section{What the register means in a quantum circuit}
+With the Hermitian inner product in which the letters are orthonormal, $E$ is an orthogonal projection. The rescaled return $(D_1/2)(C_1/2)$ is exactly $E$, and $C_1/2$ is an isometry on its two-dimensional initial subspace. On the logical basis $q=|0\rangle$, $\bq=|1\rangle$,
+\[
+ \alpha |0\rangle+\beta |1\rangle
+       \longmapsto \alpha|11\rangle+\beta|00\rangle
+       \longmapsto \alpha |0\rangle+\beta |1\rangle.
+\]
+One realization uses a zero ancilla, controlled NOT from the input into the ancilla, then NOT on both outputs. For the partial inverse first project both inputs onto $U$, then use the inverse circuit and a zero-ancilla test. The intermediate state is generally entangled, not two copies of an unknown qubit. The trivalent gates need not be unitary. Only the normalized composite maps have been identified with these partial isometries.
+
+For an arbitrary input state $\rho$ on all ten letters, a nondestructive support measurement with outcomes $E,I-E$ has success probability $\Tr(E\rho)$. The unnormalized successful channel is $\rho\mapsto E\rho E$. This retains coherence between the two letters. For $I/10$ the success probability is $1/5$, not eight. Eight is a bilinear tensor trace. Discarding the outcome gives a trace-preserving dephasing between the two sectors, not deterministic deletion of the unwanted subspace. A unitary implementation must retain an outcome or environment register.
+
+\paragraph{Three notions of memory.}
+The raw space has ten dimensions; the surviving state space has dimension two. The two-dimensional algebra of observable returns is instead commutative: it reads the two sector weights and not an arbitrary qubit on the surviving sector. Its dimension agrees numerically with the surviving state dimension here, but the two meanings are different. Finally a flag is a certificate that certain histories cannot close. It is not a measurement on an unknown state. Even storing the additive score of a diagonal flag by an automaton can require unbounded memory; see \cite{ten}. These distinctions matter if the construction is used to reason about intermediate register elimination.
+
+\paragraph{Two exclusions.}
+A general $T$ is not asserted to satisfy a Yang--Baxter or a triangulation move. Even its detecting graph can change under a local expansion. Nor is a fixed circuit claimed to read out a surface's genus from a graph-independent vacuum. The experiment asks which contractions can be made with a specified topology, and which histories become observable when the boundary is changed.
+
+\newpage
+\section{Checks and comparison with the dimension problem}
+For the ten-letter example, an exhaustive finite-width calculation uses the directed graph of all boundary words. A supported transition has nonnegative integral weight; a nonzero marked closed trace is therefore equivalent to a strongly connected component containing a marked internal edge. A cup inserts mates, a cap removes consecutive mates, and all four vertex orientations are included. At widths up to three there are $1+10+100+1000=1111$ words, and no such component, even with rotations. At width four there are 11111 words and ten such components, two of size 309 and eight of size 214. The direct width-four movie exhibits a nonzero return. Hence four is the first sufficient peak width in this particular ordered-strand model. It is not a lower bound for general quantum circuits.
+
+\begin{proposition}[Two shifts are necessary]
+With one initial and final strand and a fixed reference gap, a nonzero marked return needs at least two unit shifts, even allowing arbitrary peak width.
+\end{proposition}
+\begin{proof}
+Without shifts the movie is planar. With just one shift by one slot, draw the longitudinal seam along the fixed gap. It meets just the one wire moved across the gap, and the transverse seam at the time closure meets the single initial strand. Both circles are essential and each crosses only one wire. For any contributing closed term, the proof of Theorem~\ref{th:algebra} therefore forces each crossing to be on a matching edge. Since all returns are diagonal with nonnegative entries, a nonzero return supplies such a term. Slitting both seams opens the torus to a disk, leaving every subdivided core intact. At an innermost core, all matching stubs must lead to another exterior core or to the disk boundary. This would expose all its edges to one face, impossible. The movie of Theorem~\ref{th:handle} attains the bound.
+\end{proof}
+The two one-shift variants of that specific movie have ribbon genus one too, with zero value; the zero-shift variant has genus zero. The rotations and faces are reproducible by the gluing routine in the accompanying code. Thus genus one permits detection but does not force it for a given drawing.
+
+\newpage
+\section{From a phase rectangle to a genus-two experiment}
+For comparison, the six-period rim tensor of Part XI also vanishes on the torus: its first visible genus is two by \cite{rims}. It therefore admits rotation-compatible flags, unlike the example here. The distinction between surfaces persists beyond the first handle, but the cyclic operation alone no longer describes the whole genus hierarchy. The disk formula of Section 3 does.
+
+\paragraph{One fixed open state, three classes of completions.}
+For this tensor let $D$ be the spanning tree of $W_6$ used in \cite[Section 4]{rims}. It has $24$ vertices and $26$ external legs. All genus-zero and genus-one pairings vanish on $v_D$. The specified pairing of these same legs has thirteen bands and ten boundary cycles, of lengths
+\[
+            1,1,1,2,2,2,2,3,6,6.
+\]
+Its cost is $(13+1-10)/2=2$ and the answer is $12$. Thus $r_{13,0}=r_{13,1}=0$ while $r_{13,2}\ge1$ for this tensor. An encoder that retains exactly what can be seen by the first two classes can erase the whole state, and cannot give the third answer. This is an operational sense in which a handle creates an information requirement.
+
+\paragraph{Which rectangle?}
+On a two-by-two table of unit phases $z_{ij}$, the original phase rectangle is $\omega=z_{11}\overline z_{21} z_{22}\overline z_{12}$. The exact identity
+\[
+     z_{11}z_{22}-z_{12}z_{21}=z_{12}z_{21}(\omega-1)
+\]
+explains why a multiplicative flatness test becomes a minor of a general sewing table. The minor continues to work when entries can be zero and division fails. In particular the determinant of the two-switch trace table of Theorem~\ref{th:handle} is \emph{zero}, not eight: that table has rank one. Its mixed difference is eight. The independent continuation channel is certified instead by the nonzero minor involving the identity movie in Section 7. A single nonzero pairing detects visibility; a rank increase detects a need for more linear memory.
+
+The companion papers \cite{four,ten,pos} study the minimum dimension for a discrepancy between planar and unrestricted vanishing. The ten-letter tensor is extremal in the support setting of \cite{pos}; its extremality with arbitrary complex cancellation is not inferred. The results here are review arguments. The companion Lean files verify the finite word computation, algebraic Cardy identities and rectangle rank formulas, not the complete construction as a functor on bordisms.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Car} N. Carqueville, Lecture notes on 2-dimensional defect TQFT, \arx{1607.05747}.
+\bibitem{LP} A. D. Lauda and H. Pfeiffer, Open-closed strings: Two-dimensional extended TQFTs and Frobenius algebras, \emph{Topology Appl.} 155 (2008), 623--666. \doi{10.1016/j.topol.2007.11.005}. \arx{math/0510664}.
+\bibitem{Flags} Part XI, Flags on tensor powers for planar cubic contractions, \texttt{v11/flags.tex}.
+\bibitem{ten} Companion Part XII, A ten-dimensional cubic invisible on the sphere, \texttt{v12/ten.tex}.
+\bibitem{rims} Companion Part XII, The first visible genus of a rim tensor, \texttt{v12/rims.tex}.
+\bibitem{four} Companion Part XII, Planar tests detect the null cone in dimension four, \texttt{v12/four.tex}.
+\bibitem{pos} Companion Part XII, finite support classification, \texttt{v12/positive.tex}.
+\end{thebibliography}
+\end{document}

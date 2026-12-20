@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Planar tests detect the null cone in dimension four}
+\newcommand{\shortTitle}{Planar tests in dimension four}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Alg}{\mathcal A}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+For a complex symmetric cubic tensor in dimension four, vanishing on all planar cubic multigraphs implies vanishing on all cubic graphs. The planar tests need no loops, and orders through 1280 suffice. We extract an isotropic vector with a nilpotent slice from open planar diagrams and finish in a hyperbolic basis. One case, where every symmetric two-ended diagram vanishes, uses the companion slice lemma. Thus a separation between planar and unrestricted vanishing needs at least five dimensions.
+\end{abstract}
+
+\section{The criterion}
+Let $V=\CC^d$ with the symmetric bilinear form $\ip{x}{y}=x^t y$, without conjugation. At each vertex of a cubic graph $B$ put $T\in\Sym^3 V$ and pair the incident slots along edges, obtaining $Z_B(T)$. Unless specified otherwise a test graph is finite, nonempty, connected and loopless; parallel edges are allowed. The orthogonal null cone is the common zero set of the homogeneous $O_d(\CC)$-invariants of positive degree on $\Sym^3 V$.
+
+\begin{theorem}\label{th:main}
+For $1\le d\le4$ the following conditions are equivalent.
+\begin{enumerate}
+\item $Z_B(T)=0$ for every planar test graph.
+\item $Z_B(T)=0$ for every nonempty cubic graph, including graphs with loops.
+\item $T$ belongs to the orthogonal null cone.
+\end{enumerate}
+\end{theorem}
+The implication $2\Rightarrow1$ is immediate. The equivalence $2\Leftrightarrow3$ follows by polarizing invariants and applying the orthogonal first fundamental theorem: complete pairings of the slots are exactly cubic graphs with loops allowed \cite{X,FFT}. The issue is $1\Rightarrow2$. In dimensions at most three even ten simple polyhedral tests suffice \cite{T}. The implication fails in general \cite{C}.
+
+\paragraph{Reduction to full support.}
+Identify $T$ with its trilinear form by the pairing and define $L_x$ and the product $xy$ by
+\[
+             xy=L_x y,\qquad \ip{L_x y}{z}=T(x,y,z).
+\]
+Each $L_x$ is self-adjoint, and the product is commutative, not assumed associative. The support $H=\operatorname{span}\{xy:x,y\in V\}$ satisfies $H^\perp=\ker(x\mapsto L_x)$ and $T\in\Sym^3 H$, by contraction in any two slots. If $H$ is proper, project the tensor to $H/(H\cap H^\perp)$. The pairing on $H$ factors through this nondegenerate quotient, so no closed contraction changes. Dimension zero is trivial; otherwise use \cite{T}. We henceforth assume $d=4$, $x\mapsto L_x$ injective and condition~1.
+
+\section{What the open diagrams give}
+A piece is a planar diagram in a disc with one or two free ends on the boundary, a cubic tensor at every vertex and no loops. Each free end is attached to a vertex, not to a bare wire. We allow disconnected pieces. Write $U\subset V$ for the span of the one-ended evaluations and $\Alg\subset\operatorname{End}(V)$ for the span of the two-ended evaluations, using the pairing to turn a tensor $p\otimes q$ into $s\mapsto p\ip{q}{s}$. In particular a symmetric evaluation means a self-adjoint operator.
+
+Gluing two one-ended pieces gives $U\perp U$, hence $\dim U\le2$. Gluing along one end gives $\Alg U\subseteq U$ and $\Alg\Alg\subseteq\Alg$. Reflection gives adjoints. Also $L_u\in\Alg$ for $u\in U$, by attaching the piece to a new vertex. All these gluings are between distinct copies. A disconnected closed test vanishes by multiplicativity.
+
+\begin{lemma}\label{lem:nil}
+Every element of $\Alg$ is nilpotent. If $U\ne0$ there exists $0\ne x\in U$ with $\Alg x=0$.
+\end{lemma}
+\begin{proof}
+For $A\in\Alg$, expand $\tr(A^n)$ into cycles of pieces, $n\ge2$. These are planar and loopless, even when both ends of a piece are on one vertex. Thus all these traces vanish. For distinct nonzero eigenvalues $\lambda_j$ with multiplicities $m_j$, the traces are $\sum_j m_j\lambda_j^n$; a run of as many zero traces as there are such eigenvalues contradicts Vandermonde invertibility unless there are none.
+
+The action on $U$ is nilpotent element by element. If nonzero, then $\dim U=2$ and some restriction has matrix $E_{12}$ in a suitable basis. For any other restriction $B$ the product $E_{12}B$ is nilpotent, so $B_{21}=0$. Nilpotence of $B$ then kills its diagonal. The first basis vector works. For the zero action take any nonzero vector of $U$.
+\end{proof}
+
+\paragraph{Two traces and a loop precaution.}
+Use the self-adjoint operator $M$ and vectors $v,r$ defined by
+\[
+  \ip{s}{Mt}=\tr(L_s L_t),\qquad
+  \ip{v}{s}=\tr L_s,\qquad \ip{r}{s}=\tr(M L_s).
+\]
+The double edge realizes $M\in\Alg$. Closing its two ends at a new vertex gives $r\in U$. The analogous picture for $v$ would use a loop, so we do \emph{not} assert $v\in U$. Instead
+\begin{equation}\label{eq:orth}
+                  \ip{v}{v}=0,\qquad v\perp U,\qquad r\in U\perp U.
+\end{equation}
+Indeed $\ip{v}{u}=\tr L_u=0$ for $u\in U$ by Lemma~\ref{lem:nil}. For an orthonormal basis $(u_i)$ put $R=\sum_i L_{u_i}\otimes L_{u_i}$. One rung of a prism, including its two endpoints, is $R$ on the two rails. Thus $\tr R^n$ vanishes for $n\ge3$ by the prism tests, so $R$ is nilpotent by the same trace argument. Now $\ip{v}{v}=\tr R=0$. This obtains the needed loop identity without assuming planar vanishing for graphs with loops.
+
+\section{Extracting a vector}
+\begin{lemma}\label{lem:vector}
+There exists a vector $x$ such that
+\[
+ x\ne0,\qquad \ip{x}{x}=0,\qquad x\perp U,\qquad
+ xx=0,\qquad Mx=0,\qquad L_x\text{ is nilpotent}.
+\]
+\end{lemma}
+\begin{proof}
+If $U\ne0$, choose $x$ as in Lemma~\ref{lem:nil}. Then $M,L_x\in\Alg$ kill $x$, and all the conclusions follow. Suppose from now on that $U=0$.
+
+\paragraph{A symmetric rank-one operator.}
+Suppose $p\otimes p\in\Alg$ for some $p\ne0$ (absorbing a nonzero scalar by a square root). Take the last nonzero $x=M^j p$, allowing $j=0$. Then $Mx=0$ and $x\otimes x\in\Alg$ by multiplication on both sides. Nilpotence gives $\ip{x}{x}=0$. Connecting both ends to one new vertex gives $xx\in U$, hence $xx=0$.
+
+To obtain nilpotence of $L_x$, use two cycles of length $n\ge3$ joined by matching rungs, each rung replaced by the two-ended tensor $x\otimes x$. After expansion in pieces every term is planar and loopless. But the tensor factors at each rung, so the evaluation is $(\tr L_x^n)^2$. This proves the claim by the trace argument.
+
+\paragraph{Symmetric operators but none of rank one.}
+Every nonzero self-adjoint $N\in\Alg$ now has rank two and square zero. Indeed a nilpotent operator of index at least three in dimension four has a rank-one last nonzero power; a square-zero operator has rank at most two. Fix such an $N$ and put $E=\operatorname{im}N=\ker N$, a totally isotropic plane.
+
+We claim that every self-adjoint $P\in\Alg$ is a multiple of $N$. By squaring $N+P$ one gets $NP+PN=0$, so $P$ preserves $E$. In a basis of $E$ followed by a dual isotropic basis write
+\[
+ N=\begin{pmatrix}0&S\\0&0\end{pmatrix},\qquad
+ P=\begin{pmatrix}A&B\\0&A^t\end{pmatrix},\qquad
+ S=S^t\text{ invertible},\quad B=B^t.
+\]
+Then $AS+SA^t=0$. Since $A$ is nilpotent, the skew matrix $AS$ is singular, hence zero in dimension two. Thus $P$ also belongs to $\Sym^2 E$. Two independent such matrices would have a rank-one linear combination, by taking a projective zero of the homogeneous binary determinant over $\CC$. This proves the claim, in particular for $P=M$.
+
+Choose a basis $x,z$ of $E$ with $N=x\otimes z+z\otimes x$, possible by congruence of nondegenerate binary forms. Connecting the ends of $N$ to a new vertex shows $2xz\in U$, so $xz=0$. Put $p=xx$, $q=zz$. Two vertices joined by two parallel copies of $N$, with one end left free at each vertex, give
+\[
+                 p\otimes q+q\otimes p+2(xz)\otimes(xz)
+                     = p\otimes q+q\otimes p.
+\]
+This symmetric operator must be a multiple of $N$. If $p,q$ are both nonzero, uniqueness of linear factors of a quadratic shows that they are nonzero multiples of $x,z$ in some order. In particular $E$ is closed under the product. For $s,t\in E$ self-adjointness then gives
+\[
+  0=\ip{s}{Mt}=2\tr\big((L_s|_E)(L_t|_E)\big),
+\]
+by the two diagonal blocks in the preceding basis. If $p=\alpha x$, $q=\beta z$ the right side for $s=t=x$ is $2\alpha^2$; if $p=\alpha z$, $q=\beta x$ it is $2\alpha\beta$ for $s=x,t=z$. Both are impossible. After interchanging $x,z$ we have $xx=0$. Now $L_x$ kills $E$ and has image in $E^\perp=E$, hence squares to zero. Also $M$ kills $E$, as required.
+
+\paragraph{No nonzero symmetric operator.}
+Here $M=0$. By the companion slice lemma \cite[Theorem~1]{S}, a concise tensor in dimension four with vanishing planar tests and zero symmetric two-ended evaluations has a nonzero isotropic $x$ with $xx=0$ and $L_x$ nilpotent. Its hypotheses hold: conciseness means injectivity of $s\mapsto L_s$, and our algebra includes every connected loopless two-ended piece with both ends on the exterior. This finishes the proof.
+\end{proof}
+
+\section{The four-dimensional calculation}
+Take $x$ from Lemma~\ref{lem:vector}. Complete it to a Witt basis $x,z,w,y$ with only $\ip{x}{y}=\ip{z}{w}=1$ and their reversals nonzero. The nilpotent self-adjoint $L_x$ kills $x$ and induces a nilpotent self-adjoint map on $x^\perp/\CC x$. Choose $z$ modulo $x$ in its kernel: a nonzero such map has an isotropic image line equal to its kernel; for the zero map either isotropic line works. Choose a dual $w$ in this plane. Equivalently one may first choose the isotropic dual $y$ of $x$ and lift the plane into $\operatorname{span}(x,y)^\perp$.
+
+Write $T_{ijk}=T(i,j,k)$ for \emph{covariant} entries in this basis. The preceding choices imply that the only possibly nonzero entries involving $x$, up to permutation, are
+\[
+ T_{xww}=a,\qquad T_{xzy}=t,\qquad T_{xwy}=b,\qquad T_{xyy}=c.
+\]
+Use also
+\[
+ T_{zzz}=d,\quad T_{zzw}=e,\quad T_{zww}=f,\quad T_{www}=g,\quad T_{zzy}=h.
+\]
+Write $M_{ij}=\ip{i}{Mj}$ and $r_i=\ip{r}{i}$, and similarly for $v$. The needed products are
+\begin{align}
+ 0=M_{xz}&=ad,&0=M_{xw}&=a(e+2t),&0=M_{xy}&=ah+4bt,\label{eq:mx}\\
+ M_{zz}&=2(df+e^2+t^2),& r_x&=aM_{zz},& v_x&=0.\label{eq:zz}
+\end{align}
+For clarity, in the displayed basis the first two slice matrices are
+\[
+ L_x=\begin{pmatrix}0&t&b&c\\0&0&a&b\\0&0&0&t\\0&0&0&0\end{pmatrix},\qquad
+ L_z=\begin{pmatrix}t&h&i&k\\0&e&f&i\\0&d&e&h\\0&0&0&t\end{pmatrix},\qquad
+ i=T_{zwy},\quad k=T_{zyy}.
+\]
+For any $s$ the same multiplication gives $\tr(L_x L_s)=2t T_{xws}+2b T_{xzs}+aT_{zzs}$ since $xx=0$. In $\tr(M L_x)$ the terms involving $M_{xj}$ vanish. Also $r_x=0$ by $x\perp U$.
+
+\paragraph{How weights finish the proof.}
+We assign weights to the \emph{arguments} $x,z,w,y$, opposite on dual pairs. If every occupied covariant triple has strictly positive sum, every nonempty closed contraction is zero: a nonzero summand would have positive total over vertices and zero total over edges, since the inverse Gram matrix pairs only dual arguments. This argument also applies to loops.
+
+If $a\ne0$, equations \eqref{eq:mx}--\eqref{eq:zz} give $d=0$, $e=-2t$ and $0=M_{zz}=10t^2$. Thus $e=t=h=0$, and the weights $(-3,-2,2,3)$ work. In particular the potential obstruction $T_{zzy}$ is absent.
+
+\paragraph{The remaining binary calculation.}
+Suppose $a=0$. The induced map of $L_x$ on the middle plane is zero, so $z,w$ may be interchanged. As $bt=0$ by \eqref{eq:mx}, arrange $t=0$. Set $P=M_{zz}$ and $Q=M_{ww}$. The operators $L_z,L_w,M$ preserve the line $\CC x$ and its orthogonal hyperplane. On the successive quotients of dimensions $1,2,1$, the two outer scalars are respectively $0,0$ for $L_z$, $b,b$ for $L_w$ and $0,0$ for $M$. On the middle quotient their matrices are
+\[
+ \begin{pmatrix}e&f\\d&e\end{pmatrix},\qquad
+ \begin{pmatrix}f&g\\e&f\end{pmatrix},\qquad
+ \begin{pmatrix}M_{zw}&Q\\P&M_{zw}\end{pmatrix}.
+\]
+Taking traces and using nilpotence of $M$ gives
+\begin{align}
+ P&=2(df+e^2), &Q&=2(b^2+eg+f^2), & M_{zw}&=dg+3ef=0, & PQ&=0.\label{eq:middle}
+\end{align}
+Moreover
+\[
+ v_z=2e,\quad v_w=2(b+f),\qquad r_z=Qd+Pf,\quad r_w=Qe+Pg.
+\]
+Since $v_x=r_x=0$, the orthogonality relations \eqref{eq:orth} read
+\begin{equation}\label{eq:scalar}
+       e(b+f)=0,\qquad r_z r_w=0,\qquad e r_w+(b+f)r_z=0.
+\end{equation}
+
+If $P\ne0$, then $Q=0$. The last equation of \eqref{eq:scalar} gives $eg+(b+f)f=0$. Subtracting $Q/2=0$ yields $b(f-b)=0$. Were $b\ne0$, we would have $f=b$, $e=0$ and $Q=4b^2\ne0$. Hence $b=0$. Now $ef=0$ and $eg+f^2=0$ force $f=0$, and $P\ne0$ forces $e\ne0$, so $g=0$. The weights $(-3,1,-1,3)$ work.
+
+If $P=0$ and $e\ne0$, then $df=-e^2\ne0$, $b=-f$ and $g=-3ef/d$. Hence $eg=3f^2$ and $Q=10f^2\ne0$. But $r_zr_w=Q^2de\ne0$, impossible. Thus $e=0$. When $d=0$, the weights $(-3,-1,1,3)$ work. When $d\ne0$, \eqref{eq:middle} gives $f=g=0$. The last equation of \eqref{eq:scalar} gives $0=bQd=2b^3d$, so $b=0$ and the weights $(-3,1,-1,3)$ work. This proves Theorem~\ref{th:main}.
+
+\section{A finite order bound}
+\begin{corollary}\label{cor:bound}
+In condition~1 of Theorem~\ref{th:main} it suffices to test graphs on at most $1280$ vertices.
+\end{corollary}
+\begin{proof}
+Assume only these bounded tests vanish. A disconnected closed loopless planar diagram of positive order at most $1280$ still vanishes, by taking components. The lower-dimensional reduction needs only the tests in \cite{T}, of order at most $22$. We give the remaining counts for a concise four-dimensional tensor. Write $U_m,\Alg_m$ for the spans of one- and two-ended pieces with at most $m$ vertices. In taking linear combinations the bound applies to each summand separately; on gluing, bounds add.
+
+We need only the following inputs to Section~4: $M$ nilpotent, $v,r$ isotropic and mutually orthogonal, and the vector of Lemma~\ref{lem:vector} with $x\perp U$ weakened to $x\perp r$. Every member of $\Alg_{256}$ is nilpotent by traces at exponents $2,3,4,5$, costing at most $5\cdot256=1280$ vertices. In particular this applies to $M$ and $L_r$ since $r\in U_3$. Thus $\ip{v}{r}=0$; two copies give $\ip{r}{r}=0$. For $\ip{v}{v}=0$ use prisms at exponents $3$ through $18$, of order at most $36$.
+
+\paragraph{If $U_{127}\ne0$.}
+The chain
+\[
+       0\ne U_{127}\subseteq U_{255}\subseteq U_{511}
+\]
+lies in a totally isotropic space, since two pieces at the last level use at most $1022$ vertices. So $U_k=U_{2k+1}$ for $k=127$ or $255$. This space, containing $r$, is preserved by $M$ and by every $L_u$ with $u\in U_k$: the costs are at most $k+2$ and $2k+1$, respectively, when applied to $U_k$. The span of these operators lies in $\Alg_{256}$. Its restrictions have a common nonzero kernel vector $x$ as in Lemma~\ref{lem:nil}: no closure under products is needed here, since $\tr(AB)=0$ on the restricted space follows by polarizing $\tr(A^2)=0$. Now $x\perp r$, $Mx=xx=0$ and $L_x$ is nilpotent.
+
+\paragraph{If $U_{127}=0$.}
+Here $r=0$. A rank-one symmetric matrix in $\Alg_{114}$ suffices. Indeed, in the first rank-one argument of Lemma~\ref{lem:vector}, $j\le3$; multiplication by $M^j$ on both sides costs at most $12$ additional vertices. Thus $x\otimes x\in\Alg_{126}$ and $xx\in U_{127}$. To show $L_x$ nilpotent use the paired rails for lengths $3,4,5,6$, costing at most $6(126+2)=768$ vertices.
+
+Suppose no such rank-one matrix exists. Every nonzero symmetric member of $\Alg_{38}$ has rank two and square zero: a rank-one last power would cost at most $3\cdot38=114$. The block and determinant arguments of Lemma~\ref{lem:vector} apply to this linear space of symmetric members, so they are all proportional. If there is a nonzero symmetric $N\in\Alg_{18}$, use it in that lemma. Closing its ends at a vertex costs at most $19$, so $xz=0$. The parallel-copy construction costs at most $2\cdot18+2=38$, hence again gives a multiple of $N$. The rest of that argument is linear algebra.
+
+Otherwise use the proof of \cite[Theorem~1, Section~2]{S}. Its five required symmetric two-ended pieces join pairs of cubics built from one vertex, a triangle or a triangle of triangles, hence have at most $2\cdot9=18$ vertices. Its only additional tests are closed prisms of lengths $3$ through $18$ with a triangle at every vertex, of order at most $2\cdot18\cdot3=108$. These hypotheses hold and $M=0$, completing the count.
+\end{proof}
+
+\paragraph{Scope.}
+The order bound is not claimed to be sharp. It does not give a small list of simple tests in dimension four or settle the first dimension where a separation occurs. This anonymous review draft makes no priority or formal-verification claim.
+
+\begin{thebibliography}{9}\footnotesize\raggedright
+\bibitem{S} Companion note, \emph{A nilpotent slice from planar two-ended gadgets}, \texttt{v12/slices.tex}.
+\bibitem{T} Companion note, \emph{Ten polyhedral tests for the null cone of a ternary cubic}, \texttt{v11/ternary.tex}.
+\bibitem{C} Companion note, \emph{When topology hides a cubic tensor}, \texttt{v11/covers.tex}.
+\bibitem{X} Companion note, \emph{Which spin targets are blind to every cubic parity twist?}, proof of Theorem~1, \texttt{v10/parity.tex}.
+\bibitem{FFT} A. Schrijver, Tensor subalgebras and first fundamental theorems in invariant theory. \doi{10.1016/j.jalgebra.2007.10.039}.
+\end{thebibliography}
+\end{document}

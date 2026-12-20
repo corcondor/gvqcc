@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A nilpotent slice from planar two-ended gadgets}
+\newcommand{\shortTitle}{A nilpotent slice in dimension four}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+For a concise complex symmetric cubic in four variables, suppose all planar loopless cubic contractions vanish and so do the symmetric two-ended planar gadgets. We find a nonzero isotropic vector killed by its own multiplication operator, with that operator nilpotent. The proof uses two triangle expansions and a pair of quadratic equations on a projective plane. No self-loop is needed, and the initial cubic need not be trace-free.
+\end{abstract}
+
+\section{The slice criterion}
+Use $V=\CC^4$ with $\ip{x}{y}=x^ty$, without complex conjugation. Identify vectors and covectors by this form. For $T\in\Sym^3 V$ define the self-adjoint operator $L_x$ by
+\[
+                 \ip{y}{L_xz}=T(x,y,z).
+\]
+Call $T$ \emph{concise} if $x\mapsto L_x$ is injective. Put $T$ at each vertex of a connected nonempty loopless cubic multigraph $B$ and contract the slots along edges to obtain $Z_B(T)$. Parallel edges are allowed. A two-ended gadget is a connected loopless plane network of cubic vertices with two unpaired ends on the outer face, each incident to a cubic vertex. Its evaluation leaves two slots free. Call it symmetric when this bilinear form is symmetric.
+
+\begin{theorem}\label{th:slice}
+Let $T$ be concise. Suppose $Z_B(T)=0$ for every planar $B$ as above, and every symmetric two-ended gadget evaluates to zero. There is a nonzero $p\in V$ such that
+\[
+       \ip{p}{p}=0,\qquad T(p,p,\cdot)=0,\qquad L_p\text{ is nilpotent}.
+\]
+\end{theorem}
+
+This is one case of the dimension-four argument in~\cite{four}. We do not infer the vanishing of open gadgets from closed tests. In fact the implication here goes the other way: the only closed tests we use can be obtained by closing symmetric two-ended gadgets. We give the precise finite list in Section~2.
+
+The proof uses the triangle expansion and prism transfer from the dimension-three tests~\cite{ternary,elementary}. The point of expanding a triangle twice is to reduce the number of independent slices. If the first triangle has four independent slices, the second has at most three. If a triangle expansion gives zero, a different argument with two quadratics still produces the rank-one matrix we need.
+
+For a symmetric cubic $S$ write $L^S_x$ for its operators, $W_S=\{L^S_x:x\in V\}$ for its slice space, and define its triangle by
+\[
+        \Delta(S)(x,y,z)=\tr(L^S_x L^S_y L^S_z).
+\]
+Cyclicity and transpose make this symmetric. It is the evaluation of a triangle with one free end per vertex. Write $D=\Delta(T)$ and $E=\Delta(D)$. Thus $E$ is built by replacing each vertex of a triangle by a triangle. Use $\mathcal S=\Sym^2 V$ for the self-adjoint operators, with the nondegenerate bilinear form $(X,Y)=\tr(XY)$. Its traceless subspace $\mathcal S_0=I^\perp$ is nondegenerate of dimension nine. We write $ab^t$ for the map $z\mapsto a\ip{b}{z}$, including in a nonorthonormal basis.
+
+\paragraph{Why dimension four?} The traceless space has room for at most four mutually orthogonal independent isotropic matrices. In the full ten-dimensional space a totally isotropic four-space $W$ has $\dim(W^\perp/W)=2$. We use the first count to control the second triangle, and the second count to solve for a slice whose square is another slice.
+
+\newpage
+\section{What the planar gadgets give}
+For cubics $S,H$ the form $\tr(L_x^S L_y^H)$ joins their two vertices by two edges and leaves one end free at each vertex. Use the following pairs, expanding $D,E$ into triangles:
+\begin{equation}\label{eq:pairs}
+              (T,T),\quad (T,D),\quad (D,D),\quad (D,E),\quad (E,E).
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.86cm,vertex/.style={draw=ink,fill=white,circle,inner sep=2pt},font=\small]
+\draw[ink] (0,0) to[bend left=50] (2,0) to[bend left=50] (0,0);
+\draw[teal,very thick] (-.9,0)--(0,0) (2,0)--(2.9,0);
+\node[vertex] at (0,0) {$S$}; \node[vertex] at (2,0) {$H$};
+\node at (1,-1.3) {Double edge: $\tr(L^S_x L^H_y)$};
+\begin{scope}[xshift=7cm]
+\draw[ink] (0,0)--(1.4,.89)--(2.8,0)--(1.4,-.89)--cycle (1.4,.89)--(1.4,-.89);
+\draw[teal,very thick] (-.9,0)--(0,0) (2.8,0)--(3.7,0);
+\foreach \x/\y in {0/0,1.4/.89,2.8/0,1.4/-.89}{\node[vertex] at (\x,\y) {$S$};}
+\node at (1.4,-1.68) {Mixed pair: $H=\Delta(S)$};
+\end{scope}
+\foreach \x/\t in {-.9/x,2.9/y,6.1/x,10.7/y}{\node[above,teal] at (\x,0) {$\t$};}
+\end{tikzpicture}
+\end{center}
+All have both free ends on the outer face: draw the double edge first and replace vertices inside small disks. Equal pairs are symmetric. The pair $(S,\Delta(S))$ is $K_4$ minus an edge with free ends at the two vertices of degree two. Those vertices can be exchanged, also when each $S$ is itself a triangle. Thus all five evaluations vanish. In particular $W_T$ is totally isotropic, $W_T\perp W_D$, and $W_D+W_E$ is totally isotropic.
+
+Both $D$ and $E$ are trace-free, meaning their slices are traceless. Indeed, in an orthonormal basis $(e_i)$, symmetry gives
+\[
+ \ip{x}{\Big(\sum_i (L^S_{e_i})^2\Big)y}=\tr(L^S_x L^S_y),\qquad
+ \tr L^{\Delta(S)}_x=\tr\Big(L^S_x\sum_i (L^S_{e_i})^2\Big).
+\]
+Apply the equal pairs in~\eqref{eq:pairs} for $S=T,D$. Consequently
+\begin{equation}\label{eq:max}
+          W_D+W_E\subseteq\mathcal S_0,\qquad \dim(W_D+W_E)\le4.
+\end{equation}
+Here and below a totally isotropic subspace has dimension at most half the ambient nondegenerate dimension since it lies in its own orthogonal complement.
+
+On $V\otimes V$, identified with matrices by $a\otimes b\mapsto ab^t$, set
+\[
+              R(X)=\sum_i L^D_{e_i} X L^D_{e_i}.
+\]
+A direct contraction gives $R(L^D_x)=L^E_x$: the two new vertices and the slice at $x$ form a triangle. Also $R$ is nilpotent. Indeed $\tr(R^k)$ is the $k$-prism with $D$ at every vertex: each summand of $R$ joins the two rails by a rung with common index $i$. Expanding the triangles gives a connected planar loopless test for $k\ge3$. The sixteen exponents $3,\ldots,18$ suffice. If there are $s>0$ distinct nonzero eigenvalues $\lambda_j$ with multiplicities $m_j$, then $s\le16$ and the first $s$ zero traces give an invertible Vandermonde system for $m_j\lambda_j^3$, impossible. This applies without diagonalizability.
+
+Alternatively, cut one rung of each of these sixteen expanded prisms. The cut ends share a face, which can be chosen as the outer face; interchanging the rails exchanges the ends. Closing these symmetric gadgets recovers the same traces. Thus~\eqref{eq:pairs} and the sixteen cut prisms alone suffice, even without the closed-graph hypothesis.
+
+\paragraph{The desired rank-one matrix.}
+It suffices to find $p\ne0$ with $pp^t$ traceless and orthogonal to $W_T+W_D$. Indeed $\tr(pp^t)=\ip{p}{p}$, and $\tr(pp^tL^S_x)=S(p,p,x)$. Thus $L_p p=0$, and
+\[
+        \tr L_p^2=0,\qquad \tr L_p^3=D(p,p,p)=0.
+\]
+By self-adjointness $L_p$ has image in $p^\perp$. Its only possibly nonzero eigenvalues occur on $p^\perp/\CC p$, of dimension two. Two numbers whose squares sum to zero and whose cubes sum to zero are both zero: otherwise their ratio would have both square and cube equal to $-1$. This proves nilpotence.
+
+\section{Two linear algebra lemmas}
+In these lemmas total isotropy refers to the trace pairing on $\mathcal S$. A nonzero symmetric rank-one matrix is $pp^t$ after absorbing a scalar into $p$ over $\CC$.
+
+\begin{lemma}\label{lem:small}
+If $0<\dim W_S\le3$ and $W_S\subseteq\mathcal S_0$ is totally isotropic, then $W_S$ contains a rank-one matrix.
+\end{lemma}
+\begin{proof}
+Let $H=(\ker(x\mapsto L^S_x))^\perp$, so $r=\dim H=\dim W_S$. Symmetry puts $S$ in $\Sym^3 H$, and no proper subspace of $H$ supports $S$. In particular $W_S\subseteq\Sym^2 H$ as a space of tensors, whether or not the restricted pairing is degenerate. For $r=1$ the assertion follows at once. For $r=2$ a pencil of binary symmetric matrices contains a nonzero singular member: the determinant is a homogeneous quadratic in two parameters. This member has rank one. Here rank is that of the coefficient matrix in a basis of $H$, the same as its rank as a map $V\to V$ because restriction $V^*\to H^*$ is onto.
+
+Let $r=3$. If $H$ were nondegenerate, its trace-free symmetric square would be nondegenerate of dimension five, too small for an isotropic three-space. Thus $H=\CC b\oplus U$ with radical $\CC b$ and nondegenerate plane $U$. Projection to $\Sym^2 U$ preserves the trace and trace pairing of tensors in $\Sym^2 H$, since every term involving $b$ pairs to zero. The projected slices form a totally isotropic subspace in the two-dimensional nondegenerate trace-free part of $\Sym^2 U$, hence have dimension at most one. If nonzero it is spanned by $uu^t$ for an isotropic $u\in U$: a nonzero traceless binary operator with trace of its square zero has rank one. If zero, choose any nonzero isotropic $u\in U$.
+
+In symmetric product notation, projecting the slices now gives
+\[
+           S=c b^3+b^2a+d b u^2+f u^3,\qquad a\in U.
+\]
+Indeed, the coefficient of $b$ times a binary quadratic must use only $u^2$, and every slice of the purely binary cubic is a multiple of $u^2$. Comparing coefficients in a basis of $U$ starting with $u$ proves the displayed form. Since $H$ is minimal, $a$ is independent of $u$. A functional killing $b,u$ but not $a$ therefore cuts out a nonzero multiple of $bb^t$.
+\end{proof}
+
+\begin{lemma}\label{lem:triangle}
+Suppose $S$ is concise, $W=W_S$ is totally isotropic, and $\Delta(S)=0$. There exists a nonzero isotropic $p$ with $pp^t\in W^\perp$. If moreover $W\subseteq\mathcal S_0$, then $pp^t\in W$.
+\end{lemma}
+\begin{proof}
+First we find $0\ne X\in W$ with $\tr X=0$ and $X^2\in W$. For every $X\in W$ the triangle equation puts $X^2$ in $W^\perp$, since $\tr(X^2Y)=0$ for all $Y\in W$. The quotient $W^\perp/W$ has dimension $10-2\cdot4=2$. On any three-dimensional subspace of $W\cap\mathcal S_0$, setting the image of $X^2$ in this quotient to zero gives two homogeneous quadratics in three variables. They have a common projective zero over $\CC$. Indeed, if one nonzero quadratic factors, restrict the other to a line in its projective zero set. Otherwise put a nonsingular conic in the form $xz=y^2$ and substitute $[s^2:st:t^2]$ into the other quadratic. A homogeneous binary quartic has a projective zero, including when it vanishes identically. If both equations vanish identically there is nothing to solve.
+
+Now $\tr(X^j)=0$ for $1\le j\le4$, by construction and isotropy of $W$ applied to $X,X^2$. Thus $X$ is nilpotent by Newton's identities. If $X^3\ne0$, it has rank one, and $\tr(X^3Y)=0$ for $Y\in W$ by the triangle equation on $X,X^2,Y$. If $X^3=0$ but $X^2\ne0$, then $X^2\in W$ has rank one. These ranks follow from the possible Jordan blocks in dimension four. A rank-one $X$ itself works as well. In each case the rank-one matrix is traceless and belongs to $W^\perp$.
+
+It remains that $X=L^S_a$ has rank two and square zero. Its image $P=\ker X$ is a totally isotropic plane. Write $X=bc^t+cb^t$ for a basis $b,c$ of $P$: a nonsingular binary quadratic over $\CC$ factors into two independent linear forms. Since $\tr(X L^S_y)=0$ for every $y$, we have $S(b,c,\cdot)=0$. If $a\in P$, then $a$ is isotropic and $L^S_a a=0$, so $aa^t\in W^\perp$. Otherwise $P=P^\perp$ allows us to arrange $\ip{a}{c}\ne0$ by exchanging $b,c$. The operator $L^S_b$ kills both $a$ and $c$, since $Xb=0$ and $S(b,c,\cdot)=0$. They span a nondegenerate plane. On its orthogonal complement $L^S_b$ has traces of its square and cube zero by isotropy and the triangle equation. It is therefore nilpotent there by the two-eigenvalue argument above. By conciseness it is nonzero, hence has rank one and trace zero.
+
+Finally if $W\subseteq\mathcal S_0$, adjoining the matrix $pp^t$ just found gives a totally isotropic subspace of $\mathcal S_0$, since $\tr((pp^t)^2)=0$. Its dimension cannot exceed four, so $pp^t\in W$.
+\end{proof}
+
+\section{Finishing the slice criterion}
+\begin{proof}[Proof of Theorem~\ref{th:slice}]
+If $D=0$, Lemma~\ref{lem:triangle} applied to $T$ gives the required traceless $pp^t$ orthogonal to $W_T+W_D$. Suppose $D\ne0$. It suffices to find a rank-one matrix in $W_D$, since this space is traceless, totally isotropic and orthogonal to $W_T$. For $\dim W_D\le3$ use Lemma~\ref{lem:small}.
+
+Otherwise $D$ is concise. Equation~\eqref{eq:max} implies $W_E\subseteq W_D$. Since $R(W_D)=W_E$, nilpotence of $R$ gives $\dim W_E<4$. If $E\ne0$, apply Lemma~\ref{lem:small} to $E$ and use $W_E\subseteq W_D$. If $E=0$, apply the trace-free conclusion of Lemma~\ref{lem:triangle} to $D$. In every case the rank-one matrix gives the stated vector and nilpotent slice by Section~2.
+\end{proof}
+
+\paragraph{Scope.} The matrix traces in the linear algebra lemmas are not additional graph tests. In particular no vanishing of $\tr L_x$ for the original tensor is assumed. This is an anonymous review draft, not a claim of priority or independent certification.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ternary} Companion note, \emph{Ten polyhedral tests for the null cone of a ternary cubic}, \texttt{v11/ternary.tex}.
+\bibitem{elementary} Companion note, \emph{An elementary planar test for symmetric cubics in dimension three}, \texttt{v11/elementary.tex}.
+\bibitem{four} Companion note, \emph{Planar tests detect the null cone in dimension four}, \texttt{v12/four.tex}.
+\end{thebibliography}
+\end{document}

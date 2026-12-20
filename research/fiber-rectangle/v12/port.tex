@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{The dimension cost of exposing the ports}
+\newcommand{\shortTitle}{Outer ports in planar cubic contractions}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+One way to force a planar cubic contraction to vanish is to delete a matching and find a component with all its attachment sites on one face. We prove that dimension ten is optimal for this mechanism with independent orthogonal systems joined by isotropic ports. We allow complex coefficients, cancellation inside a component, and multiple kinds of ports. In a single system of dimension at most three, exposed tests on at most eight vertices already force every component containing a port to vanish, on any graph. Eight is best possible.
+\end{abstract}
+
+\section{What is assumed at a port}
+For a finite, nonempty, connected loopless cubic multigraph $B$, write $Z_B(T)$ for the contraction of $T\in\Sym^3(\CC^d)$ at its vertices, pairing slots along edges by $x^t y$ without conjugation. Parallel edges are distinct. We may use any isometric coordinates, with the corresponding nonsingular symmetric pairing $\ip{\,}{\,}$. The planar and unrestricted zero conditions differ \cite{C,T}. Here we study the particular planar argument of \cite{T}, not all possible reasons for planar vanishing.
+
+Use a nondegenerate orthogonal decomposition $\CC^d=H\perp W_1\perp\cdots\perp W_s$. In each system $i$ choose a hub $A_i\in\Sym^3 W_i$ and a list of binary tensors $D_{ia}\in\Sym^2 W_i$. Take
+\begin{equation}\label{eq:form}
+ T=\sum_i A_i+\sum_{i,a}[p_{ia};D_{ia}],\qquad p_{ia}\in H .
+\end{equation}
+The bracket inserts $p_{ia}$ in each of the three possible positions and adds the results. For fixed $i$ the vectors $p_{ia}$ are independent and span a totally isotropic subspace: $\ip{p_{ia}}{p_{ib}}=0$ for all $a,b$. Different systems may pair. A vertex using a bracket has one \emph{port}, the slot in $H$.
+
+A \emph{component test} for system $i$ is a connected loopless multigraph with degree-three hubs carrying $A_i$ and degree-two vertices carrying specified $D_{ia}$, with at least one degree-two vertex. Contract in $W_i$ only. Call the test \emph{exposed} if it has a plane drawing with every degree-two vertex incident with the unbounded face. Our local hypothesis is
+\begin{equation}\tag{E}\label{eq:E}
+ \text{Every exposed component test has value zero in each system.}
+\end{equation}
+Equivalently, the tensor of unpaired port slots in $H$ vanishes on each exposed test with the labels $a$ summed: independence lets us extract each coefficient. The contraction over $W_i$ may cancel; we do not require every index assignment to vanish.
+
+\begin{theorem}\label{th:main}
+Under \eqref{eq:E}, $Z_B(T)=\sum_i Z_B(A_i)$ for every planar $B$. If $d<10$, the identity holds for \emph{every} $B$. The bound is sharp even with each $A_i$ vanishing on all cubic graphs.
+\end{theorem}
+
+\section{A local test in dimension at most three}
+\begin{lemma}\label{lem:local}
+In a single system of dimension at most three, if every exposed test on at most eight vertices vanishes, every component test vanishes.
+\end{lemma}
+\begin{proof}
+Drop $i$ and pad the system by orthogonal zero extension to dimension three. Identify a binary tensor $D$ with its self-adjoint operator, so $u\otimes u$ acts by $x\mapsto u\ip{u}{x}$. Write $A(x,y,z)$ for the hub evaluated against three vectors using the pairing, and $\ip{y}{L_x z}=A(x,y,z)$. A path through binary vertices composes their operators; a cycle takes a trace.
+
+\paragraph{Finding a common isotropic line.}
+For each $D_a$ the cycles of lengths $2,3,4$ give $\tr D_a^j=0$ for those three exponents. The length-two cycle uses parallel edges. Each $D_a$ is nilpotent: for $r\le3$ distinct nonzero eigenvalues, the first $r$ equations would be a nonsingular Vandermonde system on their multiplicities times their squares. If all $D_a$ are zero there is nothing to prove. Otherwise fix a nonzero $D$ among them. Its last nonzero power $D^m$, $1\le m\le2$, is self-adjoint and has square zero. Its image is totally isotropic, hence a line. Rescaling a generator of the line over $\CC$ gives
+\[
+                          D^m=e\otimes e .
+\]
+Indeed a self-adjoint rank-one operator with this image is a scalar multiple of $e\otimes e$. Mixed cycles $D^mD_a$ and $D^mD_a^2$ now give
+\[
+                  \ip{e}{D_a e}=\ip{D_a e}{D_a e}=0.
+\]
+Thus $e$ and $D_a e$ span a totally isotropic subspace, so $D_a e\in\CC e$ and by nilpotence $D_a e=0$ for every $a$.
+
+\paragraph{Testing the hub on that line.}
+Use a path with $m$ internal vertices carrying $D$ to place $e$ at each end. Returning such a path to the same hub leaves the vector $w=L_e e$ on its third slot. Join two such hubs directly, then instead by another such path. Both tests are exposed and give
+\[
+                     \ip{w}{w}=0,\qquad \ip{w}{e}^2=0 .
+\]
+In particular $L_e e=\alpha e$ for some $\alpha$. There are no loops: even a returning path contains at least one binary vertex.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.73cm,hub/.style={fill=ink,circle,inner sep=2.5pt},port/.style={draw=teal,fill=white,line width=1pt,circle,inner sep=2.2pt}]
+\draw[ink,thick] (0,0)--(-1,.86)--(-1,-.86)--(0,0)--(3,0)--(4,.86)--(4,-.86)--(3,0);
+\foreach \i in {0,3}{\node[hub] at (\i,0) {};}
+\foreach \i in {-1,4}{\foreach \j in {-.86,.86}{\node[port] at (\i,\j) {};}}
+\foreach \i in {1,2}{\node[port] at (\i,0) {};}
+\node[below,font=\small] at (1.5,-1.25) {Two returning paths and a link};
+\begin{scope}[xshift=7.1cm]
+\draw[ink,thick] (0,-.6) rectangle (2.8,.6);
+\foreach \y in {-.6,.6}{\draw[ink,thick] (0,\y)--(.65,{1.95*\y})--(2.15,{1.95*\y})--(2.8,\y);
+\foreach \x in {0,2.8}{\node[hub] at (\x,\y) {};}
+\foreach \x in {.65,2.15}{\node[port] at (\x,{1.95*\y}) {};}}
+\node[below,font=\small] at (1.4,-1.25) {Four hubs with paired spokes};
+\end{scope}
+\end{tikzpicture}
+
+\small Exposed tests for $m=2$. Solid dots are hubs; open dots carry $D$. In both drawings all open dots meet the unbounded face.
+\end{center}
+
+For $k=1,2$ draw a cycle of $2k$ hubs. Pair consecutive unused slots in disjoint pairs outside the cycle, using a path through $m$ copies of $D$ for each pair. These exposed tests give $\tr L_e^{2k}=0$. The two returning-path tests have at most $2+3m$ vertices, the cycle tests at most $4+2m$; both bounds are at most eight.
+
+Choose a Witt basis $e,z,f$ with $\ip{e}{f}=\ip{z}{z}=1$ and all other pairings zero up to symmetry. Since $L_e$ is self-adjoint and preserves $\CC e$, it preserves $e^\perp$ as well. It is upper triangular with diagonal $\alpha,\beta,\alpha$ for $\beta=A(e,z,z)$. The two traces read
+\[
+                  2\alpha^2+\beta^2=2\alpha^4+\beta^4=0,
+\]
+so $\alpha=\beta=0$. Each $D_a$ is likewise strictly upper triangular, by $D_a e=0$ and nilpotence.
+
+\paragraph{Why the drawing no longer matters.}
+Give the arguments $e,z,f$ weights $-1,0,1$. The only negative-weight triples up to order are $eee,eez,eef,ezz$. They vanish by $L_e e=0$ and $A(e,z,z)=0$. The binary entries $\ip{x}{D_a y}$ vanish at all pairs of nonpositive weight by strict upper triangularity. Thus every nonzero local entry has nonnegative weight, strictly positive at a port. But in these covariant coordinates the inverse Gram matrix pairs only opposite weights. No closed summand containing a port can survive. This is the edge-weight argument of \cite{U} with a strict inequality required only at the binary vertices.
+\end{proof}
+
+\paragraph{Eight vertices are necessary.}
+In the same Witt basis take $A=f^{\otimes3}$ and $D=e\otimes z+z\otimes e$. A cycle of binary vertices vanishes since $D^3=0$. With hubs present, every path between hub slots through $j$ binary vertices contributes $\ip{f}{D^j f}$, which is one for $j=2$ and zero otherwise. Thus $h$ hubs require exactly $3h$ binary vertices, with $h$ positive and even. The left drawing above has eight vertices and value one.
+
+\section{Deleting the matching}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Expand \eqref{eq:form}, specifying a system, a vertex type and, at a binary vertex, the label and position of its port. The terms without ports give $\sum_i Z_B(A_i)$ by orthogonality and connectedness. In every other potentially nonzero term the port slots pair along a matching between \emph{different} systems. Delete the matching. Each remaining component belongs to one system and has a port, since $B$ is connected. The term is the product of the component tests times the scalar pairings on the matching.
+
+For planar $B$, fix a plane drawing. Among the remaining components choose one with no other component in a bounded face, descending into bounded faces if necessary. Each deleted edge from it ends at a different component. Its interior avoids the chosen component, so it leaves through its unbounded face. Thus this test is exposed, and \eqref{eq:E} kills the term. For arbitrary $B$, a nonzero term with a matching edge requires two distinct systems of dimension at least four by Lemma~\ref{lem:local}. Its two port vectors are isotropic and pair nontrivially, requiring $\dim H\ge2$. This gives $d\ge10$.
+
+For equality take the five hyperbolic pairs $q,\bar q$ in $H$, $x,\bar x$ and $y,\bar y$ in $W_1$, and $u,\bar u$ and $v,\bar v$ in $W_2$. Each letter pairs to one with its mate and to zero with all other letters, including itself. The example of \cite{T} is
+\[
+ T=[q,x,\bar y]+\bar x^3+y^3+[\bar q,u,\bar v]+\bar u^3+v^3,
+\]
+where brackets with three vectors sum distinct permutations and cubes are tensor cubes. The first binary tensor is $x\otimes\bar y+\bar y\otimes x$, and similarly for the second. Hub-only contractions vanish because hub letters do not pair with one another.
+
+In either system, a contributing component would be a cubic bipartite multigraph with each edge subdivided once: each binary vertex joins opposite kinds of hubs. The smoothed graph has no bridge, since on one shore the difference of the degree sums of the two parts would be both $\pm1$ and divisible by three. Thus in a plane drawing each edge separates two different faces. The three sectors at a hub belong to three distinct faces, so no one face touches all three edges. This proves \eqref{eq:E}. Take two copies of $K_{2,3}$, one per system, and match their degree-two vertices across the copies. Assign the two hub types once each in each copy. This contributes, and all summands in these coordinates are nonnegative, so the contraction is nonzero.
+\end{proof}
+
+\paragraph{Scope.}
+The lower bound concerns a contribution using ports. It does not rule out a separate obstruction inside a hub tensor. Nor do we infer \eqref{eq:E} from planar vanishing of the sum in \eqref{eq:form}: cancellation between different placements of the matching is not tested by this hypothesis. There is no claim of unrestricted minimality or priority.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{C} Companion draft, \emph{When topology hides a cubic tensor}, \texttt{v11/covers.tex}.
+\bibitem{U} Companion draft, \emph{Ten polyhedral tests for the null cone of a ternary cubic}, \texttt{v11/ternary.tex}.
+\bibitem{T} Companion draft, \emph{A ten-dimensional cubic invisible on the sphere}, \texttt{v12/ten.tex}.
+\end{thebibliography}
+\end{document}
