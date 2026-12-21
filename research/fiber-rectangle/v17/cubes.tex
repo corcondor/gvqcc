@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Higher differences as cut spectra: boxes, Gowers moments and arithmetic layers}
+\newcommand{\shortTitle}{Higher differences and cut spectra}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+Higher Fourier analysis and bipartite cut spectra admit a common readout. We give two pullbacks of a rectangle: in independent coordinates it gives a box norm; on sums in an abelian group it gives a Gowers moment. Both become average purities of matrices after taking earlier differences. For multiaffine phases we turn a family of synchronized measurements at several precisions into a complete invariant of the distribution of contracted Smith profiles. A binary cubic gives $3/4$ in the coordinate experiment and $11/32$ in the translation experiment. We prove that the two moments decay at different exponential rates for the same cubic over prime-power rings. We explain both binary values, a quantitative inverse at the level of derivative slices, and the precise limit of the reconstruction claim.
+\end{abstract}
+
+\section{A common readout}
+Write $\e(t)=\exp(2\pi i t)$. All finite set averages below are uniform unless stated otherwise. For a complex table $z(x,y)$ on $X\times Y$ put $W=z/\sqrt{|X||Y|}$ and
+\begin{equation}\label{eq:pur}
+ \mathcal P(z)=\tr((WW^*)^2)
+ =\EE_{x,x',y,y'} z(x,y)\overline{z(x',y)}\,z(x',y')\overline{z(x,y')}.
+\end{equation}
+Here $^*$ denotes conjugate transpose. The equality follows by expanding the trace. For unit phases $\rho=WW^*$ has trace one and is the reduced density of the normalized vector of coefficients. Thus $\mathcal P$ is its purity; the order-two R\'enyi entropy is $-\log\mathcal P$, and $\rank W\ge1/\mathcal P$, with equality exactly when all positive eigenvalues are equal. Also $1-\mathcal P$ is half the mean squared chordal distance of the rectangle phase from one. For $0$--$1$ entries the same formula counts the four-cycle homomorphism density with repeated vertices allowed; it is not then a normalized state purity. A single readout is not a complete invariant of the table.
+
+\begin{theorem}[Two pullbacks]\label{th:pull}
+Let $r\ge2$. In the first experiment, $f$ is on $\prod_{i=1}^r X_i$. Sample two points in each of the first $r-2$ coordinates, and let $z_h$ be the alternating product over the resulting corners as a table of the last two variables. Then
+\[
+              \|f\|_{\Box^r}^{2^r}=\EE_h\mathcal P(z_h).
+\]
+In the second experiment, $f$ is on a finite abelian group $G$. Write $D_a f(x)=f(x+a)\overline{f(x)}$, $d_h=D_{h_{r-2}}\cdots D_{h_1}f$ and $Sg(x,y)=g(x+y)$. Then
+\[
+ \boxed{\|f\|_{U^r}^{2^r}=\EE_{h\in G^{r-2}}\mathcal P(Sd_h)
+                =\EE_h\sum_{\chi\in\widehat G}|\widehat d_h(\chi)|^4.}
+\]
+The coefficients are normalized by $1/|G|$. At $r=2$ there are no prior differences.
+\end{theorem}
+\begin{proof}
+The box convention is the average over two independent choices per coordinate of the product of the $2^r$ values with odd corners conjugated. Group the corners according to the last two coordinates in~\eqref{eq:pur}. The Gowers convention is the mean of the $r$ iterated differences over base point and increments. For any fixed first row $x$, the remaining variables $y,x',y'$ correspond bijectively to $t=x+y$, $a=x'-x$ and $b=y'-y$. Hence the rectangle is $D_bD_a g(t)$. For the spectrum, the group matrix $g(x+y)/|G|$ sends a conjugate character vector to the corresponding character vector times $\widehat g(\chi)$, so its squared singular values are $|\widehat g(\chi)|^2$.
+\end{proof}
+
+\paragraph{What higher Fourier analysis supplies.}
+If $f$ is a phase and $\|f\|_{U^r}^{2^r}\ge1-\epsilon$, then for all but a fraction $\epsilon/\eta$ of histories, $0<\eta<1$, there is a character $\chi_h$ and a phase $c_h$ with
+\[
+ \EE_t|d_h(t)-c_h\chi_h(t)|^2\le 2(1-\sqrt{1-\eta}).
+\]
+Indeed Markov's inequality bounds the exceptional fraction. The remaining squared Fourier coefficients form a probability vector of collision probability at least $1-\eta$, so one coefficient has modulus at least $\sqrt{1-\eta}$. Align its phase. The same average purity can hide different lists of characters: this is a slice inverse, not their global integration into a single polynomial. At the endpoint one gets exact vanishing of every $r$-fold difference in additive phase coordinates since each corner product has modulus one. At lower uniformity thresholds, genuine higher-order inverse theorems are needed \cite{TZ}; we do not infer classical polynomial structure in small characteristic.
+
+\section{From discrete cubes to polynomial targets}
+Here is the precise nilspace interface used here. On an abelian group $A$, declare a map from $\{0,1\}^n$ to be a degree-$s$ cube if and only if every coordinate face of dimension $s+1$ has zero alternating sum. This is the standard degree structure $\mathcal D_s(A)$ \cite{Candela}. We take $s\ge1$. On the discrete cube the anchored decomposition of \cite{Core} gives
+\[
+                  c(v)=\sum_{|J|\le s} a_J\prod_{j\in J}v_j,
+\]
+using an integer (zero or one) to act on the label group. Precomposition with any integer-affine cube morphism preserves the degree bound: each target bit is constant or a source bit or its complement, and repeated factors reduce on $0,1$. Gluing along a common face by concatenating two parallel cubes preserves this condition: differences across the joined direction add, while parallel faces are unchanged.
+
+A compatible corner, given away from the all-ones vertex and satisfying the cube rules on each lower face, fixes every proper-subset coefficient by inclusion-exclusion. Those above degree $s$ vanish since each lies on a lower face. If $n>s$ the full coefficient must be zero, giving unique completion. For $n\le s$ one may freely choose the remaining value. All pairs are allowed on an edge. These are the corner axioms in this abelian example; we do not classify arbitrary nilspaces.
+
+For $G$ equipped with affine cubes $x+\sum v_i h_i$, a function $G\to A$ sends every such cube to $\mathcal D_s(A)$ exactly when its $(s+1)$-fold additive differences all vanish. For phases this is the endpoint $U^{s+1}=1$. In contrast, allowing only the coordinate boxes of a product detects an interaction hierarchy, not additive polynomial degree. For example an arbitrary univariate function of the first coordinate is invisible to every mixed two-coordinate box and need not be affine. For an illustration of low characteristic, $P(0)=0$, $P(1)=1/4$ in $\TT$ on $\mathbb F_2$ has second difference $1/2$ in direction $(1,1)$ everywhere, and third difference zero. Its exponential cannot be a constant times a sign-valued function.
+
+\section{A joint spectrum from arithmetic rectangle measurements}
+Let $T$ be an integral $r$-linear form on a product of free modules of finite ranks. Reduce coordinates modulo $p^L$, $p$ prime. For a common history $h$ of increments in the first $r-2$ slots put
+\[
+ T(h_1,\ldots,h_{r-2},x,y)=x^t M_h y.
+\]
+Use any integer lifts. For $1\le e\le L$, take the phase $\e(T/p^e)$ at precision $e$. Earlier coordinate differences replace the first arguments by their increments. One can add arbitrary terms missing at least one of the $r$ slots: after the differences they disappear or give row and column phase factors. Use uniform sampling modulo $p^e$ on the final cut, or repeat its rows and columns uniformly at precision $L$ with the corresponding normalization.
+
+\begin{theorem}[Arithmetic readout and tomography]\label{th:tomo}
+Let $P_e(h)$ denote the resulting purity, $s$ the smaller cut dimension in module coordinates, and $v_j(h)$ the valuations of the $s$ Smith diagonal entries, with infinity at zeros. Then
+\begin{align*}
+ b_e(h)&=\sum_{j=1}^s(e-v_j(h))_+,\qquad b_0=0,\\
+ \rank W_e(h)&=p^{b_e(h)},\qquad P_e(h)=p^{-b_e(h)},\\
+ \|\e(T/p^e)\|_{\Box^r}^{2^r}&=\EE_h p^{-b_e(h)}.
+\end{align*}
+The box identity above uses uniform histories. For an arbitrary common law of histories, the mixed moments
+\[
+           \EE_h\prod_{e=1}^L P_e(h)^{m_e},\qquad 0\le m_e\le es,
+\]
+determine the entire distribution of the multiset of valuations truncated at $L$. They can be measured as purities of tensor products of the derived tables using the \emph{same} history in every factor. The all-zero moment is one. The assertion is about exact data, not conditioning of interpolation.
+\end{theorem}
+\begin{proof}
+Two rows of a bilinear phase table are equal or orthogonal up to row phases. Their inner product is a sum of a character, which vanishes unless the difference is in $\ker M_h^t$ modulo $p^e$. All row classes have equal size. Thus the nonzero eigenvalues are flat, their number the order of the image, given by Smith form. This image is intrinsic at precision $e$, so the truncated profile is independent of integer lifts. Apply Theorem~\ref{th:pull} and uniformity of differences for the box assertion.
+
+For a possible value $j$ of $b_e$, the polynomial
+\[
+         L_{e,j}(z)=\prod_{0\le i\le es,\ i\ne j}
+               \frac{z-p^{-i}}{p^{-j}-p^{-i}}
+\]
+is the indicator of that value on the attainable grid. Expand $\EE\prod_e L_{e,j_e}(P_e)$ to recover each joint atom. Purity multiplies on tensor products, which gives the promised readout. Finally $b_e-b_{e-1}=\#\{j:v_j<e\}$, so successive differences determine the truncated multiset and conversely.
+\end{proof}
+
+\paragraph{When translation cubes give the same arithmetic mechanism.}
+For a phase on $(\ZZ/p^L)^n$ obtained from an integer polynomial of degree at most $r$, the earlier $r-2$ additive differences have degree at most two. The sum table of this quadratic has row and column factors times its polarization $Q(x+y)-Q(x)-Q(y)+Q(0)$. The latter is bilinear, even in characteristic two (do not divide a Hessian by two). The argument of Theorem~\ref{th:tomo} applies to these polarizations and gives the Gowers analogue. It need not give the same matrices as coordinate contraction. No assertion is made here that every nonclassical phase has this integer presentation at a prescribed modulus.
+
+\paragraph{Why the qualifiers matter.}
+At $p=2$, even a single precision can lose the law: constant rank two has mean purity $1/2$, as does rank one with probability $1/3$ and rank four with probability $2/3$. Synchronization is also essential. With three cut coordinates and two precisions, profiles $(0,2,2),(0,1,2),(1,1,2),(1,1,1)$ give the four corners $(1,2),(1,3),(0,2),(0,3)$. Equal mixtures on opposite diagonals agree in every one-precision statistic, but $\EE P_1P_2$ differs. This example concerns arbitrary common laws. Such diagonal matrices can occur by sampling basis-vector histories in a trilinear form with the indicated slices. The law does not reconstruct their Smith bases or the entire original tensor.
+
+\section{One cubic read four ways}
+Use $f(x,y,z)=(-1)^{xyz}$ with three independent bits, viewed either on three sets or on the single group $\mathbb F_2^3$.
+\begin{enumerate}
+\item Its anchored third interaction is one in $\mathbb F_2$. No sum of pair functions represents its exponent. Equivalently it is the pure three-spin phase with one negative corner.
+\item The cut $x\mid yz$ has eigenvalues $3/4,1/4$ (the two normalized rows have overlap $1/2$ before weighting each row by $1/\sqrt2$). Its purity is $5/8$.
+\item Earlier differences in just the first slot give an equal mixture of rank one and rank two, hence $\|f\|_{\Box^3}^8=3/4$. Equivalently the signed corner product is negative exactly when all three pairs differ.
+\item For translation cubes, the third derivative of the exponent is the determinant of the three increments over $\mathbb F_2$, because all six permutations have the same sign there. Of $8^3$ triples, $7\cdot6\cdot4=168$ are invertible. Thus $\|f\|_{U^3}^8=11/32$. In the spectral picture a nonzero first direction $h$ gives alternating matrix
+\[
+ M_h=\begin{pmatrix}0&h_3&h_2\\ h_3&0&h_1\\ h_2&h_1&0\end{pmatrix}
+\]
+of rank two, hence sum-table rank four. The zero direction has rank one, giving $(1+7/4)/8$ again. The fourth differences vanish in additive phase coordinates: $\|f\|_{U^4}=1$.
+\end{enumerate}
+For $\e(xyz/8)$ in the coordinate experiment the increments yield ranks $1,2,4,8$ with frequencies $1,1,2,4$ out of eight. The box moment is $5/16$. Changing the coefficient group has resolved interactions that a binary reduction cannot see.
+
+\section{A prime-power law for the same cubic}
+The two cube experiments separate not only by a constant but by their rate of decay. Let $f_e(x,y,z)=\e(xyz/p^e)$ on $(\ZZ/p^e)^3$. Set $B_e=\|f_e\|_{\Box^3}^{8}$ on the three slots and $A_e=\|f_e\|_{U^3}^{8}$ on their direct sum. Interpret $A_0=B_0=1$. Write $q=1/p$, $c=v_p(2)$.
+
+\begin{theorem}[Arithmetic separation of two cube moments]\label{th:rate}
+One has
+\[
+ B_e=(1+(1-q)e)q^e,\qquad
+ A_e\sim \tfrac12 p^c(1-q)^3 e^3 q^{3e}\quad(e\to\infty).
+\]
+More precisely, put $t=q^2 z$ and $G(t)=t^c(1-q^3t^3)(1-q)^3/(1-qt)^3$. Then
+\[
+ \sum_{e\ge0}A_e z^e=\frac{1}{1-q^3z}
+ \left(q^3+\frac{1-q^3}{1-t}-\frac{(1-q)tG(t)}{(1-t)(1-qt)}\right).
+\]
+\end{theorem}
+\begin{proof}
+Couple the increments at all precisions by independent uniform base-$p$ digits, equivalently Haar measure on $\ZZ_p$. For one coordinate the valuation $V$ has $\Pr(V=j)=(1-q)q^j$. Thus the coordinate experiment gives $\EE q^{(e-V)_+}$, the stated $B_e$.
+
+For a translation increment $(a,b,c')$ the matrix is the displayed zero-diagonal matrix of the preceding section with entries $a,b,c'$ in place of the three bits. Put $m=\min(v_p(a),v_p(b),v_p(c'))$. Except on a null event its Smith valuations are
+\[
+                 m,\quad m,\quad v_p(2abc')-2m.
+\]
+Indeed the entries have minimum valuation $m$; a two-by-two principal minor is the negative square of an entry of minimum valuation, and the determinant is $2abc'$. The factor two is essential at $p=2$. If all three entries are divisible by $p$, remove one power and reduce the precision by one. This contributes $q^3 z\sum A_e z^e$ to the generating series, plus $q^3$ for precision zero. On the event $m=0$ let $T=v_p(2abc')$. Then $G(t)=\EE[\mathbf1_{m=0}t^T]$ by the three geometric series with the common-divisibility event removed. For fixed $T$ the series in this case is
+\[
+               \sum_{e\ge0}t^e q^{(e-T)_+}
+                 =\frac{1-t^{T+1}}{1-t}+\frac{qt^{T+1}}{1-qt}.
+\]
+Consequently the full series is the expectation of this expression on $m=0$ plus the two common-divisibility terms. In particular the precision-zero contribution $q^3$ must not be dropped.
+
+Writing $y=q^3z=qt$, the apparent pole at $t=1$ cancels since $G(1)=1-q^3$. At $y=1$ the only remaining pole has order four, with leading Laurent coefficient in powers of $(1-y)$ equal to $3p^c(1-q)^3$. This follows by factoring $1-y^3=(1-y)(1+y+y^2)$. Coefficient extraction using $[y^e](1-y)^{-4}=\binom{e+3}{3}$ proves the rate.
+\end{proof}
+For $p=2$, the first three positive precisions give $A_1=11/32$, $A_2=3/32$, $A_3=23/1024$; these may also be checked by enumerating the contracted images. Thus treating all coordinate boxes as if they were translation cubes would even give a different exponential rate.
+
+\paragraph{Scope and verification.}
+The Lean module \texttt{NCV/CubeXVII.lean} proves the finite trace and iterated-average identity for arbitrary finite abelian groups and complex-valued functions. Unit modulus supplies normalization for interpreting the trace as purity. The classification of derivative slices, arithmetic interpolation and cited external results are not formalized here.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Core} Companion, A calculus of rectangular observations, \texttt{core.tex}.
+\bibitem{Candela} P. Candela, Notes on nilspaces: algebraic aspects, \arx{1601.03693}.
+\bibitem{TZ} T. Tao and T. Ziegler, The inverse conjecture for the Gowers norm over finite fields in low characteristic, \arx{1101.1469}.
+\bibitem{G} W. T. Gowers, A new proof of Szemer\'edi's theorem, Geom. Funct. Anal. 11 (2001), 465--588.
+\end{thebibliography}
+\end{document}

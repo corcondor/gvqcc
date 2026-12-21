@@ -1,0 +1,70 @@
+NCV.QuotientXVII.gauge_iff.{u_2, u_3, u_4} {X : Type u_2} {Y : Type u_3} {A : Type u_4} [AddCommGroup X]
+  [AddCommGroup Y] [AddCommGroup A] (B : X →+ Y) (f : X →+ A) :
+  NCV.QuotientXVII.Gauge B f ↔
+    ∃ (hz : f.comp B.ker.subtype = 0), NCV.QuotientXVII.Extends B (NCV.QuotientXVII.descend B f hz)
+NCV.QuotientXVII.nonextendible_witness.{u_1, u_2, u_3, u_4} {T : Type u_1} {X : Type u_2} {Y : Type u_3} {A : Type u_4}
+  [AddCommGroup T] [AddCommGroup X] [AddCommGroup Y] [AddCommGroup A] (D : T →+ X) (B : X →+ Y) (hBD : B.comp D = 0)
+  (h : ↥B.range →+ A) (hne : ¬NCV.QuotientXVII.Extends B h) :
+  (h.comp B.rangeRestrict).comp D = 0 ∧
+    (h.comp B.rangeRestrict).comp B.ker.subtype = 0 ∧ ¬NCV.QuotientXVII.Gauge B (h.comp B.rangeRestrict)
+NCV.QuotientXVII.split_equiv_iff.{u_2, u_3, u_4} {X : Type u_2} {Y : Type u_3} {A : Type u_4} [AddCommGroup X]
+  [AddCommGroup Y] [AddCommGroup A] (B : X →+ Y) (p : X →+ ↥B.ker) (hp : p.comp B.ker.subtype = AddMonoidHom.id ↥B.ker)
+  (c c' : ↥B.ker →+ A) (h h' : ↥B.range →+ A) :
+  NCV.QuotientXVII.Gauge B (c.comp p + h.comp B.rangeRestrict - (c'.comp p + h'.comp B.rangeRestrict)) ↔
+    c = c' ∧ NCV.QuotientXVII.Extends B (h - h')
+NCV.FaceXVII.endomorphism_faces.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [Fintype ι] [DecidableEq ι] [AddCommGroup M]
+  (T : ι → AddMonoid.End M) (hc : ∀ (i j : ι), T i * T j = T j * T i) (hi : ∀ (i : ι), T i * T i = T i) :
+  let Q := fun i => ⟨T i, ⋯⟩;
+  ∑ S, NCV.FaceXVII.face Q S = 1 ∧
+    (∀ (F : Finset ι) (f : M),
+        NCV.FaceXVII.diff Q F • f = 0 ↔ ∀ (S : Finset ι), F ⊆ S → NCV.FaceXVII.face Q S • f = 0) ∧
+      ∀ (B : Set (Finset ι)) (f : M),
+        (∀ F ∈ B, NCV.FaceXVII.diff Q F • f = 0) ↔ ∑ S ∈ NCV.FaceXVII.allowed B, NCV.FaceXVII.face Q S • f = f
+NCV.CubeXVII.gowersMoment_eq_average_purity.{u_1} {G : Type u_1} [AddCommGroup G] [Fintype G] [DecidableEq G] (n : ℕ)
+  (f : G → ℂ) :
+  NCV.CubeXVII.gowersMoment (n + 2) f =
+    (∑ hs, NCV.CubeXVII.purity (NCV.CubeXVII.derived f (List.ofFn hs))) / ↑(Fintype.card G) ^ n
+NCV.TorusXVII.det_rectangle.{u_1, u_2} {X : Type u_1} {Y : Type u_2} (a : X → ℂ) (b : Y → ℂ) (x x' : X) (y y' : Y) :
+  ((NCV.TorusXVII.K a b).submatrix ![x, x'] ![y, y']).det = (a x - a x') * (b y - b y')
+NCV.TorusXVII.scalar_commutator_zero.{u_1} {ι : Type u_1} [Fintype ι] (A B : Matrix ι ι ℂ) [DecidableEq ι]
+  (hd : 0 < Fintype.card ι) {c : ℂ} (h : A * B - B * A = c • 1) : c = 0
+NCV.TorusXVII.exists_phase_iff (d : ℕ) (ζ : ℂ) : (∃ A B, IsUnit A ∧ IsUnit B ∧ A * B = ζ • (B * A)) ↔ ζ ^ d = 1
+NCV.TorusXVII.mixed_telescope.{u_1} {R : Type u_1} [Ring R] (M N : R) (m n : ℕ) :
+  (∑ i ∈ Finset.range m, M ^ i) * (M * N - M - N + 1) * ∑ j ∈ Finset.range n, N ^ j = M ^ m * N ^ n - M ^ m - N ^ n + 1
+'NCV.CubeXVII.corner_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXVII.trace_eq_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXVII.trace_eq_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXVII.sum_derived_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXVII.gowersMoment_eq_average_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.sum_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.diff_mul_face_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.face_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.face_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.diff_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.forbidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FaceXVII.endomorphism_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuotientXVII.invisible_iff' depends on axioms: [propext, Quot.sound]
+'NCV.QuotientXVII.descend_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuotientXVII.pullback_zero' depends on axioms: [propext, Quot.sound]
+'NCV.QuotientXVII.restriction_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuotientXVII.pullback_gauge_iff' depends on axioms: [propext, Quot.sound]
+'NCV.QuotientXVII.gauge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuotientXVII.gauge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuotientXVII.nonextendible_witness' depends on axioms: [propext, Quot.sound]
+'NCV.QuotientXVII.lift_cycles' depends on axioms: [propext, Quot.sound]
+'NCV.QuotientXVII.split_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuotientXVII.split_restrict' depends on axioms: [propext, Quot.sound]
+'NCV.QuotientXVII.split_invisible_iff' depends on axioms: [propext, Quot.sound]
+'NCV.QuotientXVII.split_gauge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuotientXVII.split_equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.det_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.rank_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.det_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.trace_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.scalar_commutator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.phase_pow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.exists_phase_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.mixed_factor' depends on axioms: [propext]
+'NCV.TorusXVII.mixed_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TorusXVII.mixed_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
