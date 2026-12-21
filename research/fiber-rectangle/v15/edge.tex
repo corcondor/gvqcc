@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Finite-size bounds for exact postselected measurement simulation}
+\newcommand{\shortTitle}{The finite-dimensional gap in postselected simulation}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{Finite-size bounds for exact postselected\\measurement simulation}
+\begin{abstract}
+With fixed ancillary dimension, how fast does worst-case success approach its dimension-independent limit? We obtain a lower correction of order $d^{-2/3}$ with an Airy constant and an upper correction of order $(\log d/d)^{1/3}$. The first is the exact leading correction for the Laguerre guarantee, not necessarily for the optimum. For the converse we prove an upper-edge estimate uniform over sparse, data-dependent reweightings. Short independent blocks of a Gaussian bidiagonal matrix provide many high singular values; positivity of the remaining readout effect then charges a quadratic cost for departing from equal weights.
+\end{abstract}
+
+\section{Model and bounds}
+A finite POVM on $\CC^d$ is a list $M_i\succeq0$ summing to $I$. Each randomized branch uses $kd$ rows $u_j^*$ with $\sum_j u_j u_j^*=I$, and relabels them into target labels or failure. This is a projective readout with a $k$-dimensional ancilla. Stochastic relabeling can be included in the random seed. Average effects must be $qM_i$ and $(1-q)I$ respectively. Write $Q_k(d)$ for the infimum over targets of the best such $q$. We impose no other label cap.
+
+\begin{theorem}\label{th:gap}
+Fix an integer $k\ge2$. Write $a=k-1$, $B=(1+\sqrt a)^2$, $q_k=a/B$, and let $-\zeta$ be the largest zero of the Airy function $\operatorname{Ai}$. Then
+\[
+ \liminf_{d\to\infty} d^{2/3}\bigl(Q_k(d)-q_k\bigr)
+ \ \ge\ \zeta\, a^{5/6} B^{-4/3},\qquad
+ Q_k(d)-q_k=O_k\bigl((\log d/d)^{1/3}\bigr).
+\]
+In particular the lower constant for one qubit is $\zeta/2^{8/3}$ above the limit $1/4$.
+\end{theorem}
+The limiting constant and strict finite-dimensional improvement were established in \cite{U}. The bounds here do not identify the exponent of the true gap. The lower estimate applies even with at most $ad$ successful labels per branch. The converse allows all $kd$ rows to be used as the simulator sees fit.
+
+\section{The Laguerre guarantee at the soft edge}
+For $m=ad+\tau$, $\tau\in\{0,1\}$, let $\rho$ be the largest zero of $(1-\partial_x)^m x^d$. We use the equal-edge sampling theorem of \cite[Section 3]{U}: after rank-one refinement, there is a law on nonnegative coefficient vectors of support at most $m$, of mean $m\mathbf 1$, for which the weighted sum of the refined effects has norm $\rho$ on every path. Dividing by $\rho$ leaves a singular positive residual, so at most $d-1$ failure rows are needed. Thus $Q_k(d)\ge m/\rho$ for either $\tau$. We derive the zero asymptotic directly to track the effect of the extra row.
+
+\begin{lemma}\label{lem:airy}
+With $b=\sqrt a$, $c=2+b+1/b=B/b$ and $F_\tau=c/2+\tau(1+1/b)$,
+\[
+ \rho=Bd-\zeta\,b^{1/3}c^{2/3}d^{1/3}+F_\tau+O_k(d^{-1/3}).
+\]
+\end{lemma}
+\begin{proof}
+By coefficient comparison $(1-\partial_x)^m x^d=(-1)^d d! L_d^{(m-d)}(x)$. The monic Laguerre recurrence gives the Jacobi matrix with diagonal $2j-1+m-d$ and link $\sqrt{j(j+m-d)}$ from $j$ to $j+1$, $1\le j<d$ (also obtained by expanding the tridiagonal determinant). Reverse the indices, numbering from $i=0$ at the old $j=d$. Set $p_i=\sqrt{(d-i)(m-i)}$ for $0\le i\le d$, including a fictitious boundary link $p_0$. Subtract the reversed matrix from $BdI$ and multiply by $h=d^{-1/3}$ to obtain $H$. For real $v$ with $v_{-1}=0$ its quadratic form is
+\[
+ v^*Hv=h\sum_{i=0}^{d-1} \bigl[p_i(v_i-v_{i-1})^2+W_i v_i^2\bigr],
+ \qquad W_i=2bd+2i+1-\tau-p_i-p_{i+1}.
+\]
+The arithmetic--geometric mean inequality gives $2p_i\le b(d-i)+(m-i)/b$, hence $W_i\ge c(i+1)-F_\tau$. Put $x_i=(i+1)h$. Uniformly for $i\le d/2$, Taylor expansion gives
+\[
+ p_i=bd+\frac{\tau}{2b}-\frac{b+1/b}{2}i+O_k((i+1)^2/d),\qquad
+ hW_i=c x_i-hF_\tau+O_k(h^2 x_i^2).
+\]
+On the half-line take $f(x)=\operatorname{Ai}((c/b)^{1/3}x-\zeta)$, so $f(0)=0$, $f>0$ in the interior and $-bf''+cxf=\lambda f$ for $\lambda=\zeta b^{1/3}c^{2/3}$. The function and its first four derivatives decay exponentially at infinity \cite[Chapter 9]{DLMF}. For $u_i=\sqrt h f(x_i)$ we claim
+\begin{equation}\label{eq:res}
+ \|(H-(\lambda-hF_\tau)I)u\|_2=O_k(h^2).
+\end{equation}
+Indeed, dividing the difference part of $(Hu)_i$ by $\sqrt h$ gives
+\[
+ -\frac{p_i}{d}\frac{f(x_i+h)-2f(x_i)+f(x_i-h)}{h^2}
+ +h(p_i-p_{i+1})\bigl(f(x_i+h)-f(x_i)\bigr).
+\]
+On the first half, $p_i/d=b+O_k(h^2 x_i)$ and $p_i-p_{i+1}=O_k(1)$ by differentiation. Centered Taylor expansion, including the endpoint value $f(0)$, and the formula for $hW_i$ bound the residual divided by $\sqrt h$ by $C_k h^2(1+x_i^2)e^{-\gamma x_i}$ for some $\gamma>0$. On the second half all involved function values are exponentially small in $d^{2/3}$ while matrix entries grow only polynomially. Squaring and summing proves~\eqref{eq:res}.
+
+To identify the eigenvalue, take a nonnegative unit ground vector $v$ of $H$ (absolute values can only decrease the form). Its energy is bounded above by the Rayleigh quotient of $u$, which is bounded by~\eqref{eq:res} and $\|u\|_2\to\|f\|_{L^2}>0$. We claim $v^*u$ stays bounded below by a positive constant. Indeed $\sum_i x_i v_i^2$ is bounded by the estimate on $W_i$. Interpolate $v_i/\sqrt h$ linearly from the boundary value zero. On each compact interval the derivative has bounded $L^2$ norm, since the coefficient of the integrated squared derivative on each cell in the difference term is $p_i/d\to b$ locally uniformly. Thus along any subsequence we may extract a further subsequence converging uniformly on compact intervals. The nonnegative limit has unit $L^2$ norm by local Riemann sums and the tail bound $\sum_{x_i>R}v_i^2=O_k(1/R)$. It has strictly positive integral against $f$ on some finite interval. This rules out a subsequence with $v^*u\to0$. Testing the residual in~\eqref{eq:res} against $v$ gives $h(Bd-\rho)=\lambda-hF_\tau+O_k(h^2)$.
+\end{proof}
+Expanding the ratio gives
+\[
+ \frac m\rho=q_k+\zeta a^{5/6}B^{-4/3}d^{-2/3}
+ +\left(\frac{\tau}{(1+b)^3}-\frac{b}{2B}\right)d^{-1}+O_k(d^{-4/3}).
+\]
+For one qubit the extra successful row cancels the entire $d^{-1}$ term of this guarantee. This expansion proves the lower bound of Theorem~\ref{th:gap} but does not assert optimality of the sampler.
+
+\section{Many singular values near the edge}
+Throughout the converse, unspecified positive constants may depend on $k$ and may change at each occurrence. Write $s=\lfloor ad+\sqrt{kd}\rfloor$, $L_s=(1+\sqrt{d/s})^2$, and let $X$ be $d\times s$ with independent centered circular complex Gaussian entries of variance $1/s$. We use $\varepsilon\to0$ with $d\varepsilon^{3/2}\to\infty$.
+
+\begin{lemma}\label{lem:blocks}
+Except with probability at most $C\exp(-c d^2\varepsilon^3)$, at least $r=\lfloor c_0 d\varepsilon^{3/2}\rfloor$ eigenvalues of $XX^*$ are at least $L_s-C_0\varepsilon$, and at least $\lfloor c_1d\rfloor$ are at least $c_1$, for suitable fixed positive constants $c_0,C_0,c_1$.
+\end{lemma}
+\begin{proof}
+By unitary transformations the nonzero block of $X$ can be made lower bidiagonal of size $d$, with independent positive entries
+\[
+ D_i=\frac{\chi_{2(s-i+1)}}{\sqrt{2s}},\qquad
+ E_i=\frac{\chi_{2(d-i)}}{\sqrt{2s}}
+\]
+on the diagonal and immediately below it, respectively ($E_i$ in column $i<d$). Indeed rotate the first row to its norm times the first coordinate, then rotate the subcolumn below it to its norm times the first available coordinate. At each step the untouched Gaussian array is independent with the original entry law by conditional unitary invariance. Iterate on the trailing rectangle. Denote this square block by $H$.
+
+In the first $\lfloor d\varepsilon\rfloor$ coordinates pack $n\asymp d\varepsilon^{3/2}$ disjoint intervals of length $\ell=\lceil\varepsilon^{-1/2}\rceil$ separated by a vacant site. On each interval use the positive unit sine vector $v_j=\sqrt{2/(\ell+1)}\sin(\pi j/(\ell+1))$, $1\le j\le\ell$, extended by zero. Then
+\[
+ \EE\,v^*Hv\ge 1+\sqrt{d/s}-C\varepsilon .
+\]
+Indeed $\sqrt{p-1}\le\EE\chi_p\le\sqrt p$ by Gaussian Poincar\'e ($\operatorname{Var}\chi_p\le1$) and $\EE\chi_p^2=p$, and $\sum_j v_jv_{j+1}=\cos(\pi/(\ell+1))$. The scalar $v^*Hv$ has Gaussian Lipschitz constant at most $C/\sqrt{s\ell}$: the squared coefficients on the independent norms before scaling sum to $O(1/\ell)$. Gaussian concentration \cite{BLM} therefore gives probability at most $\exp(-c d\varepsilon^{3/2})$ of falling more than $\varepsilon$ below its mean. The tests are independent; the probability of losing at least half is at most $2^n\exp(-c n d\varepsilon^{3/2})$. On the remaining intervals the vectors $Hv$ have disjoint supports and norms at least $v^*Hv$. The min--max principle proves the first claim. For the second use every other coordinate vector among the first $\lfloor d/2\rfloor$; each diagonal test exceeds a fixed positive constant except with probability $\exp(-cd)$, and the same argument gives failure probability $\exp(-cd^2)$.
+\end{proof}
+
+\section{A quadratic penalty for unequal weights}
+We must allow the weights to be chosen \emph{after} the frame is observed. First we prove a tail bound for arbitrary fixed weights with uniform constants. In the singular value decomposition of $X$, write $V$ for the $s\times r$ matrix of leading right singular vectors and $W$ for the next $m_0=\lfloor c_1d\rfloor-r$ right singular vectors. Conditional on the singular values these are blocks of a Haar unitary. One may randomize the singular vector phases, or multiply a given decomposition on the right by an independent Haar unitary and use invariance of the Gaussian law.
+
+\begin{lemma}\label{lem:haar}
+Suppose $r\varepsilon\ge1$. For any deterministic traceless real diagonal $s\times s$ matrix $D$ with $\|D\|_\op\le K$ for fixed $K>0$, put $\sigma^2=\tr(D^2)/s$. Except with probability at most $C\exp(-c s r\varepsilon)$, the following two bounds hold:
+\begin{align*}
+ \tr(V^*DV)&\ge -Cr(\sigma\sqrt\varepsilon+\varepsilon),\\
+ \|W^*DV\|_F^2&\ge c r\sigma^2-Cr\varepsilon .
+\end{align*}
+Here constants can also depend on $K$, and $F$ denotes the Frobenius norm.
+\end{lemma}
+\begin{proof}
+A real $J$-Lipschitz function of the Haar unitary for Frobenius distance has tails about its mean bounded by $2\exp(-c s t^2/J^2)$ at distance $t$ \cite[Theorem 5.17]{Meckes}, applied to both signs for $s\ge4$, and hence variance $O(J^2/s)$. Write $b_i=\|V^*e_i\|$ and $b_*=\sqrt{r/s}$. The function $\delta=(\sum_i(b_i-b_*)^2)^{1/2}$ is 1-Lipschitz. The squared coordinates of a uniform complex unit vector have the uniform simplex law (normalize independent exponential variables). Thus $\EE b_i^2=r/s$ and $\operatorname{Var}(b_i^2)=r(s-r)/(s^2(s+1))$. It follows that
+\[
+ \EE\delta^2\le \sum_i \operatorname{Var}(b_i^2)/b_*^2\le 1.
+\]
+By concentration, $\delta\le 2\sqrt{r\varepsilon}$ with the stated exception probability. Expand $b_i^2-b_*^2=2b_*(b_i-b_*)+(b_i-b_*)^2$. Tracelessness and Cauchy--Schwarz give the first estimate from
+\[
+ \tr(V^*DV)\ge -2\sqrt r\,\sigma\delta-K\delta^2 .
+\]
+For the second, $Z=\|W^*DV\|_F$ is $2K$-Lipschitz by the triangle inequality. For distinct Haar columns $v,w$, conditioning on $v$ gives
+\[
+ \EE |w^*Dv|^2=\frac{\EE\|Dv\|^2-\EE|v^*Dv|^2}{s-1}
+ =\frac{s\sigma^2}{s^2-1},
+\]
+using the same simplex moments. Hence $\EE Z^2=rm_0 s\sigma^2/(s^2-1)\ge c r\sigma^2$. Outside the stated exception, $|Z-\EE Z|\le\sqrt{r\varepsilon}$, so $\EE Z^2\le 2Z^2+2r\varepsilon+O(1/s)$, as needed.
+\end{proof}
+
+\begin{proposition}\label{prop:weighted}
+Suppose also $r\varepsilon\ge1$. Uniformly in fixed diagonal $D$ as in Lemma~\ref{lem:haar} with $I+D\succeq0$,
+\[
+ \Pr\{\|X(I+D)X^*\|_\op\le L_s-C_*\varepsilon\}
+ \le C\exp(-c d^2\varepsilon^3)
+\]
+for a sufficiently large fixed $C_*$.
+\end{proposition}
+\begin{proof}
+Work on the two good events above. Put $T=L_s-C_*\varepsilon>0$ and suppose the indicated norm bound holds. Then $R=TI-X(I+D)X^*$ satisfies $0\preceq R\preceq TI$, so $R\succeq R^2/T$. Write $U,U'$ for the left singular blocks corresponding to $V,W$, and $\Sigma,\Sigma'$ for their positive diagonal singular value matrices. Testing on $Y=U\Sigma^{-1}$ gives
+\begin{align*}
+ \tr(Y^*RY)&=\tr(T\Sigma^{-2}-I)-\tr(V^*DV)\\
+ &\ge T^{-1}\|{U'}^*RY\|_F^2
+ = T^{-1}\|\Sigma' W^*DV\|_F^2\ge c\|W^*DV\|_F^2.
+\end{align*}
+The first trace on the right of the equality is at most $-c(C_*-C_0)r\varepsilon$ for $C_*>C_0$, by Lemma~\ref{lem:blocks}. Substitution and division by $r$ therefore yield
+\[
+ c(C_*-C_0)\varepsilon+c'\sigma^2
+ \le C(\sigma\sqrt\varepsilon+\varepsilon).
+\]
+Absorb the mixed term by Young's inequality. For sufficiently large $C_*$ this is impossible. The Haar exceptional probability is admissible since $s r\varepsilon\asymp d^2\varepsilon^{5/2}\ge d^2\varepsilon^3$ up to a constant.
+\end{proof}
+The compression onto $U'$ is essential to this proof: the trace against $U$ alone need not charge any penalty for unequal weights. The extra term lets us use the short-block exponent without requiring individual row norms of $V$ to be accurate to relative order $\varepsilon$.
+
+\section{Uniformity and the row budget}
+Let $N=d^3$ and take $G=(g_i)_{i=1}^N$ with independent circular complex Gaussian columns of covariance $I/d$. In this section set
+\[
+ \varepsilon=A(\log d/d)^{1/3}
+\]
+for a sufficiently large constant $A$ depending only on $k$. With probability tending to one, every nonnegative $z$ of sum $d$ supported on at most $s$ labels satisfies
+\begin{equation}\label{eq:uniform}
+ \left\|\sum_i z_i g_i g_i^*\right\|_\op\ge L_s-C\varepsilon .
+\end{equation}
+Indeed, with high probability all squared column norms lie in $[1/2,2]$ by exponential concentration of sums of independent exponentials and a union bound. Thus any weight exceeding $10$ suffices since $L_s\le4$. Pad smaller supports with zeros. On each support $J$ of size $s$ take an internal $\ell_1$ net of radius $\varepsilon$ of the remaining capped simplex, one representative per occupied cube of side $\varepsilon/s$. For each representative use Proposition~\ref{prop:weighted} with
+\[
+ X=\sqrt{d/s}\,G_J,\qquad I+D=(s/d)\operatorname{diag}(z_J).
+\]
+The hypotheses hold with $K$ depending only on $k$. There are at most $\binom Ns(1+10s/\varepsilon)^s\le\exp(C_k d\log d)$ representatives altogether for $A\ge1$ and large $d$. The failure exponent is $c A^3 d\log d$, so choose $A$ large enough. Moving off the net loses at most $2\varepsilon$ in norm on the column event. This proves~\eqref{eq:uniform}.
+
+\begin{proof}[Completion of Theorem~\ref{th:gap}]
+Set $S=GG^*$, $M_i=S^{-1/2}g_i g_i^*S^{-1/2}$. Almost surely $S$ is invertible and the rays are distinct. Also $\|(d/N)S-I\|_\op\le\varepsilon$ with probability tending to one: the expected squared Frobenius norm is $d^2/N=1/d$ by independence and $\EE\|g_i\|^4=1+1/d$, so apply Markov's inequality.
+
+We recall the generic row argument of \cite[Section 4]{U}. Positivity forces each branch's effect for label $i$ to be $w_i M_i$ for some $w_i\ge0$, almost surely, since its average vanishes on the kernel of $M_i$. For support $J$ of size $j$, the total success effect $H=\sum_i w_i M_i$ satisfies $j+\rank(I-H)\le kd$ by counting success and failure rows. Uniformly over $J$ with $j\le kd$, the nullity of $I-H$ is almost surely at most $\sqrt j$ for all weights. Indeed, after congruence by $S^{1/2}$ the residual is
+\[
+ \sum_{i\notin J}g_i g_i^*+\sum_{i\in J}(1-w_i)g_i g_i^* .
+\]
+Conditioned on the selected columns, the first sum has a density on the real space of Hermitian matrices (the map $Z\mapsto ZZ^*$ is a submersion at full row rank, and $N-j\ge d$). Matrices with nullity at least $h$ have dimension at most $2h(d-h)+(d-h)^2=d^2-h^2$, by choosing an $h$-plane in the kernel and a Hermitian operator on its complement. Adding the $j$ real parameters still gives a null set if $h^2>j$, using countably many compact chart pieces. A finite union over supports proves the assertion. Hence $j\le ad+\sqrt{kd}$.
+
+Fix a realization satisfying all these properties and~\eqref{eq:uniform}. If $t=\sum_i w_i>0$, apply that estimate to $z=dw/t$. Since $H\preceq I$,
+\[
+ \frac{t}{d}(L_s-C\varepsilon)\le
+ \left\|\sum_i w_i g_i g_i^*\right\|_\op\le\|S\|_\op\le(1+\varepsilon)N/d.
+\]
+This holds also for $t=0$. Exact simulation gives $\EE w_i=q$ for each label, so averaging yields $q\le(1+\varepsilon)/(L_s-C\varepsilon)$. Since $L_s=q_k^{-1}+O_k(d^{-1/2})$, this completes the converse.
+\end{proof}
+
+\paragraph{Interface to the formal reduction.}
+For one qubit, the normalized target itself meets the two geometric requirements in \texttt{NCV.FrameXV.Frame} for each fixed tolerance $\eta>0$ and all sufficiently large dimensions. The defect condition is the nullity estimate above, which did not require a feasible success operator. For the homogeneous Rayleigh condition take nonnegative $w$ of the stated support size, set $t=\sum_i w_i$ and apply~\eqref{eq:uniform} as before. If $y$ is a top unit eigenvector of $\sum_i w_i g_i g_i^*$, testing $\sum_i w_i M_i$ at $S^{1/2}y/\|S^{1/2}y\|$ gives at least $(t/N)(L_s-C\varepsilon)/(1+\varepsilon)\ge (t/N)(4-\eta)$. For $t=0$ use any unit vector. The implication from these geometric data to sharpness is formalized; their existence by this argument is not.
+
+\paragraph{Scope.}
+These are mathematical estimates, not a formal verification. The upper bound is existential and uses a union over supports and coefficients. Neither the logarithmic loss nor the separation of the two powers of $d$ is proved necessary.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{U} \emph{Exact postselected measurement simulation: the one-qubit constant and the finite-dimensional gap}, companion manuscript, Part XIV, \texttt{v14/universal.tex}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/9}{Chapter 9, Airy and Related Functions}.
+\bibitem{BLM} S. Boucheron, G. Lugosi and P. Massart, \emph{Concentration Inequalities}, OUP, 2013.
+\bibitem{Meckes} E. S. Meckes, \emph{The Random Matrix Theory of the Classical Compact Groups}, CUP, 2019.
+\end{thebibliography}
+\end{document}

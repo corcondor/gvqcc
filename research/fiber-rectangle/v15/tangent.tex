@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{An algebraic minimizer for qutrit Weyl orbits with a zero coordinate}
+\newcommand{\shortTitle}{The exact one-zero threshold}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+We refine the two rational bounds on the one-zero family to an exact, implicitly specified algebraic minimum. A polynomial system fixes the intersection of two support optima. The lower construction remains valid at the contact by a change of endpoints. For the upper bound, on each active five-set a compressed dual matrix needs only four interpolation equations: stationarity supplies the fifth. The isolating box and strict inequalities are certified in rational interval arithmetic. This does not classify arbitrary qutrit measurements.
+\end{abstract}
+
+\section{The statement and the isolating equations}
+Use the model of \cite{F}: the measurement has nine projectors on the Weyl orbit of $x$, divided by three; a randomized six-row isometry may return a label or failure. Let $q(M(x))$ be the best exact input-independent success. This addendum uses the formulas and two branch constructions of \cite{F}. We restate the contact equations, with all terminating decimals interpreted as rationals.
+
+\begin{theorem}\label{th:exact}
+Let $(r_*,p_*,c_*,k_*)$ be the unique solution of~\eqref{eq:root} in the closed box of radius $10^{-17}$ in maximum norm about
+\[
+\begin{split}
+ (&1.337101179601852976,\quad 0.747068190505550047,\\
+  &0.610359497514856465,\quad 1.069501963217287967).
+\end{split}
+\]
+Then
+\[
+ \min_{x\ne0,\ x_0x_1x_2=0} q(M(x))=q(M((0,r_*,1)^t))=p_*.
+\]
+We make no uniqueness claim about minimizing orbits.
+\end{theorem}
+
+Put $u=r^2,D=1+u$. For the first contact define
+\begin{align*}
+ L&=-[(u^2-u-1)D+(1-u^3)c],&N&=-D[(u-1)D-(u^2+u-1)c],\\
+ Z&=DL-cL-uN,&H&=(D-uc)Z-uc^2L,\\
+ f(r,p,c)&=HL+cZL+NZ-3pZL.
+\end{align*}
+Here $f/(ZL)$ is the excess of the trace of the triple construction over $3p$. For the second contact define new symbols
+\begin{align*}
+ L&=k+r+u^2k+urk^2-uk,&N&=k(D^2-3pu),\\
+ S_0&=DL-(k+r)(D^2-3pu),&T_0&=u[DL-(u+rk)N],\\
+ W_0&=DuL-S_0-uT_0,&P&=4rkNW_0u,\\
+ m&=rkS_0,& n&=rT_0,\\
+ g(r,p,k)&=3P-4(m^2-mn+n^2).
+\end{align*}
+The four equations, in this order, are
+\begin{equation}\label{eq:root}
+                 f=g=\partial_c f=\partial_k g=0.
+\end{equation}
+Write $B$ for the stated box, $x_0$ for its center, $G$ for the four left sides, $J$ for the Jacobian and $M=J(x_0)$. The routine \texttt{root\_box} in \texttt{tangent.py} verifies that elimination on $M$ succeeds and
+\[
+ \|M^{-1}G(x_0)\|_\infty<10^{-17}/4,\qquad
+ \sup_{x\in B}\|I-M^{-1}J(x)\|_\infty<1/2.
+\]
+The second norm is maximum absolute row sum. Thus $x\mapsto x-M^{-1}G(x)$ maps the box into itself and is contractive. This proves existence and uniqueness; the Jacobian at the root is invertible, so this isolated solution has algebraic coordinates (equivalently, its singleton is semialgebraic over the rationals). The numerical center is not substituted for a solution.
+
+\section{The global lower certificate}
+Repeat Sections 2--4 of \cite{F} with $p=p_*$, lower breakpoint $r_0=r_*$, and test point $k_0=k_*$. In the first range set $c=c_*+(11/20)(r-r_*)$. Keep $r_1=9/5$, $k_1=31/20$, and $c=1-1/(2r)$ in the last range. The symbol $k_*$ in this addendum is \emph{not} the first hitting time of $A=1$ in the arc construction; denote that time by $k_{\rm end}$.
+
+The same 25 transformed polynomial tests now have two contacts. In the first range $f$ vanishes at $r=r_*$ by~\eqref{eq:root}; this is the leading coefficient of the transformed polynomial. In the middle range $g(r,p_*,k_*)$ vanishes at $r=r_*$, the constant coefficient after transformation. These two coefficients are set aside based on the exact equations, not a floating-point tolerance. Every other coefficient is strictly positive by interval evaluation on $B$. The latter test fixes $k$ throughout at the point $k_*$, so the second transformation has identical endpoints; all coefficients at $r=r_*$ in that test are zero by the same identity. See \texttt{positive}, \texttt{triple} and \texttt{arc}. Both non-strict signs suffice: the first gives trace at least $3p_*$, and the second gives $\xi+\eta\ge\pi/3$ at the start of the joined arcs. All denominator and feasibility conditions remain strict. Therefore every one-zero measurement admits success at least $p_*$.
+
+\section{The two active duals}
+Now fix $r=r_*$ and use the real positive fiducial $(0,r,1)^t$. Write $x_{3j+s}=X^j(0,r,\omega^s)^t$, $P_i=x_i x_i^*/D$. By the support reduction of \cite{Q} it suffices to bound all five-sets. The following observation avoids proving a singular determinant nonnegative by interval arithmetic.
+
+\begin{lemma}[Stationary interpolation]\label{lem:stationary}
+On a five-set $J$, let $A(t)=\sum_{i\in J}w_i(t)P_i$ have differentiable weights with residual $I-A(t)=v(t)v(t)^*/\beta(t)$ for differentiable $v$ and $\beta>0$. At the contact suppose $\sum_i w_i=3p_*$, $\sum_i w_i'=0$ and $w_l'\ne0$. If $Y\succeq0$ annihilates $v$ there and $\tr(YP_i)=1$ for the four labels other than $l$, then $\tr(YP_l)=1$ and $\tr Y=3p_*$.
+\end{lemma}
+\begin{proof}
+With $Y$ held fixed, the derivative of its pairing with the residual is zero at the contact. Subtracting $\sum_iw_i'=0$ gives $w_l'(\tr(YP_l)-1)=0$. Pairing at the contact itself gives the trace. Thus every feasible success operator supported on this set has trace at most $3p_*$.
+\end{proof}
+
+\paragraph{Triple and two singletons, $J=01236$.}
+Use $t=c$ and the triple formula of \cite{F} with phase one, so $d=N/L$, $z=Z/L$, $h=H/Z$. The weights are $(h-2rcd/z)/3,(h+rcd/z)/3,(h+rcd/z)/3,c,d$. Use $v=(z,-rd,-rc)^t$, $\beta=Dz$. All rational expressions are smooth near $c_*$. By $f=f_c=0$ the total weight is $3p_*$ with zero derivative. The omitted interpolation label is $l=3$ since its weight has derivative one.
+
+\paragraph{Two pairs and a singleton, $J=01346$.}
+Put $t=k$. The interval test $g_p<0$ at the root gives a smooth function $p(k)$ solving $g=0$ locally, with $p'(k_*)=0$. In the notation of \cite{F}, put
+\[
+ e=N/L,\quad (S,T,W)=(S_0,T_0,W_0)/(uL),\quad U=rek,\quad V=re/k.
+\]
+Write $m'=kS$, $n'=T$. Use weights on $0,1$ with sum $S$ and on $3,4$ with sum $T$ respectively, in the proportions
+\[
+ (2m'-n',m'+n')/(3m'),\qquad (2n'-m',m'+n')/(3n').
+\]
+The singleton $6$ has weight $e$. Both ratios are positive by the interval tests. Put $a=w_0+\bar\omega w_1$ and $b=w_3+\bar\omega w_4$. Then $a=-\bar b/k$ and $|b|^2=(m'^2-m'n'+n'^2)/3=WU/u$, the latter by $g=0$. Thus $D(I-A)=vv^*/U$ for $v=(U,-re,-rb)^t$, as is checked on its diagonal and three cyclic entries. Total weight $3p(k)$ is stationary. In the formula
+\[
+ e=\frac{D(1+1/u)-3p(k)}{(1+r/k)/u+u+rk-1}
+\]
+the numerator is positive and stationary and the denominator has derivative $r-r/(uk^2)>0$. Thus $e'\ne0$ and we omit $l=6$ from the interpolation.
+
+\paragraph{Constructing both duals.}
+For either $v$, define $L_v x=(v_0 x_1-v_1 x_0,v_0 x_2-v_2 x_0)^t$. Take $Y=L_v^*K L_v$ with
+\[
+ K=\begin{pmatrix}a&c+d\omega\\c+d\bar\omega&b\end{pmatrix}.
+\]
+Solve $(L_vx_i)^*K(L_vx_i)=D$ for the four remaining labels, in orders $(6,0,1,2)$ and $(0,3,1,4)$. The code checks all Gaussian elimination pivots away from zero and $a>0$, $ab>c^2-cd+d^2$ for both systems. This proves positivity on the compressed space and exact annihilation of $v$. Lemma~\ref{lem:stationary} applies.
+
+\section{All other supports and reproducibility}
+The three remaining five-sets $01234,01267,01348$ use the constant matrices in \texttt{inactive} with the nine-integer encoding of \cite{Q}. Their leading minors are positive and $3p_* x_i^*Yx_i>D\tr Y$ for all required labels. The five representatives exhaust all 126 five-sets under
+\[
+ (j,s)\mapsto(j+a,\ \pm s+b_j),\qquad b_0+b_1+b_2=0\pmod3.
+\]
+Indeed the code enumerates the images. These are physical symmetries: real fiducial conjugation reverses $s$, a diagonal of cube roots effects the shifts $b_j$ by successive phase differences, and $X^a$ shifts $j$. Hence every branch has trace at most $3p_*$, proving the reverse bound in Theorem~\ref{th:exact}.
+
+Run \texttt{python3 tangent.py}. The checker uses rational endpoints, nested first-derivative pairs for the four-polynomial Jacobian, and interval elimination; it needs no solver or external packages. The analytic identities above, the general lower construction of \cite{F}, and the support argument of \cite{Q} are part of the proof. This is a computer-assisted isolation result, not a formalization of the implicit-function theorem or an optimality claim beyond this family.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{F} Companion, \emph{Qutrit Weyl measurements with a zero coordinate}, \texttt{family.tex} (notation and parameter tests).
+\bibitem{Q} Companion, \emph{The Hesse SIC is not the hardest qutrit measurement for exact postselection}, \texttt{qutrit.tex}.
+\end{thebibliography}
+\end{document}
