@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Which part of a boundary register is quantum?}
+\newcommand{\shortTitle}{Sector memory and the cost of a fold}
+\input{../v4/paper/layout}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\heading{Which part of a boundary register is quantum?}
+\begin{abstract}
+The rank of a continuation table, the smallest physical memory for its sector readout, and the memory required to preserve a state entangled with a reference are different resources. We give an exact packing test for known orthogonal sectors with bounded classical memory, and compute the optimal diamond error with free classical records. The ten-letter example of Part XII and the proposed 24-to-22 rim identification illustrate both the test and the danger of treating a change of tensor as a lossless quantum encoder. The ingredients are standard channel and Schmidt-rank arguments; we use them as a bridge, not a priority claim.
+\end{abstract}
+
+\section{Fixing the task fixes the memory}
+Choose a Hermitian inner product, not the bilinear edge pairing. Let $P_j$ be orthogonal projections summing to the identity on $V$, of ranks $d_j>0$. The target channel is either the label readout $\rho\mapsto(\tr P_j\rho)_j$ or the pinching
+\[
+                   \mathcal P(\rho)=\sum_j P_j\rho P_j.
+\]
+The latter retains the full state inside each sector. The input may be entangled with a system that is never touched. The only link between the encoder and decoder is a memory with classical blocks of dimensions $r_c$: the encoder is a quantum instrument, and the decoder is a channel chosen by its classical result. No entanglement is supplied across the cut. Local ancillas and classical randomness are allowed. In particular the maps on the two sides must be completely positive and trace preserving when all outcomes are included.
+
+\begin{theorem}[Exact packing]\label{th:packing}
+The pinching can be realized exactly if and only if there is an assignment $f$ of the sectors to memory blocks such that
+\[
+                   \sum_{j:f(j)=c}d_j\le r_c\qquad\text{for every }c.
+\]
+For label readout alone the same test holds with each $d_j$ replaced by one.
+\end{theorem}
+\begin{proof}
+Measure the sector, embed its state isometrically in its assigned subspace and decode on the orthogonal sum, measuring the subspace label again if needed. Complete on unused coordinates arbitrarily. Label readout only stores a distinguishable basis vector per sector.
+
+Conversely, in a fixed block the supports of all encoded states from distinct sectors are orthogonal: a decoder followed by the label test perfectly discriminates the sectors. Explicitly the corresponding pulled-back effect acts as one on the first support and zero on the others by positivity. This holds for the spans of all these supports. Write $U_{cj}$ for the span for block $c$, sector $j$. Let $V_j:\CC^{d_j}\to V$ be its inclusion and refine the encoder and decoder to Kraus operators $A_{ca}$ and $B_{cb}$. For pinching, the sum of the channels with Kraus operators $B_{cb}A_{ca}V_j$ is the isometry channel of $V_j$. Its Choi matrix has rank one. Every summand is positive, so every product is proportional to $V_j$; at least one is nonzero. It follows that $\dim U_{cj}\ge d_j$ for at least one $c$. Choosing one such block per sector gives the packing. For label readout, at least one nonzero support per label is enough for necessity.
+\end{proof}
+
+This argument is the positive Gram rectangle test: all two-by-two Gram determinants of the branch vectors with the target vector vanish. It works also for a heralded channel equal to a positive scalar times the desired pinching. A branch must still transport the whole sector. Preparation of an arbitrary unrelated flag on failure cannot change this fact.
+
+\section{Sharp approximation with unlimited classical records}
+Let $D=\max_j d_j$. Write $k$ for the maximum quantum block dimension and allow any finite classical alphabet. We count diamond norm without a factor $1/2$.
+
+\begin{theorem}\label{th:distance}
+The minimum of $\|\mathcal P-\mathcal D\mathcal E\|_\diamond$ over these encodings and decodings is
+\[
+                      2\max\{0,1-k/D\}.
+\]
+\end{theorem}
+\begin{proof}
+Suppose $1\le k<D$. Restrict the input to a largest sector and map any output outside it to a fixed state inside. These pre- and post-processings cannot increase the error. The resulting channel on $\CC^D$ has Kraus operators $K_l$ of rank at most $k$, since each factors through one memory block. For the normalized maximally entangled input, its overlap with the ideal output is
+\[
+ F_e=D^{-2}\sum_l|\tr K_l|^2
+ \le D^{-2}k\sum_l\|K_l\|_F^2=k/D.
+\]
+Here we apply Cauchy--Schwarz with the projection onto the range of each $K_l$. The binary test projecting onto the ideal state proves the lower bound $2(1-F_e)$. The rank and trace inequalities are formalized for finite families in \texttt{NCV/RankXIII.lean}.
+
+For achievability first measure the sector. On a sector of dimension $s>k$ take all coordinate $k$-subsets $J$ and the operators $P_J/\sqrt{\binom{s-1}{k-1}}$. Their squared effects sum to identity. Send $J$ classically and its compressed state through $k$ levels, then include it again. The channel preserves the diagonal and multiplies off-diagonal entries by $(k-1)/(s-1)$. Thus it is a mixture of identity and complete dephasing. The latter is the average of conjugations by $\operatorname{diag}(1,\omega,\ldots,\omega^{s-1})^l$ for $0\le l<s$, with $\omega$ a primitive $s$th root. The total weight of nonidentity terms in the mixture is $1-k/s$, giving diamond distance at most $2(1-k/s)$. Smaller sectors pass exactly. The norm for the combined channel is at most the maximum sector error, since for any input state with reference the conditional blocks are positive with traces summing to one. We use the standard state characterization of the diamond distance between channels \cite{W}. For $k\ge D$ use Theorem~\ref{th:packing}.
+\end{proof}
+
+\section{Two concrete cuts}
+\paragraph{The ten-letter return.}
+In \cite{S}, $E$ projects onto two distinguished letters and the circular return algebra is $\CC E\oplus\CC(I-E)$. The rank of its linear continuation table is two, but every return observable in that algebra can be answered by retaining just the sector label. An arbitrary complex observable here means the expectation of a numerical function of that label. Tomography of a surviving superposition is a different request.
+
+\begin{center}\small
+\begin{tabular}{lcc}\toprule
+Required channel & Free classical record: least $k$ & No record: least $k$\\\midrule
+Only the sector label & 1 & 2\\
+Identity on the promised two-letter code & 2 & 2\\
+Pinching into sectors of sizes 2 and 8 & 8 & 10\\
+Identity on all letters & 10 & 10\\\bottomrule
+\end{tabular}
+\end{center}
+For the pinching, a single qubit with free classical information still has diamond error $2(1-2/8)=3/2$. A code and its observable algebra need not have the same quantum storage cost.
+
+\paragraph{The 22-letter fold.}
+Give both alphabets orthonormal Hermitian bases. Let $F$ send each old basis vector to the new basis letter, identifying $a_3$ with $\bar a_0$ and their mates with each other. The folded tensor is $F^{\otimes3}D_6$. This is substitution at a vertex, not a coordinate isometry applied to both sides of an unchanged contraction. Indeed $FF^*$ has two eigenvalues 2 and twenty eigenvalues 1. On the input side $F^*F$ has two additional zeros, from antisymmetric differences of merged letters. The bilinear edge rule after substitution permits new matches; it does not preserve the old graph functional.
+
+$F/\sqrt2$ can be a successful filter, but its probability depends on the input and vanishes on the lost directions. With arbitrary classical feedforward, the optimal trace-preserving approximation to the identity on the whole old alphabet through 22 quantum levels instead has
+\[
+          F_e^{\max}=\frac{11}{12},\qquad
+          \min\|\operatorname{id}_{24}-\mathcal D\mathcal E\|_\diamond=\frac16.
+\]
+One optimal scheme records the two omitted coordinates, using $\binom{24}{2}=276$ possible records. The 24-letter contraction changing from 12 to 24 in \cite{F} is entirely compatible with this obstruction to reversible compression.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{W} J. Watrous, The Theory of Quantum Information, Cambridge University Press, 2018, Chapter 3.
+\bibitem{S} Part XII, Sewing and memory, \texttt{v12/sewing.tex}.
+\bibitem{F} Companion note, A sharp alphabet bound for folded rim tensors, \texttt{fold.tex}.
+\end{thebibliography}
+\end{document}

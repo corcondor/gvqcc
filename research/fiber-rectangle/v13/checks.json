@@ -1,0 +1,123 @@
+{
+  "trine_branches": [
+    {
+      "path": "00",
+      "probability": "28/207",
+      "weights": [
+        "153/224",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "path": "01",
+      "probability": "41/414",
+      "weights": [
+        "3/8",
+        "69/164",
+        "0"
+      ]
+    },
+    {
+      "path": "02",
+      "probability": "41/414",
+      "weights": [
+        "3/8",
+        "0",
+        "69/164"
+      ]
+    },
+    {
+      "path": "10",
+      "probability": "41/414",
+      "weights": [
+        "69/164",
+        "3/8",
+        "0"
+      ]
+    },
+    {
+      "path": "11",
+      "probability": "28/207",
+      "weights": [
+        "0",
+        "153/224",
+        "0"
+      ]
+    },
+    {
+      "path": "12",
+      "probability": "41/414",
+      "weights": [
+        "0",
+        "3/8",
+        "69/164"
+      ]
+    },
+    {
+      "path": "20",
+      "probability": "41/414",
+      "weights": [
+        "69/164",
+        "0",
+        "3/8"
+      ]
+    },
+    {
+      "path": "21",
+      "probability": "41/414",
+      "weights": [
+        "0",
+        "69/164",
+        "3/8"
+      ]
+    },
+    {
+      "path": "22",
+      "probability": "28/207",
+      "weights": [
+        "0",
+        "0",
+        "153/224"
+      ]
+    }
+  ],
+  "higher_rank_barrier": {
+    "paths": 256,
+    "mean": "4/9"
+  },
+  "two_port_testers": [
+    {
+      "d": 2,
+      "success": "2/5",
+      "failure_rank": 4
+    },
+    {
+      "d": 3,
+      "success": "1/5",
+      "failure_rank": 21
+    },
+    {
+      "d": 4,
+      "success": "2/17",
+      "failure_rank": 56
+    }
+  ],
+  "sector_checks": [
+    {
+      "d": 8,
+      "k": 2,
+      "records": 28,
+      "entanglement_fidelity": "1/4",
+      "diamond_error": "3/2"
+    },
+    {
+      "d": 24,
+      "k": 22,
+      "records": 276,
+      "entanglement_fidelity": "11/12",
+      "diamond_error": "1/6"
+    }
+  ],
+  "fold_gram_rank": 22
+}

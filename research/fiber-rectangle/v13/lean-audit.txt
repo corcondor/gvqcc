@@ -1,0 +1,78 @@
+NCV.BarrierXIII.barrier_step.{u_1, u_2} {J : Type u_1} {I : Type u_2} [Fintype J] [Fintype I] {g : J → ℝ} {δ φ : ℝ}
+  [Nonempty J] [Nonempty I] (hg : ∀ (j : J), 0 < g j) (hδ : 0 < δ) (hφ : NCV.BarrierXIII.potential g ≤ φ) {b c : I → ℝ}
+  (hb : ∀ (i : I), 0 < b i) (hc : ∀ (i : I), 0 < c i) (hb' : ∑ i, b i = NCV.BarrierXIII.shifted g δ)
+  (hc' : ∑ i, c i = NCV.BarrierXIII.squareSum g δ) :
+  let Δ := NCV.BarrierXIII.potentialDrop g δ;
+  let B := φ + 1 / δ;
+  let s := fun i => NCV.BarrierXIII.score (b i) (c i) Δ;
+  let S := ∑ i, s i;
+  let p := fun i => NCV.BarrierXIII.prob S (s i);
+  let t := fun i => NCV.BarrierXIII.weight B S (s i);
+  0 < S ∧
+    S ≤ B ∧
+      ∑ i, p i = 1 ∧
+        ∀ (i : I),
+          0 < p i ∧
+            0 < t i ∧
+              p i * t i = 1 / B ∧
+                b i * t i < 1 ∧
+                  t i * c i / (1 - t i * b i) ≤ Δ ∧
+                    NCV.BarrierXIII.shifted g δ + t i * c i / (1 - t i * b i) ≤ NCV.BarrierXIII.potential g
+NCV.BarrierXIII.outcome_average.{u_2, u_3} {I : Type u_2} [Fintype I] {δ φ : ℝ} {X : Type u_3} (next : X → I → X)
+  (p t : X → I → ℝ) [DecidableEq I] (hp : ∀ (x : X), ∑ i, p x i = 1)
+  (ht : ∀ (x : X) (i : I), p x i * t x i = 1 / (φ + 1 / δ)) (x : X) (n : ℕ) (d : ℝ) (a : I) :
+  (∑ w,
+        NCV.BarrierXIII.pathMass next p x n w *
+          NCV.BarrierXIII.pathValue next t (fun i => if i = a then 1 else 0) x n w) /
+      (d / φ + ↑n * δ) =
+    NCV.BarrierXIII.success d φ (↑n) δ
+NCV.BarrierXIII.adaptive_success.{u_1, u_2, u_3} {J : Type u_1} {I : Type u_2} [Fintype J] [Fintype I] {X : Type u_3}
+  [Nonempty J] [Nonempty I] [DecidableEq I] {k d : ℝ} {n : ℕ} (hk : 1 < k) (hd : 0 < d) (hn : ↑n = (k - 1) * d)
+  {g : X → J → ℝ} {b c : X → I → ℝ} (hg : ∀ (x : X) (j : J), 0 < g x j)
+  (hφ : ∀ (x : X), NCV.BarrierXIII.potential (g x) ≤ 1 / √(k - 1)) (hb : ∀ (x : X) (i : I), 0 < b x i)
+  (hc : ∀ (x : X) (i : I), 0 < c x i) (hb' : ∀ (x : X), ∑ i, b x i = NCV.BarrierXIII.shifted (g x) 1)
+  (hc' : ∀ (x : X), ∑ i, c x i = NCV.BarrierXIII.squareSum (g x) 1) :
+  ∃ p t,
+    (∀ (x : X) (i : I),
+        0 < t x i ∧
+          b x i * t x i < 1 ∧
+            NCV.BarrierXIII.shifted (g x) 1 + t x i * c x i / (1 - t x i * b x i) ≤ NCV.BarrierXIII.potential (g x)) ∧
+      ∀ (next : X → I → X) (x : X),
+        (∀ (w : Fin n → I), 0 < NCV.BarrierXIII.pathMass next p x n w) ∧
+          ∑ w, NCV.BarrierXIII.pathMass next p x n w = 1 ∧
+            ∀ (a : I),
+              (∑ w,
+                    NCV.BarrierXIII.pathMass next p x n w *
+                      NCV.BarrierXIII.pathValue next t (fun i => if i = a then 1 else 0) x n w) /
+                  (d / (1 / √(k - 1)) + ↑n) =
+                (√(k - 1) / (1 + √(k - 1))) ^ 2
+'NCV.BarrierXIII.drop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.drop_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.square_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.score_total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.step_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.barrier_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.success_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.success_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.pathMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.pathMass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.path_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.outcome_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.initial_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BarrierXIII.adaptive_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+NCV.RankXIII.target_rank_le.{u_1} {I : Type u_1} [Fintype I] {m n k : ℕ} (K : I → Matrix (Fin m) (Fin n) ℂ)
+  (T : Matrix (Fin m) (Fin n) ℂ) {c : ℝ} (hc : 0 < c)
+  (h : ∑ i, NCV.RankXIII.projector (K i) = ↑c • NCV.RankXIII.projector T) (hf : ∀ (i : I), ∃ L R, K i = L * R) :
+  T.rank ≤ k
+NCV.RankXIII.identity_width.{u_1} {I : Type u_1} [Fintype I] {n k : ℕ} (K : I → Matrix (Fin n) (Fin n) ℂ) {c : ℝ}
+  (hc : 0 < c) (h : ∑ i, NCV.RankXIII.projector (K i) = ↑c • NCV.RankXIII.projector 1)
+  (hf : ∀ (i : I), ∃ L R, K i = L * R) : n ≤ k
+NCV.RankXIII.normalized_fidelity_bound.{u_1} {I : Type u_1} [Fintype I] {n k : ℕ} (K : I → Matrix (Fin n) (Fin n) ℂ)
+  (hn : 0 < n) (htp : ∑ i, (K i).conjTranspose * K i = 1) (hf : ∀ (i : I), ∃ L R, K i = L * R) :
+  (∑ i, ‖(K i).trace‖ ^ 2) / ↑n ^ 2 ≤ ↑k / ↑n
+'NCV.RankXIII.branch_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RankXIII.target_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RankXIII.identity_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RankXIII.trace_sq_le_rank_mul_hsSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RankXIII.fidelity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RankXIII.normalized_fidelity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

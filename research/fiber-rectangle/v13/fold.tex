@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A sharp alphabet bound for folded rim tensors}
+\newcommand{\shortTitle}{Folded rims: alphabet size and genus}
+\input{../v4/paper/layout}
+\begin{document}
+\heading{A sharp alphabet bound for folded rim tensors}
+\begin{abstract}
+An antipodal identification in the six-period rim tensor saves two coordinates while retaining a local certificate of planar vanishing. We prove that 22 coordinates are necessary for this certificate among alphabet quotients of rim tensors of \emph{any} period, even allowing self-dual letters. Equality forces a positive integral multiple of the folded tensor. The folded tensor first has a nonzero contraction in orientable genus two. Its response on the original 24-vertex witness doubles from 12 to 24.
+\end{abstract}
+
+\section{The local test}
+An alphabet has an involution $x\mapsto\bar x$. Use its letters as a basis with bilinear form $(x,y)=\mathbf1_{y=\bar x}$. Over $\mathbb C$ this is the standard dot product in suitable coordinates: take $(e\pm\mathrm i f)/\sqrt2$ per two-cycle and one standard vector per fixed point. With indices modulo $n$, consider
+\[
+ D_n=\sum_i\bigl([\bar a_{i-1},a_i,b_i]+\bar b_i^{\otimes3}\bigr),
+\]
+where brackets sum all six permutations. Initially all $4n$ letters are distinct. A quotient substitutes letters by a surjection commuting with the involution; we retain the original names for their images. The dimension is the new alphabet size. The motivating identification $a_3=\bar a_0$ at $n=6$, its chain description and the predicted response 24 were communicated by the proposer of the fold. Denote this tensor by $Q$.
+
+For every ordered triple $(x,y,z)$ in the support draw the arrow $\bar x\to y$. Call the quotient \emph{admissible} if there is no closed directed walk of length one through five. A contraction on a connected nonempty cubic multigraph puts one tensor at every vertex and pairs along edges. It counts assignments of local triples with mates at opposite ends, weighted by positive multiplicities. In such an assignment every nonbacktracking closed walk, also nonbacktracking across the join, gives a closed transition walk: read the outgoing incidence on each traversed edge. This applies in particular to each face boundary of an orientable rotation system. Thus all faces have length at least six, ruling out the sphere by Euler's formula.
+
+\begin{theorem}\label{thm:alphabet}
+Every admissible quotient of any $D_n$ has dimension at least 22. At period six the only admissible possibilities, up to rotation and renaming letters, are $D_6$ and $Q$. Both have shortest closed transition walk length six.
+\end{theorem}
+This is an extremum for a particular local certificate and family, not a lower bound for planar vanishing in general. For example, Part XII gives a different construction in dimension ten~\cite{ten}.
+
+\section{A shortest cycle controls the alphabet}
+A rim triple $(\bar x,y,b)$ gives rim arrows $x\to y$ and $\bar y\to\bar x$, each marked by $b$. It also gives paths
+\[
+ x\to b\to\bar b\to\bar x,\qquad
+ \bar y\to b\to\bar b\to y,
+\]
+using the hub triple for the middle arrow. Every rim letter starts such a path to its mate. Consequently no rim letter is fixed or can coincide with a spoke letter: the latter has a one-step arrow $b\to\bar b$, which would close a walk of length four with the path starting at $\bar b$. Nor can $b_i=\bar b_j$, by the two hub arrows. Thus the dimension is $2(p+q)$ for $p$ rim pairs and $q$ distinct marks.
+
+On any rim walk, marks at distances one, two or three must differ. Indeed, if arrows $x_{i-1}\to x_i$ and $x_{j-1}\to x_j$ have common mark $b$, $1\le j-i\le3$, then
+\[
+ x_{j-1}\to b\to\bar b\to x_i\to\cdots\to x_{j-1}
+\]
+has length $j-i+2$. In particular $q\ge4$.
+
+Choose a shortest directed cycle of rim arrows; one exists by the original cyclic word. Write its distinct states $x_i$ modulo its length $m\ge6$. If $x_j=\bar x_i$, both cyclic distances between $i$ and $j$ are at least three by the three-step paths. Moreover, \emph{all such pairs lie on one reflection}: $i+j=c\pmod m$ for a common $c$. To see this, compare the cycle with its reversed, mated copy. Between two distinct common states the directed distances on the cycles agree: otherwise use the shorter path and the return path on the other cycle to contradict minimality among rim walks. If $x_j=\bar x_i$ and $x_l=\bar x_k$ with $i\ne k$, this says $k-i=j-l\pmod m$.
+
+At least four states lack a mate on the cycle. Indeed, when pairs occur, every position with $2i-c\equiv0,\pm1,\pm2\pmod m$ is excluded from pairing. There are five such positions for odd $m$, and six or four for even $m$ according as $c$ is even or odd. Counting the unpaired states separately gives
+\[
+ p\ge\left\lceil(m+4)/2\right\rceil.
+\]
+For $m\ge9$ this suffices. For $m=6,7$ all marks on the cycle are distinct, so again $p+q\ge11$. At $m=8$ only $p=6,q=4$ needs exclusion. A mate pair then exists. Reverse and mate the arc between its endpoints, leaving the complementary arc unchanged: the endpoints of the replacement agree, and the marks on the replaced arc occur in reverse order. Both arcs have length at least three. With only four marks every four successive marks are distinct, so three unchanged consecutive marks force the entire cyclic sequence. But reversal cannot preserve the replaced word: its first two marks would have to occur consecutively in the opposite order in a repetition of a four-letter permutation. This proves the bound.
+
+At period six, take the original six rim arrows as the shortest cycle. All marks are distinct, and the only possible fold is a single mate pair at distance three. To check sufficiency for $Q$, read any rim walk by its vertex indices (the subscripts of its marks). It follows alternating blocks
+\[
+ (1,2,3)\ \text{or}\ (3,2,1),\qquad
+ (4,5,0)\ \text{or}\ (0,5,4).
+\]
+Indeed the first block runs from $a_0$ to $\bar a_0$ in either order, the second returns, and internal states allow no choice. Closed rim walks thus have length divisible by six. A closed transition walk visiting a hub arrow must enter and leave it through two rim triples of the same index, since marks are distinct. Consecutive hub arrows are spaced at least three steps apart. With one hub arrow, write the transition walk as $u\to b_i\to\bar b_i\to v$ followed by $r$ pure rim arrows back to $u$. Extend the latter run at each end by using the unused rim slots of the endpoint triples. The two marks $i$ are $r+1$ positions apart in this extended sequence, hence $r+1\ge4$. Thus the transition length is $r+3\ge6$: three or more pure rim arrows plus two spoke arrows and one hub arrow. In the physical graph this is at least four rim edges and two spokes. This also suffices for the unquotiented tensor since its walks project to the quotient, proving Theorem~\ref{thm:alphabet}.
+
+\begin{corollary}[Rigidity at equality]
+For any period, an admissible quotient has dimension 22 only if $n=6s$ and the tensor is $sQ$ up to renaming letters. Conversely repetition realizes every such multiple.
+\end{corollary}
+\begin{proof}
+Suppose $p+q=11$. For $m\ge11$ the pair bound already excludes equality. For $m=9,10$ one would need $q=4$, impossible since a cyclic repetition of a four-letter permutation has length divisible by four. For $m=8$, $q=4$ is impossible by the reversal argument above (a mate pair exists since $p\le7$). Thus only $p=6,q=5$ remains at eight. Here the reflection must have odd $c$ and both possible pairs must occur. Rotate so $c=3$; the pairs are $(0,3)$ and $(4,7)$. Write $u_i$ for the mark of the arrow ending at $x_i$. Repeated marks must occupy opposite positions. But we can reverse $u_1,u_2,u_3$ in place by reversing and mating that arc. Hence neither $u_1=u_5$ nor $u_3=u_7$ is possible, since either would produce a repeat at distance two. At most two repetitions are left, requiring at least six marks. Length seven was already excluded by the seven distinct marks and $p\ge6$.
+
+Thus $m=6$, $p=5$, $q=6$. The shortest cycle and its reversed mate already give the support of $Q$, exhausting all letters. To see that no extra rim arrow is possible, view the rim graph of $Q$ as two successive blocks, each a choice of parallel three-step paths
+\[
+ u\to v\to w\to\bar u,\qquad
+ u\to\bar w\to\bar v\to\bar u.
+\]
+Any two states lying on a common six-cycle can have an arrow between them only in the existing direction to the immediate successor, by the return path on that cycle. The remaining pairs are internal states on opposite branches of the same block. At different depths these are mates. At equal depths an arrow, together with the preceding or following branch edge, gives a two-step path from a state to its mate. Both cases are forbidden by the three-step return. Nor can an existing arrow carry a second mark: its six-cycle needs all six distinct marks even after this change.
+
+The original $n$ arrows now trace alternating blocks. Each block uses its three triples once in either order, including the corresponding hub terms. Thus the tensor is $sQ$ with $s=n/6$. Repeating the folded six-letter word and its marks proves the converse.
+\end{proof}
+
+\section{The first visible genus}
+\begin{theorem}
+Every graph contributing to $Q$ has $24t$ vertices for some integer $t\ge1$, and orientable genus $g\ge1+\lceil t/3\rceil$. Both minimum order and minimum genus are attained on the graph $W_6$ of Part XII~\cite{rims}.
+\end{theorem}
+\begin{proof}
+Fix a contributing assignment. Rim vertices form cycles with the alternating blocks above; each has one spoke to a hub of the same index. Every index occurs equally often and three times per corresponding hub. Hence there are $t$ hubs of each index and $18t$ rim vertices.
+
+Use a minimum-genus cellular embedding (equivalently cap a regular neighborhood). Call indices 2 and 5 middle indices. At a middle hub each spoke has one side leading at the rim vertex to the preceding index and the other to the following index. Among its three corners at least one pairs different directions, since three sides of each kind cannot be paired separately. Mark one such corner per middle hub.
+
+For a face of length $L$ with $k$ marked occurrences we claim $L-6\ge2k$. For $k=0$ this is admissibility. For $k=1$, suppose $L\le7$. There are at most two hub visits since a passage between visits uses two spokes and at least one rim edge. A single visit requires a return along the rim to the same middle index, at distance at least six, giving length at least eight. With two visits, the runs leaving the marked corner in opposite directions have lengths one and one or one and two. They cannot end at the same index: from 2 the one-step neighbors are 1 and 3, and the two-step neighbors belong to the other block; likewise from 5. For $k\ge2$, successive marks are at least five edges apart. With an intervening hub this distance is at least six; without one it includes two spokes and at least three rim edges between middle indices. Thus $L\ge5k\ge6+2k$. Summing over faces and using cubicity gives
+\[
+ 12(g-1)=\sum_F(L_F-6)\ge 4t.
+\]
+
+Take three six-cycles $A,B,C$ in column order, with a hub $h_i$ joined to all three vertices in column $i$. This is $W_6$, and the displayed indices give a contribution. At rows $A,B$ rotate (previous, next, hub), reversing at $C$. Rotate $h_i$ in row order for even $i$, reversed for odd $i$. Taking the next neighbor after arrival gives three rim faces and six hexagons
+\[
+ X_i,h_i,C_i,C_{i+1},h_{i+1},X_{i+1},\qquad
+ X=B\text{ for even }i,\quad X=A\text{ for odd }i.
+\]
+Unused darts give at least one more face, so $24-36+10=-2$ bounds the genus above by two.
+\end{proof}
+
+\paragraph{Why the response doubles.}
+In any contributing assignment call the actual hubs selected. Each closed vertex neighborhood contains exactly one selection. If $s_i$ indicates selection of $h_i$ and $r_i$ counts selected row vertices in column $i$, the neighborhood equations give
+\[
+ s_i+r_i=1,\qquad 3s_i+r_{i-1}+r_i+r_{i+1}=3.
+\]
+Thus $2s_i=s_{i-1}+s_{i+1}$, so $s_i$ is constant. If zero, take a selected $X_i$ of assigned index 2. The selection in column $i+1$ lies in another row; let $Z$ be the third row. Then
+\[
+ h_i, Z_i, Z_{i+1}, h_{i+1}, X_{i+1}
+\]
+is an unselected path with both ends adjacent to $X_i$, contradicting the six-step spacing of index 2. Thus precisely the $h_i$ are selected. The three rows now share one index sequence. Choose the position of 2 in six ways and the orders of the two blocks independently in two ways each. Each choice uniquely fixes all incidence labels, since each internal block edge forces its slots and hence the end slots too. All coefficients are one. This gives $6\cdot2^2=24$; before folding the two orders must agree in orientation, giving 12.
+
+\paragraph{Verification.}
+Run \texttt{python3 fold.py} for direct integer contraction without prescribing the hubs, face traversal, shortest returns from every state, all one-pair identifications before and after the fold, and a check of all $10^2\cdot6$ candidate marked rim arrows at equality. In both alphabets every state first returns at length six. The calculation checks the examples; the alphabet and genus bounds above do not rely on enumeration.
+
+\begin{thebibliography}{9}\small
+\bibitem{rims} Companion Part XII, \emph{The first visible genus of a rim tensor}, \texttt{v12/rims.tex}.
+\bibitem{ten} Companion Part XII, \emph{A ten-dimensional cubic invisible on the sphere}, \texttt{v12/ten.tex}.
+\end{thebibliography}
+\end{document}

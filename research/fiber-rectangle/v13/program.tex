@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{What a stored measurement must remember: distinct transcripts and exact teleportation}
+\newcommand{\shortTitle}{Stored measurements and exact teleportation}
+\input{../v4/paper/layout}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lam}{\lambda_{N,d}}
+\begin{document}
+\heading{What a stored measurement must remember: distinct transcripts and exact teleportation}
+\begin{abstract}
+For an unknown arbitrary $n$-outcome POVM in dimension $d$, with $d,n\ge2$, we show that the worst-case direct-query success $N/(N+d^2-1)$ from probabilistic port-based teleportation is optimal with one or two queries, even with adaptive storage and target-dependent success. The same holds at every $N\le n$ for target-independent success. The proof turns a fixed transcript of distinct outcomes back into a teleportation protocol. A nested family of decoder kernels yields a separate memory bound $(n-1)d+1$ on total carrier dimension, with no query hypothesis. One direct query requires exactly $nd$ dimensions and admits an exact quantum--classical tradeoff. We give a matching dimension for the general decoder bound at leading order in the number of labels, not a matching bound at every success level.
+\end{abstract}
+
+\section{Three resources, two problems}
+Use the direct access model of Turobo\'s, Marcinkowska and Pucha\l a \cite[Definitions 7 and 13]{TMP}. A black box measures one $d$-dimensional system with an arbitrary unknown POVM $M=(M_i)_{i=1}^n$, producing only the classical outcome. Here $d,n\ge2$. The storage procedure can use it $N$ times in ordinary causal order with arbitrary intermediate quantum operations and feedforward. Fewer calls can be padded. No target-dependent data except the stored program are available at retrieval; a fresh input arrives only then. A fixed processor may fail. On success it must reproduce the exact measurement on every state. Unlike a simulation of a known POVM, no decomposition of the measurement is provided.
+
+Write $F_i(M)$ for the positive effect on the fresh input of success with output $i$. Exactness gives
+\begin{equation}\label{eq:exact}
+          F_i(M)=p(M)M_i,\qquad \sum_i F_i(M)=p(M)I.
+\end{equation}
+Indeed for a nonscalar effect, success on an input times its conditional probability is affine in that input. Taking two inputs with different conditional probabilities and mixing them shows that their success probabilities coincide. Comparison with a third input handles ties. For a finite-query device, continuity extends~\eqref{eq:exact} to scalar POVMs, since all entries are polynomials in the effects. In the separate memory bound below, which allows arbitrary encoders, we only need the supports of the output effects at scalar targets.
+
+\begin{theorem}[Direct success]\label{th:direct}
+Let $p_*$ be the best worst-case probability over such protocols with unrestricted finite memory. Write $\lam=N/(N-1+d^2)$.
+\begin{enumerate}
+\item If $p(M)$ is independent of $M$ and $n\ge N$, its optimal value is $\lam$.
+\item Even if $p(M)$ may depend on $M$, $p_*=\lam$ for $N=1,2$.
+\item For $n\ge N$ in the variable case,
+\[
+ \lam\le p_*\le 1-(1-\lam)\frac{(n)_N}{n^N},\qquad
+ (n)_N=n(n-1)\cdots(n-N+1).
+\]
+Thus the gap is at most $(1-\lam)\binom N2/n$.
+\end{enumerate}
+\end{theorem}
+The achievability in all three statements is the known protocol \cite[Lemma 12]{TMP}, using optimized probabilistic port-based teleportation (pPBT) \cite[Theorem 4]{PBT}. Its use in the other direction is the main point here. We address the direct-access optimality question of \cite[Section 8]{TMP} in the stated regimes only.
+
+\section{Converting a transcript to a physical protocol}
+A transcript is the ordered list $y=(y_1,\ldots,y_N)$ of box outputs, before any erasure. Define a new experiment for a \emph{fixed} $y$: just before the $j$th measurement, retain its intended input as a sealed system $B_j$ and feed the classical symbol $y_j$ to the storage circuit instead. All the other operations, including internal randomization, are performed as usual. This is a legitimate deterministic preparation of a normalized joint state of $B_1\ldots B_N$ and the final program. Unreachable branches may be specified by arbitrary trace-preserving extensions of the device. No summation over alternative forced transcripts is made in this preparation.
+
+Now run the ordinary retrieval processor on the program and a fresh input $\rho$, leaving all ports sealed. Let $\mathcal T_{i,y}(\rho)$ be the unnormalized joint state of the ports after success label $i$. Each map is completely positive and their sum is trace nonincreasing. By commuting the tests on sealed systems past the later operations, the actual probability of transcript $y$ and success label $i$ is
+\begin{equation}\label{eq:defer}
+ \tr\!\left[\mathcal T_{i,y}(\rho)(M_{y_1}\otimes\cdots\otimes M_{y_N})\right].
+\end{equation}
+Equivalently trace out each measured input using its effect, starting from the last slot; this reproduces the original unnormalized adaptive branch. The construction also covers discarded transcripts and mixed programs. In particular
+\[
+                    c_y=\sum_i \tr\mathcal T_{i,y}(I/d)\le1.
+\]
+
+\begin{lemma}[Distinct labels force teleportation]\label{lem:pbt}
+If all labels in $y$ are distinct, $c_y\le\lam$.
+\end{lemma}
+\begin{proof}
+If $i$ does not appear, choose $M_i=0$ and every other effect $I/(n-1)$. The nonnegative summands in the total successful probability of $i$ all vanish, so $\mathcal T_{i,y}=0$.
+
+If $y_j=i$, fix a pure input $|x\rangle$ and a unit $v\perp x$. Use $M_i=t|v\rangle\langle v|$ for $0<t<1$ and split the complement equally among all other labels. Exactness forces~\eqref{eq:defer} to be zero. All factors except the $j$th are positive definite, so the reduced output on $B_j$ has zero expectation on $v$. Varying $v$ shows that the reduced map $\mathcal L_j=\tr_{B_{\ne j}}\mathcal T_{i,y}$ sends each pure input to a multiple of itself. In a Kraus representation every summand must separately have this property by positivity. Each Kraus operator therefore maps every vector into its own span, and is scalar by testing basis vectors and their pairwise sums. Thus $\mathcal L_j=p_j\operatorname{id}$.
+
+Give the sealed ports to Bob and keep the program with Alice. Alice reports port $j$ on label $i=y_j$. Bob simply retains that port, without a correction. This is an exact pPBT protocol of success $\sum_j p_j=c_y$. The usual optimized pPBT bound applies even with arbitrary mixed shared states: purify on Alice's side and restrict her share to its Schmidt support of dimension at most $d^N$. The pure conditional output also works against an entangled reference, since the reduced map is a scalar identity. Apply \cite[Theorem 4]{PBT}.
+\end{proof}
+
+\section{Eliminating repeated labels from the bound}
+At a scalar target $M_i=t_iI$ with $\sum_i t_i=1$, equation~\eqref{eq:defer} becomes the polynomial identity
+\begin{equation}\label{eq:poly}
+                  p(t)=\sum_{y\in[n]^N} c_y\prod_j t_{y_j}.
+\end{equation}
+If $p$ is constant on the simplex, homogenization gives equality with $p(\sum_i t_i)^N$ as polynomials. Compare the coefficient of $t_1\cdots t_N$ when $n\ge N$. It is the sum over $N!$ distinct transcripts, each bounded by Lemma~\ref{lem:pbt}. This proves part 1. For variable success use $t_i=1/n$ in~\eqref{eq:poly}, bound repeated transcripts by one and apply the union bound to a repeated pair. This proves part 3.
+
+\begin{proof}[Proof of part 2]
+For finite direct queries $p(M)=\tr(\sum_i F_i(M))/d$ and the entries of the $F_i$ are polynomials of degree at most $N$ in the independent real coordinates of $M_1,\ldots,M_{n-1}$, substituting $M_n=I-\sum_{i<n}M_i$. This follows by summing~\eqref{eq:defer} or by linearity at each query. The identity $F_1=p M_1$ holds on a nonempty open set, hence identically. Comparing the first diagonal entry shows that $p$ has degree at most $N-1$: multiplication by the independent coordinate $(M_1)_{11}$ increases the degree by one. For $N\le2$ randomize the names of all outcomes by a uniform permutation at storage and invert it on successful readout. The success polynomial is now symmetric and affine, hence constant: the average tuple has every entry $I/n$. Its worst-case success has not decreased. Part 1 applies.
+\end{proof}
+
+The coefficient argument does not suppose a polynomial made only of distinct transcripts. It uses a square-free coefficient of the full probability after averaging over the actual device. At $N\ge3$, a symmetric quadratic polynomial need not be constant. At $n<N$ the required monomial does not exist. We do not conclude general optimality outside the hypotheses.
+
+\section{Cost of keeping a program}
+Let the program have $L$ classical blocks of quantum dimensions $r_1,\ldots,r_L$; its total carrier dimension is $D=\sum_c r_c$. Its density operators are block diagonal. A classical output of a fixed successful decoder is described by an effect on program and input. Factoring that positive effect into vectors and reshaping the vectors gives fixed linear maps $A_{ica}:\CC^{r_c}\to\CC^d$ with
+\begin{equation}\label{eq:decode}
+               F_i(\sigma)=\sum_{c,a} A_{ica}\sigma_c^{\mathsf T} A_{ica}^*.
+\end{equation}
+Here $\sigma_c$ is a subnormalized program block and transposition uses the fixed program basis. The identity follows by pairing both sides with the input state. Only finitely many $a$ are needed by spectral decomposition. In contrast to the direct-query arguments, the next bound allows the encoder even to know the target exactly.
+
+\begin{theorem}[Nested support bound]\label{th:memory}
+Any fixed processor retrieving every $n$-outcome POVM on $\CC^d$ with positive exact success on every input satisfies
+\[
+       D\ge (n-1)d+1,\qquad \sum_c\lfloor r_c/d\rfloor\ge n-1.
+\]
+With one direct query the sharp condition is instead
+\begin{equation}\label{eq:trade}
+                        \sum_c\lfloor r_c/d\rfloor\ge n .
+\end{equation}
+When~\eqref{eq:trade} holds the optimal one-query probability $1/d^2$ is attainable. In particular for a quantum register of dimension $r$ with $L$ classical values the exact feasibility condition is $L\lfloor r/d\rfloor\ge n$ in the one-query case.
+\end{theorem}
+\begin{proof}
+For each set $S$ of labels put $H_c(S)=\bigcap_{i\notin S,a}\ker A_{ica}$. If the target is supported on $S$, all transposed program blocks have their ranges in these subspaces, by positivity in~\eqref{eq:decode}. Start with $S=\{1\}$, where at least one dimension is needed. Then add $i=2,\ldots,n$, one at a time. For every ray $x$ the target can have effect $t|x\rangle\langle x|$ at $i$ and its complement at 1, with $0<t<1$. The nonzero rank-one output forces $x$ to lie in the image of at least one $A_{ica}$ restricted to $H_c(S\cup\{i\})$. These finitely many images cover all rays, so one image is the entire space. That map kills $H_c(S)$, so the dimension in that block has grown by at least $d$. Summing the increments proves both bounds. This uses a nested sequence, not an assumption that supports for different targets are orthogonal.
+
+With one direct query the prepared program is $\sum_i\Lambda_i(M_i)$, where $\Lambda_i$ is positive and linear on Hermitian matrices: use the unnormalized post-measurement state for result $i$ and the subsequent storage operation. It can include arbitrary prior randomization. On the deterministic target $M_i=I$, $\Lambda_i(I)$ is supported, after transposition, on $H_c(\{i\})$ in each block. Since $0\le\Lambda_i(E)\le\Lambda_i(I)$ for $0\le E\le I$, this support restriction holds for every $E$. Thus only $\Lambda_i$ can contribute to successful output $i$. Vary its rank-one effect as before. Even for the initial label 1, one $A_{1ca}$ has full image on $H_c(\{1\})$. This gives the extra $d$-dimensional increment starting from the empty set and proves necessity of~\eqref{eq:trade}.
+
+Conversely, assign each label a disjoint $d$-space in some block. Query half of a normalized maximally entangled pair and store the other half on the assigned subspace. The subnormalized program there is $M_i^{\mathsf T}/d$. Read out the subspace and perform a normalized Bell test with the input, returning the label on success. Its probability for label $i$ is $\tr(M_i\rho)/d^2$. Everything else is failure, and completing the instrument is trace preserving. Theorem~\ref{th:direct} shows optimality.
+\end{proof}
+
+\paragraph{Why the quantum and classical costs do not multiply freely.}
+For $d=3,n=5$, a four-dimensional quantum register and four classical values have total dimension $16>15$, but they can store only four disjoint three-dimensional increments. They fail the one-query test. A five-valued record and a qutrit suffice. For a different allocation with three classical values and quantum dimension five, even the general bound fails: $3\lfloor5/3\rfloor=3<4$, although the carrier dimension is $15$. This obstruction is not seen by the linear dimension of an unconstrained response table, nor by simply counting the parameters in mixed states. For general storage the lower bound and the one-query upper bound give a relative gap at most $(d-1)/((n-1)d+1)$ at unrestricted positive success (indeed the upper bound works up to $1/d^2$). They do not settle the memory at success $\lam$ for $N>1$.
+
+\paragraph{Connection to rectangles.}
+In this setting a state in the kernel of every future output except those in $S$ lies in a physically restricted flag. The key test is a zero two-by-two Gram minor: for two output vectors $u,v$, $\|u\|^2\|v\|^2-|u^*v|^2=0$ is equivalent to collinearity. A positive decomposition of a rank-one output forces this minor to vanish on every pair of contributing vectors. In~\eqref{eq:defer} it forces the identity channel on an individual port; in~\eqref{eq:decode} it forces a whole $d$-dimensional increment instead of one classical direction. Ancillary workspace during retrieval is not counted as stored memory.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{TMP} F. Turobo\'s, L. Marcinkowska and Z. Pucha\l a, Quantum and Classical Memory for Storage and Retrieval of Quantum Measurements, \arx{2610.36972}v1, especially Sections 2--4 and 8.
+\bibitem{PBT} M. Studzi\'nski, S. Strelchuk, M. Mozrzymas and M. Horodecki, Port-based teleportation in arbitrary dimension, \emph{Scientific Reports} 7, 10871 (2017). \arx{1612.09260}.
+\end{thebibliography}
+\end{document}
