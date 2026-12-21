@@ -1,0 +1,43 @@
+Independent audit transcript, prior cloud execution on 2026-12-21 JST.
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b.
+This transcript records the prior successful type checks, not a new build of this reconstructed source bundle.
+QuarterFinite: exit 0. HesseCertificate: exit 0. ReadoutConverseBridge (stdin): exit 0. EdgeNetBridge (stdin): exit 0. Joined ReadoutConverseBridge + upstream ConverseXIV + RawRelaxationBridge (stdin): exit 0.
+'NCV.QuarterFinite.prob_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.mean_scale_ge_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.normalized_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.support_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.finite_reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.rank_lt_of_kernel_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.scaled_residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.hermitian_residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.row_budget' depends on axioms: [propext, Quot.sound]
+'NCV.QuarterFinite.hermitian_residual_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.nonzero_psd_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.rank_one_update_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.trace_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HesseCertificate.ray_norm' does not depend on any axioms
+'NCV.HesseCertificate.pair_overlap' does not depend on any axioms
+'NCV.HesseCertificate.triple_spectrum' does not depend on any axioms
+'NCV.HesseCertificate.triples_count' does not depend on any axioms
+'NCV.HesseCertificate.plus_count' does not depend on any axioms
+'NCV.HesseCertificate.minus_count' does not depend on any axioms
+'NCV.HesseCertificate.trace_cube_certificate' does not depend on any axioms
+'NCV.HesseCertificate.row_budget_core' depends on axioms: [propext, Quot.sound]
+'NCV.ReadoutConverseBridge.filtered_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.raw_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.raw_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.weighted_raw_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.weighted_label_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.outer_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.outer_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.weighted_raw_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.raw_trace_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.filtered_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.same_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.internal_grid_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.score_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.uniform_from_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RawRelaxationBridge.exact_protocol_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Total audited declarations: 36. 7 have no axiom dependencies, 2 depend only on propext and Quot.sound, 27 use only the 3 standard axioms.
+Source file layout change: ReadoutConverseBridge import RankXIII -> NCV.RankXIII, separate RawRelaxationBridge imports NCV.ReadoutConverseBridge and NCV.ConverseXIV. Filtered PSD copied from successfully checked joined input. Only import layout and #print axioms placement differ from previously checked snippets.
