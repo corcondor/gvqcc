@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Finite deletion for qutrit readouts}
+\newcommand{\shortTitle}{Finite deletion for qutrit readouts}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{Finite deletion for qutrit readouts}
+\begin{abstract}
+We sharpen the cubic deletion argument with a different variance correction and a shifted spectral tangent. The resulting four-success-row guarantees exceed $0.62205$ for seven rays, $0.60085$ for eight, and $0.58669$ without a size restriction. They are not upper bounds on what six raw rows can do. We also prove that the elementary $4/5$ repair of a relaxed five-label branch is sharp, and identify the equiangular cases at seven and eight labels without using a frame classification.
+\end{abstract}
+
+\section{The guarantee}
+Write the target as $a_iP_i$, with $P_i$ unit ray projectors on $\CC^3$, $a_i>0$ and $\sum_i a_iP_i=I$. A branch uses effects $c_iP_i$ and failure $I-\sum c_iP_i\succeq0$, with the number of positive $c_i$ plus the rank of failure at most six. Indeed each success uses one row, failure uses its spectral rows, and the stacked rows form an isometry after padding. Success $q$ means $\EE c_i=qa_i$ for every label.
+\begin{theorem}
+For at most $N=7,8,9$ rays, respectively, success strictly above
+\[
+ 62205/10^5,\qquad 60085/10^5,\qquad 58669/10^5
+\]
+is attainable with at most four successes per branch. The last guarantee holds for every finite qutrit POVM.
+\end{theorem}
+For the final assertion refine the labels spectrally and decompose the weight vector into vertices of the bounded polytope $\sum a_iP_i=I$, $a_i\ge0$. At a vertex the active projectors are linearly independent over $\RR$ (otherwise perturb in both directions), hence number at most nine. Mix the constructions at a common success level, lowering a larger level by occasional all-failure branches, and undo the refinement.
+
+For $p_i=a_i/3$ we construct a finite law on four-sparse probability vectors $w$ with $\EE w=p$. Put $X(w)=\sum w_iP_i$ and $Z=\EE\lambda_{\max}(X(w))$. Change the branch probabilities by the factor $\lambda_{\max}(X(w))/Z$ and set $c_i=w_i/\lambda_{\max}(X(w))$. Failure has rank at most two, and $\EE c_i=a_i/(3Z)$ under the changed law.
+
+\section{A variance correction that vanishes on flat rank two}
+We give the changes to the argument of~\cite{L} with the details needed to check the constants. For a density matrix $X$ put $Y=X-I/3$, $V=\tr Y^2$, $T=\tr Y^3$, and
+\[
+ Q=V+6T=2-8e_2+18e_3,
+\]
+where $e_j$ are elementary symmetric functions of its eigenvalues. In descending order write those eigenvalues as $x=u+v+w$, $y=v+w$, $z=w$ with $u,v,w\ge0$. Then $Q=2(u^3+2u^2v+u^2w+uvw+v^2w)\ge0$. Unlike $V$, it vanishes at $(1/2,1/2,0)$, where the spectral variance below is zero.
+
+Write $F_b=A_b+B_b V+C_b T$, starting at $(A_4,B_4,C_4)=(0,1,\alpha)$. At step $b$ abbreviate these coefficients by $A,B,C$ and use
+\begin{align*}
+ D&=(2B+C)e_2-(9+6/b)Ce_3,\\
+ \Delta&=F_{b+1}-F_b=(D+kQ)/b^2,\\
+ (A_{b+1},B_{b+1},C_{b+1})&=(A,B,C)+b^{-2}\big(2B/3-2C/(9b),\,-B+C+C/b+k,\\
+ &\hspace{44mm}-(3+2/b)C+6k\big).
+\end{align*}
+The parameters are rational. The last column lists $10^5 k$ in order starting at $b=4$; $t$ specifies the spectral tangent below.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $N$&$100\alpha$&$10^6 t$&$10^5 k$\\\midrule
+7&300&188866&23408, 6289, 2270\\
+8&280&208984&19716, 5298, 1857, 1059\\
+9&267&223299&17847, 4690, 1607, 1029, 779\\\bottomrule
+\end{tabular}
+\end{center}
+In every step $B>C/(3b)>0$. Since $e_2\ge9e_3$ by the reciprocal sum inequality, $D>0$ except at pure states, where $Q=2$. Thus $\Delta>0$. The other stepwise test is, with $L=2B+C-8k$ and $M=6C(1+1/b)-18k$,
+\begin{equation}\label{eq:test}
+ \sum_{\rm cyc}xy(x-y)^2(L-Mz)^2\le 4b^2 k Q(D+kQ).
+\end{equation}
+Here and below finite rational checks are implemented in \texttt{deletion.py}. To reproduce this one, homogenize to degree six with $s=x+y+z$: use $L s-Mz$, $Q=2s^3-8se_2+18e_3$ and replace $e_2$ in $D$ by $se_2$. Substitute the descending eigenvalues above. All coefficients of the right side minus the left in $u,v,w$ are nonnegative, for all twelve steps.
+
+\begin{lemma}
+For $4\le b\le N$ and any probability vector $p$ on $b$ rays there is a four-sparse law of mean $p$ with $\EE F_4(X(w))\le F_b(X(p))$.
+\end{lemma}
+\begin{proof}
+It suffices that any affine minorant $\ell$ of $F_4(X(w))$ on four-sparse vectors satisfy $\ell(p)\le F_b(X(p))$. This follows by separating from the compact convex hull of the restricted graph plus the closed upward ray; its projection is the simplex. The assertion starts at $b=4$. If it fails at $b+1$, a positive maximum of $\ell-F_{b+1}$ occurs in the interior by induction and $\Delta>0$. There the first derivatives agree. Put $X=X(p)$, $U_i=P_i-X$, $s_i=(1-p_i)/p_i$, and let $E$ average with weights $p_i$, so $Es_i=b$ and $EU_i=0$. At the deletion $X-U_i/s_i$ the boundary bound by $F_b$ holds. Cubic expansion therefore gives
+\[
+ \Delta s_i^2< s_i\partial_{U_i}\Delta+H_i-C R_i/s_i,\quad
+ H_i=B\tr U_i^2+3C\tr(YU_i^2),\quad R_i=\tr U_i^3.
+\]
+Here $R_i=3\det U_i\ge0$ since $U_i$ is traceless and nonpositive on the plane orthogonal to its ray. Use $1/s_i\ge1/b-(s_i-b)/b^2$, average, and complete the square in $s_i-b$ to get
+\[
+ b^2\Delta < E H_i-(C/b)E R_i+\frac{\operatorname{Var}(J_i)}{4\Delta},\qquad
+ J_i=\partial_{U_i}\Delta+C R_i/b^2.
+\]
+Indeed the cross term after averaging is $E[(s_i-b)(J_i-EJ_i)]$ and the penalty is $-\Delta E(s_i-b)^2$.
+
+Writing $r_i=\tr(YP_i)$, $z_i=\tr(Y^2P_i)$ and expanding with $P_i^2=P_i$ gives
+\begin{align*}
+ E H_i&=B(2/3-V)+C(V-3T),\\
+ R_i&=2/9-r_i+3z_i-V-T,\qquad E R_i=2/9-V+2T.
+\end{align*}
+Thus $E H_i-(C/b)E R_i=D$. Differentiating the recurrence shows that up to a constant independent of $i$, $b^2 J_i=\tr(WP_i)$ for
+\[
+ W=(C-2B+2C/b+2k)Y-MY^2.
+\]
+Its eigenvalue difference at $x,y$ is $(x-y)(-L+Mz)$. By $(\tr(WP_i))^2\le\tr(W^2P_i)$,
+\[
+ b^4\operatorname{Var}(J_i)\le\tr(W^2X)-(\tr WX)^2
+ =\sum_{\rm cyc}xy(x-y)^2(L-Mz)^2.
+\]
+By~\eqref{eq:test} this gives $\operatorname{Var}(J_i)\le4kQ\Delta$, contradicting $b^2\Delta=D+kQ$.
+\end{proof}
+
+\paragraph{Spectral conversion.}
+For $r=\lambda_{\max}(Y)$ we have $T=3r^3-3rV/2$ and $3r^2/2\le V\le2r^2-2r/3+2/9$ by the sum and lower bound $-1/3$ of the other two eigenvalues. Hence $F_4$ is at least the lesser of
+\[
+ f(r)=3r^2/2+3\alpha r^3/4,\qquad g(r)=(2+\alpha)(r^2-r/3)+2/9.
+\]
+Use $m=f'(t)$, $h=f(t)-mt$. Convexity on $r\ge0$ gives $f(r)\ge mr+h$, and for each table row
+\[
+ 2/9-\frac{((2+\alpha)/3+m)^2}{4(2+\alpha)}\ge h,
+\]
+so the same line minorizes $g$. At $X(p)=I/3$ the lemma, padding with zero coordinates if needed, gives $Z\le1/3+(A_N-h)/m$. Substitution in $1/(3Z)$ proves the three strict bounds. The contact $t$ need not coincide with the resulting bound on $\EE r$.
+
+\section{The exact cost of repairing a five-label branch}
+Call $A=\sum_{j=1}^5 B_j\preceq I$ a relaxed branch when each $B_j$ is positive semidefinite of rank one. A repair with factor $\eta$ is a law of six-row branches having mean success effect $\eta B_j$ at each of these labels and no other successes. Saturating the largest eigenvalue alone can leave rank-two failure, costing seven rows.
+\begin{proposition}
+The largest universal repair factor is $4/5$, even for saturated relaxed branches drawn from independent seven-ray targets.
+\end{proposition}
+\begin{proof}
+Drop one uniformly random label. The remaining four effects sum to at most $I$; rescale them together to operator norm one and sometimes report all failure to undo this rescaling in expectation. The saturated four-label branch needs at most six rows.
+
+For sharpness choose $0<s<1$ and the fifth roots $z$ of unity. Take
+\[
+ u_z=(1,\sqrt{s}\,z,\sqrt{s}\,z^2)^t,\qquad B_z=u_z u_z^*/5,\qquad
+ A=\sum_z B_z=\operatorname{diag}(1,s,s).
+\]
+The two missing diagonal effects $(1-s)e_j e_j^*$ for $j=2,3$ complete a seven-label POVM. The seven matrices are independent: in a dependence, the first diagonal and off-diagonal equations give Fourier modes $0,\pm1,\pm2$ of the five coefficients, forcing them all to vanish.
+
+Any repaired branch has success $S=\sum_z c_z u_zu_z^*$ with $c_z\ge0$, by positivity and the rank-one means. Write $a=\sum c_z\le1$, $m=\sum c_z z$. If $I-S$ has rank at most one, its principal minors on $12$ and $23$ give
+\[
+ (1-a)(1-sa)=s|m|^2,\qquad (1-sa)^2=s^2|m|^2.
+\]
+Since $1-sa>0$ these imply $s=1$, absurd. Thus at least one label is absent. Rotate phases to make it $z=1$ and put $v_j=e_1-e_j/\sqrt{s}$ for $j=2,3$. For every other fifth root,
+\[
+ \sum_{j=2}^3 |v_j^*u_z|^2=|1-z|^2+|1-z^2|^2=5.
+\]
+Consequently $5a=\sum_{j=2}^3 v_j^*S v_j\le2+2/s$. Averaging gives $\eta=\EE a\le(2+2/s)/5\to4/5$ as $s\uparrow1$.
+\end{proof}
+\begin{corollary}
+For each $N=7,8,9$ there are independent $N$-label targets tending to a five-ray POVM of success one while their optimal success tends to $4/5$.
+\end{corollary}
+\begin{proof}
+Keep the five $B_z$ and complete by $(1-s)$ times any independent rank-one qubit POVM on $\operatorname{span}(e_2,e_3)$ of size $N-5$. Examples are a basis, a trine or a tetrahedron: take qubit effects $(I_2+n_j\cdot\sigma)/(N-5)$ with Pauli matrices $\sigma$ and the vertices $n_j$ of a centered regular simplex on the unit sphere. They sum to identity and are independent by affine independence. The first row alone still gives all five Fourier equations, so the entire list is independent.
+
+Every branch still omits a fifth root. Indeed, with all five and no extra success the minors above rule out rank-one or zero failure; with all five and an extra success, failure must vanish, impossible since the unique expansion of identity needs all $N$ labels. Thus for each branch the root contribution $S$ obeys the same two-vector test. The extra contribution $E$ lives on the qubit plane and adds $\sum_j v_j^* E v_j=\tr(E)/s$ regardless of the phase rotation. Taking expectations gives
+\[
+ 5q+2q(1-s)/s\le 2+2/s.
+\]
+Conversely spend probability $5q/4$ on the root repair and $q(1-s)$ on the qubit POVM (with one failure row on $e_1$), where $q=(5/4+1-s)^{-1}$. Both bounds tend to $4/5$. At $s=1$ the extra labels vanish and the five roots sum to identity, requiring only five rows.
+\end{proof}
+
+\section{The equiangular exceptions}
+An equiangular tight frame here means $N$ distinct unit ray projectors with constant pairwise overlap $\tr(P_iP_j)$ for $i\ne j$ and $\sum_i P_i=NI/3$.
+\begin{proposition}
+No such qutrit frame exists at $N=8$. At $N=7$ all are, up to unitary equivalence and relabeling, the projectors onto $(1,t,t^3)^t/\sqrt3$ for $t^7=1$. In particular the seven-ray computation in~\cite{S} applies to the entire equiangular tight case.
+\end{proposition}
+\begin{proof}
+In the real space of traceless Hermitian matrices $Y_i=P_i-I/3$ form a centered regular simplex of squared radius $2/3$. Thus their span has dimension $N-1$ and the sum of their outer products as Hilbert--Schmidt vectors is $2N/(3(N-1))$ times the projection onto that span (diagonalize their constant-off-diagonal Gram matrix). For any orthonormal basis $E_j$ of the span this implies
+\[
+ \sum_j E_j^2=\frac{3(N-1)}{2N}\sum_iY_i^2=\frac{N-1}{3}I,
+\]
+by applying matrix multiplication to the tensor identity and using $Y_i^2=Y_i/3+2I/9$. For the full traceless space the sum of squares is $8I/3$ by unitary invariance and trace. At eight rays the remaining unit basis element would square to $I/3$, impossible for a traceless Hermitian matrix of odd size.
+
+At seven rays an orthonormal basis $A,B$ of the complement satisfies $A^2+B^2=2I/3$. In particular $B$ commutes with $A^2$. The only possible obstruction to commuting with $A$ is a pair of distinct opposite eigenvalues of $A$, forcing its spectrum to be $r,-r,0$ with $r>0$. Then the block of $B$ on the first two coordinates has scalar square. If nonscalar it has trace zero, contradicting $\tr B=0$ since $B_{33}^2=2/3$. Thus the pair commutes. Diagonalize both: they span the traceless diagonal space, so all rays have constant diagonal and can be written $(1,z,w)^t/\sqrt3$ with $|z|=|w|=1$.
+
+On the seven labels with uniform probability the functions
+\[
+ 1,\quad z,\quad w,\quad \bar z,\quad \bar w,\quad z/w,\quad w/z
+\]
+form an orthonormal basis. Indeed the seven rows of the evaluation matrix have squared norm seven and mutual inner products $9\tr(P_iP_j)-2=0$, by tightness and equiangularity. Multiplication by $z$ is unitary and sends $1,\bar z,\bar w,w/z$ to $z,1,z/w,w$. Its remaining block, from $z,w,z/w$ to $\bar z,\bar w,w/z$, is unitary and has form
+\[
+ \begin{pmatrix}a&b&c\\b&d&0\\c&0&e\end{pmatrix},\qquad d=\EE zw^2,\quad e=\EE z^3/w^2.
+\]
+Indeed each entry is the mean of $z$ times two domain functions; the zero is $\EE z^2=0$. Hence $b\bar c=0$, so $|d|=1$ or $|e|=1$. A unimodular mean forces constancy. Remove the constant by coordinate phases. If $zw^2=1$, the exponents in $w$ are $0,-2,1$, equivalent after a common shift and permutation to $0,2,3$. If $z^3=w^2$, then $t=w/z$ gives $z=t^2$, $w=t^3$. Reversing exponents by replacing the parameter by its inverse, shifting and permuting gives $0,1,3$ in either case. The orthonormal functions above are now exactly powers with exponents $-3$ through $3$, so distinct parameter ratios are nontrivial seventh roots by row orthogonality. A final diagonal unitary makes one parameter unity.
+\end{proof}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{L} Companion note, A cubic bound for qutrit postselection, \texttt{v15/lower.tex}.
+\bibitem{S} Companion seven-ray calculation, \texttt{v16/seven.tex}.
+\end{thebibliography}
+\end{document}

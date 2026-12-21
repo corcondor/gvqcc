@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Five successful rays are necessary: exact seven- and eight-label qutrit examples}
+\newcommand{\shortTitle}{Seven and eight qutrit labels}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+We determine the exact success probability with one ancillary qubit for two qutrit measurements: a cyclic seven-ray frame and an eight-ray quaternion orbit. Both probabilities exceed $3/4$, yet restricting each branch to four successful labels gives less than $0.739$. Both strict inequalities persist under small perturbations, without symmetry. Thus a four-label construction cannot prove even a $0.747$ guarantee for either size.
+\end{abstract}
+
+\section{Statement and branch model}
+For a unit column $x$ write $P(x)=xx^*$. Consider qutrit measurements with effects $a_j P(x_j)$ summing to $I$, with $a_j>0$ and distinct rays. Each branch embeds the input isometrically into $\CC^6$, measures in an orthonormal basis and assigns each outcome to a label or failure. Classical randomness chooses the branch and can absorb any random assignments. Success $q$ means that the mean effect at \emph{each} label is $qa_j P(x_j)$. Denote the optimum by $q(M)$ and its restriction to at most four successful labels per branch by $q_4(M)$.\footnote{Run \texttt{python3 seven.py} for rational scalar checks and numerical reconstruction of all translated branches and label means. The proof uses no numerical optimization.}
+
+\begin{theorem}\label{thm:main}
+Use effects $(3/n)P(x_j)$ on the following lists. Both lists have linearly independent projectors over $\RR$ and give measurements.
+\begin{enumerate}
+\item For $n=7$, let $\zeta=e^{2\pi i/7}$ and $x_j=(1,\zeta^j,\zeta^{3j})^t/\sqrt3$ for $0\le j<7$. Then
+\[
+ q(M)=1-\sin(\pi/14)=0.77747\ldots,\qquad
+ H=3+2\sum_{k=1}^3\cos(k\pi/7).
+\]
+\item For $n=8$, let $\sigma_1,\sigma_2,\sigma_3$ be the Pauli matrices $X,Y,Z$, and choose a unit qubit $z$ with $z^*\sigma_j z=1/\sqrt3$ for all three. Set $z_0=z$, $z_j=i\sigma_j z$ for $1\le j\le3$. For $x_{j,\pm}=(1,\pm\sqrt2 z_j)^t/\sqrt3$ (stacking the two blocks),
+\[
+ q(M)=1-\frac{1}{G}=0.76332\ldots,\qquad G=6y^2-2+4y,
+\]
+where $y=\sqrt{1-2x^2}$ and $x$ is the unique root in $(0.476,0.477)$ of
+\[
+ (2x-y)(x+y)=y-x.
+\]
+\end{enumerate}
+In both cases $q_4(M)\le (24-\sqrt{72})/21<0.739$. In a relative neighborhood of each list among rank-one measurements of the same length, $q_4(M)<0.739$ and $q(M)>3/4$.
+\end{theorem}
+
+A nonzero row assigned to a label must be along its ray almost surely: test the positive contributions on the orthogonal complement of that ray. Thus the branch condition, writing $P_j=P(x_j)$, is precisely
+\begin{equation}\label{eq:branch}
+ A=\sum w_jP_j,\qquad w_j\ge0,\qquad F=I-A\succeq0,\qquad
+ |\operatorname{supp}w|+\rank F\le6.
+\end{equation}
+Indeed, the spectral rows of $F$ complete the successful rows to an isometry after zero padding. For either list the group acting on the rays is transitive: use diagonal phase shifts for seven and $1\oplus U$ with $U\in\{\pm I,\pm i\sigma_1,\pm i\sigma_2,\pm i\sigma_3\}$ for eight. Consequently the largest $\tr A/3$ is the optimum, since averaging the translated branch gives equal mean coefficients. Independence excludes $F=0$, so a branch beyond four successful labels has exactly five and $F=tP(v)$ with $t>0$.
+
+\section{A common obstruction for four successful labels}
+For seven, summing phases proves tightness. The six ordered differences of $0,1,3$ exhaust the nonzero residues, giving $\tr P_jP_k=2/9$ for $j\ne k$ and a nonsingular Gram matrix. For eight, $\sum_{j=0}^3 P(z_j)=2I$ by Pauli conjugation, giving tightness after summing signs. For $j\ne k$, $z_j^*z_k=\pm i/\sqrt3$ by Pauli multiplication; thus the $z_j$ form a real orthonormal basis of $\CC^2$ and their four qubit projectors are independent (off-diagonal Gram entries $1/3$). The qutrit projector sums within each sign pair are independent by the lower blocks, and their differences are independent by the off-diagonal blocks. Qutrit projector overlaps are $1/9$ within each pair and $7/27$ across pairs.
+
+Write $s=\tr A$. In the seven-label case, Cauchy--Schwarz gives $\tr A^2\ge (2/9+7/36)s^2=5s^2/12$ on four or fewer labels. For eight, pad to four labels. With at most one complete sign pair, let $b$ be the total weight of that pair (or any two labels if there is none). Equal splitting minimizes the within-group lower bounds, so
+\[
+ \tr A^2\ge \frac{15 b^2+14b(s-b)+17(s-b)^2}{27}
+ \ge \frac{103}{243}s^2>\frac5{12}s^2\quad(s>0).
+\]
+With two complete pairs, the lower block is $2/3$ times a combination of two qubit projectors with total weight $s$. Its largest eigenvalue is at least $s(1+1/\sqrt3)/3$ (the determinant at fixed trace is largest at equal weights), forcing $s<2$. In the remaining cases, $s\ge2$ and $A\le I$ imply $5s^2/12\le \tr A^2\le 2+(s-2)^2$, by concentrating the eigenvalues up to one. Solving for $s\le3$ gives the asserted four-label bound.
+
+\section{Two missing labels on the seven-ray frame}
+The projector span is the seven-dimensional space of Hermitian matrices with equal diagonals. Hence $v=(1,e^{i\alpha},e^{i\beta})^t/\sqrt3$ up to phase. By the Gram matrix,
+\[
+ B_j=9|x_j^*v|^2,\qquad P(v)=\sum_j\frac{B_j-2}{7}P_j.
+\]
+An omitted label has $B_j=2+3/t$. For any two distinct labels $j,k$, expand the squared moduli and average. The constant term is $3$, and the three cross terms are bounded above by $2|\cos(\pi m(j-k)/7)|$ for $m=1,2,3$. Multiplication by $j-k$ permutes the three nonzero residue classes modulo sign. Thus $(B_j+B_k)/2\le H$.
+
+For $j=0,k=1$, take $(\alpha,\beta)=(\pi/7,3\pi/7)$. Both values equal $H$ and all others are strictly smaller: equality for the pair $0,k$ requires $\alpha=k\pi/7$ modulo $\pi$ from the first cross term alone. Therefore $t=3/(H-2)$ gives exactly five positive weights $w_j=(3-t(B_j-2))/7$. No smaller $t$ works. The geometric sum $H-2=\sum_{k=-3}^3 e^{ik\pi/7}=1/\sin(\pi/14)$ gives success $1-\sin(\pi/14)>3/4$.
+
+\section{Three missing labels on the quaternion orbit}
+Every member $D$ of the eight-dimensional span satisfies $\tr D_{\rm lower}=2D_{11}$, where the lower block has size two. This one constraint characterizes the span. Thus $v=(1,\sqrt2 u)^t/\sqrt3$ up to phase with $\|u\|=1$. Write
+\[
+ c_j=\Re(z_j^*u),\quad b_j=|z_j^*u|^2,\qquad
+ g_{j,\pm}=6b_j-2\pm4c_j,\qquad
+ P(v)=\frac18\sum_{j,\pm}g_{j,\pm}P(x_{j,\pm}).
+\]
+Indeed $u=\sum c_j z_j$, $\sum c_j^2=1$, and $P(u)=\sum_j(3b_j-1)P(z_j)/2$ by the qubit Gram matrix. These identities give the off-diagonal and lower blocks respectively, and $\sum b_j=2$ gives the top entry.
+
+Each omitted label requires $g_{j,\pm}=3/t$. If two are a sign pair then $c_j=0$ and $3/t\le4$. Otherwise translate by the quaternion group so that the three indices are $1,2,3$. Write $a=c_0$, $C=(c_1,c_2,c_3)$, $S=c_1+c_2+c_3$, and let $e\in\{\pm1\}^3$ be their signs. As $b_0=a^2+S^2/3$, the average is
+\begin{equation}\label{eq:average}
+ 3/t=2-2a^2-\tfrac23 S^2+\tfrac43 e\cdot C.
+\end{equation}
+Equal signs give at most $8/3$ by completing the square. Otherwise flip all signs by the central element if necessary and cyclically name the last three indices so $e=(1,1,-1)$.
+
+Put $C_*=(x,x,-y)$, $S_*=2x-y$ using the root in Theorem~\ref{thm:main}. It exists and is unique: on the stated interval the difference $(2x-y)(x+y)-(y-x)$ is strictly increasing since $y'=-2x/y$, and has opposite signs at the endpoints (square $4x^2+x-1$ and $(1-x)y$ to compare). In particular $0.738<y<0.740$, so $G>4$. The defining equation says precisely
+\[
+ e-S_*(1,1,1)=\frac{2}{x+y}C_*.
+\]
+Replacing $S^2$ in~\eqref{eq:average} by its tangent lower bound $2S_* S-S_*^2$ and using $C_*\cdot C\le1$ proves that the right side is maximized at $a=0,\ C=C_*$.
+
+Pauli multiplication gives $\sqrt3\,\Im(z_j^*u)=-a+c_{j+1}-c_{j+2}$ (indices $1,2,3$ cyclic). At the maximizer,
+\[
+ g_{1,+}=g_{2,+}=6x^2+2(x+y)^2-2+4x,
+ \qquad g_{3,-}=6y^2-2+4y.
+\]
+The difference of these two expressions is $4[(2x-y)(x+y)-(y-x)]=0$. Thus the maximum average is $G$, and the three omitted coefficients agree. The opposite signs are strictly smaller and both index-zero values are at most $4$. Taking $t=3/G$ gives exactly five positive weights $(3-tg_{j,\pm})/8$ and attains the bound.
+
+\section{Perturbation without symmetry}
+For each attaining branch keep its five successful labels $S$ fixed. We show that the equation
+\[
+ \sum_{j\in S} w_jP_j+tP(v)=I
+\]
+continues to have positive solutions for nearby lists. It suffices that its derivative in the five weights, $t$ and the ray of $v$ surject onto the nine-dimensional Hermitian space. First project modulo the entire original projector span: in seven the two diagonal differences vary freely with the squared moduli of the three nonzero coordinates, and in eight the single block-trace constraint varies freely with the first squared modulus. On the level set of those constraints we have exactly the parametrizations above. The five weights give five independent directions in the span. In the remaining omitted coordinates, $t$ varies their common value, so only their differences need be checked.
+
+For seven, at $(\alpha,\beta)=(r,3r)$ with $r=\pi/7$, we have $(B_0-B_1)'=-4\sum_{m=1}^3m\sin(m\pi/7)<0$. For eight, vary $x$ on the displayed curve $a=0,\ C=(x,x,-\sqrt{1-2x^2})$. The first two omitted values remain equal and their difference from the third has strictly positive derivative. Varying $a$ at zero and scaling $C_*$ by $\sqrt{1-a^2}$ instead gives derivative $-8(x+y)$ for $g_{1,+}-g_{2,+}$ by the imaginary-part formula. This proves surjectivity. The implicit function theorem now applies to each of the finitely many translated branches.
+
+Keep the original mixing probabilities. By continuity each mean coefficient still exceeds $3a_j/4$ for the perturbed target. Choose a common success strictly between $3/4$ and the smallest ratio of mean coefficient to target weight; send the excess at each label to failure by classical thinning. Conversely the maximum four-label branch trace is upper semicontinuous: the supports come from a finite set and the coefficients are in $[0,1]$, so a convergent subsequence preserves feasibility in the limit. This proves the neighborhood claim, not a universal guarantee for seven or eight labels.
+
+\end{document}

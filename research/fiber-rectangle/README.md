@@ -6,6 +6,7 @@
 
 これは有限回路に対する理論案である。従来の位相多項式や演算子 Schmidt 分解そのものを新発見とはしない。組み合わせた極値式と復元法を本稿の提案とし、先行研究に対する優先権は主張しない。実 DQI 回路の変更、誤り修復、費用改善、公式検証の報告ではない。
 
+- **[第XVI部：28次元の錐状局所最適性と7・8結果の削除法](v16/README.md)** ― [構成的な局所証明](v16/local28.pdf)・[方向微分](v16/direction.pdf)・[5方向が必要な例](v16/seven.pdf)・[新下界](v16/deletion.pdf)・[非対称な上界例](v16/bounds.pdf)。
 - **[第XV部：Hesse SIC 最難予想の反例](v15/README.md)** ― [9方向の具体例](v15/qutrit.pdf)・[Leanによる反証](v4/lean/NCV/QutritXV.lean)・[Weyl部分族の厳密解](v15/tangent.pdf)・[Airy補正](v15/edge.pdf)・[不偏疎化の等号分類](v15/walk.pdf)。
 - **[第XIV部：補助1量子ビットの普遍定数と有限次元の改善](v14/README.md)** ― [独立論文：1/4定理（PDF）](v14/universal.pdf)・[Hesse SICと4次元の検証（PDF）](v14/finite.pdf)・[Lean原票](v14/lean-audit.txt)・[査読ガイド](v14/REVIEW.md)。
 - **[第XIII部：リムの折り畳みと量子メモリの限界](v13/README.md)** ― [22文字の等号分類](v13/fold.pdf)・[補助1量子ビットの最適保証1/4](v13/quarter.pdf)・[未知測定の保存](v13/program.pdf)・[適応測定](v13/rounds.pdf)・[量子レジスタ](v13/register.pdf)。

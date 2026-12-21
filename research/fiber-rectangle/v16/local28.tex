@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A conical minimum for exact qutrit measurements without symmetry assumptions}
+\newcommand{\shortTitle}{A certified 28-dimensional qutrit slice}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+We give an independently reproducible local certificate for the one-zero Weyl minimizer of Part XV. All nine rays may move separately. In a specified 28-dimensional projective slice, the success probability rises by at least $0.0054$ times the sup norm of the coordinate change, up to radius $5\cdot10^{-7}$. This is a lower bound from physical protocols, not a differentiation of the optimum. We continue 81 branches by solving for a rank-one failure, then mix to make the mean failure scalar. An integer interval calculation checks the linear conditions; norm estimates control all nonlinear remainders. The statement does not exclude other minima outside this chart.
+\end{abstract}
+
+\section{The model and the result}
+For a known finite POVM on $\CC^3$, a branch consists of six rows forming an isometry, followed by a classical mapping of the rows to labels or failure. This is one projective readout with one extra qubit. Branches are sampled classically; we do not cap the number of postprocessed labels further. The mean success effect at each label must be $q$ times its target effect. Let $q(M)$ be the best such probability.
+
+Let $(r,p,c,k)$ denote the isolated root of \cite[Theorem 1]{T} in that order, and set $D=1+r^2$. Write $X$ for coordinate right shift, $\omega=e^{2\pi i/3}$. Set
+\[
+ x_{3a+s}=X^a(0,r,\omega^s)^t,\qquad 0\le a,s\le2,
+ \qquad M_i^*=x_ix_i^*/(3D).
+\]
+Here $M_i^*$ denotes the reference effect, not a new adjoint operation. The value $q(M^*)=p=0.747068190505550\ldots$ is the conclusion of \cite{T}; in particular the lower construction alone would not prove local minimality without that upper bound. This paper assumes the Part XV mathematical and computer-assisted certificate for the reference point, reproduced by \texttt{v15/tangent.py}. Our local calculations use its rational root enclosure and the exact identities at the root, not rounded values of the effects.
+
+\paragraph{Provenance and chart.}
+The proposer of the local test identified the 81 tied supports, the use of a positive mixture on each of 56 facets, and the sufficiency of a constructive lower bound. We implement that idea with different coordinates and a separate certificate. In particular none of the numerical slopes below is a claim about a different choice of basis. Fix a representative of each nearby ray by keeping its coordinate $h_i=(\lfloor i/3\rfloor+1)\bmod 3$ equal to the positive real number $r$. Encode its changes at coordinates $h_i+1,h_i+2$ modulo three by their real and imaginary parts, in that order. Stack by increasing label to obtain 36 real coordinates. Choose the rational $36\times28$ matrix $U$ in \texttt{local28.json} and use changes $U\delta$, writing the resulting columns as $y_i=x_i+u_i$. The actual POVM is $M_i(\delta)=m_i(\delta)y_i y_i^*$ where the coefficients are determined by normalization. We do not require the list $y$ to be tight with constant coefficients.
+
+\begin{theorem}\label{th:main}
+These coordinates define a local chart modulo common unitaries for labeled, nine-outcome, rank-one POVMs. On the entire specified coordinate box $t=\|\delta\|_\infty\le5\cdot10^{-7}$ the normalized effects exist, are nonzero and independent, and
+\[
+                \boxed{q(M(\delta))\ge p+0.0054\,t.}
+\]
+In particular the reference orbit is an isolated strict local minimum in the full 28-dimensional quotient. The numerical radius refers to the image of this slice, not an ambient norm ball or a geodesic radius. Nor do we assert a uniform injectivity radius of the quotient map on that box.
+\end{theorem}
+
+\section{Norms and exact balancing by failure alone}
+Use Euclidean vector norms unless indicated. Let $[A]$ be the three real diagonal entries followed by real and imaginary parts of entries $01,12,20$ of a Hermitian matrix. Then $\|[A]\|_2\le\|A\|_F$. Define $C[A]$ as diagonal differences $A_{11}-A_{00},A_{22}-A_{00}$ followed by those six off-diagonal coordinates. This map has norm $\sqrt3$ and kills exactly the scalars.
+
+Let $W$ have columns $[x_i x_i^*]$. Let $G$ have the eight infinitesimal unitary columns in ray coordinates. For a skew-Hermitian generator $K$, use the entries of $Kx_i-x_i(Kx_i)_{h_i}/r$. We use the two diagonal generators $i(E_{00}-E_{11}),i(E_{11}-E_{22})$ and $aE_{jl}-\bar aE_{lj}$ with $(j,l)=01,12,20$, $a=1,i$. The interval checks give
+\[
+ \|U^tU-I\|_\infty<10^{-9},\quad [U\ G]\text{ invertible},\quad \|W^{-1}\|_2<1.71.
+\]
+Here and below matrix infinity norm means maximum absolute row sum. For the last estimate the checker verifies $\|R_W\|_F<1.7$ and $\|I-R_W W\|_\infty<10^{-9}$; use $\|E\|_2\le\sqrt9\|E\|_\infty$ and a Neumann series. For the gauge matrix the square approximate inverse check likewise proves invertibility. The inverse function theorem applied to the slice and the unitary action gives the local quotient statement: the stabilizer fixes all projectors, hence commutes with their entire Hermitian span and is scalar. Compactness of the projective unitary group rules out returns from outside an identity neighborhood as the two slice points approach the base. We make no global choice of phases outside this neighborhood.
+
+We have $2.78<D<2.8$ and $(\sum_i\|u_i\|^2)^{1/2}\le 5.3t$. The perturbed matrix $W_\delta$ differs from $W$ by at most $(2\sqrt D+5.3t)5.3t<18t$ in operator norm when $t>0$. Thus it is invertible on the box and $m(\delta)=W_\delta^{-1}[I]$ differs from $\mathbf1/(3D)$ by at most $12t$ in Euclidean norm, by the inverse perturbation formula. In particular the coefficients stay positive.
+
+For each five-set $J_b$ below we solve
+\begin{equation}\label{eq:branch}
+        \sum_{i\in J_b} w_i y_i y_i^*+zz^*=D I.
+\end{equation}
+Here the five weights and the complex column $z$ can vary by branch. Dividing by $D$ supplies five successful rows and one failure row. If a probability vector $\pi$ on the branches satisfies $\sum_b\pi_b C[z_b z_b^*]=0$, the mean failure is scalar. By independence of the nine $y_i y_i^*$, the mean success at every label is then automatically $q M_i(\delta)$, with
+\begin{equation}\label{eq:score}
+        q=\sum_b\pi_b s_b,\qquad s_b=1-\|z_b\|^2/(3D).
+\end{equation}
+This removes the need to differentiate the unknown target weights or solve for a separate normalization fiber. The scalar $s_b$ is a trace score, not the input-independent success of one branch in isolation.
+
+\section{The 81 reference branches}
+Use the two exact contacts of \cite{T}. For clarity we specify how to regenerate their weights. Set $u=r^2$ and
+\begin{align*}
+ d&=D\frac{(u-1)D-(u^2+u-1)c}{(u^2-u-1)D+(1-u^3)c},
+ &z_0&=D-c-ud, & h&=D-uc-uc^2/z_0.
+\end{align*}
+Use $((h-2rcd/z_0)/3,(h+rcd/z_0)/3,(h+rcd/z_0)/3,c,d)$ on $01236$. For the second contact set
+\[
+ e=\frac{D(1+1/u)-3p}{(1+r/k)/u+u+rk-1},\quad S=(D-e(1+r/k))/u,\quad T=D-e(u+rk).
+\]
+With $m=kS,n=T$, use on $01346$ the weights
+\[
+ \left(S\frac{2m-n}{3m}, S\frac{m+n}{3m},T\frac{2n-m}{3n},T\frac{n+m}{3n},e\right).
+\]
+Translate $(j,s)\mapsto(j+a,\pm s+b_j)$ modulo three with $b_0+b_1+b_2=0$. These are unitary or antiunitary symmetries at the real fiducial, since successive coordinate phase differences give the three shifts. Retain the first occurrence of each support, carrying the weights with the rays. The two orbits give 27 and 54 branches. Each has weight sum $3p$ and rank-one positive residual $F_b=D I-\sum w_i x_i x_i^*$. Choose $z$ as its column of largest diagonal pivot divided by the positive square root of that pivot. Thus~\eqref{eq:branch} holds at the reference point and $s_b=p$ exactly. The checker also verifies $0.2699<w_i<0.62$ and $\|z\|^2<2.2$. Interval containment of zero alone would not establish these contact identities: their justification is the two exact constructions of \cite{T}.
+
+\paragraph{Inradius in the original weight space.}
+Extend each weight list by zeros and center at $(p/3)\mathbf1$. Let $W_c$ be the $9\times81$ matrix of these columns. In the hyperplane of sum zero the convex hull contains the $\ell_1$ ball of radius $0.469$, hence the Euclidean ball of radius $0.157$. Indeed the first ball is the convex hull of the 72 roots $0.469(e_i-e_j)/2$ for $i\ne j$ (split positive mass among negative coordinates). For each root the file supplies a normalized law of floor $10^{-6}$, with infinity-norm residual less than $10^{-9}$. The matrix $H$ in the data has zero column sums, $\|H\|_\infty<1$ and $\|W_cH-P\|_\infty<10^{-9}$, where $P=I-\mathbf1\mathbf1^t/9$. On the zero-sum subspace the residual can therefore be corrected with probability changes below $2\cdot10^{-9}$. Finally $\|x\|_1\le\sqrt{80/9}\|x\|_2$ there: split at the signs and use Cauchy--Schwarz with at most four and five entries on the two sides in the worst case. These tests concern the zero-sum section of the ambient $\ell_1$ ball, not the projection of the ball onto that section.
+
+\section{Uniform continuation of the branches}
+For one branch let $J$ be the real $9\times11$ derivative of the left side of~\eqref{eq:branch} in the weights and $z$, using the flat coordinates. The first five columns are $[x_i x_i^*]$ in increasing label order. The last six, denoted $H_z$, are $[zv^*+vz^*]$ for $v=e_0,ie_0,\ldots,e_2,ie_2$. We do not fix a failure phase: a right inverse chooses a nine-dimensional transverse space for both redundant directions. The supplied $11\times9$ matrix $R$ satisfies $\|R\|_F<1.84$, $\|JR-I\|_F<10^{-10}$. Thus $B=R(JR)^{-1}$ satisfies $JB=I$, $\|B\|_2<1.85$, and $\|B-R\|_2<2\cdot10^{-10}$.
+
+Write $a=(\Delta w,v)$ for the unknown change and
+\[
+ L\delta=\left[\sum w_i(x_i u_i^*+u_i x_i^*)\right],\quad
+ N(a)=\left[\sum w_i u_i u_i^*+\sum\Delta w_i(y_i y_i^*-x_i x_i^*)+vv^*\right].
+\]
+The reference matrix with columns $\sqrt{w_i}x_i$ has operator norm at most $\sqrt D$. Thus $\|L\delta\|_2\le2\sqrt{2.8\cdot0.62}\,5.3t<14t$ for $t>0$. For $t>0$ and $\|a\|_2\le27t$,
+\[
+ \|N(a)\|_2\le(0.62\cdot5.3^2+18\cdot27+27^2)t^2<1234t^2,
+ \qquad \operatorname{Lip}N\le72t.
+\]
+These bounds use Frobenius Cauchy--Schwarz on the five changed columns and $\|vv^*-v'v'^*\|_F\le(\|v\|+\|v'\|)\|v-v'\|$. Consequently $a\mapsto-B(L\delta+N(a))$ is a contraction into that ball. Its fixed point solves~\eqref{eq:branch}, preserves all five positive weights and obeys
+\[
+       \|a+RL\delta\|_2\le 1.85\cdot1234t^2+2.8\cdot10^{-9}t.
+\]
+This is an interval-independent remainder estimate, also valid at $t=0$ by continuity. Write $g_b\delta$ for the trace of the Hermitian change represented by $H_z(RL\delta)_{6:11}$ divided by $3D$ (one-based row indices). The plus sign comes from the two minus signs in the update and the failure score. Using $2\|z\|<3$ and $\|v\|^2\le729t^2$ gives
+\begin{equation}\label{eq:rem}
+    |s_b-p-g_b\delta|\le 920t^2+2\cdot10^{-9}t.
+\end{equation}
+The small linear allowance is deliberate: the stored $R$ is rational, not an exact inverse. No optimal value function has been differentiated.
+
+\section{The 56 facets and exact probability repair}
+Define $Y$ with columns $C[F_b]$ and $Y_\delta$ with columns $C[(z+v)(z+v)^*]$. Each column changes by at most $\sqrt3(3\cdot27t+729t^2)\le143t$. Hence $\|Y_\delta-Y\|_2\le9\cdot143t$. The certificate gives an $81\times8$ matrix $M$ with zero column sums, $\|M\|_F<0.66$ and $\|YM-I\|_F<10^{-9}$.
+
+For each coordinate $j$ and sign $\sigma$ we supply a vector $\pi$ with sum one, floor $0.001009$ and $\|Y\pi\|_1<10^{-9}$. Put $G=\sum_b\pi_b g_b$. The checker verifies for all 56 vectors
+\[
+       \sigma G_j-\sum_{l\ne j}|G_l|>0.00624,
+       \qquad \max_b\|g_b\|_1<0.8 .
+\]
+For a given perturbation choose any facet with $\delta_j=\sigma t$. Thus $G\delta\ge0.00624t$. Repair the probabilities by
+\[
+ e=-M(Y_\delta M)^{-1}Y_\delta\pi,\qquad
+ \|e\|_2\le\frac{0.66(10^{-9}+143t)}{1-10^{-9}-9\cdot143\cdot0.66t}
+                 \le95t+10^{-9}.
+\]
+The denominator is positive on the full box. The corrected vector sums to one, is strictly positive, and $Y_\delta(\pi+e)=0$. The loss in the linear score is at most $0.8t\|e\|_1\le7.2t(95t+10^{-9})$. Using~\eqref{eq:rem}, the branch-independent constant $p$ cancels in the correction. Equations~\eqref{eq:branch}--\eqref{eq:score} therefore give
+\[
+ q(M(\delta))\ge p+(0.00624-1604t-10^{-8})t\ge p+0.0054t.
+\]
+This proves Theorem~\ref{th:main}.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -B local28.py} with the adjacent data file and the Part XV root-box routine. The input tables are integers divided by $10^{13}$. Outward rounding uses endpoints on the $10^{-30}$ grid. Neither the numerical search nor the LP solver is required for verification. The rational coordinate system and tables in this paper were generated independently; a slope quoted in different coordinates cannot be compared directly. The argument is a computer-assisted local theorem, not an external peer review or a proof of global optimality.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{T} Part XV, An algebraic minimizer for qutrit Weyl orbits with a zero coordinate, \texttt{v15/tangent.tex}; the orbit construction is developed in \texttt{v15/family.tex}.
+\end{thebibliography}
+\end{document}

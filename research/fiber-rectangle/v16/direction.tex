@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{The exact first variation at the one-zero Weyl minimum}
+\newcommand{\shortTitle}{First variation of qutrit postselection}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+We give a two-sided first-order expansion for the optimum, not just for a prescribed local protocol. A rank-two supporting matrix controls the distance of any competing failure operator from the contact ray. The resulting quadratic penalty absorbs the first-order cost of restoring the label means. The derivative is a support function of a polytope, with 56 paired certificates bounding its least sup-norm slope in the accompanying rational slice. This calculation is not needed for the explicit nonlinear radius in the companion local theorem.
+\end{abstract}
+
+\section{Notation and statement}
+Use the model, rational matrix $U$ and coordinates of \cite{L}. Put $t=\|\delta\|_\infty$, $x_i$ for the unnormalized reference columns, $u_i$ for the induced linear displacements, $P_i(\delta)=(x_i+u_i)(x_i+u_i)^*/D$, and $P_i=P_i(0)$. The scale $D=1+r_*^2$ is held fixed, so these are unit-trace projectors only at zero. Their real linear independence persists near zero. Write $p=p_*$, the exact reference probability from \cite{T}. For a single branch with nonnegative coefficients $w$ put
+\[
+ A=\sum_i w_i P_i(\delta),\quad F=I-A\succeq0,\quad
+ s=\tr A/3,\qquad y=D C[F].
+\]
+Here $C$ takes two diagonal differences and three complex off-diagonals in real coordinates. Physical branches obey $|\operatorname{supp}w|+\rank F\le6$. Six successes cannot occur since all nine target weights are positive and the representation of identity is unique. Thus we can pad each support to size five. A mixture is exact at rate $q$ if and only if $\EE y=0$ and $\EE s=q$ by independence. No symmetry of the perturbed target is assumed.
+
+The 81 reference contacts have weights $w^b$, failure $F^b$ of rank one, and columns $Y_b=D C[F^b]$. For their supports $J_b$ there are positive semidefinite duals $K_b$ of rank two with
+\[
+ \tr K_b=3p,\quad K_b F^b=0,\qquad \tr(K_b P_i)=1\quad(i\in J_b).
+\]
+These are the compressed duals of \cite{T}, transported by the same unitary and antiunitary symmetries. For the remaining 45 five-sets there is a strict dual gap at the origin. These properties follow from the two active and three inactive classes in that proof and the support enumeration of \cite{L}.
+
+\begin{theorem}\label{th:variation}
+Set $\Pi=\{\pi\ge0:\mathbf1^t\pi=1,\ Y\pi=0\}$ and define linear forms
+\[
+ g_b\delta=\frac1{3D}\sum_{i\in J_b}w_i^b\tr\big[(I-K_b)(x_i u_i^*+u_i x_i^*)\big].
+\]
+Then uniformly as $t\to0$,
+\[
+ q(M(\delta))=p+H(\delta)+O(t^2),\qquad
+ H(\delta)=\max_{\pi\in\Pi}\sum_b\pi_b g_b\delta.
+\]
+Thus the one-sided directional derivative is $H$, including on ties between maximizing mixtures. In the specified chart,
+\[
+ 0.00723150222\ \le\ \min_{\|\delta\|_\infty=1}H(\delta)\ \le\ 0.00723150227.
+\]
+\end{theorem}
+
+\section{Feasible continuations and a matching upper bound}
+\paragraph{Lower estimate.}
+The local branch constructions give smooth continuations: the exact right inverse chosen in \cite{L} reduces the equation to an implicit equation with identity derivative in nine variables. The differentiated failure term $F'$ satisfies $\tr(K_bF')=0$, since the residual is a rank-one outer product and its column is annihilated by $K_b$ at the contact. Pair the derivative of the completeness identity with $K_b$. The result is $\sum_i w_i'=-\tr(K_b\sum_i w_i^b P_i')$, so $s'=g_b$ as claimed. In particular the derivative is independent of the chosen transverse slice of the branch variables. Since the contacts are finite, the remainder for each is uniformly $O(t^2)$.
+
+Take a maximizing law at $\delta$ for the linear program. The uniform law $\pi^0$ is in $\Pi$: averaging each orbit gives scalar failure by the Weyl symmetry. Premix with $K t$ of $\pi^0$, where $K$ is a sufficiently large fixed constant. At the continued branches the balance defect is $O(t)$ with constant independent of $K$ (the mixed law still belongs to $\Pi$). The bounded right inverse with zero column sums in \cite{L} removes the defect with a probability change of $O(t)$. Choosing $K$ large ensures nonnegativity. The cost of all these changes in the linear score is $O(t^2)$, proving the lower bound.
+
+\paragraph{A penalty for competitors.}
+For a branch on an active five-set $J_b$, define $l=\tr(K_b F)\ge0$. All weights are uniformly bounded since $A\preceq I$ and $\tr P_i(\delta)$ stays bounded away from zero. Let $P$ project onto $\ker K_b$, the line of $F^b$. Because $K_b$ is positive definite on the complementary plane, $\tr((I-P)F)=O(l)$. The off-diagonal block of $F$ has Frobenius norm $O(\sqrt l)$, by positivity and $0\preceq F\preceq I$. Consequently $F=\lambda P+O(\sqrt l)$ with $0\le\lambda\le1$. The six matrices $P_i$ for $i\in J_b$, together with $P$ as the sixth, are independent: otherwise $P$ would lie in the five-ray span and the reference branch would express identity on five labels. Inverting on this fixed span gives
+\[
+ \|w-w^b\|+\|F-F^b\|_F=O(t+\sqrt l).
+\]
+Indeed, subtract the reference identity decomposition, moving the off-line part of $F$ and the changes of the projectors to the right. This argument does not require the competing branch to have all five weights positive.
+
+An exact dual identity now gives
+\begin{align*}
+ 3(s-p)&=-l+\sum_{i\in J_b}w_i\tr((I-K_b)(P_i(\delta)-P_i)),\\
+ s&\le p+g_b\delta-l/3+O(t^2+t\sqrt l),\quad y=Y_b+O(t+\sqrt l).
+\end{align*}
+On an inactive five-set $s\le p-\kappa$ for some uniform $\kappa>0$ at small $t$, by the strict dual certificates and continuity. Assign that branch an arbitrary reference index $b$ and set $l=\kappa$; after reducing $\kappa$ if necessary the same last two bounds remain valid.
+
+\paragraph{Averaging.}
+In any exact mixture, push forward its probabilities to the assigned contacts, obtaining $\pi$. Put $L=\EE l$. Cauchy--Schwarz gives $\|Y\pi\|=O(t+\sqrt L)$. There exists $\hat\pi\in\Pi$ at distance $O(t+\sqrt L)$: for a small defect premix the uniform distribution in proportion to the defect and correct with the fixed right inverse; for larger defects the uniform law alone suffices. The average score thus satisfies
+\[
+ q\le p+H(\delta)-L/3+O(t^2+t\sqrt L)\le p+H(\delta)+O(t^2)
+\]
+by completing the square. This estimate includes all label-dependent choices and proves the expansion. No identification of a perturbed exact optimizer is needed.
+
+\section{Rational brackets for the minimum slope}
+The numerical value depends on the coordinate norm. We use exactly the basis of \texttt{local28.json}. In \cite{L} the gradient computation used the stored right inverse approximation $R$. For this calculation replace it by $R_1=R(2I-JR)$, where $J$ denotes the branch Jacobian. With $B=R(JR)^{-1}$ we have $B-R_1=B(I-JR)^2$, of norm at most $1.85\cdot10^{-20}$. Since the linear perturbation has norm at most $14t$ and the trace functional on the failure change has norm at most $3/(3D)$, the computed forms $\tilde g_b$ differ from the exact forms by less than $10^{-18}$ in $\ell_1$. In particular $\|g_b\|_1<0.81$ by the original estimate.
+
+For each facet $\delta_j=\sigma$, $\|\delta\|_\infty=1$, the file \texttt{facets.json} gives a probability vector $\pi$, a test direction $x$ in the facet, and a real vector $\beta$ of length eight. They are integers scaled by $10^{-14}$. Each law has $\|Y\pi\|_1<10^{-12}$. Mix in $2\cdot10^{-11}$ of the uniform law and correct using $M(YM)^{-1}$, with $\|M\|_\infty<0.22$ and $\|YM-I\|_2<10^{-9}$. The change per entry in the correction is at most $0.221\cdot10^{-12}$, covered by the floor $2\cdot10^{-11}/81$. Its $\ell_1$ norm is at most $9\cdot0.66\cdot10^{-12}/(1-10^{-9})$. With the premix and gradient error, total score loss is below $4\cdot10^{-11}$.
+
+Put $G=\sum_b\pi_b\tilde g_b$. A valid lower and upper bound on the minimum of $H$ over this facet are therefore
+\[
+ \sigma G_j-\sum_{l\ne j}|G_l|-4\cdot10^{-11},\qquad
+ \max_b(\tilde g_b x-\beta^tY_b)+10^{-18}.
+\]
+For the upper bound, pair the inequality with any exactly balanced probability vector. The code \texttt{direction.py} checks all 56 pairs and takes the minimum of each column. Each paired interval has width below $10^{-10}$. This proves the remaining part of Theorem~\ref{th:variation} by rational interval arithmetic, not by assuming a floating-point LP has solved the original nonlinear problem.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{L} Companion note, A conical minimum for exact qutrit measurements without symmetry assumptions, \texttt{local28.tex}.
+\bibitem{T} Part XV, An algebraic minimizer for qutrit Weyl orbits with a zero coordinate, \texttt{v15/tangent.tex}.
+\end{thebibliography}
+\end{document}
