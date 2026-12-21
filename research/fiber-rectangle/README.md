@@ -6,6 +6,7 @@
 
 これは有限回路に対する理論案である。従来の位相多項式や演算子 Schmidt 分解そのものを新発見とはしない。組み合わせた極値式と復元法を本稿の提案とし、先行研究に対する優先権は主張しない。実 DQI 回路の変更、誤り修復、費用改善、公式検証の報告ではない。
 
+- **[第XIV部：補助1量子ビットの普遍定数と有限次元の改善](v14/README.md)** ― [独立論文：1/4定理（PDF）](v14/universal.pdf)・[Hesse SICと4次元の検証（PDF）](v14/finite.pdf)・[Lean原票](v14/lean-audit.txt)・[査読ガイド](v14/REVIEW.md)。
 - **[第XIII部：リムの折り畳みと量子メモリの限界](v13/README.md)** ― [22文字の等号分類](v13/fold.pdf)・[補助1量子ビットの最適保証1/4](v13/quarter.pdf)・[未知測定の保存](v13/program.pdf)・[適応測定](v13/rounds.pdf)・[量子レジスタ](v13/register.pdf)。
 - **[第XII部：曲面の貼り合わせと境界レジスタ](v12/README.md)** ― [TQFTと長方形（PDF）](v12/sewing.pdf)・[最小次元の下界](v12/four.pdf)と[上界](v12/ten.pdf)・[非負なら最小10](v12/positive.pdf)・[種数の厳密公式](v12/rims.pdf)・[実験ページ](v12/lab.html)。
 - **[第XI部：平面三正則グラフでの消失判定](v11/README.md)** ― [十グラフ判定（PDF）](v11/ternary.pdf)・[立方体、被覆と種数の階層（PDF）](v11/covers.pdf)・[任意次元の旗（PDF）](v11/flags.pdf)・[判定ツール](v11/ten.py)。

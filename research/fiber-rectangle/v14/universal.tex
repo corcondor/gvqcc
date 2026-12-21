@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Exact postselected measurement simulation: the one-qubit constant and the finite-dimensional gap}
+\newcommand{\shortTitle}{One-shot POVM simulation with a bounded ancilla}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{Exact postselected measurement simulation: the one-qubit constant and the finite-dimensional gap}
+\begin{abstract}
+For every finite POVM on $\CC^d$, classical randomness and one projective readout with an extra qubit suffice for exact postselected simulation with input-independent success $1/4$. No larger dimension-independent constant works. For any fixed ancilla dimension $k\ge2$ the sharp constant is $(1+1/\sqrt{k-1})^{-2}$. The finite-dimensional worst-case guarantee is strictly better at every fixed input dimension. We give two lower bounds: an explicit randomized upper spectral barrier that preserves the expectation of every labeled effect, and a Laguerre construction that keeps the same largest eigenvalue on every path. For the converse, a generic rank argument controls the number of active labels even without a stated outcome cap. A uniform lower bound on the upper spectral edge of sparsely reweighted random frames then limits success. The problems here are exact simulation of a known POVM and not storage of an unknown measurement or approximation in total variation.
+\end{abstract}
+
+\section{Model, main results and relation to earlier work}
+Can one read out a general measurement using only a single extra qubit, while keeping a fixed fraction of the trials? With an unrestricted dilation there is no problem, but a fixed-size ancilla limits how many orthogonal rows can be read simultaneously. The success probability must be the same on all input states. In particular this is not a question of finding a measurement close on average, or of keeping only the most likely target labels.
+Let $M=(M_i)_{i=1}^n$ be positive semidefinite matrices summing to $I_d$. A branch uses an isometry $V:\CC^d\to\CC^{kd}$ (equivalently a pure ancilla and a unitary), a projective measurement and stochastic relabeling into the target labels or failure. Refine to an orthonormal readout with $kd$ raw labels. Draw the branch before seeing the input; the average effects must be
+\begin{equation}\label{eq:target}
+                  L_i=qM_i,\qquad L_{\rm fail}=(1-q)I_d.
+\end{equation}
+Thus the successful instrument to a classical register is exactly $q$ times the target channel, also against any entangled reference. We do not simulate prescribed post-measurement states in this definition. Let $Q_k(d)$ be the infimum over all finite $M$ of the best $q$ in this model. The input is used once; no joint measurement on multiple preparations, intermediate adaptive readout, or coherent access to a second system beyond the stated ancilla is allowed. A mixed independent ancilla can be included in the initial classical randomness. There is no upper bound on the number of classical branches. For fixed $n,d,k$ the set of raw isometries and stochastic tables is compact, with continuous effect map. Its convex hull in the real space of $n$ Hermitian matrices is compact and consists of mixtures of at most $nd^2+1$ points by Carath\'eodory's theorem (failure is determined). Thus allowing an arbitrary probability space does not increase the optimum. The maximum for each given target exists; we need not assume that a worst target exists.
+
+\begin{theorem}\label{th:main}
+For integer $k\ge2$, put $a=k-1$. Then
+\[
+             \inf_d Q_k(d)=\lim_{d\to\infty}Q_k(d)
+                    = q_k:=\frac{a}{(1+\sqrt a)^2}.
+\]
+The lower bound uses at most $ad$ nonfailure labels per branch. The upper bound needs no such cap. There is a finite arithmetic branch sampler for this guarantee given the effects. In particular $q_2=1/4$. Moreover $Q_k(d)>q_k$ for every finite $d$. The strict improvement may use one additional successful label.
+\end{theorem}
+Kotowski and Oszmaniec \cite[Result 1, Theorem 5, Section III.G]{KO} gave $1/8$ for one qubit and asked for optimal universal constants and constructive procedures. Turobo\'s, Marcinkowska and Pucha\l a \cite[Section 8]{TMP} ask explicitly whether a universal $q>1/8$ exists. We address the postselection constant, not the separate depolarizing visibility. The $1/8$ protocol in \cite{KO} also limits the number of postprocessed outcomes per branch to $d+1$, including failure. Our universal one-qubit sampler respects that extra limit. Our fixed-dimensional improvement concerns the raw $2d$-row model without this extra restriction. We distinguish a constructive exact-arithmetic sampler from a bit-complexity claim; see Section~\ref{sec:scope}.
+
+\paragraph{Proof map.}
+Sections 2 and 3 are two different achievability arguments. Either gives the universal lower bound. The first uses only finite matrix inequalities and gives sequential sampling. The second gives a stronger finite-size bound, first by interlacing and separation and then by a direct sequential rule. Sections 4 and 5 prove the converse. The hard instances have many distinct rays, and no upper bound on the number of active labels is assumed in advance. The proof turns a row count into a sparsity constraint by a dimension argument and then controls \emph{every} sparse reweighting. In particular it does not assume that equal weights or a random subset are optimal for a realized frame.
+
+\paragraph{Row convention.}
+Write the raw isometry with rows $u_j^*$; its defining equation is $\sum_j u_j u_j^*=I_d$. Conversely this equation suffices, since the columns can be completed to a unitary after fixing the ancilla input. Zero rows are allowed. Throughout, $^*$ is the Hermitian adjoint, $\|\cdot\|_{\op}$ denotes the operator norm and $\|\cdot\|_F$ the Frobenius norm. Projectors onto subspaces in the readout can always be refined into rows and then classically recombined.
+
+\section{Unbiased upper sparsification}
+The upper potential is that of Batson, Spielman and Srivastava \cite{BSS}. The issue is not just selecting one small frame. The expected coefficient of \emph{each label} must be exactly prescribed. A choice with good total operator norm alone would not suffice.
+
+\begin{lemma}\label{lem:law}
+For nonzero positive semidefinite $A_i$ summing to $I_d$ and an integer $m>0$, there is a finite law on $w\ge0$ with
+\[
+ |\operatorname{supp} w|\le m,\qquad \sum_i w_i A_i\preceq I_d,\qquad
+ \EE w_i=\frac{m}{(\sqrt d+\sqrt m)^2}\quad\text{for every }i.
+\]
+\end{lemma}
+\begin{proof}
+Start with $X=0$, $u=d/\phi$ and $\phi=\sqrt{d/m}$. Maintain $X\prec uI$ and $\Phi_u(X)=\tr(uI-X)^{-1}\le\phi$. In each of $m$ steps set
+\[
+ H=((u+1)I-X)^{-1},\qquad \Delta=\Phi_u(X)-\tr H>0,
+\]
+\[
+ b_i=\tr(H A_i),\quad c_i=\tr(H^2 A_i),\quad
+ s_i=b_i+c_i/\Delta,\quad S=\sum_i s_i,\quad B=\phi+1.
+\]
+For each eigenvalue gap $g=u-\lambda>0$ we have $(g+1)^{-2}\le g^{-1}-(g+1)^{-1}$. Thus $\tr H^2\le\Delta$ and $S\le B$. Choose $i$ with probability $p_i=s_i/S$ and update $X\gets X+t_iA_i$, $u\gets u+1$, where
+\begin{equation}\label{eq:unbiased}
+                  t_i=\frac{S}{B s_i},\qquad p_i t_i=1/B.
+\end{equation}
+In particular $t_i s_i\le1$. To check the step, put $Y=H^{1/2}A_i H^{1/2}$. Then $t_i\|Y\|_\op\le t_i b_i<1$. The new inverse is $H^{1/2}(I-t_iY)^{-1}H^{1/2}$. In a spectral basis of $Y$,
+\[
+  (I-t_iY)^{-1}-I\preceq t_iY/(1-t_i b_i),
+\]
+so the potential increases over $\tr H$ by at most $t_i c_i/(1-t_i b_i)\le\Delta$. This proves the induction even for higher-rank effects.
+
+The expected total coefficient of each label is $m/B$ by conditional expectation in~\eqref{eq:unbiased}, with repeats added. Divide all coefficients by the final $u=d/\phi+m$. Each realization obeys the matrix bound and the mean coefficient is $m/[B(d/\phi+m)]$, as asserted.
+\end{proof}
+
+\paragraph{Why this gives an actual projective experiment.}
+Use pivoted positive semidefinite Cholesky factorization on each effect to refine $M$ into nonzero rank-one effects $A_i=v_i v_i^*$, retaining the original labels. In Lemma~\ref{lem:law} set $m=(k-1)d$. For each positive weight use a row $\sqrt{w_i}v_i^*$, and complete with the $d$ rows of a Cholesky factor $R$ with $R^*R=I-\sum_i w_i A_i$ as failures. Pad by zero rows to $kd$. The columns are orthonormal, so this is an isometry; extend the columns to a unitary by orthonormal completion. Reading the rows and forgetting the refinement gives~\eqref{eq:target}. This proves the lower bound including the branch size restriction of \cite[Result 1]{KO} when $k=2$.
+
+\section{A second proof and a finite-dimensional improvement}
+\subsection{Buying a successful row with a change of law}
+Consider a finite list of candidate success effects $X_{zi}\succeq0$ with $X_z=\sum_i X_{zi}$ and probabilities $p_z$. Suppose $\sum_z p_zX_{zi}=cM_i$ with $c>0$. No normalization on a branch is yet needed. Put $r_z=\|X_z\|_\op$ and $Z=\sum_zp_zr_z$. Drop zero branches. Then
+\begin{equation}\label{eq:tilt}
+        \widehat p_z=p_z r_z/Z,\qquad \widehat X_{zi}=X_{zi}/r_z
+\end{equation}
+produce average effects $(c/Z)M_i$, with $Z\ge c$ by convexity. The failure $I-X_z/r_z$ is positive and has rank at most $d-1$. Thus $m=(k-1)d+1$ successful rank-one rows now fit. If originally $X_z\preceq I$, then $Z\le1$ and the success guarantee cannot decrease. This normalization and its application to the extra row were suggested in the discussion that prompted this revision.
+
+Applying the previous lemma with this $m$ already gives a strictly larger success factor than $q_k$ at each fixed $d$. There is no paradox in improving on a sharp universal constant: the excess can go to zero. The next argument gives a different lower bound and uses the geometry of the whole finite frame.
+
+\subsection{From one favorable draw to a law with prescribed means}
+For $m\ge d$ put
+\[
+ P_{d,m}(x)=(1-\partial_x)^m x^d
+ =\sum_{j=0}^d (-1)^j\binom mj\frac{d!}{(d-j)!}x^{d-j}.
+\]
+This is the monic multiple of $L_d^{(m-d)}$ in the usual generalized Laguerre convention. Let $\rho_{d,m}$ denote its largest root.
+
+\begin{theorem}\label{th:lag}
+In the model of Section 1 with $m=(k-1)d+1$,
+\[
+                          Q_k(d)\ge m/\rho_{d,m}.
+\]
+\end{theorem}
+\begin{proof}
+Refine into nonzero rank-one $A_i=v_i v_i^*$, of sum $I$. In coefficient space take the convex hull $K$ of the compact set
+\[
+ \{w\ge0:\ |\operatorname{supp}w|\le m,\ \sum_i w_i A_i\preceq I\}.
+\]
+Each coordinate is bounded by $1/\|A_i\|_\op$. This hull is downward closed inside the nonnegative orthant: coordinatewise multiplication by any factors in $[0,1]$ preserves the generating set. To prove $c\mathbf1\in K$ it suffices to show $\max_{w\in K}\sum_i b_i w_i\ge c$ for every strictly positive $b$ with $\sum_i b_i=1$. Indeed a separating vector may have its negative entries replaced by zero without changing its support function on $K$; normalization and approximation by positive vectors give the claim.
+
+For such a $b$, draw independently $m$ times the column $v_i/\sqrt{b_i}$ with probability $b_i$. Each draw has second moment $I$. The expected characteristic polynomial of the sum of their outer products equals $P_{d,m}$: conditioning on a partial sum $T$, the determinant after subtracting the next outer product from $xI-T$ has conditional expectation
+\[
+          \det(xI-T)-\tr\operatorname{adj}(xI-T)
+                    =(1-\partial_x)\det(xI-T).
+\]
+This holds as a polynomial even at singular arguments. The interlacing-family theorem of Marcus, Spielman and Srivastava \cite[Theorems 3.4 and 4.5]{MSS} produces a tuple with maximum eigenvalue at most $\rho_{d,m}$. In particular this root is positive. If $n_i$ is its count at label $i$, set $w_i=n_i/(b_i\rho_{d,m})$. This is a feasible generator of $K$ and its objective is exactly $m/\rho_{d,m}$. The tuple may depend on $b$; separation, not an assumption about its distribution, gives a finite mixture with every mean coefficient equal to $m/\rho_{d,m}$. Apply~\eqref{eq:tilt} to this mixture and group the refined outcomes. Failure uses at most $d-1$ rows, as required.
+\end{proof}
+
+For comparison, the classical Jacobi matrix of this monic polynomial has diagonal $2j-1+m-d$ for $1\le j\le d$ and off-diagonal $\sqrt{j(j+m-d)}$ between $j$ and $j+1$, as also follows by the three-term determinant recurrence. Its maximum row sum is less than $(\sqrt m+\sqrt d)^2$. Hence the interlacing argument gives the universal lower bound independently. In fact $m=(k-1)d$ already beats $q_k$ strictly at fixed $d$ while retaining the smaller cap.
+
+\subsection{A direct sampler with the same top eigenvalue on every path}
+The separation proof chooses a tuple for each objective, not the probabilities of the final mixture. We can instead sample the next label at each step. The following argument is self-contained and does not require the interlacing-family theorem.
+
+\begin{lemma}[Resolvents under $1-\partial_x$]\label{lem:res}
+Write $D=1-\partial_x$. Suppose $P$ is monic of positive degree with all roots real, and $H/P=\sum_j a_j/(x-\lambda_j)$, where $\lambda_j$ are the distinct roots of $P$, $a_j\ge0$ and not all zero. Then $DP$ is real-rooted, its largest root strictly exceeds that of $P$, and $(DH)/(DP)$ has the same partial-fraction property with respect to the roots of $DP$.
+\end{lemma}
+\begin{proof}
+For multiplicities $b_j$, set $L=1-P'/P=1-\sum_j b_j/(x-\lambda_j)$. Its derivative is strictly positive off the poles. There is one simple zero in each successive gap and one above the top pole. The old roots persist in $DP$ with multiplicities $b_j-1$, accounting for all roots. If $R=H/P$, then $(DH)/(DP)=R-R'/L$. At a new root $z$ the residue is $-R'(z)/L'(z)>0$; at an old pole it is $a_j(1-1/b_j)$, with no higher-order pole. The ratio tends to zero at infinity, proving the assertion.
+\end{proof}
+
+\begin{proposition}[Equal-edge sampling]\label{prop:equal}
+For $m\ge d$ one can sample a positive sum $T$ of $m$ terms on the given rays, counting repetitions, whose mean coefficient on every $A_i$ is $m$ and whose largest eigenvalue is exactly $\rho_{d,m}$ on every path.
+\end{proposition}
+\begin{proof}
+Start at $T=0$ and put $\rho=\rho_{d,m}$. With $h\ge1$ draws still to make, maintain that $\rho$ is the largest root of $D^h\det(xI-T)$. Set
+\[
+ Q=D^{h-1}\det(xI-T),\qquad
+ H_i=D^{h-1}\left(v_i^*\operatorname{adj}(xI-T)v_i\right).
+\]
+Before differentiation, each ratio is a scalar resolvent $v_i^*(xI-T)^{-1}v_i$, so the spectral decomposition supplies the residues of Lemma~\ref{lem:res}. Applying it repeatedly, $H_i/Q$ is positive and strictly decreasing above the largest root of $Q$, which is strictly below $\rho$. Since $\sum_i A_i=I$, $\sum_i H_i=Q'$ and $Q'(\rho)=Q(\rho)>0$. Thus
+\[
+            p_i=H_i(\rho)/Q(\rho),\qquad T\longmapsto T+A_i/p_i
+\]
+is a probability rule with no zero denominators. The new polynomial is $Q-H_i/p_i$ by the rank-one determinant identity. It vanishes at $\rho$ and is positive at every larger argument. This proves the invariant. At $h=0$ it asserts the required top eigenvalue. Every step adds expected coefficient one to each label, conditionally on the past.
+\end{proof}
+Dividing by $\rho$ now gives success $m/\rho$ and at most $d-1$ failure rows directly. This yields Theorem~\ref{th:lag} a second way. The root $\rho$ is a fixed algebraic parameter depending on $d,m$, not on the POVM. The claim here is an exact sampling identity, not an exact implementation of general algebraic roots by scalar square roots. In contrast, the barrier sampler of Section 2 does not need the Laguerre root.
+
+\section{Counting the available rows}
+We prove the converse on rank-one POVMs with many distinct random directions. Classical mixing cannot compensate for contamination of a rank-one effect: for any $x\in\ker M_i$, the nonnegative branch values on $x$ must vanish separately. Thus every nonzero raw row used for success label $i$ has its adjoint on the ray of $M_i$. A row cannot contribute to two different successful labels when the rays are distinct.
+
+Classical postprocessing may be made deterministic by including in the random seed a draw of the whole relabeling table. If a branch has $s$ distinct successful labels and total success effect $A$, then
+\begin{equation}\label{eq:rows}
+                   s+\rank(I-A)\le kd.
+\end{equation}
+Indeed the $s$ labels use at least $s$ rows, and the failure rows factor $I-A$. A difficulty in applying a sparse frame bound is that a singular failure effect might save many rows.
+
+\begin{lemma}[Generic defect bound]\label{lem:defect}
+Take $N=d^3$ independent complex Gaussian columns $g_i\in\CC^d$ with mean zero and covariance $I_d/d$ (independent real and imaginary parts, variance $1/(2d)$), $G=(g_i)$, $S=GG^*$, and $M_i=S^{-1/2}g_i g_i^*S^{-1/2}$. For fixed $k$ and all sufficiently large $d$, almost surely every branch contributing to an exact simulation satisfies
+\[
+                       s\le(k-1)d+\sqrt{kd}.
+\]
+\end{lemma}
+\begin{proof}
+Almost surely the rays are distinct and $S$ is invertible. For a fixed support $J$ of size $s\le kd$ write $A=S^{-1/2}\sum_{i\in J}w_i g_i g_i^* S^{-1/2}$. The nullity of $I-A$ equals the nullity of
+\[
+      W+\sum_{i\in J}(1-w_i)g_i g_i^*,\qquad W=\sum_{i\notin J}g_i g_i^*.
+\]
+Condition on the selected columns. The independent $W$ has a density in the real $d^2$-dimensional space of Hermitian matrices, since $N-s\ge d$ (complex Wishart law, or the submersion $X\mapsto XX^*$ at full row rank). Matrices of nullity at least $h$ form a set of real dimension at most $d^2-h^2$: choose an $h$-plane in the kernel, costing $2h(d-h)$ parameters, and a Hermitian matrix on its complement. Adding the $s$ free real coefficients gives a null set if $h^2>s$, by smooth coordinate charts and restriction to bounded pieces. For clarity, cover each Grassmannian chart and the free coefficients by countably many compact pieces on which the maps to the Hermitian matrices are Lipschitz. Each image has Lebesgue measure zero in the larger dimension. The selected coefficients need not be independent of $W$. A finite union over supports suffices. Consequently $\rank(I-A)\ge d-\sqrt{s}$ and~\eqref{eq:rows} gives the bound.
+\end{proof}
+
+\section{A uniform edge bound for reweighted frames}
+For the generic defect argument one could also work deterministically: if a specific set of rays has the same nullity restriction, the row bound is identical. It is not correct to impose this restriction on every symmetric frame without proof.
+
+The following estimate uses only the Marchenko--Pastur law and Gaussian concentration. A lower bound for a single unweighted sample, or concentration just for its largest eigenvalue at speed $d$, would not justify a union over the supports.
+
+\begin{lemma}\label{lem:edge}
+Let $G$ be as above, $s_d/d\to a>0$ and $L=(1+1/\sqrt a)^2$. For any $\eta>0$, with probability tending to one, every nonnegative vector $z$ of sum $d$ and support size at most $s_d$ satisfies
+\[
+                   \left\|\sum_i z_i g_i g_i^*\right\|_\op\ge L-\eta.
+\]
+\end{lemma}
+\begin{proof}
+Assume $0<\eta<L$. All column squared norms are uniformly $1+o(1)$ with probability tending to one by the exponential tail for sums of independent exponential variables and a union bound. Thus a weight exceeding $2L$ already suffices. Pad a smaller support with zeros. Fix $s=s_d$ columns $G_J$ and deterministic weights in $[0,2L]^s$ of sum $d$. For $r=\lfloor\gamma d\rfloor$, $0<\gamma<1$, consider
+\[
+ F_z(G_J)=\left(\frac1r\sum_{j=1}^r\lambda_j(G_J\operatorname{diag}(z)G_J^*)\right)^{1/2}
+\]
+with eigenvalues in decreasing order. The square is a maximum of linear functions of $z$ over rank-$r$ orthogonal projections. Its expectation is convex and permutation invariant, so by averaging permutations,
+\[
+                       \EE F_z^2\ge\EE F_{(d/s)\mathbf1}^2.
+\]
+In the equal-weight case the matrix is a standard sample covariance $XX^*/s$ with unit variance complex entries. Its empirical law converges to the Marchenko--Pastur distribution of aspect $1/a$, which has positive mass immediately below $L$ \cite{MP}. In detail, with $y=1/a$, its continuous part on $((1-\sqrt y)^2,(1+\sqrt y)^2)$ has density $\sqrt{((1+\sqrt y)^2-x)(x-(1-\sqrt y)^2)}/(2\pi y x)$, and for $y>1$ the remaining mass is at zero. Only weak convergence at fixed aspect ratio is used. Choose $\gamma$ less than the limiting mass above $L-\eta/8$. With probability tending to one, at least $r$ eigenvalues exceed $L-\eta/8$. Hence $\EE F_z^2\ge L-\eta/4$ for all large $d$, uniformly over the weights.
+
+Now $F_z$ is the maximum over those projections $P$ of $\|P G_J\operatorname{diag}(\sqrt z)\|_F/\sqrt r$. As a function of independent standard real Gaussians (the entries scaled by $1/\sqrt{2d}$ in real and imaginary parts), its Lipschitz constant is at most $\sqrt{L/(dr)}$. Gaussian concentration \cite{BLM} gives $\operatorname{Var} F_z=O(d^{-2})$ and
+\[
+            \Pr\{F_z^2<L-\eta/2\}\le 2\exp(-c_{a,\eta}d^2)
+\]
+for all sufficiently large $d$. Here the gap from $\EE F_z$ is bounded below by a positive constant, since $(\EE F_z)^2=\EE F_z^2-\operatorname{Var}F_z$.
+
+Use an internal $\ell_1$ net of radius $\eta/8$ of the capped weight simplex, one representative per occupied cube of side $\eta/(8s)$. Its size times the number of supports is at most
+\[
+                 \binom{N}{s}(1+16Ls/\eta)^s=\exp(O(d\log d)).
+\]
+The preceding tail therefore holds simultaneously on this net with probability tending to one. Moving from a net point to any weight vector in its cube changes the matrix in operator norm by at most $(\eta/8)\max_i\|g_i\|^2\le\eta/4$ on the column event. Since the largest eigenvalue dominates the average of the largest $r$, the lemma follows.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+In addition to the column event we have $\|(d/N)S-I\|_\op=o(1)$ with high probability: the expectation of the squared Frobenius norm of this difference is $d^2/N$. Indeed with $h_i=\sqrt d\,g_i$, independence removes all cross terms for $h_i h_i^*-I$, and $\EE\|h_i\|^4=d(d+1)$. Markov's inequality with threshold $d^{-1/4}$ for the norm suffices. Intersect with Lemmas~\ref{lem:defect} and~\ref{lem:edge}, using $s_d=\lfloor ad+\sqrt{kd}\rfloor$. For any branch let $B=\sum w_i g_i g_i^*$ and $A=S^{-1/2} B S^{-1/2}\preceq I$. If $t=\sum w_i>0$, then
+\[
+       (t/d)(L-\eta)\le\|B\|_\op\le\|S\|_\op\le(1+o(1))N/d.
+\]
+Also $\tr A\le\|S^{-1}\|_\op\tr B\le(1+o(1))dt/N$. Hence every branch has $\tr A/d\le(1+o(1))/(L-\eta)$, including $t=0$. Averaging gives the same bound for $q$. Take the upper limit in $d$ and then $\eta\downarrow0$. No compatibility between the high probability events for different $\eta$ is required.
+\end{proof}
+
+\section{Resources and consequences}\label{sec:scope}
+For a guaranteed success $0<q<1$, the least integer ancillary dimension working for all input dimensions is
+\[
+           k_{\min}(q)=1+\left\lceil\frac{q}{(1-\sqrt q)^2}\right\rceil.
+\]
+For $k=1$ generic rank-one rays need not include an orthogonal pair, so a projective branch succeeds on at most one row, giving $q\le 1/d$ on such targets. Such frames exist, for instance a regular simplex of $d+1$ unit vectors with the tight normalization. Larger success can always be thinned. The first few values of $q_k$ are:
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$k$ & 2 & 3 & 5 & 10\\\midrule
+$q_k$ & $1/4$ & $6-4\sqrt2$ & $4/9$ & $9/16$\\\bottomrule
+\end{tabular}
+\end{center}
+The sampler requires $m$ sequential classical choices. For rank-one input, given the matrices, the inverses and scores take $O(m(d^3+nd^2))$ dense arithmetic operations, followed by one isometry completion of size $kd$. It need not enumerate the exponential decision tree. Cholesky uses positive diagonal pivots until the residual vanishes (a positive matrix with zero diagonal is zero). This is an exact real-arithmetic construction with comparisons, scalar square roots, ideal sampling and unitary control, not a bound on bit complexity or synthesis over a fixed finite gate set. For example, take a real trine in $d=2$, the three unit rays at angles $0,2\pi/3,4\pi/3$ with weights $2/3$. With $m=2$ each ordered repeated draw has probability $28/207$ and final coefficient $153/224$ on that label. Each ordered distinct draw has probability $41/414$ and final coefficients $3/8,69/164$ in order. Each mean coefficient is $1/4$. This checks the sampler, not optimality on the trine, which also admits deterministic dilation into four rows.
+
+\paragraph{Applications to storage.}
+In the supplied branch-oracle model of \cite[Definition 41, Theorem 44 and Proposition 46]{TMP}, choose the decomposition above, with a fixed readout basis and the branch-specific completion unitary. The chosen branch is sampled once for the repeated uses, and success is averaged over the branch and table. The one-qubit factor $q$ can then be $1/4$, giving $N/[4(N-1+4d^2)]$ for the full-unitary route and $N/[4(N-1+d^2)]$ for the measured route. This doubles the guarantees obtained by substituting $1/8$. It does not grant a branch oracle to someone who only has a black-box measurement channel. It is not a lower bound on the required storage for unrestricted retrieval protocols.
+
+\paragraph{Where the rectangles enter.}
+A rank-one target effect annihilates all two-by-two minors, and positivity keeps each contributing raw effect on the very same ray. On the other side of the cut, the least number of orthogonal readout rows for failure is the rank in~\eqref{eq:rows}. Generic frames prevent a large rank saving; the upper spectral barrier controls the amplitude that can be assigned within the remaining rows. Neither the minor condition alone nor an unrestricted linear rank factorization gives the threshold.
+
+\paragraph{Verification status and remaining questions.}
+The unconditional constructive lower bound for all finite complex POVMs has a companion Lean proof in the isometry and deterministic relabeling model. It includes the rank-one inverse update after refinement, and both the success and failure identities. The proof of the matching upper bound above is mathematical: the formal audit of its final scalar inequalities and limiting argument is conditional on hard-instance certificates. The genericity, probabilistic input and uniform reweighting theorem are not assumed to be machine-verified. The exact worst-case constants in dimensions three and four, and the bit complexity of a guaranteed near-optimal sampler, remain separate questions.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{KO} M. Kotowski and M. Oszmaniec, Pretty-good simulation of all quantum measurements by projective measurements, \arx{2501.09339}.
+\bibitem{TMP} F. Turobo\'s, L. Marcinkowska and Z. Pucha\l a, Quantum and Classical Memory for Storage and Retrieval of Quantum Measurements, \arx{2610.36972}v1.
+\bibitem{BSS} J. Batson, D. A. Spielman and N. Srivastava, Twice-Ramanujan sparsifiers, \emph{SIAM J. Comput.} 41 (2012), 1704--1721. \doi{10.1137/090772873}.
+\bibitem{MSS} A. W. Marcus, D. A. Spielman and N. Srivastava, Interlacing families II: Mixed characteristic polynomials and the Kadison--Singer problem, Ann. of Math. 182 (2015), 327--350. \arx{1306.3969}.
+\bibitem{MP} V. A. Marchenko and L. A. Pastur, Distribution of eigenvalues for some sets of random matrices, \emph{Math. USSR-Sbornik} 1 (1967), 457--483.
+\bibitem{BLM} S. Boucheron, G. Lugosi and P. Massart, \emph{Concentration Inequalities}, Oxford University Press, 2013, Chapter 5.
+\end{thebibliography}
+\end{document}

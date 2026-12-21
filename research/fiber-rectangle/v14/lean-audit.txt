@@ -1,0 +1,140 @@
+def NCV.QuarterXIV.Simulates : {d n : ℕ} → (Fin n → Matrix (Fin d) (Fin d) ℂ) → ℕ → ℝ → Prop :=
+fun {d n} A m q =>
+  ∃ l p g u,
+    (∀ (z : Fin m → Fin l), 0 < p z) ∧
+      ∑ z, p z = 1 ∧
+        (∀ (z : Fin m → Fin l), ∑ j, Matrix.vecMulVec (u z j) (star (u z j)) = 1) ∧
+          ∀ (i : Fin n),
+            (∑ z, p z • ∑ j, if g (z j) = i then Matrix.vecMulVec (u z (Sum.inl j)) (star (u z (Sum.inl j))) else 0) =
+              q • A i
+def NCV.OptimalXIV.attainable : {d : ℕ} → NCV.OptimalXIV.Target d → Set ℝ :=
+fun {d} T =>
+  {q |
+    q ∈ Set.Icc 0 1 ∧
+      ∃ Ω x p V label,
+        (∀ (z : Ω), 0 ≤ p z) ∧
+          ∑ z, p z = 1 ∧
+            (∀ (z : Ω), (V z).conjTranspose * V z = 1) ∧
+              ∀ (i : Fin T.n) (a b : Fin d),
+                (∑ z, p z • ∑ r, if label z r = some i then star (V z r a) * V z r b else 0) = q • T.A i a b}
+def NCV.OptimalXIV.Q : ℕ → ℝ :=
+fun j => ⨅ T, sSup (NCV.OptimalXIV.attainable T)
+def NCV.OptimalXIV.HardTargets : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∀ᶠ (j : ℕ) in Filter.atTop,
+      ∃ η E T,
+        0 < η ∧
+          η < ε ∧ NCV.ConverseXIV.Hard 2 (↑j + 1) 4 η E ∧ NCV.OptimalXIV.attainable T ⊆ NCV.ConverseXIV.mixtureValues E
+structure NCV.ConverseXIV.Hard (k d L η : ℝ) (E : Set NCV.ConverseXIV.Branch) : Prop
+number of parameters: 5
+fields:
+  NCV.ConverseXIV.Hard.rank_nonneg : ∀ z ∈ E, 0 ≤ z.rank
+  NCV.ConverseXIV.Hard.rows : ∀ z ∈ E, z.s + z.rank ≤ k * d
+  NCV.ConverseXIV.Hard.defect : ∀ z ∈ E, (d - z.rank) ^ 2 ≤ z.s
+  NCV.ConverseXIV.Hard.trace_le : ∀ z ∈ E, z.x ≤ (1 + η) * z.b
+  NCV.ConverseXIV.Hard.edge : ∀ z ∈ E, z.s ≤ (k - 1) * d + √(k * d) → 0 < z.b → (L - η) * z.b ≤ 1 + η
+constructor:
+  NCV.ConverseXIV.Hard.mk {k d L η : ℝ} {E : Set NCV.ConverseXIV.Branch} (rank_nonneg : ∀ z ∈ E, 0 ≤ z.rank)
+    (rows : ∀ z ∈ E, z.s + z.rank ≤ k * d) (defect : ∀ z ∈ E, (d - z.rank) ^ 2 ≤ z.s)
+    (trace_le : ∀ z ∈ E, z.x ≤ (1 + η) * z.b)
+    (edge : ∀ z ∈ E, z.s ≤ (k - 1) * d + √(k * d) → 0 < z.b → (L - η) * z.b ≤ 1 + η) : NCV.ConverseXIV.Hard k d L η E
+def NCV.BoostXIV.Boosted : {d n : ℕ} → (Fin n → Matrix (Fin d) (Fin d) ℂ) → ℝ → Prop :=
+fun {d n} A q =>
+  ∃ l p g u,
+    (∀ (z : Fin (d + 1) → Fin l), 0 ≤ p z) ∧
+      ∑ z, p z = 1 ∧
+        (∀ (z : Fin (d + 1) → Fin l), ∑ j, Matrix.vecMulVec (u z j) (star (u z j)) = 1) ∧
+          ∀ (i : Fin n),
+            (∑ z, p z • ∑ j, if g (z j) = i then Matrix.vecMulVec (u z (Sum.inl j)) (star (u z (Sum.inl j))) else 0) =
+              q • A i
+NCV.UpdateXIV.rankOneStep {d : ℕ} [NeZero d] {G : Matrix (Fin d) (Fin d) ℂ} (hG : G.PosDef) (v : Fin d → ℂ) {t : ℝ}
+  (ht : 0 < t) (hb : (G⁻¹ * Matrix.vecMulVec v (star v)).trace.re * t < 1) :
+  (G - t • Matrix.vecMulVec v (star v)).PosDef ∧
+    (G - t • Matrix.vecMulVec v (star v))⁻¹.trace.re =
+      G⁻¹.trace.re +
+        t * (G⁻¹ * G⁻¹ * Matrix.vecMulVec v (star v)).trace.re / (1 - t * (G⁻¹ * Matrix.vecMulVec v (star v)).trace.re)
+NCV.QuarterXIV.quarter {d n : ℕ} [NeZero d] [NeZero n] (A : Fin n → Matrix (Fin d) (Fin d) ℂ)
+  (hp : ∀ (i : Fin n), (A i).PosSemidef) (h : ∑ i, A i = 1) : NCV.QuarterXIV.Simulates A d (1 / 4)
+NCV.QuarterXIV.arbitrary_ancilla {d n : ℕ} [NeZero d] [NeZero n] (A : Fin n → Matrix (Fin d) (Fin d) ℂ)
+  (hp : ∀ (i : Fin n), (A i).PosSemidef) (h : ∑ i, A i = 1) (a : ℕ) (ha : 0 < a) :
+  NCV.QuarterXIV.Simulates A (a * d) ((√↑a / (1 + √↑a)) ^ 2)
+NCV.QuarterXIV.as_isometries {d n : ℕ} {A : Fin n → Matrix (Fin d) (Fin d) ℂ} (h : ∑ i, A i = 1) {m : ℕ} {q : ℝ}
+  (sim : NCV.QuarterXIV.Simulates A m q) :
+  ∃ l p g V,
+    (∀ (z : Fin m → Fin l), 0 < p z) ∧
+      ∑ z, p z = 1 ∧
+        (∀ (z : Fin m → Fin l), (V z).conjTranspose * V z = 1) ∧
+          (∀ (i : Fin n) (a b : Fin d),
+              (∑ z, p z • ∑ j, if g (z j) = i then star (V z (Sum.inl j) a) * V z (Sum.inl j) b else 0) = q • A i a b) ∧
+            ∀ (a b : Fin d), ∑ z, p z • ∑ j, star (V z (Sum.inr j) a) * V z (Sum.inr j) b = (1 - q) • 1 a b
+NCV.OptimalXIV.quarter_mem {d : ℕ} [NeZero d] (T : NCV.OptimalXIV.Target d) : 1 / 4 ∈ NCV.OptimalXIV.attainable T
+NCV.TiltXIV.saturate {d : ℕ} [NeZero d] {X : Matrix (Fin d) (Fin d) ℂ} (hX : X.PosSemidef) (hI : (1 - X).PosSemidef)
+  (hn : X ≠ 0) :
+  ∃ j,
+    let r := ⋯.eigenvalues j;
+    (∀ (i : Fin d), ⋯.eigenvalues i ≤ r) ∧
+      0 < r ∧
+        r ≤ 1 ∧
+          (1 - (1 / r) • X).PosSemidef ∧
+            (1 - (1 / r) • X).rank ≤ d - 1 ∧ ∃ v, ∑ i, Matrix.vecMulVec (v i) (star (v i)) = 1 - (1 / r) • X
+NCV.BoostXIV.boost_bound {d n : ℕ} [NeZero d] [NeZero n] (A : Fin n → Matrix (Fin d) (Fin d) ℂ)
+  (hp : ∀ (i : Fin n), (A i).PosSemidef) (h : ∑ i, A i = 1) :
+  ∃ q, (↑d + 1) / (2 * (2 * ↑d + 1)) ≤ q ∧ NCV.BoostXIV.Boosted A q
+NCV.OptimalXIV.quarter_strict (j : ℕ) : 1 / 4 < NCV.OptimalXIV.Q j
+NCV.OptimalXIV.sharp_quarter (cert : NCV.OptimalXIV.HardTargets) :
+  ⨅ j, NCV.OptimalXIV.Q j = 1 / 4 ∧ Filter.Tendsto NCV.OptimalXIV.Q Filter.atTop (nhds (1 / 4))
+NCV.HesseXIV.witness_rank_one :
+  NCV.HesseXIV.residual6 2 2 = ((0, 0), 2, 0) ∧
+    NCV.HesseXIV.residual6 0 0 + NCV.HesseXIV.residual6 1 1 + NCV.HesseXIV.residual6 2 2 = ((-6, 0), 6, 0) ∧
+      ∀ (k l : Fin 3),
+        NCV.HesseXIV.prod (NCV.HesseXIV.residual6 2 2) (NCV.HesseXIV.residual6 ↑k ↑l) =
+          NCV.HesseXIV.prod (NCV.HesseXIV.residual6 (↑k) 2) (NCV.HesseXIV.conjExt (NCV.HesseXIV.residual6 (↑l) 2))
+NCV.HesseXIV.success_bound {s : ℝ} (h : 2 * (4 - s) ≤ (3 + √3) * (3 - s)) : s / 3 ≤ 1 - (√3 - 1) / 3
+'NCV.BoostXIV.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BoostXIV.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BoostXIV.boost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.BoostXIV.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.support_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.Hard.branch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.Hard.average_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.Hard.mixture_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.Hard.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.Hard.worst_le_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.universal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.infimum_and_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.reciprocal_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConverseXIV.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HesseXIV.overlaps' does not depend on any axioms
+'NCV.HesseXIV.tight' depends on axioms: [propext]
+'NCV.HesseXIV.triple_values' does not depend on any axioms
+'NCV.HesseXIV.triple_counts' does not depend on any axioms
+'NCV.HesseXIV.quad_counts' does not depend on any axioms
+'NCV.HesseXIV.cap_secants' depends on axioms: [propext]
+'NCV.HesseXIV.witness_data' depends on axioms: [propext]
+'NCV.HesseXIV.covariance' does not depend on any axioms
+'NCV.HesseXIV.quad_cubics' depends on axioms: [propext]
+'NCV.HesseXIV.witness_rank_one' depends on axioms: [propext]
+'NCV.HesseXIV.translation_total' depends on axioms: [propext]
+'NCV.HesseXIV.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HesseXIV.success_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OptimalXIV.quarter_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OptimalXIV.quarter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OptimalXIV.sharp_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OptimalXIV.of_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OptimalXIV.quarter_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PathsXIV.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterXIV.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterXIV.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterXIV.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterXIV.arbitrary_ancilla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterXIV.as_isometries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutXIV.refine_povm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutXIV.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SpectralXIV.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SpectralXIV.scoreData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TiltXIV.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TiltXIV.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TiltXIV.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.UpdateXIV.rankOneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
