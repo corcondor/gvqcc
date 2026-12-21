@@ -1,0 +1,64 @@
+NCV/QuarterFinite.lean:85:0: warning: automatically included section variable(s) unused in theorem 'NCV.QuarterFinite.normalized_average':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+NCV/QuarterFinite.lean:98:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+NCV/QuarterFinite.lean:104:0: warning: automatically included section variable(s) unused in theorem 'NCV.QuarterFinite.support_containment':
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+NCV/QuarterFinite.lean:207:4: warning: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+NCV/QuarterFinite.lean:254:47: warning: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'NCV.QuarterFinite.prob_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.mean_scale_ge_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.normalized_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.support_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.finite_reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.rank_lt_of_kernel_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.scaled_residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.hermitian_residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.row_budget' depends on axioms: [propext, Quot.sound]
+'NCV.QuarterFinite.hermitian_residual_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.nonzero_psd_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.rank_one_update_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.QuarterFinite.trace_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+NCV/HesseCertificate.lean:68:54: warning: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'NCV.HesseCertificate.ray_norm' does not depend on any axioms
+'NCV.HesseCertificate.pair_overlap' does not depend on any axioms
+'NCV.HesseCertificate.triple_spectrum' does not depend on any axioms
+'NCV.HesseCertificate.triples_count' does not depend on any axioms
+'NCV.HesseCertificate.plus_count' does not depend on any axioms
+'NCV.HesseCertificate.minus_count' does not depend on any axioms
+'NCV.HesseCertificate.trace_cube_certificate' does not depend on any axioms
+'NCV.HesseCertificate.row_budget_core' depends on axioms: [propext, Quot.sound]
+NCV/ReadoutConverseBridge.lean:67:0: warning: automatically included section variable(s) unused in theorem 'NCV.ReadoutConverseBridge.raw_budget':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+NCV/ReadoutConverseBridge.lean:117:0: warning: automatically included section variable(s) unused in theorem 'NCV.ReadoutConverseBridge.weighted_raw_parallel':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'NCV.ReadoutConverseBridge.filtered_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.raw_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.raw_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.weighted_raw_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.weighted_label_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.outer_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.outer_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.weighted_raw_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.raw_trace_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ReadoutConverseBridge.filtered_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.same_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.internal_grid_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.score_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.EdgeNetBridge.uniform_from_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.RawRelaxationBridge.exact_protocol_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]

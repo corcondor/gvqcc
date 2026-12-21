@@ -22,6 +22,6 @@ for f in QuarterFinite HesseCertificate ReadoutConverseBridge EdgeNetBridge RawR
 done
 ```
 
-The 36 declaration audits in `audit-prior.txt` are records of actual prior type checks. The earlier cloud workspace was reset before this reconstruction; the reconstructed package is not independently recompiled unless a fresh audit is supplied. The source code logic is unchanged from each previously audited input; only the import layout and the positions of audit lines were adapted to a project package.
+The earlier 36-declaration checks are recorded in `audit-prior.txt`. Following a cold cloud reset, the reconstructed project was independently rebuilt from Lean 4.19.0 and pinned mathlib dependencies: `lake build NCV` completed successfully (see `build-fresh.log`). Separate `lake env lean` checks of all five modules completed with exit code 0; `audit-fresh.txt` records all 36 declarations: 7 without axioms, 2 depending only on `propext` and `Quot.sound`, and 27 depending only on those plus `Classical.choice`. There are no `sorryAx` dependencies. The source code logic is unchanged from each previously audited input; only the import layout and the positions of audit lines were adapted to a project package. The exact dependency revisions are in `lake-manifest.json`.
 
 No user-private circuits, datasets, or credentials are included.
