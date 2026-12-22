@@ -16,8 +16,9 @@ Fixes all 5 structural flaws identified in v1 via executable cryptanalysis:
 
   2. [Key Schedule Collapse & 10-Round Equivalent Keys Fixed]:
      v1 non-bijective Davies-Meyer key schedule lost 84.13% of round-key space by R=10
-     (10,401/65,536 at w=4) and created 36.41% full-cipher equivalent master keys
-     satisfying E_{K_a}(P) == E_{K_b}(P ^ K_a ^ K_b) for ALL rounds.
+     (10,401/65,536 at w=4). Already at R=1 only 41,673 distinct round keys remain (-36.41%);
+     62.66% of master keys share their round-1 key with another key, and every such pair
+     satisfies E_{K_a}(P) == E_{K_b}(P ^ K_a ^ K_b) for ALL rounds.
      v2 uses a 2-pass Generalized-Feistel bijective key schedule (100.00% key space
      preserved at every round: 65,536/65,536 at w=4, zero equivalent master keys).
 
@@ -28,7 +29,7 @@ Fixes all 5 structural flaws identified in v1 via executable cryptanalysis:
      with non-canceling rotations:
        w=4: (1, 3, 2, 1), w=8: (1, 3, 5, 2), w=16: (3, 7, 11, 5), w=32: (7, 13, 19, 11).
      At w=4 (8-bit S-box): DDT improves 12 -> 10, LC improves 0.2656 -> 0.2500 (64/256),
-     GF(2^8) univariate polynomial density increases 250/256 -> 255/256!
+     GF(2^8) univariate polynomial density increases 250/256 -> 254/256.
 
   4. [Zero Fixed-Point Eliminated]:
      v1 had S(0, 0) = (0, 0) and M(0, 0) = (0, 0). v2 injects cross-axis constants

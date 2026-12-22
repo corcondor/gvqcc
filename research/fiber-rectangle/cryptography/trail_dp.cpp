@@ -117,6 +117,11 @@ void analyze_cipher_trails(const string& name, bool is_v2) {
         }
         mds_t[gamma] = mt;
     }
+    // Forward linear-trail propagation needs the INVERSE of M^T: an input mask alpha on the
+    // MDS input continues as the output mask beta with M^T beta = alpha, i.e. beta = (M^T)^{-1} alpha.
+    // (Using M^T itself would bound linear trails of the cipher with M^{-1} in place of M.)
+    vector<uint16_t> mds_tinv(65536, 0);
+    for (int gamma = 0; gamma < 65536; ++gamma) mds_tinv[mds_t[gamma]] = (uint16_t)gamma;
 
     // Factored 2-step Viterbi DP per round!
     // Step 1 (L-Sbox): (dL, dR) -> (dL', dR) [256 transitions per state, NOT 65536!! Total 256 * 65536 = 1.67e7 ops/round = 15 ms!!]
@@ -169,7 +174,7 @@ void analyze_cipher_trails(const string& name, bool is_v2) {
     };
 
     auto diff_bounds = run_viterbi(ddt_w, mds_f, 8);
-    auto lin_bounds  = run_viterbi(lat_w, mds_t, 8);
+    auto lin_bounds  = run_viterbi(lat_w, mds_tinv, 8);
 
     cout << "=== Exact Full-16-Bit Viterbi Trail Bounds: " << name << " ===" << endl;
     cout << "  R | A_min(R) | Exact min -log2(DP_trail) | Wide-Trail LB | Exact min -log2(LC^2_trail) | Wide-Trail LB" << endl;
