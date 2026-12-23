@@ -18,7 +18,7 @@ def transpose(columns, n):
     return [sum(((v >> i) & 1) << j for j, v in enumerate(columns)) for i in range(n)]
 
 
-def trace(k):
+def trace(k, *, wires=False):
     circuit = NativeKMB.read(root / f"angle_k_{k}.kmb")
     check(k, circuit)
     old, new = word(k-1), word(k)
@@ -63,9 +63,10 @@ def trace(k):
     H = [column(v, 0) for v in B]
     assert rank(H) == rank(v & C for v in H) == 76
     H0 = bs(H)
-    triples = []
+    triples, exclusive = [], []
     for (f, g), s in zip(direct, outputs):
         if all(column(f & g, x) == 0 for x in normal):
+            exclusive.append(f & g)
             continue
         assert s
         triples.append((f, g, s))
@@ -79,6 +80,8 @@ def trace(k):
     special, = [i for i in range(len(S)) if W[2*i] == W[2*i+1] == 0]
     f, g, _ = triples[special]
     assert red(H0, column(f & g, 0))[0]
+    if wires:
+        return normal, W, S, S[special], B, triples, exclusive
     return normal, W, S, S[special]
 
 
@@ -116,8 +119,7 @@ def rank_one(W, S):
     return masks
 
 
-def certificate(k):
-    normal, W, S, special = trace(k)
+def cases(W, S):
     masks = rank_one(W, S)
     # A gate of low rank two always contributes vectors in U.
     U = bs([v for sub in masks.values() if len(sub) >= 3 for v in sub])
@@ -143,6 +145,12 @@ def certificate(k):
             affected.update(support(s, sub))
         elif slack:
             extra.append(support(s, sub))
+    return masks, r, q, slack, affected, extra
+
+
+def certificate(k):
+    normal, W, S, special = trace(k)
+    masks, r, q, slack, affected, extra = cases(W, S)
     # Outside this set the two low controls at every original full-rank
     # gate are forced up to a change of basis. Project onto a component
     # killing the set but retaining the special product at y=76.
