@@ -15,6 +15,10 @@ BANK=int(sys.argv[1])
 SOURCE=Path(sys.argv[2]) if len(sys.argv)>2 else SCR/f'run{BANK}.1'/'schedule.json'
 OUT_KMB=Path(sys.argv[3]) if len(sys.argv)>3 else SOURCE.parent/f'angle_k_{BANK}.kmb'
 
+regrow='--regrow' in sys.argv[4:]
+if regrow:
+    sys.path.insert(0,str(SCR.parent/'products'))
+    from renew import extend,next_pair
 t0 = time.time()
 D = json.loads(SOURCE.read_text())
 assert D['bank']==BANK
@@ -103,6 +107,7 @@ if plan_suffix:
     A_H=list(L_H)
 elif replay:
     L_H=list(U_199)+[p1_199,p2_199,p3_199]
+    if regrow:extend(D,L_H,first_gates,BANK)
     pre_p_ops=[]
     for vx,vy in D['stage3']:
         B=bs(L_H)
@@ -362,6 +367,8 @@ for idx_k in range(min_m0, 94):
             # Ensure new vector is NOT in A_H!
             if fixed_stream:
                 vx,vy=next(pending)
+                if regrow:
+                    assert (vx,vy)==next_pair(BANK,idx_k,None,LH_cur,Target_H_199,A_H)
                 vp=vx&vy
                 assert not red(bs(LH_cur),vx)[0] and not red(bs(LH_cur),vy)[0]
             else:
