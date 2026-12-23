@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "submission_sha256": "041748c1d0745f07cbc78074ae4da5f823136972d54b5f4087e86b5071e75b3e",
+  "parent_sha256": "fb1196c1d03138591c8a25c28eb150221d349aeb307fa6050b6b14199a3c6121",
+  "paid": 3101.0,
+  "exact_paid": "3101",
+  "both_samples_below_3100": false,
+  "angle_width": 128,
+  "delta_paid_from_3105": -4.0,
+  "changed_banks": {
+    "1": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": 1996,
+      "delta_depth": -1,
+      "delta_hmr": -1
+    },
+    "5": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": -1066,
+      "delta_depth": -13,
+      "delta_hmr": -1
+    },
+    "7": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": -593,
+      "delta_depth": 5,
+      "delta_hmr": -1
+    },
+    "11": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": 2692,
+      "delta_depth": -9,
+      "delta_hmr": -1
+    }
+  },
+  "tests": {
+    "default": {
+      "verified_shots": 78016,
+      "score": 239610021.75470677,
+      "toffoli_count": 12624.0,
+      "num_qubits": 405,
+      "lambda_eff": 46.8654692130034,
+      "observed_paid": 3101.0
+    },
+    "notebook-verification": {
+      "verified_shots": 78016,
+      "score": 239610021.75470677,
+      "toffoli_count": 12624.0,
+      "num_qubits": 405,
+      "lambda_eff": 46.8654692130034,
+      "observed_paid": 3101.0
+    }
+  },
+  "worst_score": 239610021.75470677,
+  "delta_worst_score_from_3105": -151844.12025010586,
+  "below_240M": true,
+  "below_3100_paid": false,
+  "total_verified_shots": 156032,
+  "num_ops": 874337,
+  "reaction_depth": 1103,
+  "transitions": 36570,
+  "all_histories": true,
+  "hmr_per_pass": 1434
+}
