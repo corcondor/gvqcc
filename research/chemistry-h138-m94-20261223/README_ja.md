@@ -64,3 +64,16 @@ python3 -B dual/emit.py 1 dual/run1.23/schedule.json dual/run1.23/angle_k_1.kmb
 ```
 
 [短い繊維の補間](lifts/README_ja.md) と [双対空間の選び方](p22/README_ja.md) も参照。公式の採点に必要な外部ファイルは runtime/verifier.sha256 に列挙した。ローカル検算には不要。
+
+## 最初の実回路
+
+[4組の補完が効いた理由と解数の比較](WHY_ja.md) を別記した。特に Bank 11 では解数の和が23から20に減る一方、9行の同時解が0から320になった。
+
+Bank 1 の実KMBは128Q・222 paid。PR #697でこの1本だけを置き換えた中間版で、全36,570遷移と全測定履歴、公式の両 salt 各78,016ショットに合格した。3,111 paid、費用239,989,632.05533206。検証原票は [parts/one](parts/one) にある。親の15本を展開したディレクトリに対し次のコマンドで差し替えを再現できる。
+
+```sh
+cp -r "$ANGLE_PARENT" candidate1
+python3 -B dual/emit.py 1 certificates/bank1.json candidate1/angle_k_1.kmb
+```
+
+途中で制御を消すたびに、古い物理線の座標で残す空間を行簡約した。r 次元を落とすとき、簡約した各行に現れる非ピボット列は高々 r 個。ゆえに残す制御は元の1本と高々 r 本の XOR になる。Bank 1 で同じ積と順序を使った比較では、密な基底からの生成で178,339命令、簡約基底からの生成で136,582命令。後者を採用した。
