@@ -1,4 +1,4 @@
-import sys, os, random, time, pickle, subprocess
+import sys, os, random, time, subprocess
 from pathlib import Path
 
 from inner import *
@@ -168,9 +168,13 @@ def variants(original):
                 if all(red(B,z)[0] for z in [x,y,x^y]):
                     add(B,x);add(B,y);chosen.append((u,v,t));break
             if len(chosen)==94:yield chosen;break
+def growth_checkpoint():
+    growth, mixed, masks = json.loads((cache/'grow.json').read_text())
+    return growth, mixed, {int(r): x for r,x in masks.items()}
+
 def inputs():
-    if (cache/'grow.pkl').exists():
-        yield pickle.load((cache/'grow.pkl').open('rb'))[1];return
+    if (cache/'grow.json').exists():
+        yield growth_checkpoint()[1];return
     paths=sorted((SCR.parent/'p22').glob(f'bank{BANK}.json'))+sorted((SCR.parent/'p22').glob(f'bank{BANK}_*.json'))
     assert paths, BANK
     for p in paths:
@@ -233,7 +237,7 @@ for attempt,gates in enumerate(inputs()):
         if attempt%10==0:log("S4",attempt,len(x_s4),len(K_hv135))
         continue
 
-    if (cache/"grow.pkl").exists():x_s4=pickle.load((cache/"grow.pkl").open("rb"))[2]
+    if (cache/"grow.json").exists():x_s4=growth_checkpoint()[2]
     log('S4 solved',attempt,len(K_hv135))
     break
 else:raise ValueError('need alternative gate sets')
@@ -270,6 +274,11 @@ def find_first(U):
                 dep.append(c)
     raise ValueError(best)
 def build():
+    """Reach U70 through U25 and three pairs with one new dimension per pair.
+
+    P is the annihilator of the current target. The high bits in the
+    collision solver enforce membership in the 135-dimensional row space.
+    """
     for trial in range(100):
         U=list(fix14_144);G=[]
         def extend(a,b):
@@ -298,10 +307,10 @@ def build():
             if d<38 or d%10==9:log("growth",len(U))
         if len(U)==70:return U,G,first
     raise ValueError('growth')
-ck=cache/'grow.pkl'
-if not ck.exists():pickle.dump((build(),gates,x_s4),ck.open('wb'))
-(U144,U144_gates,first_gates),gg,xx=pickle.load(ck.open('rb'))
-assert gg==gates and xx==x_s4
+ck=cache/'grow.json'
+if not ck.exists():ck.write_text(json.dumps([build(),gates,x_s4]))
+(U144,U144_gates,first_gates),gg,xx=growth_checkpoint()
+assert gg==[list(g) for g in gates] and xx==x_s4
 order=[i for i in range(94) if i not in first_gates]+first_gates
 gates,hu_f8,hv_f8,hu_144,hv_144,tms=[[A[i]for i in order]for A in (gates,hu_f8,hv_f8,hu_144,hv_144,tms)]
 first_gates=list(range(63,94))
@@ -325,6 +334,7 @@ B_H144_z = {}
 for v in H_144: add(B_H144_z, v, 0)
 
 def find_chain_link(cur_144, cur_199, tail_set, n_iters=75):
+    """Look for the next quadratic relation supported on a small tail."""
     prods_144 = []; prods_199 = []; Bp = bs(cur_144)
     for i in range(len(cur_144)):
         for j in range(i):
@@ -416,10 +426,13 @@ final_out = [a | (b << N1219) for i, (a, b) in enumerate(zip(word(BANK), word(BA
 
 rng=random.Random(BANK+SEED_START)
 for idx2, (lt012, v0f, v0_199, v1f, v1_199, v2f, v2_199, t012) in enumerate(best_triples[:40]):
-    saved=cache/f'suffix{idx2}.pkl'
+    saved=cache/f'suffix{idx2}.json'
     if idx2<int(os.getenv("IDX","0")):continue
     if saved.exists():
-        sols,xp,v0_199,v1_199,v2_199,t012=pickle.load(saved.open('rb'))
+        values,old,v0_199,v1_199,v2_199,tail=json.loads(saved.read_text())
+        sols={int(k):row for k,row in values.items()}
+        xp={int(k):x for k,x in old.items()}
+        t012=set(tail)
     else:
         K_hv_s2 = orth(U_f8_loc + hu_f8 + [v0f, v1f, v2f], n_f8)
         hv_K_s2 = [sum((((hv_f8[i] & e).bit_count() & 1) << i) for i in range(94)) for e in K_hv_s2]
@@ -448,7 +461,7 @@ for idx2, (lt012, v0f, v0_199, v1f, v1_199, v2f, v2_199, t012) in enumerate(best
             xp[r]=sols[r][0]
             if r%10==4:log('interpolation',r,len(res))
         if not ok:continue
-        pickle.dump((sols,xp,v0_199,v1_199,v2_199,t012),saved.open('wb'))
+        saved.write_text(json.dumps([sols,xp,v0_199,v1_199,v2_199,sorted(t012)]))
     TT=[v&M144 for v in U_use]+[v for i in first_gates for v in(hu_144[i],hv_144[i])]
     U_ext,G_ext,xp=augment(U_use,U144_gates,TT,144,xp,sols,max_steps=300)
     log('adaptive lift',len(U_ext))
@@ -509,6 +522,7 @@ def relations(prefix,gs,limit):
         if w.bit_count()<=limit:out.append((w.bit_count(),w))
     return [[i//2 for i in ids(w)]for _,w in sorted(set(out))]
 def ways(H,R,prev,gs):
+    """The new protected direction must survive the already executed groups."""
     rows={g:[sum(((v>>(17+2*g+j))&1)<<k for k,v in enumerate(R))for j in (0,1)]for g in prev+gs}
     for last in gs:
         mask=[x for g in prev+gs if g!=last for x in rows[g]]
@@ -516,6 +530,7 @@ def ways(H,R,prev,gs):
             z=apply(R,t)>>len(cols_gc)
             if z:yield [g for g in gs if g!=last]+[last],apply(H,z)
 def schedule():
+    """Find two early dependencies, then test peak rank and final closure."""
     C=fix17_gc+[to_gc(lift1219(ext199_loc(x&M135)))for x in TT]+[to_gc(lift1219(x))for x in (p2_199,p3_199)]+[to_gc(x)for x in L7_12]
     assert rank(C)==98 and len(BG_c)==144
     out=sorted(set(rem_gates)-t012);cur=fix14_199+[v0_199,v1_199,v2_199]

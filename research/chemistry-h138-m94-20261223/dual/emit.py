@@ -7,6 +7,10 @@ from inner import bs, add, red, orth, apply, rank, ids
 SCR=Path(__file__).resolve().parent
 TARGET_EXE=str(SCR/'target_step_omp')
 ALG3A_EXE=str(SCR/os.getenv("ALG3A","solve_3a_alg"))
+plan_suffix='--plan-suffix' in sys.argv
+if plan_suffix:sys.argv.remove('--plan-suffix')
+dense_flag='--dense' in sys.argv
+if dense_flag:sys.argv.remove('--dense')
 BANK=int(sys.argv[1])
 SOURCE=Path(sys.argv[2]) if len(sys.argv)>2 else SCR/f'run{BANK}.1'/'schedule.json'
 OUT_KMB=Path(sys.argv[3]) if len(sys.argv)>3 else SOURCE.parent/f'angle_k_{BANK}.kmb'
@@ -15,7 +19,15 @@ t0 = time.time()
 D = json.loads(SOURCE.read_text())
 assert D['bank']==BANK
 replay='stage3' in D
-if replay:
+fixed_stream='stream' in D and not plan_suffix
+assert not (plan_suffix and replay)
+
+if dense_flag:
+    if not replay or 'dense_sha256' not in D:
+        raise ValueError('the comparison requires a certificate with dense_sha256')
+    D['sparse']=False
+    D['sha256']=D['dense_sha256']
+if fixed_stream:
     pending=iter(D['stream'])
 D['rows']=[{int(k):int(v) for k,v in d.items()} for d in D['rows']]
 OUT_KMB.parent.mkdir(parents=True,exist_ok=True)
@@ -77,7 +89,17 @@ for i, (pu, pv, tm) in enumerate(gates):
     u_mix.append(u); v_mix.append(v)
 
 P_H_full = orth(H_199, nr)
-if replay:
+if plan_suffix:
+    # Once T92 is reached, the following intersections depend on the space,
+    # independently of the particular products that built its basis.
+    L_H=list(U_199)+[p1_199,p2_199,p3_199]
+    temp=bs(L_H)
+    for g in first_gates:
+        for v in [hu_199[g],hv_199[g]]:
+            if add(temp,v)[0]:L_H.append(v)
+    assert len(L_H)==92
+    A_H=list(L_H)
+elif replay:
     L_H=list(U_199)+[p1_199,p2_199,p3_199]
     pre_p_ops=[]
     for vx,vy in D['stage3']:
@@ -336,7 +358,7 @@ for idx_k in range(min_m0, 94):
         while len(L_G) < len(Target_G):
             LH_cur = pure_H_of_LG(L_G)
             # Ensure new vector is NOT in A_H!
-            if replay:
+            if fixed_stream:
                 vx,vy=next(pending)
                 vp=vx&vy
                 assert not red(bs(LH_cur),vx)[0] and not red(bs(LH_cur),vy)[0]
@@ -346,7 +368,7 @@ for idx_k in range(min_m0, 94):
                 trials = max(2000000, 1 << min(29, max(18, gap + 4)))
                 res = None
                 for r_try in range(6):
-                    res = call_target_step(LH_cur, P_tgt, Q_c, nr, max_trials=trials, seed=20000 + idx_k * 100 + len(L_G) + 1000 * r_try)
+                    res = call_target_step(LH_cur, P_tgt, Q_c, nr, max_trials=trials, seed=(904000 if plan_suffix else 20000) + idx_k * 100 + len(L_G) + 1000 * r_try)
                     if res is not None: break
                 assert res is not None, f"Stream step failed at idx_k={idx_k}, len(LH)={len(LH_cur)}, codim={len(P_tgt)}, gap={gap}!"
                 a, b = res; vx = apply(LH_cur, a); vy = apply(LH_cur, b); vp = vx & vy
@@ -368,7 +390,7 @@ for idx_k in range(min_m0, 94):
 BA = bs(A_H)
 while any(red(BA, ch)[0] != 0 for ch in coeff_H_199):
     LH_cur = pure_H_of_LG(L_G)
-    if replay:
+    if fixed_stream:
         vx,vy=next(pending)
         vp=vx&vy
         assert not red(bs(LH_cur),vx)[0] and not red(bs(LH_cur),vy)[0]
@@ -383,6 +405,12 @@ while any(red(BA, ch)[0] != 0 for ch in coeff_H_199):
 
 print(f"ALL 94 GATES STREAMED peak_G={peak_G} (Q={peak_G+29}), total H-wires={len(A_H)} (PAID={len(A_H)-14+4+94}), t={time.time()-t0:.2f}s", flush=True)
 
+if plan_suffix:
+    assert peak_G<=99 and len(A_H)==138
+    D['stream']=[(e[1],e[2]) for e in stream_events if e[0]=='p']
+    assert len(D['stream'])==46
+    OUT_KMB.write_text(json.dumps(D,separators=(',',':'))+'\n')
+    sys.exit(0)
 # STEP 3: EMIT REAL .KMB AND VERIFY WITH rebuild.check (BOTH DIRECTIONS + ALL HMR PHASES)
 t_kmb=NativeKMB.blank(128)
 w_out = [11 + i + (i // 6) for i in range(30)]
@@ -472,7 +500,7 @@ def sparse_prefix(Y,n):
     assert max(x.bit_count() for x in head)<=1+len(spare)
     return head+[1<<j for j in spare]
 
-sparse=D.get('sparse',False) if replay else True
+sparse=D.get('sparse',True)
 def retire(Y, R_vals, n, f_q):
     if sparse and f_q is W_q:
         Y=sparse_prefix(Y,n)
@@ -574,8 +602,9 @@ check_kmb(BANK, r_chk)
 assert peak_G<=99 and len(A_H)==138
 assert sum(o.raw==49 for o in O)==222
 digest=hashlib.sha256(raw).hexdigest()
-if replay:
-    assert next(pending,None) is None and digest==D['sha256']
+if fixed_stream:assert next(pending,None) is None
+if 'sha256' in D:
+    assert replay and digest==D['sha256']
 else:
     D.update(sparse=sparse,stage3=[(a,b)for a,b,_ in pre_p_ops],stream=[(e[1],e[2]) for e in stream_events if e[0]=='p'],sha256=digest)
     OUT_KMB.with_suffix('.json').write_text(json.dumps(D,separators=(',',':'))+'\n')
