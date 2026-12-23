@@ -11,7 +11,7 @@
 //     == t_hi ^ phi(a0(t) & b_U) ^ d1 * phi(a0(t) & p1)
 // where a = a0(t) ^ a_ker + c1*p1 + p2, b = b0(t) ^ b_ker + d1*p1 + p3,
 // a_ker in K_p3 (dim nK3 ~ 60), b_ker in K_p2 (dim nK2 ~ 55), t in affine slice (2^nT ~ 1024).
-// Exact gap = 88 - 61 = 27 (2^27 = 134M trials -> ~15-20s per hit on 18 threads!).
+// On the recorded 72-dimensional seeds the gap is 87 - 60 = 27.
 // Finds up to n_want linearly independent targets t in T_in_sq in a single run!
 
 static int nK3, nK2, nT, n_want;
@@ -31,7 +31,7 @@ static uint64_t Pa0K2_lo[32][128], Pa0K2_hi[32][128];
 static uint64_t Pa0b0_lo[32][32], Pa0b0_hi[32][32];
 
 // Linear basis of already-found target vectors (bit nT is always 1 for p23==1)
-static volatile int n_found = 0;
+static _Atomic int n_found = 0;
 static uint64_t t_basis[32];
 static int n_basis = 0;
 
@@ -225,7 +225,10 @@ int main(void) {
                 for (int tries = 0; tries < 64; tries++) {
                     t_mask = splitmix64(&rng) & mask_t;
                     uint64_t full_t = (1ULL << nT) | t_mask;
-                    if (!in_span(full_t)) break;
+                    int available;
+                    #pragma omp critical
+                    { available = !in_span(full_t); }
+                    if (available) break;
                 }
                 d1 = (int)(splitmix64(&rng) & 1ULL);
                 b_mask = splitmix64(&rng) & mask_k2;

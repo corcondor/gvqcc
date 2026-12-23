@@ -413,49 +413,47 @@ L7_12 = [x_12, y_12, z_12, x_12 & y_12, x_12 & z_12, y_12 & z_12, x_12 & y_12 & 
 fix17_12 = [lift1219(v) for v in fix14_199] + [addresses[4], addresses[5], addresses[6]]
 final_out = [a | (b << N1219) for i, (a, b) in enumerate(zip(word(BANK), word(BANK - 1))) if i % 7 < 6]
 
-solved_domino = None
+
 rng=random.Random(BANK+SEED_START)
 for idx2, (lt012, v0f, v0_199, v1f, v1_199, v2f, v2_199, t012) in enumerate(best_triples[:40]):
     saved=cache/f'suffix{idx2}.pkl'
     if idx2<int(os.getenv("IDX","0")):continue
     if saved.exists():
         sols,xp,v0_199,v1_199,v2_199,t012=pickle.load(saved.open('rb'))
+    else:
+        K_hv_s2 = orth(U_f8_loc + hu_f8 + [v0f, v1f, v2f], n_f8)
+        hv_K_s2 = [sum((((hv_f8[i] & e).bit_count() & 1) << i) for i in range(94)) for e in K_hv_s2]
+        cH_K_s2 = [sum((((coeff_H_f8[j] & e).bit_count() & 1) << j) for j in range(30)) for e in K_hv_s2]
+        sols={}; xp = dict(x_s4); ok = True
+        for r in range(n_f8 + n_s4, nr):
+            d = rows[r]; a0 = d[0]
+            A = list(U_f8_loc) + [v0f, v1f, v2f]
+            b = [((v >> r) & 1) for v in U_use] + [(v0_199 >> r) & 1, (v1_199 >> r) & 1, (v2_199 >> r) & 1]
+            if len(d) == 2:
+                for j in range(30):
+                    A.append(E_lo[1][j])
+                    b.append(((data30[j] >> d[1]) & 1) ^ ((data30[j] >> a0) & 1) ^ ((coeff_L >> (7 * j)) & 1))
+            x0, nulls = solve_gf2(A, b, n_f8)
+            if x0 is None: ok = False; break
+            Bk = bs(K_hv_s2); U_free = []
+            for nv in nulls:
+                if red(Bk, nv)[0] != 0: add(Bk, nv); U_free.append(nv)
+            tgt0 = sum((((data30[j] >> a0) & 1) << j) for j in range(30))
+            res = call_solve_s2(U_free, hv_K_s2, cH_K_s2, x0, tgt0, hu_f8, hv_f8, coeff_H_f8, tms, max_trials=1 << 25, seed=9000 + 100 * idx2 + r,many=True)
+            if res is None:
+                print(f"  cand {idx2} (|t012|={lt012}, nU={len(U_free)}, nK={len(K_hv_s2)}) missed row {r}", flush=True)
+                ok = False; break
 
-        break
-    K_hv_s2 = orth(U_f8_loc + hu_f8 + [v0f, v1f, v2f], n_f8)
-    hv_K_s2 = [sum((((hv_f8[i] & e).bit_count() & 1) << i) for i in range(94)) for e in K_hv_s2]
-    cH_K_s2 = [sum((((coeff_H_f8[j] & e).bit_count() & 1) << j) for j in range(30)) for e in K_hv_s2]
-    sols={}; xp = dict(x_s4); ok = True
-    for r in range(n_f8 + n_s4, nr):
-        d = rows[r]; a0 = d[0]
-        A = list(U_f8_loc) + [v0f, v1f, v2f]
-        b = [((v >> r) & 1) for v in U_use] + [(v0_199 >> r) & 1, (v1_199 >> r) & 1, (v2_199 >> r) & 1]
-        if len(d) == 2:
-            for j in range(30):
-                A.append(E_lo[1][j])
-                b.append(((data30[j] >> d[1]) & 1) ^ ((data30[j] >> a0) & 1) ^ ((coeff_L >> (7 * j)) & 1))
-        x0, nulls = solve_gf2(A, b, n_f8)
-        if x0 is None: ok = False; break
-        Bk = bs(K_hv_s2); U_free = []
-        for nv in nulls:
-            if red(Bk, nv)[0] != 0: add(Bk, nv); U_free.append(nv)
-        tgt0 = sum((((data30[j] >> a0) & 1) << j) for j in range(30))
-        res = call_solve_s2(U_free, hv_K_s2, cH_K_s2, x0, tgt0, hu_f8, hv_f8, coeff_H_f8, tms, max_trials=1 << 25, seed=9000 + 100 * idx2 + r,many=True)
-        if res is None:
-            print(f"  cand {idx2} (|t012|={lt012}, nU={len(U_free)}, nK={len(K_hv_s2)}) missed row {r}", flush=True)
-            ok = False; break
-
-        sols[r]=[x0^apply(U_free,m)^apply(K_hv_s2,cm) for m,cm in res]
-        xp[r]=sols[r][0]
-        if r%10==4:log('interpolation',r,len(res))
-    if not ok:continue
-    pickle.dump((sols,xp,v0_199,v1_199,v2_199,t012),saved.open('wb'))
-    break
-else:raise ValueError("no feasible triple")
-TT=[v&M144 for v in U_use]+[v for i in first_gates for v in(hu_144[i],hv_144[i])]
-U_ext,G_ext,xp=augment(U_use,U144_gates,TT,144,xp,sols,max_steps=300)
-log('adaptive lift',len(U_ext))
-pickle.dump((U_ext,G_ext,xp,v0_199,v1_199,v2_199,t012),(cache/'lift.pkl').open('wb'))
+            sols[r]=[x0^apply(U_free,m)^apply(K_hv_s2,cm) for m,cm in res]
+            xp[r]=sols[r][0]
+            if r%10==4:log('interpolation',r,len(res))
+        if not ok:continue
+        pickle.dump((sols,xp,v0_199,v1_199,v2_199,t012),saved.open('wb'))
+    TT=[v&M144 for v in U_use]+[v for i in first_gates for v in(hu_144[i],hv_144[i])]
+    U_ext,G_ext,xp=augment(U_use,U144_gates,TT,144,xp,sols,max_steps=300)
+    log('adaptive lift',len(U_ext))
+    if len(U_ext)==72:break
+else:raise ValueError("No compatible triple with two extra products. Try a new seed.")
 from rebuild import preparekill
 def ext199_loc(v_f8):
     v = v_f8
@@ -555,7 +553,7 @@ n_tail_keep=40
 H_199,hu_199,hv_199,coeff_H_199=H_199_c,hu_199_c,hv_199_c,coeff_H_199_c
 U_199,U144_gates=U_ext,G_ext
 dimH=rank(H_199)
-assert dimH==138
+assert dimH==138 and len(U_ext)==72
 
 
 for r in range(nr):

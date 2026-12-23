@@ -32,3 +32,35 @@ p1 を外し、低位7方向を加えると、制御の全空間は144次元、�
 | 11 | 13 | 5 | 99 | 82 |
 
 certificates/ に各 Bank の制御、繊維、生成順序、保護方向を保存した。4件とも全1,219住所の30ビット差分に一致した。この時点での未検証部分は75次元から92次元への生成、途中の制御合成、KMBへの変換と公式検証である。
+
+## 実回路を作る手順
+
+75次元は、補間と両立する72次元に p1,p2,p3 を足したもの。ここから先頭31組を読める92次元まで拡張する。最初の積を直接探す場合、199−92 = 107 個の条件に対し、左制御を固定したとき右制御には定数と左制御自身を除いて73変数ある。差は34。
+
+そこで PR #697 の繊維分解をこの座標に移した。積の形を (a ⊕ p2)(b ⊕ p3) とすると、展開で p2 p3 の係数が決まり、p2 b と p3 a の条件を先に解ける。今回の4件では残る系は87条件、60変数で差は27。この差が7縮むので、独立で一様な条件という仮定では必要試行数の目安が1/128になる。実測の高速化率の主張ではない。8個の独立な積をこの形で得て83次元になれば、通常の方法でも差は107−81 = 26まで下がる。[射影の検算と高速化](lifts/STAGE3A_ja.md) には、棄却の正当性と元の実装との比較を記した。
+
+### 再現環境
+
+Python 3.12 と NumPy を使う。リポジトリのこのディレクトリで実行する。親ZIPは同じブランチにあり、reproduce.py が SHA-256 を確認する。
+
+```sh
+python3 -B reproduce.py --audit-only
+```
+
+独自の再探索では、親ZIPの中の submission.npz を展開したディレクトリを ANGLE_PARENT に指定する。C/C++ のビルドには GCC、OpenMP、AVX2 対応の x86-64 環境を使う。AVX-512 があると高速な検査を選択する。並列の探索順は一定ではない。探索中の .pkl は自分で生成した一時キャッシュに限って使い、配布は JSON に統一した。次の例では Bank 1 を別の seed から探索する。解の発見は保証されない。
+
+```sh
+export ANGLE_PARENT="$PWD/pr697/base"
+mkdir -p "$ANGLE_PARENT"
+unzip -n ../chemistry-3113-128q-dualflag-domino-20261223/Chemistry_3113_128Q_verified_dfthcsos.zip -d "$ANGLE_PARENT"
+make -C p22 replay
+make -C dual
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python3 -B dual/test_collision.py
+python3 -B lifts/test_lifts.py
+python3 -B lifts/test3a.py
+python3 -B dual/solve.py 1 23
+python3 -B dual/emit.py 1 dual/run1.23/schedule.json dual/run1.23/angle_k_1.kmb
+```
+
+[短い繊維の補間](lifts/README_ja.md) と [双対空間の選び方](p22/README_ja.md) も参照。公式の採点に必要な外部ファイルは runtime/verifier.sha256 に列挙した。ローカル検算には不要。

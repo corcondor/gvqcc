@@ -103,7 +103,7 @@ int main(void) {
                 #pragma omp critical
                 {
                     if (!found) {
-                        found = 1;
+                        __atomic_store_n(&found,1,__ATOMIC_RELAXED);
                         ans_m = m;
                         ans_cm = cm;
                     }
