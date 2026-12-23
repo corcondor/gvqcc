@@ -1,21 +1,21 @@
 {
   "status": "PASS",
-  "submission_sha256": "7237cec336f923a89f427a886e9fb49622a0e1371b06a78359e23124295490c7",
+  "submission_sha256": "79f40aca7c34097ee190f4ab47a68e3501fdf2f2e1104655ca83b43631affca1",
   "parent_sha256": "fb1196c1d03138591c8a25c28eb150221d349aeb307fa6050b6b14199a3c6121",
-  "paid": 3078.625,
-  "exact_paid": "24629/8",
+  "paid": 3078.25,
+  "exact_paid": "12313/4",
   "both_samples_below_3100": true,
   "angle_width": 128,
-  "delta_paid_from_3105": -26.375,
+  "delta_paid_from_3105": -26.75,
   "changed_banks": {
     "0": {
-      "paid": 226.625,
+      "paid": 226.25,
       "parent_paid": 233,
-      "delta_paid": -6.375,
+      "delta_paid": -6.75,
       "width": 128,
       "parent_width": 128,
-      "delta_ops": 30116,
-      "delta_depth": -27,
+      "delta_ops": 29542,
+      "delta_depth": -25,
       "delta_hmr": -6
     },
     "1": {
@@ -92,28 +92,28 @@
   "tests": {
     "default": {
       "verified_shots": 78016,
-      "score": 238760652.62831584,
-      "toffoli_count": 12579.250743437244,
+      "score": 238746373.93672726,
+      "toffoli_count": 12578.498461853978,
       "num_qubits": 405,
       "lambda_eff": 46.86546819436268,
-      "observed_paid": 3078.625371718622
+      "observed_paid": 3078.249230926989
     },
     "notebook-verification": {
       "verified_shots": 78016,
-      "score": 238760632.67853376,
-      "toffoli_count": 12579.249692370795,
+      "score": 238746381.47871807,
+      "toffoli_count": 12578.498859208368,
       "num_qubits": 405,
       "lambda_eff": 46.86546819436268,
-      "observed_paid": 3078.624846185398
+      "observed_paid": 3078.2494296041837
     }
   },
-  "worst_score": 238760652.62831584,
-  "delta_worst_score_from_3105": -1001213.2466410398,
+  "worst_score": 238746381.47871807,
+  "delta_worst_score_from_3105": -1015484.3962388039,
   "below_240M": true,
   "below_3100_paid": true,
   "total_verified_shots": 156032,
-  "num_ops": 662288,
-  "reaction_depth": 1088,
+  "num_ops": 661714,
+  "reaction_depth": 1090,
   "transitions": 36570,
   "all_histories": true,
   "hmr_per_pass": 1412

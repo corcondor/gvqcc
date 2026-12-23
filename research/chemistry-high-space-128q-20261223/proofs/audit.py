@@ -7,7 +7,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parent.parent
 folder=Path(sys.argv[1]).resolve()
 os.environ['ANGLE_PARENT']=str(folder)
-sys.path[:0]=[str(root/'bank0S'),str(root/'validation')]
+sys.path[:0]=[str(root/'final0'),str(root/'validation')]
 from inner import apply,rank,bs,red,add,XX,ids
 import kickmix as km
 from exact import ONE,M,times,plus,prob
