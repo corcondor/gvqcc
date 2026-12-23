@@ -9,13 +9,14 @@ out=$(realpath -m "$2")
 mkdir "$out"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp "$ANGLE_PARENT/submission.npz" "$out/"
+python -B "$root/physics/apply.py" "$ANGLE_PARENT/submission.npz" "$out/submission.npz"
 for k in {0..14};do
     name=angle_k_$k
     case "$k" in
-      0) python -B "$root/bank0/emit.py" "$root/bank0/$name.json" "$tmp/$name.kmb" "$tmp/test.json"
-         python -B "$root/bank0/verify.py" "$tmp/test.json"
-         python -B "$root/bank0/prune.py" "$tmp/$name.kmb" "$out/$name.kmb";;
+      0) python -B "$root/bank0S/emit.py" "$root/bank0S/$name.json" "$tmp/$name.kmb" "$tmp/test.json"
+         python -B "$root/bank0S/prune.py" "$tmp/$name.kmb" "$out/$name.kmb"
+         cmp "$tmp/test.json" "$root/bank0S/cut.json"
+         python -B "$root/bank0S/verify.py" "$out/$name.kmb";;
       *) cp "$ANGLE_PARENT/$name.kmb" "$out/";;
     esac
 done
