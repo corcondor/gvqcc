@@ -1,0 +1,86 @@
+[
+  {
+    "variant": "parent",
+    "source": "parent",
+    "paid": 3078.875,
+    "default": 238770117.42085114,
+    "notebook": 238770138.10050374,
+    "max_cost": 238770138.10050374,
+    "expected": 238770133.9645732,
+    "ops": 659470,
+    "depth": 1094,
+    "digest": "44aef1c08f449366ce9b37ce90ace19066c90977b92ab341e5adcf929410f076"
+  },
+  {
+    "variant": "phase",
+    "source": "comparison/conditional",
+    "paid": 3078.75,
+    "default": 238765329.22975785,
+    "notebook": 238765333.36568838,
+    "max_cost": 238765333.36568838,
+    "expected": 238765388.8358154,
+    "ops": 668226,
+    "depth": 1090,
+    "digest": "7894b818cec13707de54108e1143a2b833033cc00ec7d5fcebf0fcc718674875"
+  },
+  {
+    "variant": "phase_coeff",
+    "source": "comparison/reweighted",
+    "paid": 3078.75,
+    "default": 238765409.4348917,
+    "notebook": 238765478.0426789,
+    "max_cost": 238765478.0426789,
+    "expected": 238765383.64614904,
+    "ops": 668226,
+    "depth": 1090,
+    "digest": "0af9cd33008a2da5a3b9ba9f96bd6fccc507e5d6fdcb281b7d1da6c87d9c3ddc"
+  },
+  {
+    "variant": "order",
+    "source": "comparison/sA",
+    "paid": 3078.625,
+    "default": 238760682.14688239,
+    "notebook": 238760660.98064974,
+    "max_cost": 238760682.14688239,
+    "expected": 238760643.70705757,
+    "ops": 662288,
+    "depth": 1088,
+    "digest": "664644a481cae00cc2779868de38e58d2f269cd470b59bdd4a4ae8319ec7c383"
+  },
+  {
+    "variant": "order_coeff",
+    "source": "comparison/s625",
+    "paid": 3078.625,
+    "default": 238760652.62831584,
+    "notebook": 238760632.67853376,
+    "max_cost": 238760652.62831584,
+    "expected": 238760638.51749435,
+    "ops": 662288,
+    "depth": 1088,
+    "digest": "7237cec336f923a89f427a886e9fb49622a0e1371b06a78359e23124295490c7"
+  },
+  {
+    "variant": "joint",
+    "source": "comparison/no_coefficient_update",
+    "paid": 3078.25,
+    "default": 238746436.7857177,
+    "notebook": 238746345.55195618,
+    "max_cost": 238746436.7857177,
+    "expected": 238746408.32078412,
+    "ops": 661714,
+    "depth": 1090,
+    "digest": "35fc8c9c5a231216416fccecd8ea7021fe1fe8e091862d84913769d9dd7773a1"
+  },
+  {
+    "variant": "joint_coeff",
+    "source": "results",
+    "paid": 3078.25,
+    "default": 238746373.93672726,
+    "notebook": 238746381.47871807,
+    "max_cost": 238746381.47871807,
+    "expected": 238746403.1315303,
+    "ops": 661714,
+    "depth": 1090,
+    "digest": "79f40aca7c34097ee190f4ab47a68e3501fdf2f2e1104655ca83b43631affca1"
+  }
+]
