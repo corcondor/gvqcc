@@ -5,8 +5,6 @@ import os, json, sys, tempfile, subprocess, zipfile
 
 HERE = Path(__file__).resolve().parent
 SOLVER = HERE / 'solver'
-RESULTS = HERE / 'results'
-SUB = 'submission_3063p5_128q.zip'
 FILES = ['submission.npz'] + [f'angle_k_{b}.kmb' for b in range(15)]
 
 def read(path):
@@ -19,7 +17,11 @@ def work():
     ap.add_argument('output', type=Path, help='New directory to hold the 16 submission files')
     ap.add_argument('--source', type=Path, default=HERE.parent/'chemistry-h130-128q-3064-20261224')
     ap.add_argument('--official', type=Path, help='Path to dfthcsos/verify.py to rerun both salts')
+    ap.add_argument('--intermediate', action='store_true',help='Recreate the earlier 3063.5 test instead of the accepted 3063 circuit')
     args = ap.parse_args()
+    accepted = HERE/'accepted'
+    results = (HERE if args.intermediate else accepted)/'results'
+    archive = HERE/'submission_3063p5_128q.zip' if args.intermediate else accepted/'submission_3063_128q.zip'
     out = args.output.resolve()
     source = args.source.resolve()
     out.mkdir(parents=True,exist_ok=False)
@@ -42,6 +44,10 @@ def work():
     with tempfile.TemporaryDirectory() as tmp:
         for key,plan in read(SOLVER/'layers.json').items():
             bank=int(key)
+            if not bank and not args.intermediate:
+                run(accepted/'audit_bank0.py')
+                run(accepted/'bank0.py',accepted/'bank0_replay.json',out/'angle_k_0.kmb')
+                continue
             original=(source/'certs'/f'angle_k_{bank}_h130_replay.json'
                       if bank else SOLVER/'bank0_replay.json')
             d=read(original)
@@ -64,11 +70,13 @@ def work():
                 run(SOLVER/'h130.py',bank,cert,target)
             else:
                 run(SOLVER/'bank0.py',cert,target)
-    with zipfile.ZipFile(HERE/SUB) as z:
+    with zipfile.ZipFile(archive) as z:
         assert sorted(z.namelist())==sorted(FILES)
         for f in FILES:
             assert z.read(f)==(out/f).read_bytes(), f
-    check_json(RESULTS/'exact.json',SOLVER/'exact.py',out)
+    check_json(results/'exact.json',SOLVER/'exact.py',out)
+    if not args.intermediate:
+        check_json(results/'paid.json',accepted/'paid.py',out)
     for b in (1,5,7,11):
         run(HERE/'plans'/'check.py',b)
     check_json(HERE/'analysis'/'rectangle.json',HERE/'analysis'/'rectangle.py',source/'certs')
@@ -77,7 +85,7 @@ def work():
     check_json(HERE/"analysis"/"order_bound.json",HERE/"analysis"/"order_bound.py")
     if args.official:
         for name,extra in [('default',[]),('notebook',['--salt','notebook-verification'])]:
-            check_json(RESULTS/f'{name}_64.json',args.official,out,'--shots-per-address',64,*extra)
+            check_json(results/f'{name}_64.json',args.official,out,'--shots-per-address',64,*extra)
     print('PASS',digest(out))
 if __name__=='__main__':
     work()

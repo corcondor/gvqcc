@@ -48,7 +48,7 @@ $F_0$ に上の 3 積を加えた空間の全ての二次項の線形包を $Q$ 
 
 ## 再現
 
-公開版の一括再生成には [reproduce.py](../reproduce.py) を使う。基底変更前の試作だけを再現する場合は、`ANGLE_PARENT` に変更前の submission.npz を含むディレクトリを指定する。このメモと同じディレクトリで実行する。再生証明書には全ての生成積と最後の制御対を収録した。
+公開版の中間版の一括再生成には [reproduce.py](../reproduce.py) に `--intermediate` を付ける。基底変更前の試作だけを再現する場合は、`ANGLE_PARENT` に変更前の submission.npz を含むディレクトリを指定する。このメモと同じディレクトリで実行する。再生証明書には全ての生成積と最後の制御対を収録した。
 
 ```sh
 python audit_bank0.py
