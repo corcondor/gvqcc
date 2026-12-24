@@ -74,6 +74,7 @@ def work():
     check_json(HERE/'analysis'/'rectangle.json',HERE/'analysis'/'rectangle.py',source/'certs')
     check_json(HERE/'analysis'/'joint'/'shared.json',HERE/'analysis'/'joint'/'shared.py')
     check_json(HERE/'analysis'/'tail_phase.json',HERE/'analysis'/'tail_phase.py')
+    check_json(HERE/"analysis"/"order_bound.json",HERE/"analysis"/"order_bound.py")
     if args.official:
         for name,extra in [('default',[]),('notebook',['--salt','notebook-verification'])]:
             check_json(RESULTS/f'{name}_64.json',args.official,out,'--shots-per-address',64,*extra)
