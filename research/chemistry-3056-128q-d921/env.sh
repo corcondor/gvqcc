@@ -1,0 +1,4 @@
+export ROOT="$(pwd)"
+export PYTHONPATH="$ROOT/d914/base/solver:$ROOT/d914/proofs/high:$ROOT/d914/synth"
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export ANGLE_PARENT="$ROOT/before"
