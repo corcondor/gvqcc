@@ -1,0 +1,30 @@
+{
+  "status": "PARTIAL",
+  "salt": "notebook-verification",
+  "verified_shots": 28672,
+  "circuit_sha256": "1a854030307cec0b0df744ad4be285ca61dac6a7fb8ad0bdea4a8466d4f760c5",
+  "mean_paid": 315860.5242745536,
+  "errors": {
+    "value": 1,
+    "phase": 0,
+    "syndrome": 1,
+    "ancilla": 0,
+    "mask": 0
+  },
+  "failures": [
+    {
+      "start": 8192,
+      "sample_seed": "89850713126794856030618155458640400738083582430746527283747437153283485687480",
+      "measurement_seed": "52278242244805287617472226551967647353168566273396530635317969833791984706908",
+      "input_sha256": "83b460885a22635fa60bef8bf2867120ddaf7e4416aec1115fd84bb55ef7bfad",
+      "outcome_matches_stock_kickmix": true,
+      "cases": [
+        {
+          "shot": 8330,
+          "lane": 138,
+          "error_weight": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "sha256": "b08699fcbf7250f17597a3d6c0aab72d20af193f6e6621299416a69d562beb5c",
+  "reaction_depth": 40914,
+  "static_paid": 318960,
+  "qubits": 900,
+  "bits": 691947,
+  "ops": 132046188,
+  "version": "1.0.0",
+  "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+  "accelerated": false,
+  "results": {
+    "default": {
+      "shots": 102400,
+      "mean_paid": 316108.84685546876,
+      "syndrome": 1,
+      "ancilla": 0,
+      "mask": 0,
+      "value": 1,
+      "phase": 0,
+      "official_evaluator": {
+        "status": "PASS",
+        "score": 306420905500.25995,
+        "m": 4095,
+        "n": 70,
+        "degree": 12,
+        "r": 2016,
+        "verified_shots": 102400,
+        "value_errors": 1,
+        "phase_errors": 0,
+        "empirical_error_rate": 9.765625e-06,
+        "effective_error_rate": 0.0009104197583220583,
+        "log2_delta": -128.0,
+        "repetition_factor": 1.1967314991687559,
+        "mean_error_weight": 31.046737331746634,
+        "toffoli_count": 316108.84685546876,
+        "max_toffoli_count": 318960,
+        "reaction_depth": 40914,
+        "num_ops": 132046188,
+        "shot_operation_counts": {
+          "CCZ": 676052097,
+          "CCX": 31693493821
+        },
+        "num_qubits": 900,
+        "num_bits": 691947,
+        "circuit_sha256": "b08699fcbf7250f17597a3d6c0aab72d20af193f6e6621299416a69d562beb5c"
+      }
+    },
+    "notebook": {
+      "shots": 102400,
+      "mean_paid": 316113.9129003906,
+      "syndrome": 0,
+      "ancilla": 0,
+      "mask": 0,
+      "value": 0,
+      "phase": 0,
+      "official_evaluator": {
+        "status": "PASS",
+        "score": 305024945520.2534,
+        "m": 4095,
+        "n": 70,
+        "degree": 12,
+        "r": 2016,
+        "verified_shots": 102400,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "empirical_error_rate": 0.0,
+        "effective_error_rate": 0.0008660587301657926,
+        "log2_delta": -128.0,
+        "repetition_factor": 1.1912604648115832,
+        "mean_error_weight": 31.046737331746634,
+        "toffoli_count": 316113.9129003906,
+        "max_toffoli_count": 318960,
+        "reaction_depth": 40914,
+        "num_ops": 132046188,
+        "shot_operation_counts": {
+          "CCZ": 676053848,
+          "CCX": 31694010833
+        },
+        "num_qubits": 900,
+        "num_bits": 691947,
+        "circuit_sha256": "b08699fcbf7250f17597a3d6c0aab72d20af193f6e6621299416a69d562beb5c"
+      }
+    }
+  },
+  "elapsed_seconds": 524.1899510610001,
+  "stock_batches_confirmed": 0
+}

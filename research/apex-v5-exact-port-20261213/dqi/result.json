@@ -1,0 +1,60 @@
+{
+  "parent_sha256": "1a854030307cec0b0df744ad4be285ca61dac6a7fb8ad0bdea4a8466d4f760c5",
+  "qubits": 900,
+  "operations": 159390997,
+  "parallel_basis_inputs": 64,
+  "hmr_outcome_seed": 1,
+  "official_input_source": "default salt, batch 0, leading 64 of 256 sampled inputs",
+  "whole_width_support_positions": {
+    "arbitrary_inputs": 3251119,
+    "arbitrary_inputs_inside_active_scope": 3246612,
+    "official_distribution_inputs": 3251051,
+    "official_distribution_inputs_inside_active_scope": 3246544
+  },
+  "hmr_moves_across_more_than_eight_operations_within_one_lexical_segment": 10522,
+  "selected_pressure_spans": [
+    {
+      "start": 112624183,
+      "end_exclusive": 112625394,
+      "overlapping_moves": 0,
+      "moves_reaching_start": 0,
+      "earliest_start": null
+    },
+    {
+      "start": 112985767,
+      "end_exclusive": 113745734,
+      "overlapping_moves": 60,
+      "moves_reaching_start": 0,
+      "earliest_start": 113739056
+    },
+    {
+      "start": 157880731,
+      "end_exclusive": 158640878,
+      "overlapping_moves": 60,
+      "moves_reaching_start": 0,
+      "earliest_start": 158634200
+    }
+  ],
+  "zero_test_window_spectator_screen": [
+    {
+      "operation": 144701113,
+      "next_non_diagonal_use_is_hmr_or_reset": 0,
+      "no_later_non_diagonal_reference": 0
+    },
+    {
+      "operation": 146008426,
+      "next_non_diagonal_use_is_hmr_or_reset": 0,
+      "no_later_non_diagonal_reference": 0
+    },
+    {
+      "operation": 151152149,
+      "next_non_diagonal_use_is_hmr_or_reset": 0,
+      "no_later_non_diagonal_reference": 0
+    },
+    {
+      "operation": 151847411,
+      "next_non_diagonal_use_is_hmr_or_reset": 0,
+      "no_later_non_diagonal_reference": 0
+    }
+  ]
+}
