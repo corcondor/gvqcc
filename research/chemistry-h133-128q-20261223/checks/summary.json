@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "submission_sha256": "220d1b81fe958945fae6a87848039bf5a98cee91531576fadb2480f932b51136",
+  "parent_sha256": "fb1196c1d03138591c8a25c28eb150221d349aeb307fa6050b6b14199a3c6121",
+  "paid": 3082.875,
+  "exact_paid": "24663/8",
+  "both_samples_below_3100": true,
+  "angle_width": 128,
+  "delta_paid_from_3105": -22.125,
+  "changed_banks": {
+    "0": {
+      "paid": 226.875,
+      "parent_paid": 233,
+      "delta_paid": -6.125,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": 27298,
+      "delta_depth": -21,
+      "delta_hmr": -6
+    },
+    "1": {
+      "paid": 218.0,
+      "parent_paid": 222,
+      "delta_paid": -4.0,
+      "width": 127,
+      "parent_width": 128,
+      "delta_ops": -63608,
+      "delta_depth": 2,
+      "delta_hmr": -4
+    },
+    "4": {
+      "paid": 201.0,
+      "parent_paid": 201,
+      "delta_paid": 0.0,
+      "width": 124,
+      "parent_width": 124,
+      "delta_ops": -8388,
+      "delta_depth": 0,
+      "delta_hmr": 0
+    },
+    "5": {
+      "paid": 218.0,
+      "parent_paid": 222,
+      "delta_paid": -4.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": -50357,
+      "delta_depth": -3,
+      "delta_hmr": -4
+    },
+    "6": {
+      "paid": 201.0,
+      "parent_paid": 201,
+      "delta_paid": 0.0,
+      "width": 124,
+      "parent_width": 124,
+      "delta_ops": -9178,
+      "delta_depth": 0,
+      "delta_hmr": 0
+    },
+    "7": {
+      "paid": 218.0,
+      "parent_paid": 222,
+      "delta_paid": -4.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": -60539,
+      "delta_depth": 3,
+      "delta_hmr": -4
+    },
+    "8": {
+      "paid": 201.0,
+      "parent_paid": 201,
+      "delta_paid": 0.0,
+      "width": 124,
+      "parent_width": 124,
+      "delta_ops": -8182,
+      "delta_depth": 0,
+      "delta_hmr": 0
+    },
+    "11": {
+      "paid": 218.0,
+      "parent_paid": 222,
+      "delta_paid": -4.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": -52822,
+      "delta_depth": -6,
+      "delta_hmr": -4
+    }
+  },
+  "tests": {
+    "default": {
+      "verified_shots": 78016,
+      "score": 238921932.5895876,
+      "toffoli_count": 12587.747603055785,
+      "num_qubits": 405,
+      "lambda_eff": 46.8654692130034,
+      "observed_paid": 3082.873801527892
+    },
+    "notebook-verification": {
+      "verified_shots": 78016,
+      "score": 238921921.88482624,
+      "toffoli_count": 12587.747039068909,
+      "num_qubits": 405,
+      "lambda_eff": 46.8654692130034,
+      "observed_paid": 3082.8735195344543
+    }
+  },
+  "worst_score": 238921932.5895876,
+  "delta_worst_score_from_3105": -839933.285369277,
+  "below_240M": true,
+  "below_3100_paid": true,
+  "total_verified_shots": 156032,
+  "num_ops": 645532,
+  "reaction_depth": 1096,
+  "transitions": 36570,
+  "all_histories": true,
+  "hmr_per_pass": 1416
+}

@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "submission_sha256": "c2db476bbfee86993169bef3378b734dfa452e29a2a592ddae1cce513439b350",
+  "parent_sha256": "fb1196c1d03138591c8a25c28eb150221d349aeb307fa6050b6b14199a3c6121",
+  "paid": 3099.5,
+  "exact_paid": "6199/2",
+  "both_samples_below_3100": true,
+  "angle_width": 128,
+  "delta_paid_from_3105": -5.5,
+  "changed_banks": {
+    "0": {
+      "paid": 231.5,
+      "parent_paid": 233,
+      "delta_paid": -1.5,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": 50431,
+      "delta_depth": -28,
+      "delta_hmr": -1
+    },
+    "1": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": 1996,
+      "delta_depth": -1,
+      "delta_hmr": -1
+    },
+    "5": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": -1066,
+      "delta_depth": -13,
+      "delta_hmr": -1
+    },
+    "7": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": -593,
+      "delta_depth": 5,
+      "delta_hmr": -1
+    },
+    "11": {
+      "paid": 221.0,
+      "parent_paid": 222,
+      "delta_paid": -1.0,
+      "width": 128,
+      "parent_width": 128,
+      "delta_ops": 2692,
+      "delta_depth": -9,
+      "delta_hmr": -1
+    }
+  },
+  "tests": {
+    "default": {
+      "verified_shots": 78016,
+      "score": 239553083.37238333,
+      "toffoli_count": 12621.000166632486,
+      "num_qubits": 405,
+      "lambda_eff": 46.8654692130034,
+      "observed_paid": 3099.500083316243
+    },
+    "notebook-verification": {
+      "verified_shots": 78016,
+      "score": 239553088.72476405,
+      "toffoli_count": 12621.000448625924,
+      "num_qubits": 405,
+      "lambda_eff": 46.8654692130034,
+      "observed_paid": 3099.5002243129616
+    }
+  },
+  "worst_score": 239553088.72476405,
+  "delta_worst_score_from_3105": -208777.150192827,
+  "below_240M": true,
+  "below_3100_paid": true,
+  "total_verified_shots": 156032,
+  "num_ops": 924768,
+  "reaction_depth": 1075,
+  "transitions": 36570,
+  "all_histories": true,
+  "hmr_per_pass": 1433
+}
