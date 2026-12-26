@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A seven-state observable identifying almost all switching types}
+\newcommand{\shortTitle}{Switching types via a seven-state observable}
+\input{../v4/paper/layout}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\heading{A seven-state observable identifying almost all switching types}
+\begin{abstract}
+For a signed complete graph we consider one ordinary spin polynomial on its double cover. The proportion of switching-isomorphism types uniquely identified by this invariant tends to one. It suffices to extract an unlabelled sum of five-state neighborhood polynomials. Although these terms are highly dependent, a tail argument isolates a summand by its total edge degree. This answers a variant of the collision-ratio problem, not the original question about simple negative cycle counts.
+\end{abstract}
+
+\section{Measurement and result}
+Let $X$ assign signs $X_{ij}=X_{ji}\in\{1,-1\}$ to the edges of $K_n$. A switching multiplies $X_{ij}$ by $s_i s_j$ for vertex signs $s_i$. A type is a class under both switchings and permutations. Write $I_n$ for the number of types. Let $Y_X$ have vertices $(i,b)$ with $b\in\{1,-1\}$, where $(i,b)$ is adjacent to $(j,c)$ exactly when $i\ne j$ and $bc=X_{ij}$. This is a simple $(n-1)$-regular graph on $2n$ vertices. Switching just exchanges certain pairs of vertices. In particular the ordinary full spin polynomial
+\[
+ \mathcal Q(X)=\PP_7(Y_X;h,A),\qquad
+ \PP_s(G;h,A)=\sum_{\sigma:V\to[s]}\prod_{v\in V} h_{\sigma(v)}\prod_{ij\in E}A_{\sigma(i),\sigma(j)}
+\]
+with independent activities and symmetric entries (diagonal included) is a type invariant. The polynomial has no variables naming the original pairs.
+
+\begin{theorem}\label{th:main}
+For a uniform switching-isomorphism type of $K_n$, with probability tending to one no other type has the same $\mathcal Q$. Consequently
+\[
+                    \frac{|\{\mathcal Q(X):X\text{ signs } K_n\}|}{I_n}\longrightarrow1.
+\]
+\end{theorem}
+Schaefer and Zaslavsky \cite[Section 5.5]{SZ} instead ask about the vector of negative simple cycle counts. That record gives linear sums of cycle signs by length. We use statistics of entire graphs of incident triangle signs. We have no way to recover these statistics from the original record. Appending $\mathcal Q$ to that record also gives the limit one; removing it is a different problem.
+
+\newpage
+\section{A sum without vertex names}
+For a vertex $u$ define the positive link $L_u$ on $[n]\setminus\{u\}$ by joining $i,j$ if $X_{ui}X_{ij}X_{ju}=1$. For either choice of $b$, the neighbors of $(u,b)$ are $(i,bX_{ui})$, and their induced graph is $L_u$. The isomorphism type of any one $L_u$ suffices to recover the switching type: switch the edges at $u$ positive, then the positive edges among the others are exactly the edges of $L_u$. The signs of two triangles sharing a diagonal multiply to the sign of a four-cycle. In this sense a link keeps the individual factors underlying the rectangle, rather than a summed response.
+
+\begin{lemma}\label{lem:extract}
+The polynomial $\mathcal Q$ determines $\sum_u\PP_5(L_u)$. More generally the full $(s+2)$-state polynomial of a regular graph determines the sum of the full $s$-state polynomials of its open neighborhoods.
+\end{lemma}
+\begin{proof}
+Use one singleton color for a root and one residual color. Require that the $s$ ordinary colors together have as many vertices as the degree and that their total edge count to the root equal this size. These are conditions on monomials and force exactly the neighborhood. Drop all factors involving the root or residual color, retaining the ordinary activities and all edges among the $s$ classes. The remaining terms sum to the claimed neighborhood polynomial sum. For $Y_X$ divide by two.
+\end{proof}
+
+Separate this last sum into parts by total degree in the interaction variables. For each summand that degree is $|E(L_u)|$. Evaluating its degree part at all weights one and dividing by $5^{n-1}$ gives the number of summands in that part. In particular if some $u$ has an edge count occurring only once and $\PP_5$ identifies $L_u$ among all graphs, any signing with the same sum must have an isomorphic link. This argument compares a typical signing with \emph{arbitrary} competing signings. It does not infer the multiset of summands from a general sum.
+
+\section{Finding an isolated edge count}
+Take independent uniform signs. For each fixed $u$ the link has the $G(n-1,1/2)$ distribution by conditioning on the star at $u$. By the five-state identification theorem of \cite[Theorem 1]{bands}, the expected fraction of links not identified by $\PP_5$ is $o(1)$. It remains to show that a good link can be isolated. Expectation alone does not exclude a failure concentrated at a uniquely selected root.
+
+\newpage
+Write $N=\binom{n-1}2$ and
+\[
+         S_u=\frac{2|E(L_u)|-N}{\sqrt N},\qquad
+         p_t=\Pr(\mathcal N(0,1)>t).
+\]
+\begin{lemma}\label{lem:tail}
+For every fixed $t>0$, the fraction of vertices with $S_u>t$ converges in probability to $p_t$. For distinct $u,v$,
+\[
+ \limsup_{n\to\infty} n\Pr(S_u=S_v>t)\le C p_{\sqrt2 t}
+\]
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+Switch every edge at $u$ positive. Conditional on the original star, all other edge signs are still independent fair signs. Write $x_i$ for the new signs $X_{vi}$ outside $u,v$, $C_0=\sum_i x_i$. Group the edges among these $n-2$ vertices according as $x_ix_j$ equals $+1$ or $-1$, and let $R,D$ be the two sums of their new signs, respectively. Exactly
+\[
+       \sqrt N\,S_u=C_0+R+D,\qquad \sqrt N\,S_v=C_0+R-D.
+\]
+Conditional on the $x_i$, the two walks are independent and have lengths $l_+,l_-$, both $(1/2+o_{\Pr}(1))N$ by counting the two sign classes. Also $C_0/\sqrt N\to0$ in probability. By the one-dimensional central limit theorem conditional on these lengths, $(R,D)/\sqrt N$ converges to independent normals of variance $1/2$ (equivalently use the two cosine powers of the conditional characteristic function). Thus $S_u,S_v$ tend jointly to independent standard normals. Exchangeability and the second moment prove the fraction assertion.
+
+A tie requires $D=0$. Except on an event of exponentially small probability both sign classes have at least $(n-2)/4$ elements by the binomial tail bound. There $l_-$ is of order $n^2$, so the central binomial coefficient gives $\Pr(D=0\mid x)\le C/n$. The remaining conditional event $C_0+R>t\sqrt N$ is independent of $D$. Its unconditional probability tends to $p_{\sqrt2 t}$ by the same limit calculation. This gives the uniform constant claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For fixed $t$, with probability tending to one at least $np_t/2$ links above threshold are identified by $\PP_5$, using Markov for the bad fraction. If none is isolated, at least $np_t/2$ ordered pairs tie above threshold. By Lemma~\ref{lem:tail} the limsup of the probability of this failure is at most $2C p_{\sqrt2t}/p_t$. Let $t$ tend to infinity \emph{after} taking the limsup. The Gaussian tail ratio tends to zero. Lemma~\ref{lem:extract} and the degree separation now prove the assertion for independent signs.
+
+\newpage
+To pass to uniform types, independent signs induce the uniform law on labeled switching classes, since each class has $2^{n-1}$ signings. For a permutation moving $k\ge2$ vertices, at most $\binom{n-k}2+k/2$ edges are fixed. Agreement up to a given switch costs one independent fair bit per noninitial edge of each permutation orbit. Thus the probability of fixing a labeled switching class is at most
+\[
+                 2^k 2^{-k(2n-k-2)/4}.
+\]
+Indeed the switching signs must agree on all fixed vertices and can be globally reversed, leaving at most $2^k$ choices. Summing over at most $n^k$ permutations per $k$ shows $\E(|\operatorname{Stab}|-1)=2^{-\Omega(n)}$. Weighting the labeled-class distribution by stabilizer size gives the uniform type distribution. Hence invariant events change in probability by $o(1)$. Each uniquely identified type contributes its own distinct invariant value, proving the ratio.
+\end{proof}
+
+\section{What is gained and what is spent}
+The link sum itself is sufficient. Its state count is fixed and the number of possible monomial positions is polynomial in $n$, but we have not bounded the computational effort to obtain it from an arbitrary graph. The seven-state implementation uses independent interaction variables, not just a temperature parameter or one numerical partition sum.
+
+For instance, take $K_5$ with just edge $12$ negative. The links at vertices 1 and 2 are a triangle and an isolated vertex; the three other links are $K_4$ minus one edge. There is no unique edge count here. The isolating event is sufficient and asymptotic, not a necessary condition for identification. At the opposite extreme, any switching of the all-positive signing has only complete links and is trivially identified by their sum despite total repetition.
+
+A companion result \cite{fixed} uses only the original cycle vector. It controls arbitrary individual translates with a uniform probability bound, but the set of all competing translates is too large for that union bound. Here the price for a ratio theorem is to change the observable. The gain is that one isolated link reconstructs the entire type without a union over all possible partners.
+
+\newpage
+\section{Recognizing the cover without a promise}
+\begin{corollary}
+With probability tending to one, $\PP_7$ identifies $Y_X$ even among all simple graphs, under either sampling law in Theorem~\ref{th:main}.
+\end{corollary}
+\begin{proof}
+A competitor must have order $2n$ and be $(n-1)$-regular by the singleton degree counts. Call two vertices partners if they are distinct, nonadjacent and have disjoint neighborhoods. Opposite signs at the same base vertex are always partners. For two vertices over distinct base vertices, each of the other $n-2$ fibers independently offers a common neighbor with probability $1/2$. By a union bound, with high probability there are no other partners. This event is invariant and transfers by the same stabilizer estimate.
+
+The number of ordered partner pairs is read by giving the endpoints singleton colors, a separate color label to the entire neighborhood of the first (forced by size and edge count to the first), and one residual color. Require nonadjacency of the two endpoints and zero edges between the neighborhood class and the second endpoint. The count of ordered triples where the first has two distinct partners is obtained with one additional singleton, imposing the same two tests for each partner. Here a color class is not required to be an independent set. The two counts $2n$ and zero force precisely one partner per vertex in any competitor. These tests use at most five colors and thus specialize from seven.
+
+The two neighborhoods of each partner pair partition the remaining $2n-2$ vertices. Thus between any two pairs the edges form a perfect matching. Choosing names for the pairs and signs for their members realizes the competitor as another $Y_{X'}$. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+\paragraph{A concrete distinction from the original record.}
+On vertices $0,\ldots,7$ make just edges $04,14,05,25,16,26$ and one further edge negative. Use $36$ in one graph and $46$ in the other. The two have identical complete negative cycle vectors by direct enumeration (also Part III, \texttt{v3/certificates.py}). Their sorted vertex counts of incident negative triangles are
+\[
+ (7,8,9,9,11,11,11,12)\quad\text{and}\quad(7,7,9,9,11,11,12,12).
+\]
+Subtracting each count from 21 gives the corresponding positive link size in edges. The two edge-count multisets differ, so even the degrees of the summands of the link sum cannot be deduced in general from the raw vector. This does not preclude a reconstruction on typical inputs.
+
+\newpage
+\section{Exactly recovering short cycle coordinates}
+There is a partial converse, with no probability hypothesis. Write $S_j$ for the sum of all unoriented simple $j$-cycle signs, so $S_j=(n)_j/(2j)-2b_j$. Put $B^u_{ab}=2\mathbf1_{ab\in E(L_u)}-1$ for distinct $a,b\ne u$. Multiplying the triangle signs along a fan cancels every internal spoke twice. Hence
+\begin{equation}\label{eq:fan}
+ 2j S_j=\sum_u\sum_{v_1,\ldots,v_{j-1}}^{\rm distinct}
+                     \prod_{i=1}^{j-2}B^u_{v_i v_{i+1}},
+\end{equation}
+where the list avoids $u$. Rotation and reversal account for the factor $2j$.
+
+\begin{proposition}
+For $s\ge4$, the sum $\sum_u\PP_s(L_u)$ determines $b_j$ for $3\le j\le\min(n,s+2)$. In particular $\mathcal Q$ determines every count from three through seven when $n\ge7$.
+\end{proposition}
+\begin{proof}
+For $j=3,4$ use $j-1$ ordered singleton colors and a residual class to evaluate~\eqref{eq:fan}. For $j\ge5$, fix just the $j-3$ internal vertices $v_2,\ldots,v_{j-2}$ with singleton colors. Multiply the recorded internal path sign by the signed row sums from its first and last vertices to the residual class. Each row sum is twice the number of edges to this class minus its size. Sum with the monomial multiplicities. These are linear measurements of the sum of polynomials because they assign a fixed score to a monomial, even when the score is a product of counts.
+
+The only unwanted contributions have $v_1=v_{j-1}$. Their sign is the product around a $(j-2)$-cycle of the link, equal to the corresponding cycle sign of $X$ because every spoke occurs twice. They contribute $(n-j+2)\,2(j-2)S_{j-2}$ in total, counting roots off the cycle and all cyclic orders and directions of each such cycle. Subtract this known term by induction. The total number of colors used is $j-2\le s$.
+\end{proof}
+
+\paragraph{One additional length at five states.}
+For $j=8$ the internal path has five distinct vertices $a,b,c,d,e$. Suppress $u$ in the superscript of $B$. Keep $a,e$ as singletons and multiply all scores below by the same two row sums from $a,e$ into the residual class. With $c$ a singleton and $\{b,d\}$ an unordered two-element class, read
+\[
+          B_{bc}B_{dc}(B_{ab}+B_{ad})(B_{eb}+B_{ed}).
+\]
+The product of the two signs into $c$ is determined by the number of positive signs. The two cross terms give exactly the two internal orders desired. To remove the two diagonal terms, instead mark $b$ as a singleton and $\{c,d\}$ as a two-element class, and subtract the sum of
+\[
+                  B_{ab}B_{eb}B_{cd}(B_{bc}+B_{bd}).
+\]
+Indeed fixing the repeated neighbor of $a,e$ as $b$ leaves the other two vertices in either order. The residual class is unchanged under this reindexing, so its row sums do not interfere. Both scores use five colors. The same endpoint correction now subtracts $(n-6)12S_6$. Thus $\mathcal Q$ recovers the prefix through length eight when available.
+
+Thus the link sum retains short-cycle information and additional correlations. Its almost-sure identification result is not explained merely by its recovering a fixed number of lengths. Conversely,~\eqref{eq:fan} is only one path sum per length, not the full polynomial of the neighborhoods.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} 16 (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}.
+\bibitem{bands} Companion review draft, Five states identify almost all graphs, \texttt{v10/bands.tex}.
+\bibitem{fixed} Companion review draft, Negative cycle counts under arbitrary fixed sign changes, \texttt{v10/distant.tex}.
+\end{thebibliography}
+\end{document}

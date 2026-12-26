@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Negative cycle vectors: dimension, collisions and a four-point hull}
+\newcommand{\shortTitle}{Negative cycle vectors}
+\input{layout}
+\begin{document}
+\heading{Negative cycle vectors: dimension, collisions\\and a four-point hull}
+\begin{abstract}
+We prove that the real span of the negative cycle vectors of a graph has one dimension for each occurring cycle length. Nevertheless, for every $n\ge8$, two switching-nonisomorphic signings of $K_n$ have identical negative cycle vectors. For $n\ge12$ one fiber contains at least $\lfloor n/12\rfloor+1$ switching-isomorphism classes. The proofs use coordinate extraction on the sign cube and an extension count for disjoint unions of paths. They address Conjectures 1.1 and 5.1 of Schaefer and Zaslavsky. We also describe all negative cycle vectors of $K_{3,n}$ and determine their convex hull and cone. Both conjectures are formalized in Lean, with an independent directed deletion--contraction argument for the collision theorem.
+\end{abstract}
+
+\section{Two different questions about the same map}
+Let $G=(V,E)$ be a finite simple undirected graph. Cycles are simple, unoriented and unrooted: two traversals with the same edge set represent the same cycle. Write $\mathcal C_j$ for the cycles of length $j$, $m_j=|\mathcal C_j|$, and $S=\{j:m_j>0\}$. For a signing $\sigma\in\{\pm1\}^E$ put
+\[
+ \chi_C(\sigma)=\prod_{e\in C}\sigma_e,\qquad
+ b_j(\sigma)=\#\{C\in\mathcal C_j:\chi_C(\sigma)=-1\},\qquad
+ b(\sigma)=(b_j(\sigma))_{j\in S}.
+\]
+Write $\NCV(G)=\{b(\sigma):\sigma\in\{\pm1\}^E\}$. Deleting identically zero coordinates does not change its dimension, defined as the rank of the matrix of these vectors \cite[Section 3]{SZ}. Linear and affine dimensions agree since the all-positive signing gives zero.
+
+Switching at vertices replaces $\sigma_{uv}$ by $d_u\sigma_{uv}d_v$ for signs $d_v$. All $\chi_C$ survive, since each vertex factor appears twice. A switching isomorphism is a switching followed by a graph isomorphism. The full list of labeled cycle signs determines a switching class: switch a spanning forest positive and read each remaining sign from its fundamental cycle. Summing by length is a different matter.
+
+\begin{theorem}[{\cite[Conjecture 1.1]{SZ}}]\label{thm:dim}
+For every $G$, $\dim_{\RR}\operatorname{span}\NCV(G)=|S|$.
+\end{theorem}
+\begin{theorem}[{\cite[Conjecture 5.1]{SZ}}]\label{thm:coll}
+For every $n\ge8$, some two switching-nonisomorphic signings of $K_n$ have the same vector. For $n\ge12$ one can require at least $\lfloor n/12\rfloor+1$ distinct classes in one fiber.
+\end{theorem}
+The known eight-vertex example is attributed to Gary Greaves in \cite[Fig.~2]{SZ}. Our argument for arbitrary order does not extend that example by assuming that equal vectors stay equal on adding a vertex. Instead we preserve a stronger polynomial. Section~\ref{sec:k3} gives a separate answer for $K_{3,n}$ to the cone and polytope questions of \cite[Sections 5.2--5.4]{SZ} and \cite[Questions 7.1--7.2]{Z}.
+
+\newpage
+\section{Extraction on the sign cube}
+\begin{proof}[Proof of Theorem~\ref{thm:dim}]
+Take the edge signs to be independent and uniform. For every cycle $C$, $\mathbb E\chi_C=0$. For distinct cycles $C,D$, their edge sets differ, so the product $\chi_C\chi_D$ contains a sign to the first power independent of the others. Thus $\mathbb E\chi_C\chi_D=\mathbf1_{C=D}$. Substituting
+\[
+  b_i=\frac12\left(m_i-\sum_{D\in\mathcal C_i}\chi_D\right)
+\]
+shows that for any $C\in\mathcal C_j$ the $j$th coordinate vector is
+\begin{equation}\label{eq:extract}
+ \mathbf u_j=-2\mathbb E[\chi_C b]=-2^{1-|E|}\sum_{\sigma\in\{\pm1\}^E}\chi_C(\sigma)b(\sigma).
+\end{equation}
+This is an explicit real linear combination of rows. If $S$ is empty the rank is zero. Otherwise every coordinate is obtained in this way.
+\end{proof}
+In particular $\operatorname{Cov}(b_i,b_j)=\mathbf1_{i=j}m_i/4$. No probabilistic independence of the \emph{cycle} signs is required. The same argument applies to any family of distinct nonempty sets grouped into nonempty classes; the equal weighting is on signings, not on isomorphism types.
+
+\section{A transform for complete graphs}\label{sec:ext}
+Let $H$ denote the graph of the negative edges in $K_n$. Write $P_{k,p}(H)$ for the number of $k$-edge subsets that are disjoint unions of $p$ nontrivial paths after removing isolated vertices. Let $Z_j(H)$ be the number of $j$-cycles in $H$ itself.
+\begin{lemma}\label{lem:transform}
+For $3\le j\le n$,
+\begin{equation}\label{eq:transform}
+ b_j=(-2)^{j-1}Z_j(H)+
+ \sum_{\substack{k,p\ge1\\k+p\le j}}
+ (-2)^{k-1}P_{k,p}(H)\binom{n-k-p}{j-k-p}2^{p-1}(j-k-1)! .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand $(1-\prod_{e\in C}(1-2\mathbf1_{e\in H}))/2$ for each $j$-cycle $C$. Each nonempty subset $F\subseteq C\cap E(H)$ contributes $(-2)^{|F|-1}$. If $F=C$ this gives the first term. Otherwise $F$ is a union of paths with $k+p$ vertices.
+
+Fix $F$. Choose the $j-k-p$ further vertices. There is a bijection between directed cyclic traversals containing $F$, modulo rotation, and cyclic orders of the $p$ path blocks and the added singleton vertices, with an orientation chosen on each path. Contract to obtain the order; conversely expand and join successive ends using completeness. There are $(j-k-1)!2^p$ choices. If there is just one unit it is a path and its ends are joined. With two units at least one is a path; expansion still gives distinct connecting edges since $j\ge3$. Reversal acts freely on the expanded traversals, giving the factor $1/2$. This proves~\eqref{eq:transform}.
+\end{proof}
+
+\newpage
+\section{Collision certificates}
+\subsection{Orders eight through eleven}
+In Table~\ref{tab:small} vertices are $0,\ldots,n-1$. A pair of digits $ab$ denotes one negative edge; no edge on vertex 10 is negative. All unlisted edges are positive. Write $d_-(v)$ for the number of negative triangles through $v$ and $h(t)=\#\{v:d_-(v)=t\}$. The rightmost entry gives one distinguishing value of $h$. Triangle signs are invariant under switching and relabeling merely permutes the degrees, so the two rows at each order cannot be switching isomorphic.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}clcr@{}}\toprule
+$n$ & Negative edges & $t$ & $h(t)$\\\midrule
+8 & \texttt{04 14 05 25 16 26 36}&7&1\\
+8 & \texttt{04 14 05 25 16 26 46}&7&2\\[2pt]
+9 & \texttt{04 15 25 06 36 56 07 17 27 47}&10&3\\
+9 & \texttt{04 15 25 06 46 56 07 17 27 47}&10&4\\[2pt]
+10& \texttt{05 16 07 27 18 28 58 68}&8&3\\
+10& \texttt{05 16 27 37 47 08 18 28 38 48 58}&8&0\\[2pt]
+11& \texttt{06 16 07 27 37 18 28 48 58 68}&10&4\\
+11& \texttt{06 16 27 37 47 08 28 58 68 78}&10&3\\\bottomrule
+\end{tabular}
+\caption{Negative edge lists and a switching-isomorphism obstruction.}\label{tab:small}
+\end{table}
+
+The common vectors, in increasing order of length starting at 3, are:
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}\toprule
+$n$ & $b(\sigma)$ for either signing\\\midrule
+8 & $(26,110,336,840,1440,1264)$\\
+9 & $(38,192,764,2544,6480,11296,10016)$\\
+10 & $(44,268,1384,6048,21280,56640,101184,91392)$\\
+11 & $(56,396,2436,13032,58040,207008,555680,1000896,910656)$\\\bottomrule
+\end{tabular}
+\end{center}
+Here are reproducible finite instructions for checking the arithmetic, not a search over all graphs. Each list has at most 11 edges, hence at most 2,047 nonempty subsets. Initialize $P,Z$ to zero and apply the following loop before using~\eqref{eq:transform}.
+\begin{quote}\small\ttfamily
+for each nonempty edge subset F of the list:\\
+\hspace*{1em}discard isolated vertices; k = edge count; v = vertex count\\
+\hspace*{1em}if any degree exceeds 2: continue\\
+\hspace*{1em}p = number of connected components\\
+\hspace*{1em}if v = k + p: increment P[k,p]\\
+\hspace*{1em}if v = k and p = 1: increment Z[k]
+\end{quote}
+Each nontrivial component of maximum degree two is a path or cycle. Consequently the two tests recognize precisely the two terms in the lemma. For $h(t)$, examine each triple of vertices and increment its three degrees when an odd number of its edges is listed. The eight-vertex vector here differs from $(28,108,336,848,1440,1248)$ in \cite[Fig.~2]{SZ}.
+
+\newpage
+\subsection{A uniform construction from order twelve onward}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.90cm,y=0.76cm, every node/.style={font=\footnotesize},
+ v/.style={circle,draw=ink,fill=white,inner sep=1pt,minimum size=5.5mm},
+ m/.style={v,fill=teal!20,draw=teal,very thick}]
+\node[font=\bfseries] at (0,0.9) {$A$};
+\foreach \i/\x/\y in {0/0/-1,1/-1/-2,2/-2/-3,3/-2.55/-4,4/-1.55/-4,5/0/-3,6/-.55/-4,7/.55/-4,9/2/-3,10/2/-4,11/1/-3}{\node[v] (a\i) at (\x,\y) {\i};}
+\node[m] (a8) at (1.5,-2) {8};
+\foreach \i/\j in {0/8,0/1,1/2,1/5,2/3,2/4,5/6,5/7,8/9,8/11,9/10}{\draw (a\i)--(a\j);}
+\begin{scope}[xshift=7.1cm]
+\node[font=\bfseries] at (0,0.9) {$B$};
+\foreach \i/\x/\y in {1/-1/-2,2/-1.7/-3,3/-2.2/-4,4/-1.2/-4,5/-.55/-3,6/.65/-2,7/.65/-3,8/.1/-4,9/1.2/-4,10/1.9/-2,11/1.9/-3}{\node[v] (b\i) at (\x,\y) {\i};}
+\node[m] (b0) at (0,-1) {0};
+\foreach \i/\j in {0/6,0/10,0/1,1/2,1/5,2/3,2/4,6/7,7/8,7/9,10/11}{\draw (b\i)--(b\j);}
+\end{scope}
+\end{tikzpicture}
+\caption{Only negative edges are drawn. The marked vertices distinguish the two trees.}\label{fig:trees}
+\end{figure}
+
+Take $H$ to be either tree in Figure~\ref{fig:trees}, plus $n-12$ isolated vertices. Both have $Z_j=0$, and the same path counts:
+\begin{center}\small
+\begin{tabular}{@{}r|rrrrrr@{}}\toprule
+$k\backslash p$&1&2&3&4&5&6\\\midrule
+1&11&0&0&0&0&0\\2&14&41&0&0&0&0\\3&14&86&61&0&0&0\\4&13&105&148&32&0&0\\
+5&10&92&180&66&4&0\\6&4&62&127&57&4&0\\7&0&26&52&20&1&0\\8&0&4&9&2&0&0\\
+9--11&0&0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+One may check this table without subset enumeration. Root each tree at 0. For each vertex $v$, let $U_v^b$ count selections below $v$ with the parent edge in state $b\in\{0,1\}$. Count each chosen edge at its parent by $x$; count every vertex of selected degree one by $y$. Form $Q_v(z)=\prod_{w\text{ child of }v}(U_w^0+xzU_w^1)$. Then
+\[
+ U_v^0=[z^0]Q_v+y[z^1]Q_v+[z^2]Q_v,\qquad U_v^1=y[z^0]Q_v+[z^1]Q_v.
+\]
+These formulas exclude degree three and higher. Each nonempty path has two ends, so $P_{k,p}=[x^k y^{2p}]U_0^0$. Isolates contribute 1. Equation~\eqref{eq:transform} now gives equal vectors at \emph{every} order $n\ge12$.
+
+In each tree there is just one degree-two vertex adjacent to a leaf: 9 in $A$, 10 in $B$. Its other neighbor is the marked vertex. It has zero cubic neighbors in $A$ and one in $B$, precluding an isomorphism. A nontrivial switching with smaller side $s$ changes the number of negative edges by $s(n-s)-2e_-$ where $e_-\le\min(3s,11)$ counts negative cut edges. This is positive if $n-s\ge7$, and otherwise $n=12,s=6$ and $36>22$. Thus each tree is the unique minimum-size negative set in its labeled switching class. Relabeling preserves size, so no switching isomorphism exists.
+
+\newpage
+\subsection{More than two classes}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:coll}]
+The small certificates and the tree pair prove existence. For $n\ge13$ put $a=\lfloor n/12\rfloor$. Take $i$ copies of $A$ and $a-i$ copies of $B$, plus isolates, as the negative graph. The polynomial $1+\sum_{k,p\ge1}P_{k,p}x^ky^p$ multiplies under disjoint union. All these forests therefore give the same vector. The cut estimate still applies since the maximum degree is three and $n-s\ge7$. The multiplicity of the component $A$ distinguishes all $a+1$ choices. Order 12 was already covered.
+\end{proof}
+This lower bound on the largest fiber does not settle the asymptotic ratio question of \cite[Section 5.5]{SZ}.
+
+\section{The complete bipartite graph with three rows}\label{sec:k3}
+For $K_{3,n}$, $n\ge3$, write the signing as a $3\times n$ array. Normalize each column by its first entry. There are four types $(1,\pm1,\pm1)$ with multiplicities $x=(x_1,x_2,x_3,x_4)$. Write $e_i=e_i(x)$ for the elementary symmetric functions.
+
+\begin{theorem}\label{thm:hull}
+The set of possible pairs of negative cycle counts is exactly
+\begin{equation}\label{eq:k3}
+ \left\{\big(2e_2,\ 2(n-2)e_2-4e_3\big): x\in\mathbb Z_{\ge0}^4,\ \sum x_i=n\right\}.
+\end{equation}
+Let $V_s$ denote this pair for a partition of $n$ into $s$ positive parts as equal as possible, padded by zeros, $1\le s\le\min(4,n)$. The convex hull is the hull of the $V_s$. They are all vertices except for $V_3$ when $n=4$. The cone has extreme rays through $V_2$ and $V_{\min(4,n)}$.
+\end{theorem}
+\begin{proof}[The counting formula and reduction to four points]
+Two columns of distinct type have precisely two negative rectangles: their entrywise product has one entry of one sign and two of the other. Equal types contribute none. This gives $b_4=2e_2$.
+
+Every six-cycle uses three columns. On a triple the six Hamilton cycles are complements of the six perfect matchings. Triples of one type give zero negative cycles. With two types, row and column switchings leave a single negative edge and exactly four cycles contain it. With three distinct types, normalize one column to all positive. Each remaining column can be switched to have one negative entry, in different rows. The two negative edges occur in four cycles each and together in three (by inclusion--exclusion on the omitted matching). Thus two cycles are negative. Counting the unequal pairs in each triple gives $b_6=2(n-2)e_2-4e_3$. Conversely every multiplicity tuple is realized by concatenating columns.
+
+For any linear objective on the pair, choose a maximizer with the fewest positive parts. Holding the sum of two positive parts fixed leaves the objective affine in their product. A nonpositive coefficient permits a zero part without loss, impossible. A positive coefficient forces the two parts to differ by at most one. Thus every supporting value occurs at one of the stated points, proving the hull assertion.
+\end{proof}
+
+\newpage
+\begin{proof}[Vertex and ray claims in Theorem~\ref{thm:hull}]
+Use the invertible linear coordinates $(X,Y)=(e_2,e_3)$. The origin is a vertex. The right end of the face $Y=0$ uses two balanced parts. The point maximizing $X$ uses $\min(4,n)$ balanced parts, by minimizing the sum of squares. For $n=3$ these are all the points required. For $n=4$ the nonzero candidates are $(4,0),(5,2),(6,4)$, so the middle one is redundant.
+
+For $n\ge5$ minimize $L=Y-nX/2$. Newton's identities give
+\[
+ L=-n^3/12-\tfrac n4\sum x_i^2+\tfrac13\sum x_i^3.
+\]
+For $s$ balanced positive parts write $x_i=n/s+\delta_i$ on their support. The rounding correction to the value at equal real parts is
+\[
+ n(1/s-1/4)\sum\delta_i^2+\tfrac13\sum\delta_i^3.
+\]
+At $s=2$ we have $L\ge-n^3/8$. At $s=4$ the correction is at least $-1/8$, by checking the four residues of $n$ modulo 4, so $L\ge-n^3/8-1/8$. At $s=3$ the two nonzero remainder patterns are permutations of $\pm(2,-1,-1)/3$, giving
+\[
+ L\le -7n^3/54+n/18+2/27<-n^3/8-1/8.
+\]
+Indeed $n^3>12n+43$ for $n\ge5$. Thus the three-part candidate is exposed as well. It lies below the segment from the two-part to the four-part candidate, since its $X$ coordinate lies strictly between theirs and its $L$ is smaller than both. Thus $0<Y_3/X_3<Y_4/X_4$, since $Y_2=0$ and $X_2>0$. This identifies the extreme rays for $n\ge5$; for $n=3,4$ they follow from the points above.
+\end{proof}
+
+\noindent\textbf{Example.} At $n=5$ the hull has vertices $(0,0),(12,36),(16,32),(18,26)$. It contains the integer point $(6,18)$, not realized by a signing: the smallest positive $e_2$ occurs at $(4,1,0,0)$ and is 4. This distinguishes integer feasibility from convex membership.
+
+\tagline{Scope of the verification}
+The accompanying Lean development proves Theorem~\ref{thm:dim} for simple graphs using edge sets of cycle walks. For the pair assertion in Theorem~\ref{thm:coll}, Lean proves the result at every order by directed arc contraction and a two-to-one map to unoriented cycles. It also checks the extension sum for the chosen lists. The larger multiplicity bound is a paper argument. Theorem~\ref{thm:hull} is a paper proof. The accompanying verification map lists the exact endpoints and trust assumptions. We do not claim priority for the component techniques.
+
+\begin{thebibliography}{9}\small
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} \textbf{16} (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}. The conjecture numbers refer to the journal version.
+\bibitem{Z} T. Zaslavsky, Negative (and positive) circles in signed graphs: A problem collection, \emph{AKCE Int. J. Graphs Comb.} \textbf{15} (2018), 31--48. \doi{10.1016/j.akcej.2018.01.011}.
+\end{thebibliography}
+\end{document}

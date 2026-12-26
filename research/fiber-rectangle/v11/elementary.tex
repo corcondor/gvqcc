@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{An elementary planar test for symmetric cubics in dimension three}
+\newcommand{\shortTitle}{Twenty-eight planar tests for ternary cubics}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\heading{An elementary planar test for symmetric cubics in dimension three}
+\begin{abstract}
+We give a list of 28 simple, three-vertex-connected planar cubic graphs, each with at most 66 vertices. For a complex symmetric cubic in dimension at most three, vanishing on this list forces vanishing on every nonempty cubic graph. Triangle replacements on the two rails of a prism give extra trace equations. These permit an elimination by hand, without computer algebra or invariant theory. The last graph rules out a two-term cubic by a direct count.
+\end{abstract}
+
+\section{Graphs and statement}
+Let $V=\CC^d$ with the bilinear form $\ip{x}{y}=x^ty$. Write $Z_B(T)$ for the contraction placing $T\in\Sym^3 V$ at every vertex of a cubic graph $B$ and pairing slots along each edge. A loop pairs two slots at its vertex. A \emph{triangle expansion} replaces a vertex by three vertices forming a triangle and reattaches the three old incident edges one per new vertex.
+
+Use the following list $\LL$:
+\begin{enumerate}
+\item For each $3\le k\le11$, take the prism $C_k\mathbin{\square}K_2$. Its two copies of $C_k$ are the rails. Include the prism itself, the graph expanding every vertex on one rail, and the graph expanding every vertex on both rails.
+\item Take $K_4$ and expand three of its four vertices. Call this ten-vertex graph $Q$.
+\end{enumerate}
+These graphs are simple, planar, cubic and three-vertex-connected. Indeed a prism remains connected after removing at most two vertices: if the removals are on one rail use the other, and otherwise the remaining paths are joined by a surviving rung. Triangle expansion preserves simplicity and planarity by local construction. If no vertex of the new triangle is deleted, contract it to see connectivity after at most two deletions. If a triangle vertex is deleted, the part outside the triangle is connected by three-connectivity before expansion, and some surviving edge attaches the remaining triangle vertices to it. The largest order is $6\cdot11=66$.
+
+\begin{theorem}\label{th:main}
+For $1\le d\le3$ the following conditions are equivalent:
+\begin{enumerate}
+\item $Z_B(T)=0$ for every $B\in\LL$;
+\item $Z_B(T)=0$ for every simple three-vertex-connected planar cubic graph;
+\item $Z_B(T)=0$ for every nonempty cubic graph, allowing loops and parallel edges.
+\end{enumerate}
+\end{theorem}
+It remains to prove $1\Rightarrow3$. Padding by zeros preserves every contraction, so take $d=3$. The alternative proof in~\cite{C} uses computer algebra to reduce the test to ten graphs.
+
+\newpage
+\section{What the prisms imply}
+Identify $T$ with its trilinear form using the pairing. Define $L_x$ by $\ip{y}{L_x z}=T(x,y,z)$. Write $L_i=L_{e_i}$ in the standard orthonormal basis. Define vectors $v,w$, a self-adjoint operator $M$, and a second symmetric cubic $D$ by
+\begin{align*}
+ \ip{v}{x}&=\tr L_x, & \ip{x}{My}&=\tr(L_xL_y),\\
+ D(x,y,z)&=\tr(L_xL_yL_z), & \ip{w}{x}&=\sum_i D(x,e_i,e_i).
+\end{align*}
+Cyclicity and transpose give the symmetry of $D$. The triangle in an expansion evaluates to $D$ by summing its three internal indices. Entrywise, $M=\sum_i L_i^2$ by symmetry of $T$, so $\ip{w}{x}=\tr(M L_x)$.
+
+For two cubics $U,H$, let $R(U,H)=\sum_i L_i^U\otimes L_i^H$, where the superscript specifies the cubic in the definition of $L_i$. A single rung, with $U,H$ at its ends and the two rails running from inputs to outputs, realizes this operator. Hence the first 27 tests are
+\[
+ \tr R(U,H)^k=0\quad (3\le k\le11),\qquad (U,H)=(T,T),(T,D),(D,D).
+\]
+Each operator is nilpotent. Indeed if there were $s>0$ distinct nonzero eigenvalues, the first $s\le9$ equations would be an invertible Vandermonde system on their multiplicities times their cubes. In particular the first traces vanish:
+\begin{equation}\label{eq:vw}
+ \ip{v}{v}=\ip{v}{w}=\ip{w}{w}=0.
+\end{equation}
+Here and below these are bilinear identities, not norm identities.
+
+Put $R=R(T,T)$ and let $F$ flip the factors. Since $F$ commutes with $R$, $FR$ is nilpotent too. Using $\tr(F(X\otimes Y))=\tr(XY)$ gives
+\begin{equation}\label{eq:trM}
+ \tr M=\tr(FR)=0,\qquad \tr M^2=\sum_{i,j}(\tr(L_iL_j))^2=\tr R^2=0.
+\end{equation}
+On the antisymmetric subspace, $R$ acts as $\sum_i\bigwedge^2 L_i$. In the ordered basis $e_2\wedge e_3,e_3\wedge e_1,e_1\wedge e_2$, these matrices are the cofactor matrices of the symmetric $L_i$, hence their adjugates. For a three-by-three matrix $L$,
+\[
+ \operatorname{adj} L=L^2-(\tr L)L+\tfrac12\big((\tr L)^2-\tr(L^2)\big)I
+\]
+by Cayley--Hamilton and polynomial continuation from invertible matrices. Summing and using~\eqref{eq:vw}--\eqref{eq:trM}, the restriction is $A=M-L_v$. In particular
+\begin{equation}\label{eq:A}
+ A\text{ is nilpotent},\qquad 0=\tr A^2=\tr M^2-2\ip{v}{w}+\ip{v}{Mv}=\ip{v}{Mv}.
+\end{equation}
+
+\newpage
+\section{Coordinates and the case of nonzero trace}
+Use a basis $(e,z,f)$ with $\ip{e}{f}=\ip{z}{z}=1$ and all other pairings zero except by symmetry. Its Gram matrix $G$ reverses coordinates. Any nonzero isotropic $e$ extends to such a basis: take a partner pairing to one, subtract half its square times $e$, then normalize a vector on the orthogonal complement.
+
+When $v\ne0$, put $e=v$ using~\eqref{eq:vw}. Then $w\in\CC e$, since it is isotropic and perpendicular to $e$. For later use allow also $v=0$, when $e$ will be chosen separately. Write $v=\epsilon e$, $\epsilon=1$ or $0$. The ten \emph{covariant} entries, obtained by evaluating $T$ on basis vectors, are
+\[
+\begin{array}{c|cccccccccc}
+ &eee&eez&eef&ezz&ezf&eff&zzz&zzf&zff&fff\\ \hline
+ T&a&t&b&-2b&c&u&-2c&\epsilon-2u&g&h
+\end{array}
+\]
+by the three trace equations. If $a=t=b=c=0$ then condition 3 follows immediately. Indeed in this basis edge contraction of covariant entries uses $G^{-1}=G$. Give the labels $e,z,f$ weights $-1,0,1$: each surviving entry has positive sum, whereas each nonzero pairing has sum zero. Thus no nonzero closed summand is possible.
+
+For reproducibility, the slices as operators have matrices
+\begin{equation}\label{eq:slices}
+ L_e=\begin{pmatrix}b&c&u\\t&-2b&c\\a&t&b\end{pmatrix},\quad
+ L_z=\begin{pmatrix}c&\epsilon-2u&g\\-2b&-2c&\epsilon-2u\\t&-2b&c\end{pmatrix},\quad
+ L_f=\begin{pmatrix}u&g&h\\c&\epsilon-2u&g\\b&c&u\end{pmatrix}.
+\end{equation}
+Indeed left multiplication of a covariant slice by $G$ reverses the rows. Similarly $M=G(\tr(L_iL_j))_{i,j=e,z,f}$.
+
+\paragraph{Assume $\epsilon=1$.} From~\eqref{eq:trM} and~\eqref{eq:A} we have
+\begin{align}
+ 0&=\tr L_e^2=2au+6b^2+4ct,\label{eq:ee}\\
+ 0&=\tr M=2ah+6gt+30bu-12b+10c^2.\label{eq:sum}
+\end{align}
+Also $\tr(M L_e)=\tr(M L_z)=0$ since $w\in\CC e$. If $a=t=0$, the two displayed equations successively force $b=c=0$, as required.
+
+We can rescale $T$ by $\lambda\ne0$, replacing $(e,f)$ by $(\lambda e,\lambda^{-1}f)$ to retain $e=v$. This scales $a,t$ by $\lambda^4,\lambda^3$, respectively, and preserves vanishing of the tests. We can also change the basis by
+\[
+ z\mapsto z+p e,\qquad f\mapsto f-p z-\tfrac12p^2 e,
+\]
+fixing $e$. This sends $t$ to $t+pa$ and $b$ to $b-pt-p^2a/2$.
+
+\newpage
+\paragraph{If $a=0$ and $t\ne0$.} Normalize $t=1$ and $b=0$ by the changes just given. Equations~\eqref{eq:ee}--\eqref{eq:sum} give $c=g=0$. Now~\eqref{eq:slices} gives
+\[
+ M=\begin{pmatrix}0&h&6u^2-4u+1\\2-3u&0&h\\0&2-3u&0\end{pmatrix}.
+\]
+Consequently $\tr(M L_z)=18u^2-18u+5$ and $\det(M-L_e)=(2u-1)(3u-1)^3$. Both must be zero, but neither $1/2$ nor $1/3$ is a root of the first polynomial.
+
+\paragraph{If $a\ne0$.} Normalize $a=1$ and $t=0$. Equations~\eqref{eq:ee}--\eqref{eq:sum} give $u=-3b^2$ and $h=45b^3+6b-5c^2$. Abbreviate
+\[
+ \ell=12b^2+1,\quad m=24b^3+4b-3c^2,\quad n=2bc+g,\quad k=\ell^2-18bc^2+4cn.
+\]
+Substitution in~\eqref{eq:slices} gives
+\[
+ M=\begin{pmatrix}m&-3bn&k\\n&-2m&-3bn\\0&n&m\end{pmatrix},\qquad
+ L_e=\begin{pmatrix}b&c&-3b^2\\0&-2b&c\\1&0&b\end{pmatrix}.
+\]
+For example, the top right entry of $M$ is $\tr L_f^2=2bh+4cg+2u^2+(1-2u)^2=k$. The vanishing of $\tr M^2,\tr(M L_z),\tr(M L_e)$ respectively reduces to
+\begin{equation}\label{eq:three}
+ m^2=2bn^2,\qquad 3mc+\ell n=0,\qquad k+6bm+2cn=0.
+\end{equation}
+If $n=0$, then $m=k=0$, so $M=0$. Nilpotence of $M-L_e$ gives $0=\det L_e=c^2-8b^3$, whence $m=4b=0$. But $b=c=0$ makes $k=1$.
+
+Otherwise put $s=m/n$. Then $s^2=2b$ and $s\ne0$ (else $\ell=1$ contradicts the middle equation). Therefore
+\[
+ c=-\frac{\ell}{3s},\qquad m=24b^3+4b-\frac{\ell^2}{6b}=-\frac1{6b},\qquad k=4cn.
+\]
+The last equation of~\eqref{eq:three} gives $cn=1/6$. Since $n=m/s$, we also have $cn=\ell/(36b^2)$, forcing $\ell=6b^2$ and $b^2=-1/6$. Thus $m=b$, $n=s/2$, $c=1/(3s)$, $k=2/3$. But $s^4=-2/3$ and
+\[
+ \det(M-L_e)=\det\begin{pmatrix}0&1/(6s)&1/6\\s/2&0&1/(6s)\\-1&s/2&0\end{pmatrix}
+ =-\frac1{36s^2}+\frac{s^2}{24}=\frac{s^2}{12}\ne0.
+\]
+This final contradiction completes the case $v\ne0$.
+
+\newpage
+\section{The trace-free case}
+Now $v=0$, so $\epsilon=0$ and $M=A$ is nilpotent. We separate its three possible ranks.
+
+\paragraph{Rank zero.} The matrices $L_x$ form a totally isotropic subspace for $\tr(XY)$ on the space of trace-free symmetric three-by-three matrices in standard coordinates. This form is nondegenerate: the full symmetric space has nondegenerate trace pairing and the scalar matrices split off orthogonally. Thus the image has dimension at most two in a five-dimensional space. Take $0\ne x$ with $L_x=0$. If $x$ is isotropic, take $e=x$. The slice $L_e=0$ gives $a=t=b=c=0$. Otherwise choose $z$ proportional to $x$ of square one and take a hyperbolic pair in its nondegenerate orthogonal plane. Now $L_z=0$ leaves only $a,h$ in the table, and $0=\tr(L_e L_f)=ah$. Interchange $e,f$ if necessary to give $a=0$. In both cases the weight argument applies.
+
+\paragraph{Rank one.} Self-adjointness and nilpotence give $M=\alpha e e^t$ for an isotropic vector $e$ and $\alpha\ne0$, where $e^t$ denotes pairing with $e$. Since $\ip{w}{x}=\tr(M L_x)=\alpha T(e,e,x)$, the equation $\ip{w}{w}=0$ gives $2ab+t^2=0$. If $a=0$ then $t=0$, and $0=\tr L_e^2=6b^2$ gives $b=0$. Also $0=\tr L_z^2=6c^2$, as required.
+
+If $a\ne0$ use the same basis shear to put $t=0$, whence $b=0$. The four zero entries $\ip{e}{Me},\ip{e}{Mz},\ip{z}{Mz},\ip{e}{Mf}$ now read $2au=ag=6c^2=ah+2c^2=0$ by~\eqref{eq:slices}. This leaves only $a$, giving $M=0$, a contradiction.
+
+\paragraph{Rank two.} The kernel is an isotropic line: it equals $\operatorname{im}M^2$ by nilpotence and rank two, and $M$ is self-adjoint. Choose a generator $e$ and complete the basis. Since $Me=0$ and $\tr M=0$, the symmetric tensor of $M$ is $\alpha(ez^t+ze^t)+\beta ee^t$ with $\alpha\ne0$. Replacing $z$ by $z+\beta e/(2\alpha)$ and adjusting $f$ by the shear removes $\beta$. Thus
+\[
+ M=\alpha(ez^t+ze^t),\qquad \ip{w}{x}=2\alpha T(e,z,x),\qquad tc+2b^2=0,
+\]
+where the last equation is isotropy of $w$. Write $M_{ij}=\ip{i}{Mj}$ for the covariant entries. From~\eqref{eq:slices},
+\begin{align*}
+ 0=M_{ee}&=2au+6b^2+4ct, & 0=M_{ez}&=ag+2bc-3ut,\\
+ 0=M_{zz}&=16bu+6c^2+2gt, & 0=M_{ef}&=ah+7bu+2c^2+2gt,\\
+ \alpha=M_{zf}&=-3bg+2cu+ht. &&
+\end{align*}
+In particular $au=b^2$.
+
+\newpage
+If $a\ne0$, rescale $T$ alone to make $a=1$; this merely changes the nonzero scalar $\alpha$ in the normal form of $M$. We have $u=b^2$ and $g=3b^2t-2bc$. Substitution into $M_{zz}=0$, using $tc=-2b^2$, gives
+\[
+ 0=8b^3+3c^2+3b^2t^2-2bct=3(c-bt)^2.
+\]
+Thus $c=bt$, $bt^2=-2b^2$, and $g=b^2t$. Now $M_{ef}=0$ gives $h=-7b^3-4b^2t^2=b^3$. Consequently $M_{zf}=-3b^3t+2b^3t+b^3t=0$, impossible.
+
+If $a=0$, we have $b=0$ and $tc=0$. For $t=0$ the equation $M_{zz}=0$ forces $c=0$, contradicting $M_{zf}\ne0$. Hence $t\ne0$, $c=0$, and $M_{ez}=M_{zz}=0$ give $u=g=0$. The only remaining entries in the table are
+\[
+ T(e,e,z)=t,\qquad T(f,f,f)=h,\qquad ht=\alpha\ne0.
+\]
+
+\paragraph{The last test.} A nonzero summand on $Q$ must use the two allowed vertex types $eez$ and $fff$ six and four times, respectively: each $e$ pairs with an $f$ and there are ten vertices. Every such summand is $t^6h^4$ since the nonzero entries of the inverse Gram matrix are one. It remains to exhibit one.
+
+Call the unexpanded vertex $o$, and write the three triangles as $(x_i,y_i,z_i)$ for $i\in\mathbb Z/3$. The external edges can be named $ox_i$ and $y_i z_{i+1}$. Put type $fff$ at $o$ and all three $y_i$. Each remaining vertex has exactly two neighbors of type $fff$, so use $e$ toward those neighbors and $z$ on the remaining edge $x_i z_i$. This is a nonzero summand. Hence $Z_Q(T)$ is a positive integer times $t^6h^4$, contrary to the hypothesis. This proves Theorem~\ref{th:main}.\hfill$\square$
+
+\paragraph{Scope.} By the all-graph result in the proof of~\cite[Theorem 1]{P}, the common zero set is therefore the orthogonal null cone in these dimensions. The proof above of the graph equivalence does not use that identification. It neither asserts minimality of the list nor gives a three-connected criterion in higher dimensions. This is an anonymous proof draft, not a claim of priority, peer review or formal verification.
+
+\begin{thebibliography}{9}\footnotesize\raggedright
+\bibitem{C} Companion draft, \emph{Ten polyhedral tests for the null cone of a ternary cubic}, \texttt{v11/ternary.tex}.
+\bibitem{P} Companion draft, \emph{Which spin targets are blind to every cubic parity twist?} Theorem 1, \texttt{v10/parity.tex}.
+\end{thebibliography}
+\end{document}

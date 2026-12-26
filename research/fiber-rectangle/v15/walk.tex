@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Unbiased thinning on a simplex: one law for all linear tests}
+\newcommand{\shortTitle}{Unbiased thinning on a simplex}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\heading{Unbiased thinning on a simplex:\\one law for all linear tests}
+\begin{abstract}
+A probability vector on $N$ labels can be thinned, one label at a time, to an unbiased random vector on $m$ labels. We obtain the finite-population variance factor $(N-m)/(m(N-1))$ simultaneously for every real-valued test of the labels, with a strict improvement for nonuniform inputs if $1<m<N$. The optimal one-deletion law is unique and has exactly one atom inside each facet. We characterize the extremizers for a prescribed Euclidean loss, deduce a rigidity theorem for rank-one measurements and give a matrix second-moment bound for random subgraphs.
+\end{abstract}
+
+\section{The statistical problem}
+Let $p$ be in the interior of the probability simplex $\Delta_N$ on $N\ge2$ labels. Write
+\[
+ C(p)=\diag(p)-pp^t,\qquad c_{N,m}=\frac{N-m}{m(N-1)}.
+\]
+A sample of $m$ independent labels gives an empirical probability vector of covariance $C(p)/m$. When $p$ is uniform, sampling without replacement instead gives $c_{N,m}C(p)$. Our samples can use unequal, nonnegative weights summing to one. We require every label weight to be unbiased; neither the weights nor the sampled labels may depend on the test used afterwards.
+
+\begin{theorem}[Simultaneous thinning]\label{th:path}
+There is a finite martingale $W_N=p,W_{N-1},\ldots,W_1$ in that time order, with nested supports of sizes $N,N-1,\ldots,1$, such that
+\begin{equation}\label{eq:path}
+                    \Cov(W_m)\preceq c_{N,m} C(p).
+\end{equation}
+For nonuniform $p$ the inequalities can all be strict on $\one^\perp$ for $1<m<N$. For uniform $p$ each constant is best possible even without nesting and allowing at most $m$ nonzero coordinates.
+\end{theorem}
+Thus $f^tW_m$ estimates $\sum_i p_i f_i$ with variance at most $c_{N,m}\operatorname{Var}_{i\sim p}(f_i)$ for every $f\in\RR^N$. The theorem concerns variance, not a simultaneous high-probability bound on all errors.
+
+\paragraph{Sharpness test.}
+For uniform $p$, any unbiased $m$-sparse probability vector $W$ satisfies
+\[
+ \tr\Cov(W)=\EE\|W\|^2-1/N\ge 1/m-1/N=c_{N,m}\tr C(p).
+\]
+Equality in the trace requires equal weights on exactly $m$ labels. To meet the matrix bound one must then have equality as matrices, i.e., the inclusion probabilities of all singletons and pairs must match those of a uniform $m$-subset. A uniformly random deletion order attains all budgets.
+
+\newpage
+\section{One deletion for a fixed geometry}
+We first sharpen the centered simplex walk of \cite[Section 3]{F} by keeping the actual variance rather than a circumradius bound. This step may use the geometry; the next section removes that dependence.
+
+\begin{lemma}\label{lem:one}
+Let $v_1,\ldots,v_N$ be Euclidean vectors, $x=\sum p_i v_i$, and $V=\sum p_i\|v_i-x\|^2>0$. Among laws on the boundary of $\Delta_N$ with mean $p$, the minimum of $\EE\|\sum W_i v_i-x\|^2$ is at most $V/(N-1)^2$. For $N\ge3$ equality holds precisely when $p$ is uniform and the vertices form a regular simplex.
+\end{lemma}
+\begin{proof}
+If the vertices are affinely dependent, move in opposite directions along a nonzero affine dependence until hitting the boundary. Choose the two probabilities to preserve the mean; the error is zero. Otherwise work in the $b=N-1$ dimensional affine hull. Let $g_i$ be the gradients of the barycentric coordinates. Differentiation gives
+\[
+ \sum_i g_i=0,\qquad \sum_i(v_i-x)g_i^t=I_b.
+\]
+Walk from $x$ in direction $-g_i/\|g_i\|$ to the first boundary hit, at distance $0<t_i\le p_i/\|g_i\|$. Give this hit probability proportional to $\|g_i\|/t_i$. The mean displacement vanishes, so the hit has barycentric coordinates $W$ of mean $p$. Its mean squared error is
+\[
+ \frac{\sum_i\|g_i\|t_i}{\sum_i\|g_i\|/t_i}
+ \le \frac1{\sum_i\|g_i\|^2/p_i}\le \frac V{b^2}.
+\]
+The last inequality applies Cauchy--Schwarz to $b=\sum_i\langle v_i-x,g_i\rangle$.
+
+If the minimum attains the bound, equality forces $g_i=(b/V)p_i(v_i-x)$. Since $\langle g_i,v_j-x\rangle=\delta_{ij}-p_i$, the loss at any $w\in\Delta_N$ is then
+\[
+ \Big\|\sum_i w_i v_i-x\Big\|^2=\frac Vb\bigg(\sum_i \frac{w_i^2}{p_i}-1\bigg).
+\]
+Write $u^{(i)}_j=p_j\mathbf 1_{j\ne i}/(1-p_i)$. The law with atoms $u^{(i)}$ of masses $q_i=(1-p_i)/b$ has mean $p$ and attains the displayed bound by substitution. Suppose $N\ge3$ and $p_i>p_j$. Choose $k\notin\{i,j\}$. Transfer a small amount $\epsilon e_k$ from $q_i u^{(i)}$ to $q_j u^{(j)}$, using the new row sums as probabilities and normalizing the rows as atoms. This preserves the mean and keeps both atoms on the boundary. For a row $z$ its contribution to the expected sum of squares is $F(z)=(\sum_l z_l^2/p_l)/(\sum_l z_l)$. As $\partial_k F(q_i u^{(i)})=1/(1-p_i)$, the transfer has strictly negative cost derivative $1/(1-p_j)-1/(1-p_i)$. This contradicts optimality. Thus $p$ is uniform and the loss formula gives a regular simplex. Conversely the trace test of Section~1 applies to a regular simplex after translation and scaling.
+\end{proof}
+
+\newpage
+\section{The unique minimax deletion kernel}
+Let $T=\one^\perp$. In this section matrices act on $T$; $C=C(p)$ is positive definite there. Define $\alpha(p)$ as the smallest $a$ such that a boundary law with mean $p$ has covariance $\preceq aC$.
+
+\begin{theorem}\label{th:kernel}
+The optimal law is unique. It has one atom in the relative interior of each facet, all of positive mass, and covariance exactly $\alpha(p)C$. Moreover
+\[
+ 0<\alpha(p)\le (N-1)^{-2},
+\]
+strictly on the right if $N\ge3$ and $p$ is nonuniform.
+\end{theorem}
+\begin{proof}
+The feasible covariances $K$ form a compact convex set: take the convex hull of $(w,ww^t)$ over boundary points, slice at first moment $p$, and subtract $pp^t$ from the second moment. This also gives finite realizations. A zero covariance is impossible. By finite-dimensional convex minimax \cite{S},
+\begin{equation}\label{eq:dual}
+ \alpha(p)=\min_{D\in K}\max_{H\succeq0,\ \tr(HC)=1}\tr(HD)
+          =\max_{H\succeq0,\ \tr(HC)=1}\min_{D\in K}\tr(HD).
+\end{equation}
+Indeed the inner maximum on the left tests every direction, and the test set is compact and convex. On the right apply Lemma~\ref{lem:one} to $v_i=H^{1/2}(e_i-p)$, for which $V=1$. The maximum is attained, giving also strictness. Every maximizing $H$ is positive definite on $T$: singularity would give affinely dependent vertices and zero inner minimum. Fix one such $H$. Any optimal covariance satisfies $D\preceq\alpha C$ and $\tr(HD)\ge\alpha$, so $D=\alpha C$.
+
+To see why the law itself is unique, set $h(w)=(w-p)^tH(w-p)$. The minimum expected boundary cost at prescribed mean $y$ is a finite convex function on $\Delta_N$, equal to $\alpha$ at $p$. A supporting affine function $\ell$ at the interior point $p$ satisfies $\ell(w)\le h(w)$ on the boundary. Every optimal law is supported at equality, since its expected cost is $\ell(p)$. Completing the square, the contacts are the closest boundary points to some center $z$ in the affine hull, in the $H$ metric. If $z$ is outside or on the simplex, the nearest point is unique by convex projection, impossible for mean $p$. Thus $z$ is interior.
+
+The closed metric ball centered at $z$ up to first contact lies in the simplex. Each facet hyperplane has at most one point of contact, and no contact lies in two facets: a positive-radius ellipsoid has a unique tangent hyperplane at each boundary point. Thus there are at most $N$ contacts. But $D=\alpha C$ has rank $N-1$, so any optimal law needs at least $N$ affinely spanning contacts. All are used, and their masses are the unique barycentric coordinates of $p$.
+\end{proof}
+
+\newpage
+\section{Implementation and iteration}
+\paragraph{A finite convex program.}
+One need not optimize over probability measures to find the kernel. Form an $N\times N$ entrywise nonnegative matrix $Z$ with zero diagonal, $Z\one=p$, and put $q=Z^t\one$. Minimize $a$ subject to
+\[
+ \begin{pmatrix}pp^t+aC(p)& Z\\ Z^t&\diag(q)\end{pmatrix}\succeq0.
+\]
+Column $i$ represents an atom $Z_{:i}/q_i$ omitting label $i$, with mass $q_i$; discard zero columns. The Schur complement on the positive masses gives precisely the required covariance bound. Theorem~\ref{th:kernel} guarantees that this form is sufficient. Alternatively, group boundary points by a missing coordinate and replace each group by its conditional mean, which can only reduce covariance.
+
+\paragraph{An exact nonuniform example.}
+For $p=(1/2,1/4,1/4)$, uniqueness and symmetry give atoms
+\[
+ (0,1/2,1/2),\quad (x,0,1-x),\quad (x,1-x,0)
+\]
+with probabilities $q,(1-q)/2,(1-q)/2$, where $x=1/[2(1-q)]$. By exact proportionality of covariances, the variance ratios on the tests $e_1$ and $e_2-e_3$ agree:
+\[
+ \frac{q}{1-q}=\frac{2(1/2-q)^2}{1-q}.
+\]
+Thus $q=(3-\sqrt5)/4$ and $\alpha(p)=\sqrt5-2<1/4$. In particular, simply dropping a label and renormalizing the remaining original weights need not be optimal.
+
+\begin{proof}[Proof of Theorem~\ref{th:path}]
+Apply the kernel conditionally on the current support, starting at $p$. Writing $D_r=\Cov(W_r)$, the total covariance identity and $\EE C(W_r)=C(p)-D_r$ yield
+\[
+ C(p)-D_{r-1}\succeq\big(1-(r-1)^{-2}\big)(C(p)-D_r).
+\]
+The product of these factors from $r=N$ down to $m+1$ is $N(m-1)/(m(N-1))=1-c_{N,m}$. Strictness in the initial step propagates until the last factor vanishes. Section~1 proved sharpness.
+\end{proof}
+
+\begin{corollary}[Scalar rigidity]\label{cor:scalar}
+With the notation of Lemma~\ref{lem:one} and $1<m<N$, the minimum unbiased $m$-sparse mean squared error is at most $c_{N,m}V$. Equality holds exactly for uniform weights on a regular simplex.
+\end{corollary}
+\begin{proof}
+Use the geometry-specific law of Lemma~\ref{lem:one} for the first deletion, then the simultaneous kernels, holding still if already below the next budget. For the linear map $Aw=\sum_i w_i v_i$, apply the recursion above to $\tr(A(C(p)-D_r)A^t)$ from $r=N-1$ onwards. This propagates any strict first-step gain. The regular case is again the trace test.
+\end{proof}
+
+\newpage
+\section{Rank-one measurements: a sharp purity test}
+Fix $d\ge2$. Let $P_i$ be rank-one orthogonal projectors on $\CC^d$ and $p_i>0$ with $\sum p_iP_i=I/d$. Thus $d p_iP_i$ form a measurement. For $W$ a random probability vector with $\EE W=p$ and at most $m$ nonzero entries, set $X=\sum W_iP_i$. Its mean squared Frobenius error is $\EE\tr(X^2)-1/d$, the excess expected purity. We minimize this quantity over laws of $W$, not over estimators with arbitrary matrix outputs.
+
+\begin{theorem}\label{th:sic}
+For $1<m<d^2$ the minimum excess expected purity is at most
+\[
+                  (1-1/d)c_{d^2,m}.
+\]
+Equality holds if and only if, after merging repeated projectors, the measurement is symmetric informationally complete (SIC): $d^2$ equally weighted rays with $\tr(P_iP_j)=1/(d+1)$ for $i\ne j$.
+\end{theorem}
+\begin{proof}
+Merging duplicates does not change the minimum: a merged coefficient can be assigned to one original label at random in proportion to the original probabilities. Work henceforth with distinct projectors. The polytope of probabilities representing $I/d$ has extreme points with affinely independent support, hence size $s\le d^2$ in the trace-one Hermitian space. First draw an extreme point with mean $p$; its matrix mean is still $I/d$. If $s\le m$ keep it; otherwise apply Corollary~\ref{cor:scalar} conditionally with $V=1-1/d$. The factor $c_{s,m}$ increases strictly with $s$ for $m>1$.
+
+If the bound is attained, \emph{every} extreme point must have size $d^2$ and be uniform on a regular simplex: any given extreme point can be used with positive probability because $p$ has full support (subtract a small multiple and renormalize). The common off-diagonal overlap is $1/(d+1)$ by pairing the barycenter equation with one vertex.
+
+Fix such a simplex and suppose there is another ray $P$. It has an affine expansion $P=\sum b_iP_i$ in the simplex basis. Pairing with $P_i$ gives $b_i=((d+1)\tr(PP_i)-1)/d<1$. Put $B=\max_i b_i>0$. Starting from the uniform simplex, give $P$ weight $t=1/(d^2B)$ and the old rays weights $1/d^2-t b_i$. These are nonnegative and represent $I/d$. At least one old vertex with nonzero expansion coefficient disappeared, so the new support is affinely independent by uniqueness of the expansion. This gives an extreme point with $t>1/d^2$, a contradiction.
+
+Conversely, on a SIC the purity at weights $w$ is $(1+d\sum w_i^2)/(d+1)$, minimized under the budget by equal weights on $m$ rays. A uniform $m$-subset is unbiased and attains the bound.
+\end{proof}
+\noindent For example, the four qubit projectors $(I+u\cdot\sigma)/2$ with Pauli matrices $\sigma$ and $u=(\pm1,\pm1,\pm1)/\sqrt3$ of positive sign product give minimum purity $2/3$ at $m=2$. No existence assertion in arbitrary dimension is needed.
+
+\newpage
+\section{Relative Laplacian errors and their extremizers}
+Consider a connected simple graph on $n$ vertices with $N$ edges of positive conductances $a_e$, and put $r=n-1$. Work on $\one^\perp$ (extending operators by zero on its orthogonal complement when applied to ambient vectors), where the graph Laplacian $L=\sum_e a_e b_e b_e^t$ is invertible; $b_e$ is an oriented incidence vector. Write
+\[
+ h_e=\sqrt{a_e}L^{-1/2}b_e,\qquad p_e=\|h_e\|^2/r,\qquad u_e=h_e/\|h_e\|.
+\]
+Then $\sum_e h_e h_e^t=I_r$, so $p$ is a probability vector. Reweight each edge to $a_e W_e/p_e$ for a random probability vector of mean $p$. The resulting Laplacian $\widehat L$ is unbiased and its relative version $H=L^{-1/2}\widehat L L^{-1/2}=r\sum W_e u_e u_e^t$ has trace exactly $r$ in every draw.
+
+\begin{theorem}\label{th:graph}
+For $1<m<N$ one can keep $m$ edges with
+\[
+ \EE[(H-I)^2]\preceq (r-1)c_{N,m}I_r.
+\]
+Among the above unbiased trace-preserving laws on at most $m$ edges, the minimum of $\EE\|H-I\|_F^2$ equals $r(r-1)c_{N,m}$ exactly for trees of arbitrary conductances and cycles of equal conductances. For all other graphs it is strictly smaller.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{th:path} to the vector-valued test $e\mapsto r u_e u_e^t x$ for any fixed $x$. Its variance is $(r-1)\|x\|^2$, giving the matrix inequality. By Corollary~\ref{cor:scalar} on the matrices $r u_e u_e^t$, equality for the optimal trace requires and suffices that $p$ be uniform and $|u_e^t u_f|=\gamma$ constant for $e\ne f$. The rays are distinct by simplicity and invertibility. Put $\rho=r/N$; then $\sum u_e u_e^t=I/\rho$, hence $(N-1)\gamma^2=1/\rho-1$.
+
+If $N=r$, the graph is a tree and the $h_e$ form an orthonormal basis. Otherwise $\gamma>0$. At a vertex $v$, orient incident edges with positive entry at $v$. They have pairwise inner product $+\gamma$: the potential $L^{-1}b_e$ is maximal at its positive source by the discrete maximum principle (harmonic elsewhere except for its sink), so the relevant drops are nonnegative and cannot vanish. With $t_e=\sqrt{a_e}$, pair $\sum_{f\ni v}t_f u_f=L^{1/2}e_v/\sqrt\rho$ with each $u_e$ incident at $v$ to obtain
+\[
+ (1/\rho-1+\gamma)t_e=\gamma\sum_{f\ni v} t_f.
+\]
+Thus all conductances agree by connectivity and all degrees equal $k$ with $(k-1)\gamma=1/\rho-1$. Substituting $N=nk/2$ gives
+\[
+ 0=(k-1)^2r-(N-r)(N-1)=-k(k-2)(n-2)^2/4.
+\]
+Hence $k=2$. Conversely for a cycle with equal conductances oriented cyclically, the Gram matrix of the $h_e$ is the orthogonal projection with kernel spanned by $\one$, proving both conditions.
+\end{proof}
+
+\noindent This controls mean square, not the spectral error of every draw: deleting one edge disconnects a tree. For a strict example, on the unweighted $K_4$ choose a uniform perfect matching and split the mass equally. Each edge appears with probability $1/3$, and its partner has an orthogonal ray since $L=4I$ on $\one^\perp$. The squared error is $9/2-3=3/2<12/5$, optimal by rank and trace. See \texttt{walk.py} for exact checks of the examples.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{F} Companion manuscript, Finite readout budgets: Hesse equality and a four-dimensional obstruction, Part XIV, \texttt{finite.tex}.
+\bibitem{S} M. Sion, On general minimax theorems, \emph{Pacific J. Math.} 8 (1958), 171--176. \doi{10.2140/pjm.1958.8.171}.
+\end{thebibliography}
+\end{document}

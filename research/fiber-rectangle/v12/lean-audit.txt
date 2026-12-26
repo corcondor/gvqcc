@@ -1,0 +1,120 @@
+NCV.CardyXII.trace_adjoint.{u_1} {I : Type u_1} {d : I → ℕ} (m : I → ℂ) [Fintype I] (hm : ∀ (i : I), m i ≠ 0)
+  (z : NCV.CardyXII.ClosedAlg I) (A : NCV.CardyXII.OpenAlg d) :
+  (NCV.CardyXII.epsA m) ((NCV.CardyXII.iota d) z * A) = (NCV.CardyXII.epsZ m) (z * (NCV.CardyXII.iotaStar d m) A)
+NCV.CardyXII.cardy.{u_1} {I : Type u_1} {d : I → ℕ} (m : I → ℂ) [DecidableEq I] [Fintype I]
+  (A : NCV.CardyXII.OpenAlg d) : (NCV.CardyXII.iota d) ((NCV.CardyXII.iotaStar d m) A) = NCV.CardyXII.doubleCut m A
+NCV.CardyXII.cardy_unique.{u_1} {I : Type u_1} {d : I → ℕ} (m : I → ℂ) [DecidableEq I] [Fintype I]
+  (hd : ∀ (i : I), 0 < d i) (hm : ∀ (i : I), m i ≠ 0) (w : NCV.CardyXII.ClosedAlg I)
+  (f : NCV.CardyXII.OpenAlg d → NCV.CardyXII.ClosedAlg I)
+  (hadj :
+    ∀ (z : NCV.CardyXII.ClosedAlg I) (A : NCV.CardyXII.OpenAlg d),
+      (NCV.CardyXII.epsA m) ((NCV.CardyXII.iota d) z * A) = (NCV.CardyXII.weightedSum w) (z * f A))
+  (hcut : ∀ (A : NCV.CardyXII.OpenAlg d), (NCV.CardyXII.iota d) (f A) = NCV.CardyXII.doubleCut m A) :
+  f = ⇑(NCV.CardyXII.iotaStar d m) ∧ w = fun i => m i ^ 2
+NCV.CardyXII.genus_insertion.{u_1} {I : Type u_1} (m : I → ℂ) [DecidableEq I] [Fintype I] (hm : ∀ (i : I), m i ≠ 0)
+  (g : ℕ) (z : NCV.CardyXII.ClosedAlg I) :
+  (NCV.CardyXII.epsZ m) (z * NCV.CardyXII.handle m ^ g) = ∑ i, z i * m i ^ (2 - 2 * ↑g)
+NCV.CardyXII.genus_marked.{u_1} {I : Type u_1} (m : I → ℂ) [DecidableEq I] [Fintype I] (hm : ∀ (i : I), m i ≠ 0) (g : ℕ)
+  (i : I) : (NCV.CardyXII.epsZ m) (NCV.CardyXII.projection i * NCV.CardyXII.handle m ^ g) = m i ^ (2 - 2 * ↑g)
+NCV.GenusXII.face_charge {n : ℕ} (f : NCV.GenusXII.Face n) : 2 * n ≤ NCV.GenusXII.Counts.charge n f.counts
+NCV.GenusXII.rim_genus {n R H F V E g : ℕ} (hn : 4 ≤ n) (nonempty : 0 < V) (p : NCV.GenusXII.IndexProfile n R H)
+  (d : NCV.GenusXII.Incidences n R H F) (hv : V = R + H) (he : 2 * E = 3 * V) (euler : V + F + 2 * g = 2 + E) :
+  ∃ t, 0 < t ∧ H = n * t ∧ V = 4 * n * t ∧ 2 + (n - 4) * t ≤ 2 * g ∧ (n + 1) / 2 - 1 ≤ g
+NCV.GenusXII.wheel_sharp {n F g : ℕ} (hn : 4 ≤ n) (d : NCV.GenusXII.Incidences n (3 * n) n F)
+  (euler : 4 * n + F + 2 * g = 2 + 6 * n) (known : 4 + 2 * (n / 2) ≤ F) : g = (n + 1) / 2 - 1 ∧ F = 4 + 2 * (n / 2)
+NCV.HandleXII.C_action (r : Bool) (a : NCV.HandleXII.Letter) :
+  NCV.HandleXII.run (NCV.HandleXII.C r) [a] =
+    match r, a with
+    | true, NCV.HandleXII.Letter.p =>
+      [[NCV.HandleXII.Letter.P, NCV.HandleXII.Letter.P], [NCV.HandleXII.Letter.P, NCV.HandleXII.Letter.P]]
+    | true, NCV.HandleXII.Letter.P =>
+      [[NCV.HandleXII.Letter.p, NCV.HandleXII.Letter.p], [NCV.HandleXII.Letter.p, NCV.HandleXII.Letter.p]]
+    | x, x_1 => []
+NCV.HandleXII.D_action (r : Bool) (a b : NCV.HandleXII.Letter) :
+  NCV.HandleXII.run (NCV.HandleXII.D r) [a, b] =
+    match r, a, b with
+    | true, NCV.HandleXII.Letter.P, NCV.HandleXII.Letter.P => [[NCV.HandleXII.Letter.p], [NCV.HandleXII.Letter.p]]
+    | true, NCV.HandleXII.Letter.p, NCV.HandleXII.Letter.p => [[NCV.HandleXII.Letter.P], [NCV.HandleXII.Letter.P]]
+    | x, x_1, x_2 => []
+NCV.HandleXII.handle_eq (r t : Bool) :
+  NCV.HandleXII.handle r t = if (r && t) = true then 4 • NCV.HandleXII.projection else 0
+NCV.HandleXII.handle_trace (r t : Bool) : (NCV.HandleXII.handle r t).trace = if (r && t) = true then 8 else 0
+NCV.SewXII.rank_rectangle_add_one.{u_1, u_2, u_4} {I : Type u_1} {J : Type u_2} {F : Type u_4} [Field F]
+  (K : Matrix I J F) (a : I) (b : J) [Fintype I] [Fintype J] (hp : K a b ≠ 0) :
+  (NCV.SewXII.rectangle K a b).rank + 1 = K.rank
+NCV.SewXII.memory_lower_bound.{u_1, u_2, u_4, u_5} {I : Type u_1} {J : Type u_2} {F : Type u_4} [Field F]
+  (K : Matrix I J F) (a : I) (b : J) [Fintype I] [Fintype J] {R : Type u_5} [Fintype R] (hp : K a b ≠ 0)
+  (P : Matrix I R F) (Q : Matrix R J F) (h : K = P * Q) : (NCV.SewXII.rectangle K a b).rank + 1 ≤ Fintype.card R
+NCV.SewXII.pair_difference.{u_1, u_3, u_4} {I : Type u_1} {V : Type u_3} {F : Type u_4} [CommRing F] [AddCommGroup V]
+  [Module F V] (B : LinearMap.BilinForm F V) (x : I → V) (a i j : I) :
+  (B (NCV.SewXII.difference B x a i)) (NCV.SewXII.difference B x a j) =
+    NCV.SewXII.gram B x a a *
+      (NCV.SewXII.gram B x a a * NCV.SewXII.gram B x i j - NCV.SewXII.gram B x i a * NCV.SewXII.gram B x a j)
+NCV.SewXII.rank_gram_difference_add_one.{u_1, u_3, u_4} {I : Type u_1} {V : Type u_3} {F : Type u_4} [Field F]
+  [Fintype I] [AddCommGroup V] [Module F V] (B : LinearMap.BilinForm F V) (x : I → V) (p : I)
+  (hp : NCV.SewXII.gram B x p p ≠ 0) :
+  (NCV.SewXII.gram B (NCV.SewXII.difference B x p)).rank + 1 = (NCV.SewXII.gram B x).rank
+'NCV.CardyXII.iota_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.iotaStar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.iota_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.epsA_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.weightedSum_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.epsZ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.epsA_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.trace_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.matrix_double_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.projection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.projection_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.matrixUnit_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.matrixUnit_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.mem_range_iota_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.iota_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.epsA_matrixUnit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.open_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.epsA_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.cardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.weightedSum_projection_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.closed_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.epsZ_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.cardy_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.handle_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.handle_pow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.genus_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.genus_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CardyXII.genus_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.change_eq_same_outward' does not depend on any axioms
+'NCV.GenusXII.cyclic_switches' depends on axioms: [propext, Quot.sound]
+'NCV.GenusXII.run_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.pathCost_eq' depends on axioms: [propext, Quot.sound]
+'NCV.GenusXII.cyclic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.face_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.hub_good_le' does not depend on any axioms
+'NCV.GenusXII.hub_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.trivalent_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.euler_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.genus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.genus_bound_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.index_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.rim_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GenusXII.wheel_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HandleXII.dual_involutive' does not depend on any axioms
+'NCV.HandleXII.triples_nodup' does not depend on any axioms
+'NCV.HandleXII.run_append' depends on axioms: [propext, Quot.sound]
+'NCV.HandleXII.C_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HandleXII.D_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HandleXII.DC_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HandleXII.handle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HandleXII.handle_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.pair_difference' depends on axioms: [propext, Quot.sound]
+'NCV.SewXII.gram_difference' depends on axioms: [propext, Quot.sound]
+'NCV.SewXII.column_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.rank_scaled_rectangle_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.rank_rectangle_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.rank_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.memory_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.rank_gram_difference_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.rank_gram_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.rank_gram_difference_add_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.rank_gram_difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SewXII.gram_memory_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Five states identify almost all graphs}
+\newcommand{\shortTitle}{Five states identify almost all graphs}
+\input{../v4/paper/layout}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\prof}{\operatorname{prof}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\begin{document}
+\heading{Five states identify almost all graphs}
+\begin{abstract}
+With probability tending to one, a graph sampled from $G(n,p)$ for fixed $0<p<1$ is determined up to isomorphism among all simple graphs by its full five-state homomorphism polynomial. Two singleton colors and three ordered degree intervals reveal an induced subgraph on the vertices with unique neighbor counts into the intervals. We show how to combine several such subgraphs without knowing the correspondence between them. A shorter seven-state proof uses just one partition. In a sparser regime down to mean degree of order $(\log n)^2/(\log\log n)^3$, a growing partition gives identification with $O(\log n/\log\log n)$ states. We also give a deterministic logarithmic-state criterion using full neighbor-degree profiles.
+\end{abstract}
+
+\section{What is determined?}
+For a finite simple graph $G$ put
+\[
+ \PP_q(G)=\sum_{\sigma:V(G)\to[q]}
+ \prod_{v\in V(G)} h_{\sigma(v)}\prod_{uv\in E(G)}A_{\sigma(u),\sigma(v)}.
+\]
+The activities and upper triangle of the symmetric interaction, including its diagonal, are independent indeterminates. Say that $\PP_q$ \emph{identifies} $G$ if $\PP_q(H)=\PP_q(G)$ implies $H\cong G$ for every finite simple graph $H$. The comparison graph need not be random. Write $G(n,p)$ for independent edges of probability $p$ on $n$ labeled vertices. Throughout, with high probability means with probability tending to one as $n\to\infty$.
+
+\begin{theorem}[Identification by degree intervals]\label{th:main}
+Let $p=p(n)\in(0,1)$, $\mu=np(1-p)$, and let $b\ge3$ be a fixed integer. With high probability $\PP_{b+2}$ identifies $G(n,p)$ under either condition:
+\begin{enumerate}
+\item $n^2=o(\mu^{b/2})$;
+\item $n^2\log n=o(\mu^{(b+2)/2})$.
+\end{enumerate}
+In particular, for fixed $p$ the first condition gives seven states and the second gives five. At $p=1/2$ the conclusion concerns the uniform distribution on labeled graphs.
+\end{theorem}
+
+The distinction from worst-case reconstruction matters. Markstr\"om \cite[Section 5]{M} asked about the least order of a nonisomorphic pair with equal $\PP_q$. Such pairs exist at every fixed state count; see Wang \cite{W} and the companion drafts \cite{VIII,IX}. Theorem~\ref{th:main} does not bound their least order beyond the general injective-coloring bound, or assert that five is optimal.
+
+Canonical labeling of random graphs by degrees and neighborhoods has a long history \cite{BES,G}. See also degree-profile matching \cite{D} and the use of counts into a fixed number of degree-defined sets to label a subset of vertices \cite{K}. Our question is how to recover enough of this information from the spin polynomial, which names neither the vertices nor their neighborhoods. We prove the probability estimates used below and make no priority claim.
+
+\section{Extracting the labeled subgraph}
+Let $d(v)$ denote full graph degree. A \emph{view} $B=(B_1,\ldots,B_b)$ is a partition of the possible degrees $0,\ldots,n-1$ into consecutive intervals, in increasing order. Put
+\[
+ \prof_B(v)=\bigl(\#\{w\sim v:d(w)\in B_j\}\bigr)_{j=1}^b.
+\]
+Its coordinates sum to $d(v)$. Write $U_B$ for the set of vertices whose profile occurs exactly once.
+
+\begin{lemma}[Two singleton colors]\label{lem:extract}
+For $n\ge2$, $\PP_{b+2}$ determines the multiset
+\[
+ \left\{\!\left\{\bigl(\prof_B(u),\prof_B(v),\mathbf 1_{uv\in E}\bigr): u\ne v\right\}\!\right\}
+\]
+for each view separately, with ordered pairs. In particular it determines the graph induced on $U_B$ with its vertices named by their profiles.
+\end{lemma}
+\begin{proof}
+A monomial records all class sizes and all edge counts within and between classes. The sum of degrees in a class counts its internal edges twice and its outgoing edges once. The activity degree gives $n$, and the degree histogram follows by using just two colors, one of size one. Extra colors may be suppressed by setting their activities to zero.
+
+Use the first two colors for single vertices $u,v$. Read their degrees. In the remaining degree multiset, obtained by deleting these two degrees, compute the size and degree sum of every interval. Retain just those monomials in which each of the other $b$ colors has its prescribed size and degree sum. This forces the entire assignment outside $u,v$: the union of the first $j$ interval colors has the minimum possible degree sum for its size. It consists of exactly the vertices in those intervals, since no degree is split at a boundary. This holds also for empty classes. Conversely the prescribed assignment always passes, once per ordered pair.
+
+Read the singleton-to-interval edge counts and add the contribution of $uv$, if present, to the appropriate coordinate at each endpoint. Summing coefficients gives the claimed multiset. The first marginal divided by $n-1$ gives profile multiplicities. For two distinct profiles of multiplicity one the adjacency bit is then unambiguous.
+\end{proof}
+
+\section{One view and several views}
+In the probability arguments $\mu\to\infty$. Choose a fixed finite list of distinct real numbers $a$ and use thresholds
+\[
+ t_a=\left\lfloor (n-1)p+a\sqrt{\mu}\right\rfloor,
+\]
+with a cut immediately after degree $t_a$. For large $n$ the thresholds are distinct and interior. In each view use $b-1$ thresholds, disjoint from those used in the other views. A \emph{fine interval} is an interval given by all thresholds together.
+
+\begin{lemma}[Stable groups]\label{lem:groups}
+There is a constant $c>0$ such that the following event $\mathcal E$ has high probability. For every set $S$ of at most six vertices and every fine interval $I$, the set
+\[
+ W_I(S)=\{x\notin S:[d_{G-S}(x),d_{G-S}(x)+|S|]\subseteq I\}
+\]
+has size at least $cn$. The condition for a given $S$, denoted $\mathcal E_S$, is measurable from $G-S$ alone.
+\end{lemma}
+\begin{proof}
+In each fine interval shrink both ends by six integer positions and count vertices whose full degrees lie in this smaller interval. The degree is $\Bin(n-1,p)$, so the central limit theorem for bounded independent summands with total variance tending to infinity gives a strictly positive limiting proportion in expectation. The counts concentrate on scale $o(n)$: for distinct vertices their degrees share only their mutual edge. Given this edge, the remaining degree contributions are independent $\Bin(n-2,p)$ variables. Changing the edge changes the conditional interval probability by at most twice the largest point mass, which is $O(\mu^{-1/2})$. Thus the covariance is $O(\mu^{-1})$, by conditioning on the shared edge, and the variance of each count is $o(n^2)$. Chebyshev's inequality applies to the fixed list of intervals. Deleting $S$ removes at most six counted vertices and lowers each other degree by at most six, proving the simultaneous assertion.
+
+Here and below the binomial point-mass bound for $N\ge cn$ follows, for example, by Fourier inversion. The maximum is at most
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}
+ \exp\bigl(-2Np(1-p)\sin^2(t/2)\bigr)\,dt=O(\mu^{-1/2}),
+\]
+using $\sin(|t|/2)\ge |t|/\pi$ on the integration interval.
+\end{proof}
+
+We need a bound allowing the same competitor to cause ties in several views. Each view has its own thresholds, but all use degrees in the same graph.
+
+\begin{lemma}[Simultaneous ties]\label{lem:ties}
+Fix a vertex $v$ and $r$ distinct other vertices $w_1,\ldots,w_r$. Assign $h$ distinct views to these competitors, one competitor per view, using each competitor at least once, where $1\le r\le h\le5$. Let $S=\{v,w_1,\ldots,w_r\}$. The probability that $\mathcal E_S$ holds and $v$ has the same profile as the assigned competitor in every assigned view is
+\[
+ O\bigl(\mu^{-(r+(b-1)h)/2}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Expose $G-S$. If $\mathcal E_S$ fails there is nothing to count. Otherwise expose the edges internal to $S$ and all edges from $S$ to vertices outside $S$ not in any $W_I(S)$. Each outside vertex now has a known fine interval: either all its incident edges are known or its interval is stable. Reveal the remaining edges from $v$, which fixes $d(v)$.
+
+On the tie event all vertices of $S$ have degree $d(v)$, since each competitor ties in at least one view. Hence for the purpose of testing necessary equalities, every contribution from an internal edge of $S$ is computable by putting its endpoints in the interval of $d(v)$. This is a necessary condition, not conditioning the unexposed edges on any degree.
+
+Suppose $w_i$ is assigned $h_i$ views. Its total degree and its cumulative neighbor counts through the $(b-1)h_i$ distinct cuts of these views must equal those of $v$. Taking differences, these equations prescribe a sum of the remaining edge indicators at $w_i$ in each of $1+(b-1)h_i$ disjoint intervals. The prescribed values subtract all exposed and internal contributions. Each interval is a union of fine intervals and contains at least $cn$ stable vertices. Thus each sum is binomial with point probabilities $O(\mu^{-1/2})$. The sums are independent across intervals and across competitors, since they use disjoint unexposed edges. Multiplication gives the bound.
+\end{proof}
+
+For one view, the first condition of Theorem~\ref{th:main} now suffices. On $\mathcal E$ a tie requires one of the events counted by Lemma~\ref{lem:ties} with $r=h=1$. The union bound is $O(n^2\mu^{-b/2})=o(1)$, and $\Pr(\mathcal E^c)=o(1)$. Lemma~\ref{lem:extract} then gives the whole graph. In particular five degree intervals and two singletons suffice for fixed $p$.
+
+\section{Matching the views without vertex names}
+We first give the rigidity estimate that will allow different views to be used together. A partial isomorphism is an isomorphism between two induced subgraphs of the same graph, not necessarily with the same vertex set.
+
+\begin{lemma}[Large partial isomorphisms]\label{lem:rigid}
+Assume $\mu/\log n\to\infty$. Let $D$ be a nonnegative integer with $D\log n=o(\mu)$. With high probability every partial isomorphism of $G(n,p)$ on at least $n-2D$ vertices fixes its entire domain pointwise.
+\end{lemma}
+\begin{proof}
+Consider a fixed injection $\phi$ on a domain of size $N\ge n-2D$, moving $m\ge1$ points. At most $\binom{N-m}{2}+m/2$ unordered domain pairs are fixed as sets. Thus at least $m(N-1-m/2)\ge mn/3$ pairs $e$ for large $n$ impose nontrivial equalities between the edge indicators at $e$ and $\phi(e)$. In the multigraph of these constraints on unordered pairs, each vertex has degree at most two, since the pair map is injective. A greedy matching takes at least a third of the constraints. The matched equalities are independent, each of probability $1-2p(1-p)$, so the chance the injection works is at most $\exp(-2m\mu/9)$.
+
+There are at most $(2D+1)n^{2D}$ domains and at most $n^{2m}$ choices of moved vertices and images per domain. The union bound tends to zero, by summing the geometric series over $m\ge1$ and using $D\log n=o(\mu)$.
+\end{proof}
+
+\begin{lemma}[Assembly]\label{lem:assemble}
+Suppose each of an odd number of views has $|U_B|\ge n-D$, each vertex belongs to a strict majority of the $U_B$, and every partial isomorphism of $G$ on at least $n-2D$ vertices fixes its domain pointwise. Then $\PP_{b+2}$ identifies $G$.
+\end{lemma}
+\begin{proof}
+If $H$ has the same polynomial, Lemma~\ref{lem:extract} gives an induced embedding $f_B:G[U_B]\to H$ for each view, by equal profiles. Any two images overlap in at least $n-2D$ vertices. On the corresponding domain the map $f_C^{-1}f_B$ is a partial isomorphism of $G$, hence fixes every point. Thus each covered vertex of $H$ has just one preimage in $G$ across all the views, although a priori the same vertex of $G$ could have several images. All $n$ vertices of $G$ occur, so by cardinality the preimage map is bijective. Every two vertices of $G$ occur together in some view by the strict majority property. Their adjacency or nonadjacency is therefore preserved by this bijection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, second condition]
+Take nine views with disjoint threshold lists. If a vertex is outside the unique-profile set in at least five views, choose five such views and a tying competitor in each. On $\mathcal E$, grouping the choices according to the number $r$ of different competitors, Lemma~\ref{lem:ties} bounds the probability of any such failure by
+\[
+ O\left(\sum_{r=1}^5 n^{1+r}\mu^{-(r+5(b-1))/2}\right)
+ = O(n^6\mu^{-5b/2}).
+\]
+Indeed $n/\sqrt\mu\ge1$. This is $o(1)$ since $\mu^{(b+2)/2}\gg n^2\log n$ under the hypothesis and $6-10b/(b+2)\le0$ for $b\ge3$.
+
+For each view the expectation of $\mathbf 1_{\mathcal E}(n-|U_B|)$ is $O(n^2\mu^{-b/2})$, by counting ordered tied pairs. This is $o(\mu/\log n)$. Choose an integer $D$ satisfying
+\[
+ 1+n^2\mu^{-b/2}=o(D),\qquad D=o(\mu/\log n),
+\]
+for instance by rounding the geometric mean of the two scales. Markov's inequality and $\Pr(\mathcal E^c)=o(1)$ show that all nine sets have size at least $n-D$ with high probability. Lemmas~\ref{lem:rigid} and~\ref{lem:assemble} finish the proof.
+\end{proof}
+
+\section{A deterministic criterion with more states}
+The full neighbor-degree profile $L(v)$ lists, for each $d\in\{0,\ldots,n-1\}$, the number of neighbors of degree $d$. Unlike the interval argument for random graphs, the next bound uses no separation estimate for a fixed number of intervals.
+
+\begin{proposition}\label{prop:full}
+For $n\ge2$ put $k=\lfloor\log_2(2n(n-1))\rfloor$. The polynomial $\PP_{k+3}$ determines the joint multiset of $L(u),L(v)$ and the adjacency bit over ordered distinct pairs. It identifies any graph in which all $L(v)$ are distinct.
+\end{proposition}
+\begin{proof}
+Replace each profile by its cumulative sums through degrees $0,\ldots,n-1$, an invertible change. Any $k$ coordinates of the two cumulative profiles use at most $k$ cuts, hence at most $k+1$ intervals. By Lemma~\ref{lem:extract} all these marginal counts are known, even separately for each adjacency bit.
+
+For completeness, a nonzero finite signed table whose marginals on at most $k$ coordinates vanish has at least $2^{k+1}$ support points. For $k=0$ its total is zero, so it has at least two. Otherwise split on a coordinate varying on the support. At least two nonzero slices remain, each with vanishing marginals through $k-1$, proving the claim by induction. This sparse recovery argument is also used for a different choice of labels in \cite{P}. For either adjacency bit the difference of two candidate tables has support at most $2n(n-1)<2^{k+1}$, so must vanish. Unique profiles then identify the graph as in Lemma~\ref{lem:extract}.
+\end{proof}
+
+\section{A growing partition for sparse graphs}
+Johnston, Kronenberg, Roberts and Scott \cite[Section 6.1, proof of Lemma 3.5]{J} prove uniqueness of full neighbor-degree profiles in a sparse range starting at a large constant times $(\log n)^2/(\log\log n)^3$ in mean degree. For smaller orders of mean degree, Gaudio, R\'acz and Sridhar \cite[Theorem 1.1]{G} prove the existence of repeated rooted two-neighborhoods, which also forces repeated profiles. Here we give an interval version at the former scale with fewer states than Proposition~\ref{prop:full}. Logarithms in this section are natural.
+
+\begin{theorem}\label{th:sparse}
+Put $R=\log n/\log\log n$ and $b=\lceil 12R\rceil$. If $\mu=np(1-p)\ge 10^6 R^2/\log\log n$, then with high probability $\PP_{b+2}$ identifies $G(n,p)$.
+\end{theorem}
+\begin{proof}
+For $\mu>n^{9/10}$ use the one-view conclusion of Theorem~\ref{th:main} with five intervals and suppress unused colors. Otherwise write $m=(n-1)p$ and take the $b$ integer centers
+\[
+ d_j=\lfloor m\rfloor+6(j-\lceil b/2\rceil),\qquad 1\le j\le b.
+\]
+Use cuts after $d_j+3$ for $j<b$. For large $n$, each interval contains all integers from $d_j-2$ to $d_j+2$, since $|d_j-m|\le 50R$ and both $m$ and $n-1-m$ are much larger than $R$.
+
+Uniformly over the centers, the degree point mass is at least
+\begin{equation}\label{eq:mass}
+ c\mu^{-1/2}(\log n)^{-1/8}
+\end{equation}
+for some absolute $c>0$. Indeed, writing $N=n-1$ and $x=d_j/N$, Stirling's bounds for $\binom{N}{d_j}p^{d_j}(1-p)^{N-d_j}$ give a lower bound of
+\[
+ \frac{c_0}{\sqrt{Nx(1-x)}}\exp\left(-N\left[x\log\frac{x}{p}+(1-x)\log\frac{1-x}{1-p}\right]\right).
+\]
+Here $Nx(1-x)\sim\mu$. By $\log t\le t-1$ the bracket is at most $(x-p)^2/(p(1-p))$. Thus its product with $N$ is at most $2(50R)^2/\mu\le (\log\log n)/8$, proving~\eqref{eq:mass}.
+
+The variance of the number of vertices at any one center is $O(n)$. Indeed the shared-edge covariance argument in Lemma~\ref{lem:groups} gives the sharper bound $p(1-p)O(\mu^{-1})=O(1/n)$ for two indicators, retaining the variance of the shared Bernoulli variable. Chebyshev's inequality and a union bound over the centers give failure probability $O(b\mu(\log n)^{1/4}/n)=o(1)$ for the event that each count is at least half its lower bound in expectation.
+
+On this event, for every pair $S=\{u,v\}$ each interval has at least $M=c_1 n\mu^{-1/2}(\log n)^{-1/8}$ stable vertices as in Lemma~\ref{lem:groups}, for some $c_1>0$: full degree $d_j$ suffices outside $S$. As before, for a fixed pair test only this stable-size condition on $G-S$, not the event about full degrees. The exposure proof of Lemma~\ref{lem:ties} for one competitor and one view gives probability at most
+\[
+ \left(\frac{C}{\sqrt{Mp(1-p)}}\right)^b
+ \le \left(C(\log n)^{-3/8}\right)^b=n^{-9/2+o(1)}
+\]
+for a tie together with that condition. Here $C$ is absolute by the Fourier bound, and $Mp(1-p)=c_1\sqrt{\mu}(\log n)^{-1/8}\ge (\log n)^{3/4}$ for large $n$. A union bound over pairs and Lemma~\ref{lem:extract} conclude the proof.
+\end{proof}
+
+\newpage
+\section{Counting isomorphism types}
+\begin{corollary}\label{cor:types}
+Among all isomorphism types of simple graphs of order $n$, the fraction identified by $\PP_5$ tends to one. In particular the number of distinct five-state polynomials divided by the number of types tends to one.
+\end{corollary}
+\begin{proof}
+Let $G$ have the uniform labeled distribution, $a(G)=|\operatorname{Aut}(G)|$, and $F$ be failure of identification. For $D=0$ the union bound in Lemma~\ref{lem:rigid} sums the probabilities of individual nonidentity automorphisms, so it proves $\mathbb E(a(G)-1)=o(1)$. Each type has $n!/a(G)$ labelings. Thus the failure fraction for uniform types is
+\[
+ \frac{\mathbb E[a(G)\mathbf 1_F]}{\mathbb E a(G)}\le \Pr(F)+\mathbb E(a(G)-1)=o(1)
+\]
+by Theorem~\ref{th:main}. Identified types contribute distinct polynomials.
+\end{proof}
+
+The conclusions concern the information in exact formal polynomials, not the cost of computing them, or reconstruction from one numerical interaction. The interval profiles alone are constant on regular graphs, so the method does not give a worst-case state bound for that class.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, \arx{1401.6335v2}, Section 5.
+\bibitem{W} Y. Wang, Strict State Hierarchies for Graph Homomorphism Polynomials, Zenodo preprint, version 1.0, \doi{10.5281/zenodo.23235575}.
+\bibitem{VIII} Companion Part VIII, Quadratic witnesses for spin polynomial collisions, review draft, \texttt{v8/gates.tex}.
+\bibitem{IX} Companion Part IX, A strict spin hierarchy on cubic bipartite graphs, review draft, \texttt{v9/cubic.tex}.
+\bibitem{BES} L. Babai, P. Erd\H os and S. M. Selkow, Random graph isomorphism, \doi{10.1137/0209047}.
+\bibitem{G} J. Gaudio, M. Z. R\'acz and A. Sridhar, Average-case and smoothed analysis of graph isomorphism, \arx{2211.16454v2}.
+\bibitem{D} J. Ding, Z. Ma, Y. Wu and J. Xu, Efficient random graph matching via degree profiles, \doi{10.1007/s00440-020-00997-4}.
+\bibitem{K} S. Kiselev, A. Kupavskii, O. Verbitsky and M. Zhukovskii, On anti-stochastic properties of unlabeled graphs, \arx{2112.04395}, proof strategy for Theorem 1.1.
+\bibitem{P} Companion Part X, Restrictions on minimal spin polynomial collisions, review draft, \texttt{v10/plateau.tex}.
+\bibitem{J} T. Johnston, G. Kronenberg, A. Roberts and A. Scott, Shotgun assembly of random graphs, \arx{2211.14218v2}, Section 6.1.
+\end{thebibliography}
+\end{document}

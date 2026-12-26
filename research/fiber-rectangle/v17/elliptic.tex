@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{One rectangle on a complex elliptic curve: curvature, continued fractions and finite readout}
+\newcommand{\shortTitle}{One rectangle on an elliptic curve}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+Consider a complex elliptic curve with a chosen period basis. We ask what can be reconstructed by translating a single rectangle without changing its shape. For a unitary line connection we characterize invisibility of curvature and the residual flat periods. Continued fractions control two separate instabilities: aliasing of the integer degree and inversion of the nonconstant curvature. At a fixed Fourier bandwidth $K$ we determine all optimal side lengths for absolute error in the integrated flux. They force a minimum of $4K^2$ dimensions for an exact matrix realization of the corresponding constant unit-flux commutator. We give a second, meromorphic realization via the Weierstrass addition identity and separate ordinary spectral differentiation from covariant transport.
+\end{abstract}
+
+\section{Four corners on an elliptic curve}
+Let $\Im\tau>0$ and $E_\tau=\CC/(\ZZ+\tau\ZZ)$ with coordinates $z=x+\tau y$, $x,y\in\RR/\ZZ$. The marked periods matter: a different basis changes the experiment. By the classical uniformization $z\mapsto(\wp(z),\wp'(z))$, the same complex curve is the smooth projective cubic $v^2=4u^3-g_2u-g_3$. We use the complex analytic description throughout.
+
+\paragraph{A meromorphic, genuinely elliptic table.}
+Away from poles, the Weierstrass sigma addition identity \cite[23.10.3]{DLMF} says
+\[
+ K(u,v)=\frac{\sigma(u+v)\sigma(u-v)}{\sigma(u)^2\sigma(v)^2}
+             =\wp(v)-\wp(u).
+\]
+Although sigma is quasi-periodic, this normalized table is elliptic in both arguments. Thus it is additively separated, but not necessarily multiplicatively separated. On any finite samples it factors as $(1,-\wp(u))(\wp(v),1)^t$ and
+\[
+ \det K_{\{u,u'\},\{v,v'\}}=(\wp(u)-\wp(u'))(\wp(v)-\wp(v')).
+\]
+The rank is exactly two when both lists have at least two distinct $\wp$-values. Every three-by-three minor vanishes. Distinct points need not give distinct rows: $u$ and $-u$ have the same image. Whenever the unordered pair of rows and columns has no zero entry the multiplicative rectangle is a cross-ratio on the projective line. This shows why the choice of local symmetry precedes a vanishing test.
+
+\paragraph{A smooth experiment on the same curve.}
+We next use the four oriented edges of a translated rectangle, not the four meromorphic evaluations. Write $\e(t)=\exp(2\pi i t)$, with angles measured in turns. A unitary line connection is locally $\nabla=d-2\pi i A$. Its curvature is $-2\pi i F\,dx\wedge dy$, and the degree $n=\int_{[0,1]^2}F$ is an integer. With these conventions positive boundary orientation gives the scalar holonomy
+\begin{equation}\label{eq:W}
+ W_{a,b}(x,y)=\e((H_{a,b}F)(x,y)),\qquad
+ H_{a,b}F=\int_0^a\!\int_0^b F(x+s,y+t)\,dt\,ds,
+\end{equation}
+for $0<a,b<1$. Pulling back to the rectangle in the plane makes Stokes' formula valid also across a period seam. Multiplying adjacent holonomies cancels their shared edge. A gauge phase at any corner cancels with its inverse. The local generators obey $[\nabla_x,\nabla_y]=-2\pi i F$; ordinary mixed partials of a scalar commute and are not this commutator.
+
+One can realize any smooth real $F$ of integral mean: the potential $n x\,dy$ on the plane changes by the gauge differential $n\,dy$ across the $x$ seam, with consistent corner phases since $n$ is integral. The zero-mean remainder is the curl of a periodic one-form, for instance by dividing its nonzero Fourier coefficients by the Laplacian eigenvalues and differentiating. Equivalently, unitary line bundles on a torus are classified by their degree, and the flat freedom for a fixed curvature is $H^1(E_\tau;\RR)/H^1(E_\tau;\ZZ)$ \cite{BT}.
+
+\paragraph{An elliptic curvature of degree two.}
+Let $f=\wp_\tau$ and pull back the degree-one bundle on the Riemann sphere with its normalized Fubini--Study curvature. In these coordinates the resulting density is
+\[
+ F_\wp(x,y)=\frac{\Im\tau}{\pi}\frac{|\wp_\tau'(z)|^2}{(1+|\wp_\tau(z)|^2)^2}.
+\]
+Indeed $\pi^{-1}(1+|w|^2)^{-2}d\Re w\,d\Im w$ has integral one by polar coordinates. The reciprocal coordinate $1/w$ gives the same expression, so the apparent pole is removable. Generic values have two preimages, hence the integral is two by change of variables. Thus the same degree-two map that identifies opposite sample points above supplies a nonconstant curvature field. The following inverse problem applies to it, not only to constant fields.
+
+\section{A single shape and its exact kernel}
+Let $\|s\|_{\TT}$ be distance to the nearest integer. Put
+\[
+ h_m(a)=\begin{cases}a&m=0,\\(\e(ma)-1)/(2\pi i m)&m\ne0.\end{cases}
+\]
+For Fourier mode $(m,l)$ the multiplier of $H_{a,b}$ is $h_m(a)h_l(b)$. The zero frequency is $ab$; modes on the axes are included.
+
+\begin{theorem}[One-shape reconstruction]\label{th:one}
+Suppose the entire translated field~\eqref{eq:W} is available.
+\begin{enumerate}
+\item Two smooth curvatures of integral means have the same field exactly when their degree difference $j$ satisfies $jab\in\ZZ$ and the nonconstant coefficients of their difference are supported on modes with $h_m(a)h_l(b)=0$.
+\item All curvatures, without a degree bound, are distinguished if and only if $a,b,ab$ are irrational. Given the degree, only the first two conditions are needed.
+\item Under the three conditions, adding the holonomies of two fixed generating loops at one base point determines the connection up to unitary gauge. Neither flat period is determined by contractible rectangles alone.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Equality says that $H_{a,b}(F-F')$ is integer-valued. A continuous map from a connected torus to $\ZZ$ is constant. Its mean is $jab$ and Fourier comparison gives the other conditions. A rational side loses a nonconstant mode at its denominator. Rational area loses a nonzero integral degree even if both sides are irrational, for example $a=b=1/\sqrt2$. All counterexamples can be realized by the potentials above. For the final assertion identify the equal-degree bundles; the two connections differ by a closed real one-form. Equality of the two loop phases means integral periods. Exponentiating its path integral gives a well-defined gauge. Conversely any constants times $dx,dy$ change the two periods independently without changing curvature.
+\end{proof}
+
+\paragraph{A finite precision issue.}
+A genuine rectangle field admits a real periodic lift $L=H_{a,b}F$; different continuous lifts differ by a constant integer. The class of its mean $\int L\bmod1$ is $nab\bmod1$, whereas its nonzero Fourier coefficients are independent of the choice. Taking the mean of principal arguments without unwrapping is not equivalent. A proposed circle field with nonzero winding cannot be such a rectangle field. Even a lift with admissible mean may fail to come from a smooth field if division by small Fourier multipliers destroys smoothness.
+
+\begin{proposition}[Exact degree resolution]\label{pr:degree}
+For $|n|\le N$ with integer $N\ge1$, the minimum separation of possible mean angles is
+\[
+          s_N=\min_{1\le j\le 2N}\|jab\|_{\TT}.
+\]
+A continuous angular perturbation of sup norm below $s_N/2$ preserves unique degree recovery when $s_N>0$. At $s_N/2$ uniform recovery can fail. For an irrational area and a convergent denominator $q_j\le2N<q_{j+1}$ of its simple continued fraction, $s_N=\|q_jab\|_{\TT}$, using the last denominator in a tie.
+\end{proposition}
+\begin{proof}
+Use a continuous short-arc lift of the perturbation, which exists under the asserted bound; its mean changes by at most the same amount. Nearest-neighbor classification proves sufficiency. For sharpness take constant fields with a closest pair of degrees and their common midpoint phase on the shorter arc. The denominator formula is the best-approximation theorem of the second kind \cite{Khin}. For clarity, if a real number has consecutive convergents $p_j/q_j,p_{j+1}/q_{j+1}$, the integer vectors $(p_j,q_j),(p_{j+1},q_{j+1})$ form a unimodular basis. In that basis an integer vector with second coordinate in $(0,q_{j+1})$ either is a positive multiple of the first, or has nonzero coefficients of opposite signs. The two convergent errors have opposite signs, proving the required lower bound on the absolute error.
+\end{proof}
+For unrestricted integer degrees there is no uniform positive noise threshold even at irrational area. Dirichlet approximation gives differences arbitrarily close to an integer.
+
+\section{Differentiation matrices and the scalar rectangle}
+Take $2K+1$ equispaced points on each marked period, $K\ge1$. On trigonometric polynomials of coordinate frequencies $|m|,|l|\le K$ use the unitary Fourier synthesis matrix $U_{jm}=\e(jm/(2K+1))/\sqrt{2K+1}$. The spectral differentiation matrix and integration matrix on one period are
+\[
+ D_K=U\diag(2\pi i m)U^*,\qquad
+ J_a=U\diag(h_m(a))U^*=\int_0^a\exp(sD_K)\,ds.
+\]
+Set $D_x=D_K\otimes I$, $D_y=I\otimes D_K$ in the chosen order of coordinates. On this band the following are exact identities on samples, not finite-difference approximations:
+\begin{align*}
+ H_{a,b}&=J_a\otimes J_b,\\
+ (\exp(aD_x)-I)(\exp(bD_y)-I)&=H_{a,b}D_xD_y.
+\end{align*}
+The left side of the second identity is the additive rectangular difference. Thus an ordinary mixed derivative produces the zero-marginal part of a flux experiment. In general one must also keep the mean and the two single-coordinate components; the mixed derivative alone misses them. This is the continuous version of the face decomposition in \cite{Core}. Sampling the exponential of a band-limited lift need not be band-limited. The reconstruction below uses the lift, not a linear transform of wrapped samples. A sufficient unwrapping condition on a grid is that adjacent lifted changes including the seam have absolute value strictly below $1/2$ turn, with room for noise. Summing principal increments on a spanning tree then recovers all grid values up to one integer. The non-tree edges test consistency.
+
+\begin{theorem}[Sharp amplification and optimal shape]\label{th:best}
+For arbitrary deterministic $L^2$ perturbations of the lift, let $\kappa_K$ be the least worst-case error amplification of an exact linear inverse on the band. For the constant coefficient either allow real means in the linear problem or recover the integer degree separately. Inverting the full band gives
+\[
+ \kappa_K(a,b)=M_K(a)M_K(b),\quad
+ M_K(a)=\max\left\{1/a,\ \max_{1\le m\le K}\frac{\pi m}{|\sin\pi ma|}\right\},
+\]
+with value infinity at a zero denominator. The same value holds on the zero-mean band whenever both factors are finite. Moreover
+\[
+ \min_{0<a,b<1}\kappa_K(a,b)=\pi^2 K^2,
+\]
+and the minimizers are exactly those with each side in $\{1/(2K),1-1/(2K)\}$.
+\end{theorem}
+\begin{proof}
+Unitary diagonalization gives the norm; a single frequency or a real conjugate pair attains it. The first nonzero mode already dominates $1/a$ since $|\sin\pi a|\le\pi a$. Mode $K$ costs at least $\pi K$ in each dimension. Equality forces $a=c/(2K)$ with $c$ odd. If $g=\gcd(c,2K)>1$, then $g\ge3$ and $2K/g\le K$ is invisible. Otherwise choose the smallest absolute representative of $c^{-1}$ modulo $2K$ and write $m$ for its absolute value. Unless $c\equiv\pm1$, $2\le m\le K$ and
+\[
+             |\sin\pi ma|=\sin(\pi/(2K))<2/K\le m/K,
+\]
+contradicting equality. Conversely $a=1/(2K)$ works by $\sin(\pi x/2)\ge x$ for $0\le x\le1$. Its reflection has identical nonzero magnitudes and also works. Repeat for $b$.
+\end{proof}
+The normalization matters: these are absolute errors in integrated turns, with no division by area and no cost for perimeter. Rational minimizers recover a bounded band from an absolute lift, or after resolving the degree separately. Without this proviso the wrapped constant still aliases. Restricting to the three irrationalities of Theorem~\ref{th:one} gives the same infimum by density and continuity, but it is not attained.
+
+\paragraph{Continued-fraction resonances.}
+Let $a$ be irrational and let $q_j\le K<q_{j+1}$ be its consecutive denominators. The same approximation argument gives
+\[
+ \frac{\pi q_j}{\sin(\pi\|q_j a\|_{\TT})}\le M_K(a)
+ \le\frac{\pi K}{\sin(\pi\|q_j a\|_{\TT})}.
+\]
+Equality holds on both sides when $K=q_j$. If $a,b$ have bounded partial quotients, then $\kappa_K(a,b)=\Theta_{a,b}(K^4)$: the convergent errors are between $1/(q_j+q_{j+1})$ and $1/q_{j+1}$, and bounded ratios make $q_j$ comparable to $K$. For a Liouville side no fixed power of $K$ bounds the norm. These statements concern a fixed probe, in contrast to choosing a new shape for every band.
+
+\section{From flux to the size of a finite representation}
+The covariant derivatives on sections are not the commuting scalar differentiation matrices above. Indeed $\tr[A,B]=0$ for finite square matrices, so the commutator of two such matrices cannot equal a nonzero scalar times identity over $\CC$. Nevertheless a constant flux can be represented by the \emph{multiplicative} commutator of a clock and a shift. We measure only the one central phase relation, not all parallel transports on the elliptic curve.
+
+\begin{theorem}[Finite readout]\label{th:clock}
+For $d\ge1$ and real $\theta$,
+\[
+ \min_{U,V\in U(d)}\|UVU^*V^*-\e(\theta)I\|_\op
+            =2\sin\!\left(\frac{\pi\|d\theta\|_{\TT}}d\right).
+\]
+In particular exact representation exists precisely when $d\theta\in\ZZ$. At any optimal shape of Theorem~\ref{th:best} the least dimension for the constant unit-degree phase is $4K^2$. For constant degree $n$ it is $4K^2/\gcd(n,4K^2)$.
+\end{theorem}
+\begin{proof}
+The determinant of the commutator is one. Write its eigenphases as $\theta+t_j$ in turns with $|t_j|\le1/2$. Then $\sum t_j\equiv-d\theta$ modulo one, so $\max|t_j|\ge\|d\theta\|_{\TT}/d$. Unitary normality gives the chord bound. For equality choose a nearest integer $m$ to $d\theta$, the clock $Ue_j=\e(mj/d)e_j$ and shift $Ve_j=e_{j+1\bmod d}$. Their commutator is $\e(m/d)I$. For the optimal shapes both side numerators are coprime to $2K$, hence the area has reduced denominator $4K^2$. Apply the exact criterion to $\theta=nab$.
+\end{proof}
+
+\paragraph{One resonance, three readings.}
+Let $a=b=\alpha=(\sqrt5-1)/2$, so $\theta=\alpha^2=1-\alpha$. For Fibonacci denominators $K=2,3,5,8,13,\ldots$ let $r_K=\|K\alpha\|_{\TT}$. Take degree range $|n|\le\lceil K/2\rceil$; for $K\ge3$ the next denominator is greater than $2\lceil K/2\rceil$. The range separation is $r_K$, the curvature amplification is $(\pi K/\sin\pi r_K)^2$, and the $K$-dimensional unit-degree matrix error is $2\sin(\pi r_K/K)$. The same continued-fraction return makes the integral degree harder to distinguish, amplification worse, and the finite commutator approximation better.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$K$ & $r_K$ & fixed $\kappa_K$ & best $\kappa_K$ & matrix error\\\midrule
+3 & .145898 & 453.70 & 88.83 & .304381\\
+5 & .090170 & 3158.38 & 246.74 & .113250\\
+8 & .055728 & 20819.65 & 631.65 & .043765\\
+13 & .034442 & 143024.09 & 1667.96 & .016646\\\bottomrule
+\end{tabular}
+\end{center}
+For $K=8$ the shape $1/16$ by $1/16$ has optimal integrated-error amplification. The exact central commutator needs at least 256 dimensions, and degrees differing by 256 alias. This contrast is not a qubit lower bound for estimating a known scalar phase.
+
+\paragraph{Scope.}
+All Fourier norms and the cost of the square band refer to period coordinates, not an isometry-invariant Euclidean radius. The smooth theory uses all translates. The finite-dimensional theorem presumes a band limit and a consistent lift. A general nonabelian connection requires path ordering, and its holonomy does not obey~\eqref{eq:W}. The companion Lean module verifies algebraic kernel, trace, dimension and telescoping identities; it does not formalize elliptic uniformization or the analytic inverse theorem.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/23.10.E3}{23.10.3}, Weierstrass addition theorem.
+\bibitem{BT} R. Bott and L. W. Tu, Differential Forms in Algebraic Topology, Springer, 1982 (cohomology and characteristic classes).
+\bibitem{Khin} A. Ya. Khinchin, Continued Fractions, Dover edition, 1997, Chapter II.
+\bibitem{Core} Companion, A calculus of rectangular observations, \texttt{core.tex}.
+\end{thebibliography}
+\end{document}

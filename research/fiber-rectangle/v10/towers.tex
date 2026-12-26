@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Nonvanishing tensor contractions on high-girth expander covers}
+\newcommand{\shortTitle}{Nonvanishing on expander covers}
+\input{../v4/paper/layout}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\heading{Nonvanishing tensor contractions\\on high-girth expander covers}
+\begin{abstract}
+A single nonzero complex tensor contraction on a connected simple cubic bipartite graph gives an infinite tower of nonzero contractions of the same tensor. The covers have logarithmic girth and uniform edge expansion. First we find an odd prime for which every regular cover with a $p$-group of deck transformations preserves nonvanishing. We then construct covers by reducing a free matrix group modulo powers of that prime. Only the expansion step uses the theorem of Bourgain and Varj\'u. By Wang's parity formula, any fixed spin target separating the uncolored CFI pair over one such base separates pairs that Weisfeiler--Leman refinement fails to distinguish up to dimension linear in their order.
+\end{abstract}
+
+\section{From one witness to a tower}
+Let $T\in\Sym^3(\mathbb C^d)$ and let $B$ be a finite connected simple cubic bipartite graph. With $e_1(v),e_2(v),e_3(v)$ its three edges at $v$, write
+\[
+ Z_B(T)=\sum_{a:E(B)\to[d]}\ \prod_{v\in V(B)}
+ T_{a(e_1(v)),a(e_2(v)),a(e_3(v))}.
+\]
+This uses the standard \emph{bilinear} pairing, not complex conjugation. We require $Z_B(T)\ne0$, not merely $T\ne0$. A cover is locally bijective on incident edges. A connected cover is regular if its deck transformations act transitively, hence freely and transitively, on each vertex fiber.
+
+\begin{theorem}\label{th:tower}
+If $Z_B(T)\ne0$, there is an odd prime $p$ with the following properties.
+\begin{enumerate}
+\item Every finite connected regular cover $H\to B$ with a $p$-group as deck group satisfies $Z_H(T)\ne0$.
+\item There is a tower $\cdots\to B_3\to B_2\to B_1=B$ of such covers of $B$. They are simple cubic bipartite graphs of orders $n_j\to\infty$. For some $c,h>0$ independent of $j$,
+\[
+ \operatorname{girth}(B_j)\ge c\log n_j,\qquad
+ |\partial X|\ge h|X|\quad (X\subseteq V(B_j),\ |X|\le n_j/2),
+\]
+where $\partial X$ consists of the edges with exactly one endpoint in $X$.
+\end{enumerate}
+\end{theorem}
+The choice of prime can depend on the witness. The covers after that choice depend only on $B$ and $p$. Neither the signs nor the magnitudes of the complex contractions are controlled.
+
+\newpage
+\section{One reduction works for all covers}
+For a finite connected regular cover $H\to B$ with group $P$ of order $p^a$, the following is a polynomial congruence in the independent symmetric tensor entries $x$:
+\begin{equation}\label{eq:frob}
+ Z_H(x)\equiv Z_B(x)^{|P|}\pmod p.
+\end{equation}
+Indeed $P$ acts on the edge colorings of $H$. Each orbit contributes its size times a single monomial. Nontrivial orbits have size divisible by $p$. The fixed colorings are exactly the pullbacks from $B$, since $P$ is transitive on the lifts of each edge. Each base vertex has $|P|$ lifts, so a pullback contributes the $|P|$-th power of its base monomial. Summing these powers gives \eqref{eq:frob} by Frobenius.
+
+For the given complex tensor, take a maximal ideal of the nonzero subring
+\[
+ R=\mathbb Z[1/2,\ T_{abc}\ (1\le a\le b\le c\le d),\ 1/Z_B(T)]\subseteq\mathbb C.
+\]
+The residue field $K$ is finite. To recall why, a field finitely generated as a ring cannot have characteristic zero: it would be a finitely generated algebra over $\mathbb Q$, hence a number field by Zariski's lemma. Its ring generators would all be integral over $\mathbb Z[1/N]$ for some $N\ge1$, whereas the reciprocal of a prime not dividing $N$ is not integral there. In positive characteristic Zariski's lemma gives a finite extension of the prime field. Here $p=\operatorname{char}K$ is odd and the reduction of $Z_B(T)$ is a unit. Equation~\eqref{eq:frob} proves the first assertion of Theorem~\ref{th:tower}. This works even for transcendental entries. Inverting a product gives the same conclusion simultaneously for any finite list of nonzero evaluations.
+
+\section{Congruence covers and their girth}
+Fix a spanning tree of $B$. Orient the $r=|E(B)|-|V(B)|+1=|V(B)|/2+1$ edges outside the tree. We need $r\ge2$ free generators, all congruent to the identity modulo $p$. Put
+\[
+ U=\begin{pmatrix}1&p\\0&1\end{pmatrix},\qquad
+ L=\begin{pmatrix}1&0\\p&1\end{pmatrix},\qquad
+ s_i=U^iLU^{-i}\quad(0\le i<r).
+\]
+The matrices $U,L$ freely generate a free group. In their fractional linear action, every nonzero power of $U$ takes $|x|<1$ into $|x|>1$, and every nonzero power of $L$ does the reverse. Both kinds take $x=1$ strictly into their respective destination sets since $p\ge3$. Hence no nonempty alternating product of nonzero powers fixes $1$. The $s_i$ also freely generate: in a reduced product of their nonzero powers with adjacent indices distinct, consecutive powers of $L$ are separated by nonzero powers of $U$.
+
+\newpage
+Write $\Gamma=\langle s_0,\ldots,s_{r-1}\rangle$ and let $P_j$ be its image modulo $p^j$, $j\ge1$. These are finite $p$-groups: $P_1$ is trivial, and the kernel of reduction from level $j+1$ to $j$ embeds in the additive group of matrices over $\mathbb F_p$ by $I+p^j D\mapsto D\bmod p$. Also
+\[
+ p^{j-1}\le |P_j|\le p^{4j},
+\]
+using the order of $L$ modulo $p^j$ for the lower bound.
+
+On $V(B)\times P_j$, lift a tree edge $uv$ to $(u,g)(v,g)$ for every $g$. Lift the $i$-th oriented edge $uv$ outside the tree to $(u,g)(v,g\bar s_i)$, where bars denote images in $P_j$. Forget orientations. This is a simple cubic bipartite cover $B_j$. It is connected since paths within a tree copy give access to every generator and its inverse. Left multiplication on the second coordinate acts freely and transitively on fibers, giving the full deck group since a deck transformation fixing a vertex is the identity. Reduction gives the maps between levels. In particular $n_j=|V(B)|\,|P_j|$ tends to infinity and every $Z_{B_j}(T)$ is nonzero.
+
+A cycle of length $\ell$ upstairs projects to a nonempty closed walk without immediate reversals. Reading just the oriented edges outside the tree, with inverse letters for reverse traversals, gives a nontrivial word: a walk in the tree alone cannot close without a reversal, nor can two inverse traversals of one edge be separated only by a closed walk in the tree. Thus the word gives a matrix $W\ne I$ over $\mathbb Z$, yet $W\equiv I\pmod{p^j}$ because its lift closes. For the maximum absolute row sum norm set $C=\max_{i,\pm}\|s_i^{\pm1}\|>1$. Then
+\[
+ p^j\le\|W-I\|\le C^\ell+1.
+\]
+This gives the logarithmic girth bound independently of expansion.
+
+\section{Expansion}
+The Zariski closure of $\Gamma$ over $\mathbb C$ contains both one-parameter unipotent groups through $s_0$ and $s_1$: the integer powers of each are dense in the corresponding algebraic line. Their fixed lines are distinct, spanned by $(0,1)$ and $(p,1)$. In a basis of these two vectors the groups are the full upper and lower unitriangular subgroups, which generate $\SL_2(\mathbb C)$ by elementary row operations.
+
+Apply Bourgain--Varj\'u \cite[Theorem~1]{BV} to the fixed symmetric set $S=\{s_i^{\pm1}:0\le i<r\}$ in $\SL_2(\mathbb Z)$. The Cayley graphs of the \emph{images} $P_j$ with generators $\bar S$ have uniform edge expansion for all sufficiently large $j$. We use the arbitrary-modulus assertion, not surjectivity onto the full matrix group; here all images are trivial modulo $p$. Right and left Cayley graphs are isomorphic by inversion.
+
+\newpage
+For clarity, let $b=|V(B)|$ and let $\eta>0$ be the Cayley expansion bound. If $X$ contains at most half of $B_j$, let $F\subseteq P_j$ index the tree copies entirely in $X$, and let $m$ count the partially occupied copies. Then $|F|\le |P_j|/2$ and $|\partial X|\ge m$ by tree connectivity. Each Cayley edge from $F$ to an empty copy gives at least one distinct crossing edge in $B_j$. At most $2rm$ edges from $F$ lead to partial copies. Consequently
+\[
+ \eta |F|\le |\partial X|+2rm,\qquad
+ |X|\le b(|F|+m)\le b\left(1+\frac{1+2r}{\eta}\right)|\partial X|.
+\]
+The remaining finitely many levels are connected, so decreasing the constant if needed proves Theorem~\ref{th:tower}.
+
+\section{Consequence for uncolored CFI pairs}
+Fix a symmetric complex interaction $A$ of order $q$ and activities $h'\in\mathbb C^q$. The spin partition function on a graph $X$ is
+\[
+ P(X)=\sum_{\sigma:V(X)\to[q]}\prod_{x\in V(X)}h'_{\sigma(x)}
+             \prod_{xy\in E(X)} A_{\sigma(x),\sigma(y)}.
+\]
+Write $Y^+(G),Y^-(G)$ for the original uncolored Cai--F\"urer--Immerman graphs over a connected simple cubic base $G$, with even and odd twist parity respectively. Wang's exterior-square formula \cite[Theorem~4.1]{W} gives
+\[
+ \Delta_G:=P(Y^+(G))-P(Y^-(G))=2^{1+|E(G)|-|V(G)|} Z_G(T).
+\]
+Here factor $\bigwedge^2 A=RR^{\mathsf T}$ over $\mathbb C$ and apply $R^{\mathsf T}$ to each leg of Wang's local tensor $H_3$ from \cite[(13)]{W}. This moves both factors of the edge matrix to the incident vertices. The resulting $T$ does not depend on $G$. The companion note \cite{P} treats when a simple bipartite witness exists. We use only the following implication.
+
+\begin{corollary}
+If $\Delta_B\ne0$ for one connected simple cubic bipartite base, then the same target distinguishes the uncolored CFI pair over every $B_j$ in a tower as in Theorem~\ref{th:tower}. For some $\alpha>0$ and all sufficiently large $j$, the two graphs, each of order $N_j=10n_j$, are indistinguishable by $k$-dimensional Weisfeiler--Leman refinement for every $1\le k\le\alpha N_j$.
+\end{corollary}
+
+\newpage
+\begin{proof}
+Nonvanishing follows from the formula. Each cubic gadget has six outer and four middle vertices \cite[Sections 2--3]{W}. A tree decomposition of $B_j$ of width $w$ has a bag $D$ of size at most $w+1$ whose removal leaves components of size at most $n_j/2$: assign each vertex to one bag containing it and take a weighted centroid of the decomposition tree. The bags of each component avoid the centroid and lie in one branch. Summing edge expansion over the components gives $h(n_j-|D|)\le3|D|$, so $\tw(B_j)+1\ge hn_j/(3+h)$.
+
+When $\tw(B_j)\ge k+1$, Chen--Flum--Liu \cite[(12.1)]{CFL} give equivalence in counting logic with $k+1$ variables for the original uncolored pair. By \cite[Theorem~12.1]{CFL} this implies equal homomorphism counts \emph{from} all graphs of treewidth at most $k$, hence $k$-WL equivalence by Dell--Grohe--Rattan \cite[Theorem~3]{DGR}. Taking, for example, $\alpha=h/(20(3+h))$ works for large $j$.
+\end{proof}
+The logarithmic girth refers to the bases, not the CFI graphs. The partition functions count weighted maps in the opposite direction, \emph{from} the CFI graphs to the spin target.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BV} J. Bourgain and P. P. Varj\'u, Expansion in $SL_d(\mathbb Z/q\mathbb Z)$, $q$ arbitrary, \emph{Inventiones Mathematicae} \textbf{188} (2012), 151--173. \doi{10.1007/s00222-011-0345-4}. \arx{1006.3365}.
+\bibitem{CFL} Y. Chen, J. Flum and M. Liu, Some remarks on the uncolored versions of the original CFI-graphs, \arx{2507.01459v1}.
+\bibitem{DGR} H. Dell, M. Grohe and G. Rattan, Lov\'asz meets Weisfeiler and Leman, \emph{ICALP 2018}, 40:1--40:14. \doi{10.4230/LIPIcs.ICALP.2018.40}. \arx{1802.08876}.
+\bibitem{W} Y. Wang, Exact CFI Parity Formulas for Spin Models, Zenodo preprint, version 1.0, \doi{10.5281/zenodo.23230668}.
+\bibitem{P} Companion review note on the cubic parity criterion, \texttt{v10/parity.tex}.
+\end{thebibliography}
+\end{document}

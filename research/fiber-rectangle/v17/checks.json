@@ -1,0 +1,76 @@
+{
+  "obstructions": [
+    {
+      "labels": 2,
+      "triangle": 2,
+      "cyclic": 2,
+      "hexagon": 2,
+      "after_cycle_test": 1
+    },
+    {
+      "labels": 3,
+      "triangle": 1,
+      "cyclic": 1,
+      "hexagon": 3,
+      "after_cycle_test": 1
+    },
+    {
+      "labels": 4,
+      "triangle": 2,
+      "cyclic": 2,
+      "hexagon": 4,
+      "after_cycle_test": 1
+    },
+    {
+      "labels": 8,
+      "triangle": 2,
+      "cyclic": 2,
+      "hexagon": 8,
+      "after_cycle_test": 1
+    }
+  ],
+  "face_test": {
+    "tables": 65536,
+    "independent_interactions": 3,
+    "gauge_size": 1024,
+    "signatures": 64
+  },
+  "binary_cubic": {
+    "cut": "5/8",
+    "box3_power8": "3/4",
+    "U3_power8": "11/32",
+    "U4_power16": 1,
+    "sum_matrix_purities": {
+      "1": 1,
+      "1/4": 7
+    },
+    "negative_corners": 1344
+  },
+  "mod8_cubic": {
+    "coordinate_ranks": [
+      1,
+      8,
+      4,
+      8,
+      2,
+      8,
+      4,
+      8
+    ],
+    "box3_power8": "5/16",
+    "translation_ranks": {
+      "1": 1,
+      "4": 7,
+      "16": 48,
+      "32": 8,
+      "64": 288,
+      "128": 96,
+      "256": 64
+    },
+    "U3_power8": "23/1024",
+    "synchronized_purities": [
+      "1/8",
+      "5/32"
+    ]
+  }
+}

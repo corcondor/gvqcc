@@ -1,0 +1,19 @@
+NCV.ConeXVI.corrected_probability.{u_1} {B : Type u_1} [Fintype B] (π e : B → ℝ) {t : ℝ} (ht : t ≤ 1 / 2000000)
+  (hπ : ∀ (b : B), 1009e-6 ≤ π b) (hsum : ∑ b, π b = 1) (he : ∀ (b : B), |e b| ≤ 95 * t + 1e-9) (he0 : ∑ b, e b = 0) :
+  (∀ (b : B), 0 < π b + e b) ∧ ∑ b, (π b + e b) = 1
+NCV.ConeXVI.facet_gain.{u_2} {I : Type u_2} [Fintype I] [DecidableEq I] (G δ : I → ℝ) (j : I) (σ t : ℝ)
+  (hδ : ∀ (i : I), |δ i| ≤ t) (hj : δ j = σ * t) (hfacet : 624e-5 ≤ σ * G j - ∑ i ∈ Finset.univ.erase j, |G i|) :
+  624e-5 * t ≤ ∑ i, G i * δ i
+NCV.ConeXVI.corrected_gain.{u_1, u_2} {B : Type u_1} {I : Type u_2} [Fintype B] [Fintype I] [DecidableEq I]
+  (π e s : B → ℝ) (g : B → I → ℝ) (δ : I → ℝ) (j : I) (σ t p : ℝ) (ht : t ≤ 1 / 2000000) (hδ : ∀ (i : I), |δ i| ≤ t)
+  (hj : δ j = σ * t) (hπ : ∀ (b : B), 1009e-6 ≤ π b) (hsum : ∑ b, π b = 1) (he : ∀ (b : B), |e b| ≤ 95 * t + 1e-9)
+  (he0 : ∑ b, e b = 0) (he₁ : ∑ b, |e b| ≤ 9 * (95 * t + 1e-9)) (hg : ∀ (b : B), ∑ i, |g b i| ≤ 0.8)
+  (hs : ∀ (b : B), p + ∑ i, g b i * δ i - 920 * t ^ 2 - 2e-9 * t ≤ s b)
+  (hfacet :
+    let G := fun i => ∑ b, π b * g b i;
+    624e-5 ≤ σ * G j - ∑ i ∈ Finset.univ.erase j, |G i|) :
+  (∀ (b : B), 0 < π b + e b) ∧
+    ∑ b, (π b + e b) = 1 ∧ p + 54e-4 * t ≤ ∑ b, (π b + e b) * s b ∧ (0 < t → p < ∑ b, (π b + e b) * s b)
+'NCV.ConeXVI.corrected_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConeXVI.facet_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ConeXVI.corrected_gain' depends on axioms: [propext, Classical.choice, Quot.sound]

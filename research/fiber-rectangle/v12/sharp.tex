@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Sharp witness orders for nonnegative cubics}
+\newcommand{\shortTitle}{Sharp witness orders through dimension nine}
+\input{../v4/paper/layout}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+How large a planar graph is needed to witness a nonzero cubic contraction? For nonnegative coefficients in a basis paired by an involution, the sharp worst-case orders in dimensions one through nine are $2,4,10,14,26,38,62,86,146$. Allowing nonplanar graphs gives the same worst-case orders. We refine the computer-assisted support theorem of~\cite{P}, checking its case list by a second enumeration and its planar certificates by rotation systems.
+\end{abstract}
+
+\section{Two extremal questions}
+Place the same symmetric cubic $T$ on $\mathbb C^d$ at each vertex of a finite nonempty connected loopless cubic multigraph $B$. Parallel edges are allowed. Contract along the edges using $z^tw$ and denote the scalar by $Z_B(T)$. A \emph{witness} has $Z_B(T)\ne0$; its order is its number of vertices.
+
+Assume that in some basis indexed by symbols with an involution $a\mapsto a^*$, the Gram matrix is $\mathbf 1_{b=a^*}$ and the entries of $T$ are real and nonnegative. For each pair one can use $(e_j\pm\mathrm i e_{j+1})/\sqrt{2}$ on two fresh standard coordinates, keeping the remaining coordinate vectors for fixed symbols. A support is a set of unordered triples of symbols, allowing repetition inside a triple. Every such set is realizable by setting its entries to one, all others to zero. An assignment puts a supported triple at each vertex in any order, matching mates across edges. Since all terms are nonnegative, a witness is exactly a graph admitting an assignment.
+
+Among these tensors admitting at least one witness, let $M_d$ be the maximum of the least witness order and $P_d$ the maximum of the least \emph{planar} witness order, with an absent planar witness contributing $+\infty$. These maxima depend only on supports and involutions, of which there are finitely many.
+
+\begin{theorem}\label{th:sharp}
+For $1\le d\le9$, both maxima equal the entry in the second column below. The triples in each row give one support attaining both maxima. Pair $0$ with $1$, $2$ with $3$, and so on, fixing the last symbol for odd $d$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{crlcr}
+\toprule
+$d$ & $M_d=P_d$ & Support & Primitive counts $w$ & $\Delta$\\
+\midrule
+1 & 2   & $000$ & $(1)$ & $1$\\
+2 & 4   & $001,111$ & $(3,1)$ & $-3$\\
+3 & 10  & $002,111$ & $(3,2)$ & $-3$\\
+4 & 14  & $022,333,112$ & $(6,5,3)$ & $-6$\\
+5 & 26  & $022,333,114$ & $(6,4,3)$ & $-6$\\
+6 & 38  & $044,255,333,114$ & $(12,15,5,6)$ & $12$\\
+7 & 62  & $024,556,333,114$ & $(12,9,4,6)$ & $12$\\
+8 & 86  & $066,277,444,335,116$ & $(24,30,5,15,12)$ & $-24$\\
+9 & 146 & $046,277,555,337,118$ & $(30,12,10,6,15)$ & $30$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The equality concerns the two maxima. We do not infer that the least planar and unrestricted orders agree for each individual support.
+
+\section{Balance and the order bounds}
+Let there be $p$ two-element orbits, numbered as in the theorem, followed by the fixed symbols. Write $A$ for the matrix with one column per supported triple $t$ and one row per pair:
+\[
+ A_{jt}=\#_t(2j)-\#_t(2j+1)\qquad(0\le j<p).
+\]
+This is the transpose of the convention in~\cite{P}. The vector of vertex counts of an assignment lies in $\ker A$, since each edge involving a pair uses each of its members once.
+
+\paragraph{Lower bounds without planarity.}
+Each displayed support has $p+1$ columns. Direct substitution gives $Aw=0$; $\Delta$ is the determinant after removing the first column, with empty determinant one. Thus the kernel is one-dimensional. Since the listed vector has relatively prime entries, any nonempty assignment has counts $kw$ for a positive integer $k$. The order of a cubic graph is even. Consequently the least possible order is bounded below by $\sum_t w_t$, doubled if that sum is odd. These are exactly the second-column entries. For instance, in dimension seven the balances for counts $(a,b,c,e)$ are $a=2e$, $a=3c$, $a+e=2b$. They force a multiple of $(12,9,4,6)$, whose sum is $31$.
+
+\paragraph{Which supports need to be checked?}
+Call a support \emph{minimal balanced} if its matrix has a one-dimensional kernel spanned by a strictly positive vector. As in the computer-assisted support theorem of~\cite{P}, every support admitting an assignment contains a minimal balanced one. Indeed, take a nonzero nonnegative kernel vector of smallest support. On those columns any independent kernel direction, with sign chosen to decrease some coordinate, could be followed until a first zero coordinate, contradicting minimality. Hence there are $m\le p+1$ selected triples. A single balanced triple is closed under mates, so two copies joined by three parallel edges suffice. Otherwise no selected triple has zero column.
+
+\paragraph{Upper bounds in each dimension.}
+Pad to nine symbols by unused fixed points and use the case list of~\cite{P} for $m\ge2$. For each representative record the number $r$ of distinct symbols in its triples and the order of its certified graph. A positive balance implies that occurrence of one member of a pair forces occurrence of the other. Thus the $r$ symbols are closed under mates. Relabeling preserves $r$, and padding does not increase it. Grouping certificates gives:
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Occupied symbols $r$ & 2&3&4&5&6&7&8&9\\
+\midrule
+Cases & 12&28&102&225&978&1,972&8,706&18,513\\
+Largest certified order & 4&10&14&26&38&62&86&146\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are counts on the padded alphabet: different involutions on unused symbols can give different cases. The largest certified order need not be found by an optimal search. For dimension $d$ take the maximum of two and all certified orders with $r\le d$. This bounds the order of a planar witness using only the selected triples, hence also for the original support. Crucially, this argument applies to \emph{every} minimal balanced support, without assuming a witness exists for it in advance. In particular the lower-bound examples all have planar witnesses. Since $M_d\le P_d$, the matching bounds prove Theorem~\ref{th:sharp}, subject to the finite checks below.
+
+\section{A second verification of the finite checks}
+\paragraph{Enumerating triples directly.}
+Instead of building signed matrices and then completing the triples as in~\cite{P}, \texttt{triple\_enum.cpp} starts with all $\binom{11}{3}=165$ unordered triples on nine symbols. For each $1\le p\le4$ it removes the zero columns and constructs the full group of relabelings preserving mates: permutations of pairs, independent flips of pairs, and permutations of the $9-2p$ fixed symbols. It enumerates increasing lists of $m$ distinct triple indices for $2\le m\le p+1$. In a lexicographically least representative the first triple must minimize its own orbit: decreasing it would decrease the entire sorted list. This is the only symmetry restriction during list generation.
+
+A nonzero row of the selected matrix must contain both signs. For each choice of $m-1$ nonzero rows compute the signed maximal minors by Laplace expansion. At the first nonzero cofactor vector these rows already have rank $m-1$, so that vector must have one strict sign and annihilate all remaining rows. If no such independent rows exist, reject. The determinants have absolute value at most $4!\,3^4$, so the products and sums fit in signed 32-bit arithmetic. Keep only lists minimal among their sorted images under the full group. In comparison mode each case from~\cite{P} must remove its canonical list from this set exactly once, leaving the empty set. This tests equality of orbit sets, not just agreement of the total $30{,}536$.
+
+\paragraph{Checking graphs rather than drawings.}
+The file \texttt{rotation.py} expands each recorded path of~\cite{P} into a graph with a cyclic order of the three incidences at each vertex. It gives the initial vertex its listed order. When attaching a vertex to $k$ consecutive open incidences, put the matched incidences in reverse order at the new vertex, followed by the $3-k$ new open incidences in their recorded order. Joining two open ends simply pairs them. Each new vertex attaches to the existing graph, so connectivity is automatic. The checker verifies the supported triples and a complete pairing of incidences across distinct vertices with matching labels.
+
+Let $\alpha$ pair the incidences and $\sigma$ rotate them at each vertex. Thickening these rotations and capping the boundary circles yields a connected closed orientable surface with $F$ faces, one for each cycle of $\sigma\alpha$~\cite{M}. In every case the checker obtains $V-E+F=2$, certifying a sphere embedding independently of the disk drawing argument. The search that supplies paths need not be complete.
+
+\paragraph{Reproduction.}
+Run from the source directory. The first five commands generate and replay the certificates of~\cite{P}; the rest perform the additional checks.
+{\small\begin{verbatim}
+g++ -std=c++17 -O3 support_enum.cpp -o enum
+g++ -std=c++17 -O3 support_disk.cpp -o disk
+./enum > cases.txt
+./disk < cases.txt > paths.txt
+python3 proof_disk.py cases.txt paths.txt
+g++ -std=c++17 -O3 triple_enum.cpp -o triples
+./triples cases.txt > alternate.txt
+python3 rotation.py cases.txt paths.txt
+python3 sharp.py cases.txt paths.txt
+\end{verbatim}}
+The last command repeats the rotation check, groups the orders by occupied symbols, and verifies the primitive counts, ranks and matching bounds. Both scripts require assertions. The method is computer-assisted, not a formalization, and the support argument does not address cancellation for general complex coefficients.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{P} Companion draft, \emph{The least dimension for nonnegative cubic supports}, \texttt{v12/positive.tex}.
+\bibitem{M} B. Mohar and C. Thomassen, \emph{Graphs on Surfaces}, Johns Hopkins University Press, 2001.
+\end{thebibliography}
+\end{document}

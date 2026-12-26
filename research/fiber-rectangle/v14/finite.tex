@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Finite readout budgets: Hesse equality and a four-dimensional obstruction}
+\newcommand{\shortTitle}{Finite readout budgets}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{Finite readout budgets: Hesse equality and a four-dimensional obstruction}
+\begin{abstract}
+We consider a known finite quantum measurement, one ancillary qubit, one projective readout, classical randomization and exact postselection. We determine the individual optimum for the qutrit Hesse SIC and give worst-case bounds in dimensions three and four. A spectral tilt saves one readout row. We construct an unbiased sparse mixture by a centered walk on a simplex, and use a perturbation argument to turn strict integer dual certificates at a Weyl orbit into a worst-case upper bound. The exact universal constants at these two fixed dimensions are not determined here.
+\end{abstract}
+
+\section{Statements and the row model}
+An $n$-outcome POVM $M=(M_i)_{i=1}^n$ consists of positive semidefinite matrices on $\CC^d$ summing to identity. A randomized branch uses vectors $u_j$ with $\sum_{j=1}^{2d}u_ju_j^*=I$. The isometry with rows $u_j^*$ describes a projective readout after adding a qubit and applying a unitary. Coarsen the raw labels by a stochastic map into target labels and failure. Average over branches before conditioning: the required success effects are exactly $qM_i$, with failure $(1-q)I$. Denote the best $q$ by $q(M)$ and the infimum over all finite $M$ by $Q_2(d)$. This is the raw-row model of \cite{U}; the number of classical labels after postprocessing is not separately capped. The $1/8$ guarantee of \cite{KO} uses an extra cap; see Section 4 for a distinction already in dimension three.
+
+\begin{theorem}\label{th:finite}
+For the above model,
+\[
+\begin{split}
+ Q_2(2)&=1,\\
+ \frac{1}{1+\sqrt{5/8}}\ \le\ Q_2(3)&\ \le\ q(M_{\rm Hesse})=\frac{4-\sqrt3}{3},\\
+ \frac{5}{5+\sqrt{33}}\ \le\ Q_2(4)&\ <\ \frac{109}{164}.
+\end{split}
+\]
+The displayed lower bounds in dimensions three and four are self-contained. The dimension-four upper bound uses a finite computer-assisted certificate.
+\end{theorem}
+
+\paragraph{Provenance.}
+The proposer of the spectral tilt supplied the bounds $Q_2(2)=1$, $Q_2(3)\ge4/9$, $Q_2(4)\ge5/16$ and the Hesse upper estimate $1-2/[3(1+\sqrt3)]$, together with a triple-product check. We give proofs, improve both lower bounds, match the individual Hesse upper estimate, and add a separate ququart obstruction. We make no priority claim for the elementary reductions.
+
+\section{Eliminating outcomes and tilting the law}
+Refine every effect into rank-one terms and remember the original labels. For nonzero unit ray projectors $P_i$, all coefficient tuples $a_i\ge0$ satisfying $\sum a_iP_i=I$ form a compact polytope, since $\sum a_i=d$. At an extreme point the active projectors are real-linearly independent: a dependence permits a small perturbation of either sign. Thus there are at most $d^2$ of them. A common lower bound for the extreme tuples gives the same bound for the original POVM, by mixing and regrouping. Unequal success probabilities may be thinned to the smallest one. In particular $d=2$ needs at most four rows, proving the first assertion.
+
+For a finite law on candidate successful effects $X_{zi}\succeq0$ of average $cM_i$, let $X_z=\sum_i X_{zi}$, $r_z=\|X_z\|_\op$, $Z=\sum_z p_zr_z$. If $c>0$, drop zero branches and replace
+\begin{equation}\label{eq:tilt}
+       p_z\longmapsto p_zr_z/Z,\qquad X_{zi}\longmapsto X_{zi}/r_z.
+\end{equation}
+Then $Z\ge c$ by convexity and the new success is $c/Z$. Failure has rank at most $d-1$ since the normalized sum has eigenvalue one. In particular $d+1$ successful rank-one labels suffice for a physical branch after this normalization. The coefficient identity holds label by label, not just for the total effect. This argument does not require $X_z\preceq I$ before tilting.
+
+Let $m=d+1$. If there are $N>m$ active labels, take a uniform $m$-subset and keep the original coefficients on it. The mean fraction is $m/N$ and each sum is at most identity. Apply~\eqref{eq:tilt} to obtain at least $m/N$. For $N\le m$ use the deterministic readout. This proves the proposed elementary lower bounds.
+
+\section{A centered walk on faces of a simplex}
+The goal is not merely to find a single good sparse approximation. We need a law whose label coefficients have prescribed means. We give a self-contained construction, with a sharp second-moment bound for a Euclidean simplex. Sharpness of the Euclidean bound does not imply sharpness of the eventual operator-norm estimate.
+
+\begin{lemma}[Unbiased compression]\label{lem:lift}
+Suppose the $N$ vertices $v_i$ of a simplex have norm at most $R$ in a real Euclidean space. Let $x=\sum p_i v_i$ be a convex combination and $1\le m<N$. There is a finite law on barycentric weights $w$ with support size at most $m$ such that $\EE w_i=p_i$ and
+\[
+ \EE\Big\|\sum_i w_i v_i-x\Big\|^2
+          \le (R^2-\|x\|^2)\frac{N-m}{m(N-1)}.
+\]
+For the barycenter of a centered regular simplex of circumradius $R$, equality is best possible.
+\end{lemma}
+\begin{proof}
+Work in the affine hull of the active face. At an interior point $y$ of a face of dimension $b\ge m$ let $a_i$ be its strictly positive barycentric coordinates and $g_i$ their constant gradients in the tangent space. Then $\sum g_i=0$ and $\sum_i(v_i-y)g_i^t$ is identity on the tangent space, by differentiating the reconstruction formula. Travel in direction $-g_i/\|g_i\|$ to the first boundary hit at distance $t_i$. All $t_i$ are positive, and $t_i\le a_i/\|g_i\|$ since coordinate $i$ decreases at rate $\|g_i\|$. Choose direction $i$ with probability proportional to $\|g_i\|/t_i$. The mean displacement is zero. For the new point $Y$, conditional on $y$,
+\[
+ \EE\|Y-y\|^2=\frac{\sum_i\|g_i\|t_i}{\sum_i\|g_i\|/t_i}
+   \le\frac{1}{\sum_i\|g_i\|^2/a_i}
+   \le\frac{R^2-\|y\|^2}{b^2}.
+\]
+Indeed the trace identity and weighted Cauchy--Schwarz give
+\[
+ b^2=\left(\sum_i\langle g_i,v_i-y\rangle\right)^2
+ \le\sum_i\frac{\|g_i\|^2}{a_i}\cdot\sum_i a_i\|v_i-y\|^2,
+\]
+and the second factor is at most $R^2-\|y\|^2$.
+
+At stages $b=N-1,N-2,\ldots,m$, make this move if the active face has dimension $b$ and do nothing if it is already smaller. The expected remaining slack $R^2-\|Y\|^2$ is at least $(1-1/b^2)$ times the previous slack. The product of these factors is $N(m-1)/(m(N-1))$. All barycentric coordinates are affine, so the final law preserves every coordinate mean. Subtracting the square of the initial mean proves the variance bound. For a centered regular simplex, the squared norm at weights $w$ is $R^2(N\sum_iw_i^2-1)/(N-1)$, and $\sum_iw_i^2\ge1/m$; the uniformly chosen equal-weight $m$-subset attains equality.
+\end{proof}
+
+\paragraph{Relation to Euclidean approximation.}
+Tinarrage \cite[Theorem 3]{Tin} gives a sharp covering result by equal-weight averages with repetitions. In contrast the lemma concerns the mean square of a law, with \emph{unbiased} but individually unequal weights. We use no covering theorem in its proof.
+
+For an extreme tuple put $p_i=a_i/d$, $v_i=P_i-I/d$ in the real Euclidean space of traceless Hermitian matrices with the Frobenius norm. The vertices are affinely independent and have norm $R_0=\sqrt{(d-1)/d}$. Their $p$-barycenter is zero. For $N>m=d+1$ apply the lemma and use $N\le d^2$. With $X=\sum_i w_iP_i$,
+\[
+  \EE\|X-I/d\|_F^2\le R_0^2\frac{d^2-m}{m(d^2-1)}.
+\]
+For a traceless Hermitian matrix $H$, $\lambda_{\max}(H)\le R_0\|H\|_F$ by Cauchy--Schwarz on the other $d-1$ eigenvalues. Thus $Z\le 1/d+R_0(\EE\|X-I/d\|_F^2)^{1/2}$. Apply~\eqref{eq:tilt} with $c=1/d$. Including the trivial $N\le m$ case gives
+\begin{equation}\label{eq:geom}
+ Q_2(d)\ge\left(1+(d-1)\sqrt{\frac{d^2-d-1}{(d+1)(d^2-1)}}\right)^{-1},\qquad d\ge3.
+\end{equation}
+At three and four this gives the claimed lower bounds. The Laguerre estimate in \cite{U} gives a complementary bound, already larger at $d=5$.
+
+\section{The Hesse SIC: an attainable upper certificate}
+Write $\omega=e^{2\pi i/3}$. In dimension three let $P_{3i+j}$ be the normalized projector onto the cyclic right shift by $i$ places of $(0,1,-\omega^j)^t$, for $i,j=0,1,2$. Then $\sum P_i=3I$ and $\tr(P_iP_j)=1/4$ off the diagonal. The measurement is $M_i=P_i/3$.
+
+Fix a branch in an exact simulation and include all relabeling randomness in the seed. A positive sum equal to a rank-one matrix forces each summand to lie on its ray, by testing the kernel. Thus the total success effect is $A=\sum_i w_iP_i$, $w_i\ge0$, and $F=I-A\succeq0$. Write $s$ for the number of nonzero $w_i$ and $t=\tr A$. We have $s+\rank F\le6$ since the raw rows used for failure factor $F$. In fact $s\le5$: if $F=0$, independence of the projectors (their Gram matrix is invertible) forces all nine coefficients to equal $1/3$.
+
+Choose any four omitted labels $J$ and put $B=2\sum_{i\in J}P_i$. Each omitted projector has trace pairing $t/4$ with $A$, so
+\begin{equation}\label{eq:hesse}
+          2(4-t)=\tr(BF)\le\lambda_{\max}(B)(3-t).
+\end{equation}
+There are just two characteristic polynomials for $B$:
+\begin{center}
+\begin{tabular}{llr}\toprule
+Four labels & characteristic polynomial & count\\\midrule
+No collinear triple & $(x-2)((x-3)^2-3)$ & 54\\
+One collinear triple & $(x-3)(x^2-5x+3)$ &72\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed, identify the labels with $\mathbb F_3^2$. For three distinct labels the real part of $\tr P_iP_jP_k$ is $-1/8$ for the twelve lines and $1/16$ for the other 72 triples, by substitution. A line is a row or has one point in each row with sum of second coordinates zero. No four-set contains two distinct lines. The first two elementary coefficients of $B$ are $8$ and $18$ by the overlaps. For the determinant use Cauchy--Binet: each three-column subdeterminant squared, with unnormalized columns, is zero on a line and three otherwise. These finite equalities are also checked exactly in \texttt{verify.py} and \texttt{NCV/HesseXIV.lean}.
+
+It follows that $\lambda_{\max}(B)\le3+\sqrt3$. Equation~\eqref{eq:hesse} gives $t\le4-\sqrt3$, hence $q\le(4-\sqrt3)/3$ after averaging. To meet the bound omit $0,1,3,4$ and take
+\[
+     w_8=\sqrt3/3,\qquad w_2=w_5=w_6=w_7=1-\sqrt3/3.
+\]
+Directly with $R=6F$ and zero-based indices, $R_{22}=2\sqrt3$ and $R_{22}R=R_{:2}R_{:2}^*$. This proves positivity and rank one; the five successful rows and one failure row fit. The nine translations of the label plane are realized up to phases by cyclic coordinate shifts and powers of $\operatorname{diag}(1,\omega,\omega^2)$. Mix them uniformly: every label has mean weight $(4-\sqrt3)/9$. This proves equality for the Hesse target, not its extremality among all qutrit targets.
+
+\paragraph{The fifth row matters.}
+With at most four successful labels, at least five are omitted. They contain a line: five points without a collinear triple would give ten pairs, but at most two pairs in each of four parallel classes. For a line $L$, $\sum_{i\in L}P_i$ is $3/2$ times a rank-two projection (rank two and trace-square $9/2$). Thus $3(1-t/4)\le(3/2)(3-t)$ and $t\le2$. Equality is attained by taking a line of three successful projectors with weights $2/3$, completing the remaining projection as failure and averaging translations. The individual optimum with at most four successful labels is therefore $2/3$. It is also $2/3$ under the cap of four total postprocessed outcomes, including failure, in \cite[Result 1]{KO}.
+
+\section{Eight rows in dimension four}
+\paragraph{Why a perturbation is needed.}
+A branch on distinct rank-one target rays satisfies $s+\rank F\le8$. We want to work with $s\le6$, which cannot be assumed just from the row budget. In a dense set of tight frames of 16 nonzero rays, however, $s\le6$ holds automatically. To see this, take sixteen independent complex Gaussian columns $g_i$ in dimension four and normalize by $S^{-1/2}$ with $S=\sum g_i g_i^*$. For a fixed support of $s\le8$ rays, multiplying the failure on both sides by $S^{1/2}$ gives the sum of an independent Wishart matrix on the omitted columns and a real linear combination of the $s$ selected outer products. Conditional on those products, the first term has a density. Nullity at least $h$ has real codimension $h^2$ in Hermitian matrices (choose a kernel plane and a form on its complement). Even allowing the $s$ free coefficients, $h^2>s$ is therefore excluded almost surely, as detailed in \cite{U}. With $s=7,8$, the necessary $h\ge s-4$ violates this inequality. The assertion holds simultaneously for all supports and such frames occur arbitrarily close to any specified tight frame, by full support of the Gaussian law and continuity of normalization at full row rank.
+
+\paragraph{Rational separation certificates.}
+Take the Gaussian integer column
+\[
+             x=(449-186i,\ 186+727i,\ 77+186i,\ 186-355i)^t,
+             \qquad D=x^*x=1000468.
+\]
+For $a=4r+s$ let $x_a(t)=i^{st}x(t-r)$ with indices modulo four, and $P_a=x_ax_a^*/D$. The sixteen distinct projectors sum to $4I$ by phase averaging and translation. This is a rational approximation inspired by the dimension-four Weyl--Heisenberg fiducial in \cite[Eq. (13)]{Z}; no SIC identities are used here.
+
+For every six-set $J$ the supplied certificate gives a positive trace-one $Y_J$ satisfying
+\begin{equation}\label{eq:dual}
+                 \tr(Y_JP_i)>41/109\quad(i\in J).
+\end{equation}
+Pad any smaller set to a six-set. Then $A=\sum_{i\in J}w_iP_i\preceq I$ implies $(41/109)\sum w_i<1$ for any nonzero success, by pairing with $Y_J$. The inequalities are strict for a finite family, so some common positive margin persists on an open neighborhood of the rays. Choose a normalized generic frame in this neighborhood as in the preceding paragraph. There the six-label reduction applies, so every branch has $\tr A/4$ uniformly below $109/164$. This proves the strict worst-case bound in Theorem~\ref{th:finite}. It does not require proving that the central rational frame itself lacks a seven-label branch.
+
+\paragraph{How to verify the finite statement.}
+Translations by $\mathbb Z_4^2$ act by unitary conjugation on the projectors. Enumerating the $\binom{16}6=8008$ subsets and taking the lexicographically first translate gives 511 representatives. Each line of \texttt{dual4.txt} has a six-digit hexadecimal key followed by one to four columns $c_b$ of four Gaussian integers each, real part before imaginary part. Put $Y_J=\sum_b c_bc_b^*/\sum_b\|c_b\|^2$. The only inequalities needed are
+\[
+          109\sum_b|c_b^*x_i|^2>41 D\sum_b\|c_b\|^2\qquad(i\in J).
+\]
+All 3066 comparisons and complete coverage of the orbits use exact integers. The search used a smoothed maximum eigenvalue on the weight simplex, then rounded factors of the dual density; the optimizer is not trusted. Run \texttt{python3 verify.py} from the source directory for an independent arithmetic check. This computer-assisted bound is not part of the Lean theorem for the universal lower guarantee.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{U} Companion manuscript, Exact postselected measurement simulation: the one-qubit constant and the finite-dimensional gap, \texttt{universal.tex}.
+\bibitem{KO} M. Kotowski and M. Oszmaniec, Pretty-good simulation of all quantum measurements by projective measurements, \arx{2501.09339}.
+\bibitem{Tin} R. Tinarrage, Sharp approximate Carath\'eodory theorem and application to iterated Delaunay refinement, \arx{2606.25854}v1, Theorem 3.
+\bibitem{Z} H. Zhu, Y. S. Teo and B.-G. Englert, Structure of two-qubit symmetric informationally complete POVMs, \arx{1008.1138}.
+\end{thebibliography}
+\end{document}

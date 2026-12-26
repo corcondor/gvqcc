@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Which planar cubic graphs must be tested?}
+\newcommand{\shortTitle}{Restrictions on planar cubic tests}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Zer}{\mathcal N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CCC}{\mathcal C}
+\begin{document}
+\heading{Which planar cubic graphs must be tested?}
+\begin{abstract}
+We construct symmetric cubic tensors that distinguish simplicity, absence of bridges and 3-connectivity as restrictions on planar vanishing tests. In particular, even testing every simple planar graph and every bridgeless planar multigraph together is insufficient. Each example counts covers of a decorated dodecahedral graph. Counting the faces of the lifted dodecahedral part forces many of the decorations to survive unchanged, whatever the embedding of the cover.
+\end{abstract}
+
+\section{Four separations}
+All graphs used as tests are finite, connected, loopless and cubic. Parallel edges are distinct. For $T\in\Sym^3(\CC^d)$ let $Z_B(T)$ be the contraction of one copy of $T$ at each vertex of $B$, pairing slots along each edge by the standard \emph{bilinear} form $x^t y$. Call $B$ a witness for $T$ if $Z_B(T)\ne0$. Let $\PP$ denote all planar tests, $\SSS$ the simple ones and $\DD$ the bridgeless ones. Let $\CCC$ denote the simple 3-vertex-connected planar tests.
+
+\begin{theorem}\label{th:main}
+Each row below holds for a fixed tensor of dimension $600$. The middle column describes one planar witness. The last column gives necessary features of \emph{every} planar witness for that tensor.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Tensor & One witness & Forced features\\
+\midrule
+$T_1$ & planar multigraph & a bridge and a parallel pair\\
+$T_2$ & simple & a bridge\\
+$T_3$ & bridgeless & a parallel pair\\
+$T_4$ & simple and bridgeless & a two-edge cut and a two-vertex separator\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the fourth tensor has a 2-connected planar witness but no 3-connected planar witness, whether the latter connectivity is by vertices or edges.
+\end{theorem}
+
+For a family $\mathcal X$ write $\Zer(\mathcal X)$ for the tensors in this common dimension vanishing on all its members. The first row gives
+\[
+ \Zer(\PP)\subsetneq \Zer(\SSS\cup\DD)=\Zer(\SSS)\cap\Zer(\DD).
+\]
+Rows two and three make $\Zer(\SSS)$ and $\Zer(\DD)$ incomparable; both are strictly contained in $\Zer(\SSS\cap\DD)$. The fourth row gives $\Zer(\SSS\cap\DD)\subsetneq\Zer(\CCC)$. In contrast, without planarity even the simple bipartite tests suffice for universal vanishing, equivalently membership in the orthogonal null cone \cite[Theorem~1 and its proof]{parity}.
+
+\newpage
+\section{From a graph to a tensor}
+A cover $f:B\to H$ maps vertices and edges sending each edge $uv$ to an edge with endpoints $f(u),f(v)$ and induces a bijection of incident edges at each vertex. With $H$ connected and $B$ nonempty, all vertex fibers have the same positive size $k$: every edge of $H$ gives a matching between its endpoint fibers that saturates both. We call $k$ the degree.
+
+Here is the arc construction of \cite{covers}, including the convention for parallel edges. For each edge of $H$ give its two orientations $a,\bar a$ their own vectors $u_a,u_{\bar a}$. In a fresh coordinate pair use $(1,i)/\sqrt2$ and $(1,-i)/\sqrt2$ respectively, so $u_a^tu_b=\mathbf 1_{b=\bar a}$. At a vertex $v$ let $a_1,a_2,a_3$ be the three outgoing arcs, recording the edge as well as its endpoints. Put
+\[
+ T_H=\sum_{v\in V(H)}\sum_{\pi\in S_3}
+ u_{a_{\pi(1)}}\otimes u_{a_{\pi(2)}}\otimes u_{a_{\pi(3)}}.
+\]
+Fix any slot ordering at every vertex of $B$. A summand chooses an image vertex and a local bijection at each vertex; its product of edge pairings is one precisely when opposite arcs match and zero otherwise. Hence $Z_B(T_H)$ counts covers, without quotienting by automorphisms. The identity makes $H$ itself a witness.
+
+\subsection*{The four graphs}
+Use the dodecahedral graph $C$: draw a decagon, join its even vertices by spokes to a pentagon inside and its odd vertices to a pentagon outside, in cyclic order. This gives a simple bridgeless cubic plane graph on 20 vertices of girth five. Indeed a cycle using spokes must enter and leave a pentagon, and adjacent pentagon vertices correspond to nonadjacent decagon vertices.
+
+In each graph $H_j$ replace \emph{every} edge of $C$ by the same pattern in Figure~\ref{fig:patterns}, using a separate copy for each edge. Subdivide the edge $r$ times ($r=1$ or $2$); join the $r$ new vertices by one stem each to the $r$ degree-two vertices of the indicated connected graph $L$. Call this copy $L_e$ for the original edge $e$. The two ends of the horizontal path are the old endpoints of $e$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=0.93cm,y=0.92cm,line width=.6pt,pt/.style={circle,fill=ink,inner sep=1.65pt},stem/.style={teal,line width=1.1pt}]
+\foreach \x/\j in {0/1,4/2,8/3,12/4}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw (-1.4,0)node[pt]{} -- (1.4,0)node[pt]{};
+ \node[below] at (0,-.08){$H_{\j}$};
+ \ifnum\j<3
+  \draw[stem] (0,0)node[pt]{} -- (0,.65)node[pt]{};
+  \draw (-.7,1.33)node[pt]{} -- (0,.65) -- (.7,1.33)node[pt]{};
+ \else
+  \foreach \s in {-.7,.7}{\draw[stem] (\s,0)node[pt]{} -- (\s,.78)node[pt]{};}
+ \fi
+ \end{scope}}
+\draw (-.7,1.33) -- (.7,1.33) to[bend right=48] (-.7,1.33);
+\draw (3.3,1.33)--(4,2.15)node[pt]{}--(4.7,1.33)--(4,1.2)node[pt]{}--cycle;
+\draw (4,2.15)--(4,1.2);
+\draw (7.3,.78) to[bend left=45] (8.7,.78) to[bend left=45] (7.3,.78);
+\draw (11.3,.78)--(12,2.02)node[pt]{}--(12.7,.78)--(12,.78)node[pt]{}--cycle;
+\draw (12,2.02)--(12,.78);
+\end{tikzpicture}
+\caption{One edge replacement per graph. Teal edges are stems. Above them, left to right: a triangle with one side doubled, $K_4$ with one edge subdivided, a parallel pair, and $K_4$ with one edge removed.}\label{fig:patterns}
+\end{figure}
+
+\newpage
+\section{Counting the forced copies}
+\begin{lemma}\label{lem:faces}
+Let $B$ be a planar cover of degree $k$ of any $H_j$. Delete the preimages of all $L_e$ and all stems, then suppress the subdivision vertices. Let $c$ be the number of components of the resulting graph $D$. Among the connected components of the preimages of the $L_e$, at least
+\[
+                     10k+10(1+c)
+\]
+map with degree one to their respective $L_e$.
+\end{lemma}
+\begin{proof}
+Fix a sphere embedding of $B$. The graph $D$ inherits an embedding and is a possibly disconnected $k$-sheeted cover of $C$: lifting each subdivided path gives $k$ paths matching its endpoint fibers. It has $E=30k$ edges and $20k$ vertices. The number $F$ of complementary regions of $D$ satisfies
+\begin{equation}\label{eq:euler}
+                 F=E/3+1+c.
+\end{equation}
+For a region $f$ let $\ell(f)$ count all edge sides on all its boundary walks. These walks are cyclically nonbacktracking, since $D$ is cubic, and remain so under the covering projection. Each has length at least five: a nonempty closed walk with no immediate reversal in its interior contains a cycle. Thus $\ell(f)\ge5$, and $\ell(f)\ge10$ if there are two or more boundary walks.
+
+If a boundary walk projects across the same edge $e$ twice, its length is also at least ten. For two occurrences in the same direction, cut the projected walk just before each occurrence. This gives two nonempty closed walks, each without interior reversals. For opposite directions, the two stretches between the occurrences, omitting both traversals of $e$, are closed and nonempty by nonbacktracking, with no interior reversals. Both arguments use the girth of $C$.
+
+Consider now one component $Q$ over $L_e$. The restriction $Q\to L_e$ is a cover by local bijectivity on internal edges. If it has degree $b$, exactly $rb$ stems meet $Q$. The connected drawing of $Q$ with its stems, excluding their endpoints on the subdivided core, lies in a single region of $D$. All the omitted endpoints lie on lifts of $e$, at most $r$ on each. Thus if $b\ge2$, the region touches at least two distinct lifts of $e$ and has length at least ten by the preceding arguments. No compatibility of rotations with a drawing of $H_j$ was assumed.
+
+Charge $1/\ell(f)$ to each edge side of $f$, so the total charge is $F$. Mark an edge of $D$ exceptional if \emph{all} its $r$ stems lead to degree-one components. Each nonexceptional edge receives at most $1/5+1/10$, and every exceptional edge receives at most $2/5$. If $t$ components have degree one, there are at most $t$ exceptional edges: they use $r$ distinct stems each from the $rt$ stems of those components. Consequently
+\[
+        E/3+1+c=F\le 3E/10+t/10.
+\]
+Rearranging and using $E=30k$ gives the claim.
+\end{proof}
+
+\newpage
+\section{Consequences for witness classes}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Each $H_j$ is connected, cubic, planar and loopless. The replacements fit in disjoint narrow neighborhoods along the edges, as the drawings show. The graphs $H_2,H_4$ are simple. Both $H_3$ and $H_4$ are bridgeless: edges of the subdivided core lie on cycles there, the two stems per copy lie together on a cycle through the intervening subdivision segment and a path in $L_e$, and the internal edges of either decoration lie on cycles. A connected bridgeless cubic graph on at least three vertices is 2-vertex-connected: at a cut vertex some component after deletion would have been joined by just one edge.
+
+Take $T_j=T_{H_j}$. Its dimension is $2|E(H_j)|=3|V(H_j)|$, with $|V(H_j)|=20+30(r+|V(L)|)$ equal to $140$ for $j=1,3$ and $200$ for $j=2,4$. Extend by zero coordinates to dimension $600$, which changes no contraction. The identity cover gives each asserted witness.
+
+For any planar witness apply Lemma~\ref{lem:faces} to a cover counted by the contraction. A degree-one component is a copy of $L_e$ itself. In rows one and three it contains parallel edges. In rows one and two its unique stem is a bridge. In row four the two stems separate the copy from the core. Neither alone is a bridge: every edge of $H_4$ belongs to a cycle, whose full preimage is a union of cycles. The two endpoints of the stems inside the copy are distinct; deleting both leaves the other two vertices of the copy joined to each other and separated from the nonempty core. This proves the last row as well.
+\end{proof}
+
+\paragraph{Scope for spin targets.}
+For the even-minus-odd Cai--F\"urer--Immerman spin difference $\Delta_B$, Wang's exterior-square transform \cite[Theorem~4.1]{W} gives
+\[
+ \Delta_B=2^{1+|E(B)|-|V(B)|}Z_B(T),\qquad
+ T=(R^t)^{\otimes3}H_3^{\rm loc},\qquad RR^t=\bigwedge^2 A,
+\]
+where $H_3^{\rm loc}$ denotes Wang's cubic local tensor, not our graph $H_3$. The nonzero prefactor preserves the witness classes.
+
+In particular the four rows also hold for fixed spin targets, with witness meaning $\Delta_B\ne0$ and without the dimension assertion. Indeed, before zero extension each arc tensor is defined over the real space with basis the arcs and form pairing reverses, and its displayed summands use vectors spanning that space. The realization theorem of \cite{realize} embeds it isometrically as the whole transformed tensor, hence preserves every contraction. It allows either real interactions with unit activities or strictly positive real interactions with signed activities. This argument does not give simultaneous positivity of both.
+
+\medskip\noindent\emph{Status.} This anonymous proof draft makes no priority, peer-review or formal-verification claim.
+
+\begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{parity} Companion draft, \emph{Which spin targets are blind to every cubic parity twist?}, \texttt{v10/parity.tex}.
+\bibitem{covers} Companion draft on arc tensors and planar covers, \texttt{v11/covers.tex}.
+\bibitem{W} Y. Wang, \emph{Exact CFI Parity Formulas for Spin Models}, version 1.0, Theorem 4.1. \doi{10.5281/zenodo.23230668}.
+\bibitem{realize} Companion draft on realization by spin targets, \texttt{v11/realize.tex}.
+\end{thebibliography}
+\end{document}

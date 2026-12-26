@@ -1,0 +1,72 @@
+NCV.OrbitVII.kernel_convolution.{u_1} {E : Type u_1} [DecidableEq E] [Fintype E] (F G : Finset (Finset E))
+  (A B : E → Bool) :
+  ∑ X, NCV.OrbitVII.kernel F A X * NCV.OrbitVII.kernel G X B =
+    ↑(Fintype.card (E → Bool)) * NCV.OrbitVII.kernel (F ∩ G) A B
+NCV.OrbitVII.project_project.{u_1} {E : Type u_1} [DecidableEq E] [Fintype E] (F G : Finset (Finset E))
+  (f : (E → Bool) → ℝ) : NCV.OrbitVII.project F (NCV.OrbitVII.project G f) = NCV.OrbitVII.project (F ∩ G) f
+NCV.OrbitVII.response_covariance.{u_1} {E : Type u_1} [DecidableEq E] [Fintype E] (F G : Finset (Finset E))
+  (A B D D' : E → Bool) :
+  ∑ X,
+      (NCV.OrbitVII.neg F (NCV.OrbitVII.shift X A) - NCV.OrbitVII.neg F (NCV.OrbitVII.shift X B)) *
+        (NCV.OrbitVII.neg G (NCV.OrbitVII.shift X D) - NCV.OrbitVII.neg G (NCV.OrbitVII.shift X D')) =
+    ↑(Fintype.card (E → Bool)) / 4 *
+      (NCV.OrbitVII.kernel (F ∩ G) A D - NCV.OrbitVII.kernel (F ∩ G) A D' - NCV.OrbitVII.kernel (F ∩ G) B D +
+        NCV.OrbitVII.kernel (F ∩ G) B D')
+NCV.CutVII.one_cut.{u_1, u_2} {U : Type u_1} {V : Type u_2} [Fintype U] [Fintype V] (f : U → ℂ) (g : V → ℂ)
+  (b : U → V → ℂ) (hf : ∀ (u : U), ‖f u‖ = 1) (hg : ∀ (v : V), ‖g v‖ = 1) :
+  ‖∑ u, ∑ v, f u * g v * b u v‖ ^ 2 ≤ ↑(Fintype.card U) * ∑ v, ∑ w, ‖∑ u, b u v * (starRingEnd ℂ) (b u w)‖
+NCV.CubeVII.cube.{u_1} {E : Type u_1} (F : Finset (Finset E)) (w : Finset E → ℝ) (x A : E → Bool)
+  (L : List (E → Bool)) :
+  NCV.CubeVII.diff (NCV.CubeVII.weighted F w) (L ++ [A]) x =
+    (-2) ^ L.length * ∑ C ∈ NCV.CubeVII.survivors F (L ++ [A]), w C * NCV.Dimension.character C x
+NCV.CubeVII.cube_energy.{u_1} {E : Type u_1} [DecidableEq E] [Fintype E] (F : Finset (Finset E)) (w : Finset E → ℝ)
+  (A : E → Bool) (L : List (E → Bool)) :
+  ∑ x, NCV.CubeVII.diff (NCV.CubeVII.weighted F w) (L ++ [A]) x ^ 2 =
+    4 ^ L.length * (↑(Fintype.card (E → Bool)) * ∑ C ∈ NCV.CubeVII.survivors F (L ++ [A]), w C ^ 2)
+NCV.DiagramVII.EdgeEven.run_mate.{u_1, u_2} {V : Type u_1} {ι : Type u_2} {core : V → Prop} {x y : V} [Fintype ι]
+  {L R : ι → List V} (h : NCV.DiagramVII.EdgeEven L R core) (hn : ∀ (j : ι × Bool), (NCV.DiagramVII.copy L R j).Nodup)
+  {i : ι × Bool} {a : V} {t : List V} (hs : (a :: x :: y :: t).Nodup)
+  (ha : NCV.DiagramVII.Uses a x (NCV.DiagramVII.copy L R i))
+  (hc :
+    List.Chain
+      (fun u v => ¬core u ∧ NCV.DiagramVII.visits L R u = 2 ∧ NCV.DiagramVII.Uses u v (NCV.DiagramVII.copy L R i)) x
+      (y :: t)) :
+  ∃! j,
+    j ≠ i ∧
+      x ∈ NCV.DiagramVII.copy L R j ∧
+        (a :: x :: y :: t <:+: NCV.DiagramVII.copy L R j ∨ (a :: x :: y :: t).reverse <:+: NCV.DiagramVII.copy L R j)
+NCV.DiagramVII.paired_defect.{u_1, u_2} {V : Type u_1} {ι : Type u_2} {core : V → Prop} [Fintype ι] {L R : ι → List V}
+  {S : Finset V} (heven : NCV.DiagramVII.EdgeEven L R core)
+  (hend : ∀ (i : ι), NCV.DiagramVII.ToCore core (L i) ∧ NCV.DiagramVII.ToCore core (R i))
+  (hsimple : ∀ (i : ι), (L i).Nodup ∧ (R i).Nodup) (hstart : ∀ (i : ι), ∃ a l r, L i = a :: l ∧ R i = a :: r)
+  (hdiff : ∀ (i : ι), L i ≠ R i) (hsupp : ∀ (x : V), x ∈ S ↔ ¬core x ∧ ∃ i, x ∈ L i ∨ x ∈ R i) :
+  Fintype.card ι ≤ NCV.DiagramVII.defect S (NCV.DiagramVII.visits L R) ∧
+    NCV.DiagramVII.highSlots S (NCV.DiagramVII.visits L R) ≤ 3 * NCV.DiagramVII.defect S (NCV.DiagramVII.visits L R) ∧
+      ∑ x ∈ S, NCV.DiagramVII.visits L R x = 2 * S.card + NCV.DiagramVII.defect S (NCV.DiagramVII.visits L R)
+NCV.DiagramVII.gram_cost {T H h d p q B A : ℕ} (hid : H = 2 * h + d) (hh : H ≤ 3 * d) (hpos : 0 < p) (hp : p ≤ d)
+  (hq : 2 * q ≤ 2 * p + H) (ha : 0 < A) (ht : 8 * T ≤ B ^ 2) (hs : H ≤ B ^ 2) (hb : p ≤ B) :
+  T.choose H * 2 ^ H * H ^ (H - h) * (A * H) ^ q ≤ (A ^ 3 * 6) ^ d * B ^ (8 * d)
+NCV.DiagramVII.entry_cost {T H d p L q G C B : ℕ} (hh : H ≤ 3 * d) (hq : 2 * q ≤ p + H) (hl : L ≤ C * H)
+  (ht : 4 * C * T ≤ B ^ 2) (hg : G ≤ B ^ 2) (hb : 0 < B) : T.choose H * L ^ H * G ^ q ≤ B ^ (p + 9 * d)
+NCV.DiagramVII.residual_cost {T H d p R K E L q G C B : ℕ} (hh : H ≤ 3 * d) (hr : 3 * p ≤ R) (hk : K = R - 2 * p + H)
+  (hq : 2 * q ≤ K + p) (hl : L ≤ C * K) (ht : 4 * C * T ≤ B ^ 2) (hg : G ≤ B ^ 2) (he : E ≤ B) (hb : 0 < B) :
+  E ^ p * (T.choose K * L ^ K * G ^ q) ≤ B ^ (5 * p + 3 * (R - 3 * p) + 9 * d)
+'NCV.OrbitVII.neg_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitVII.sum_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitVII.kernel_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitVII.kernel_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitVII.project_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitVII.project_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitVII.project_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.OrbitVII.response_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CutVII.one_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DiagramVII.first_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DiagramVII.EdgeEven.branch_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DiagramVII.EdgeEven.run_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DiagramVII.paired_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DiagramVII.gram_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DiagramVII.entry_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.DiagramVII.residual_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeVII.mem_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeVII.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeVII.cube_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

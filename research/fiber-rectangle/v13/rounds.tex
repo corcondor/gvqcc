@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{How many adaptive rounds fit through one qubit?}
+\newcommand{\shortTitle}{One qubit, many measurements}
+\input{../v4/paper/layout}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\begin{document}
+\heading{How many adaptive rounds fit through one qubit?}
+\begin{abstract}
+We study exact randomized simulation of a given $d$-dimensional channel with a reusable auxiliary qubit, intermediate projective measurements, classical feedforward and a success flag. The worst-case optimal success after $R\ge1$ measurements is $\Theta(\min\{1,2^R/d\})$. For deterministic exact simulation and $d\ge9$, the worst-case minimum number is $\lceil\log_2 d\rceil-1$ when a final unitary and trace of the qubit are free. At fixed unhalved diamond error below one and fixed positive success, $\Theta(\log d)$ rounds are still necessary and sufficient. We distinguish these resource bounds from the already reported negative answer to the constant-round question.
+\end{abstract}
+
+\section{One-shot space versus the number of cuts}
+Marcin and Micha\l\ Kotowski \cite[Question 6.1]{KK} ask whether every quantum channel can be simulated with constant probability in a constant number of adaptive rounds using one qubit. A public sign-frame construction \cite{TT} already reports a negative answer, with $m+2^m$ dimensions and a bound proportional to $4^R/m$. An indexed abstract by He \cite{He} reports an approximate version with the same dimension dependence for fixed depth. We do not rely on either proof. Our aim is dependence on the actual dimension $d$, rather than on its logarithm. We retain the idea of tying a reset to a sector which the same Kraus combination must act on coherently.
+
+A round applies a unitary to the system and qubit and makes one projective measurement of that joint space (arbitrary degeneracies, projective update). Its result is classical and can control future unitaries and stopping. A final conditional unitary and discard of the qubit are free; with no free discard our upper bounds on success still apply. Classical randomization is free, but no hidden quantum workspace, arbitrary CP update within a degenerate projector, or fresh quantum environment is free between rounds. A measured qubit in a known basis state can be reset by a controlled flip. Classical seeds can be drawn at the outset, including contingent choices. A successful subchannel must equal $q\Phi$ on all inputs; in the approximate version it is $q\Psi$ for a channel with $\|\Psi-\Phi\|_\diamond\le\varepsilon$. The flag is the classical decision, with failure completing the trace. We count the maximum depth, not its expectation. In particular, the output flag is not a second coherent qubit as might be inferred by importing a separate flag from a nonadaptive model. The exact round formula below is for $2d$ live dimensions only. For $4d$ live dimensions the same rank count has at most five children at rank greater than $2d/3$ and terminal multiplicity at most four. This still rules out constant depth at positive uniform exact success, but does not give the same sharp depth.
+
+\begin{theorem}\label{th:main}
+Write $p_R(d)$ for the infimum over channels on $\CC^d$ of the supremum exact success in this model. For $R\ge1$, $d\ge6$,
+\[
+ \frac{2^R-1}{(\sqrt{d}+\sqrt{2^R-1})^2}
+ \ \le\ p_R(d)\ \le\ \min\left\{1,\frac{2^{R+1}}{\lfloor d/6\rfloor}\right\}.
+\]
+For $d\ge9$ the worst-case minimum number of rounds with exact deterministic success is $\lceil\log_2 d\rceil-1$. For fixed $0\le\varepsilon<1$ and any fixed required probability $q_0\in(0,1]$, the worst-case minimum with error $\varepsilon$ has order $\log d$.
+\end{theorem}
+
+\section{Achievability and the high-rank leaf count}
+\paragraph{Binary trees.}
+An instrument with $s$ Kraus leaves $K_j$ and $\sum K_j^*K_j=I$ can be implemented by a balanced binary tree. At a node $S$ write $F_S=\sum_{j\in S}K_j^*K_j$; keep $F_S^{1/2}$ as the cumulative operator. For children $T$ use $F_T^{1/2}F_S^{+1/2}$ on the support, where $+$ denotes the pseudoinverse. Their squared effects sum to the support projection. Extend on its complement to an isometry into two copies of the system; this changes no reachable state. Measuring the qubit selects the child. At a leaf use polar decomposition. If two final Kraus leaves share a parent and need no classical distinction, use the same isometry with both final polar factors and simply trace the qubit. Thus $2^R$ distinguished leaves fit in $R$ rounds, or $2^{R+1}$ undistinguished leaves with free terminal trace.
+
+For an arbitrary Kraus family of $\Phi$, apply the unbiased upper sparsification lemma in \cite{Q} to $A_i=K_i^*K_i$, omitting zeros, with $m=2^R-1$. Each sampled instrument has successful leaves $\sqrt{w_i}K_i$ and one failure leaf completing the effects. Averaging gives exactly the lower bound in Theorem~\ref{th:main}, also preserving any required classical output labels. For channels alone, the simpler bound $\min\{1,(2^R-1)/d\}$ follows by first mixing extreme channels and selecting uniformly up to $2^R-1$ of their at most $d$ Kraus operators. This last argument does not give the same guarantee for instruments with many required labels.
+
+\paragraph{Counting only large ranks.}
+Fix the seed. Resolve the terminal trace in a basis of the qubit. A successful refined Kraus operator of rank at least $h$ can descend only through projectors of rank at least $h$: matrix product cannot increase rank. At most $\lfloor 2d/h\rfloor$ such children fit at a node. Thus at most
+\begin{equation}\label{eq:count}
+                       2\lfloor 2d/h\rfloor^R
+\end{equation}
+successful operators have rank at least $h$, even allowing early stops. At each terminal history there are at most two refined operators. The bound holds before averaging, not on the Kraus rank of a classical mixture.
+
+\section{Exact obstructions}
+\paragraph{A reset with a polynomial record.}
+Use a core of size $m=\lfloor d/6\rfloor$ and a disjoint sector of size $n=d-m$. Choose distinct unit-modulus numbers $z_t$, $1\le t\le n$. On the orthogonal sum take
+\[
+     A_j=\ket{0}\bra{j}\ \oplus\ \frac1{\sqrt m}\operatorname{diag}(z_t^j)_{t=1}^n,
+                  \qquad 0\le j<m.
+\]
+These operators define a channel since the squared effects sum to $I$. For any nonzero coefficient vector $x$, $A(x)=\sum_j x_j A_j$ has norm at least $\|x\|_2$ by its core row. Its rank is at least $1+n-(m-1)=d-2m+2>2d/3$, since a nonzero polynomial of degree at most $m-1$ cannot vanish at more than $m-1$ distinct points.
+
+Every nonzero successful operator $K$ lies in the span of the $A_j$ for almost every seed. Indeed its vectorization contributes a positive outer product to the Choi matrix $q\sum_j|A_j\rangle\!\rangle\langle\!\langle A_j|$; test a basis of the orthogonal complement. As $K$ is a contraction its coefficient vector has squared norm at most one. By~\eqref{eq:count} there are at most $2^{R+1}$ such operators per seed. The expected sum of their squared core row norms is exactly $qm$, by testing the core basis and summing. This proves the upper bound. For fixed $R$, the polynomial record has replaced an exponentially large table of signs.
+
+\paragraph{Deterministic simulation.}
+By Choi's criterion \cite{Choi}, a minimal Kraus family defines an extreme channel exactly when its pairwise products $K_i^*K_j$ are linearly independent. Thus extreme channels need at most $d$ operators. Finite convex decomposition and the binary tree with final trace give the asserted deterministic upper bound.
+
+For the converse take $d$ independent complex Gaussian $d\times d$ matrices $G_j$. Their $d^2$ products $G_i^*G_j$ are almost surely independent: the real polynomial given by the squared determinant of the vectorized list is not identically zero, by the example $G_j=\ket0\bra j$. Every nonzero combination almost surely has rank greater than $2d/3$ for $d\ge9$. To see this, matrices with nullity at least $h$ have complex codimension $h^2$ (choose an $h$-dimensional kernel subspace and a map on the quotient). For a fixed nonzero coefficient vector, the combination map is a surjection onto all matrices. Allowing its projective class adds $d-1$ complex parameters; on each chart solve for one $G_j$. With $h=\lceil d/3\rceil$ we have $h^2>d-1$, so the projected bad set is null. Right normalization by $(\sum_jG_j^*G_j)^{-1/2}$ preserves all ranks and independence of products. It gives an extreme channel of Kraus rank $d$.
+
+At success one, failure is zero for almost every seed by positivity. Extremality implies that almost every seed implements the same channel (otherwise separate two conditional averages by a linear functional). Each such seed needs at least $d$ nonzero Kraus operators, all of rank greater than $2d/3$. Equation~\eqref{eq:count} finishes the proof of the deterministic assertion.
+
+\section{Approximation: a linear-size delocalized record}
+We use a stack of orthonormal bases instead of all signs. This gives a simple uniform estimate with no reliance on the exact Choi range at nonzero error.
+
+\begin{lemma}\label{lem:frame}
+For any $0<\tau<1$ there are constants $C$ and $\alpha>0$ such that, for all large $m$ and $Cm\le n\le 2Cm$, an $n\times m$ complex isometry $B$ exists with all row norms $\sqrt{m/n}$ and
+\[
+                 \|B_J\|_\op\le\tau\quad (|J|\le\alpha n),
+\]
+where $B_J$ denotes restriction to the indicated rows. We take $C$ to be a positive integer.
+\end{lemma}
+\begin{proof}
+To allow arbitrary total dimensions write $n=Lm+b$ with $C\le L\le2C$, $0\le b<m$. Stack $L-1$ independent Haar unitaries of order $m$ scaled by $\sqrt{m/n}$, and the first $m$ columns of a normalized Fourier matrix of order $m+b$ scaled by $\sqrt{(m+b)/n}$. This has the asserted column and row normalizations. The final block contributes at most $2/C$ to any restricted squared norm.
+
+For fixed unit $x$ and fixed row set $J$, the contribution from the first blocks to $n\|B_J x\|^2$ is a sum of independent variables $mY_l$, where $Y_l$ is the sum of $s_l$ specified coordinate energies of a uniform complex unit vector. Its $p$th moment is $(s_l)^{\overline p}/m^{\overline p}$, by normalizing independent exponential variables (rising factorials; empty and full sets are deterministic). Consequently $\EE\exp(mY_l/2)\le 2^{s_l}$. Choose $2/C\le\tau^2/8$. The probability that $\|B_J x\|>\tau/2$ is at most $2^{|J|}e^{-n\tau^2/16}$. A Euclidean half-net of the unit sphere has size at most $5^{2m}$ by the volume bound. There are at most $\exp(nH(\alpha))$ such subsets for $\alpha<1/2$, where $H$ is binary entropy in nats. Choose $\alpha$ small and $C$ large so $H(\alpha)+\alpha\log 2+2\log(5)/C<\tau^2/16$. With positive probability every net point passes. The half-net bound gives the result on the entire sphere.
+\end{proof}
+
+\begin{proof}[Proof of the robust assertion]
+Take $\tau=(1-\varepsilon)/2$, $m=\lfloor d/(C+1)\rfloor$ and $n=d-m$. Use the same core as before and replace the diagonal part of $A_j$ by $\sqrt{n/m}\operatorname{diag}(B_{tj})$. This is trace preserving by the row condition. Input the balanced coherent sum of the normalized maximally entangled states on the core and the other sector, each with its own orthogonal reference subspace. For any refined successful operator $K$ let
+\[
+       a(K)_j=\bra0 K\ket j/\sqrt m,\qquad
+       b(K)_t=\bra t K\ket t/\sqrt n
+\]
+where $t$ belongs to the second sector. These are, up to the common $1/\sqrt2$, the two output components on the orthonormal lists $\ket0\ket j$ and $\ket t\ket t$. On their sum use the norm-one observable with off-diagonal blocks $B$ and $B^*$, zero elsewhere. Its expectation on the ideal channel is one: $a(A_j)=e_j/\sqrt m$, $b(A_j)=Be_j/\sqrt m$. The actual unnormalized expectation is therefore
+\begin{equation}\label{eq:cross}
+          \EE\sum_K\Re\langle Ba(K),b(K)\rangle\ge q(1-\varepsilon).
+\end{equation}
+Here expectations average the classical seeds. The sums of squared norms of $a$ and $b$ each average to at most $q$, by trace preservation of the conditional channel on the respective sectors. The same bound holds with $b$ replaced by the full second-sector output vector, of norm $u(K)=\|K P_{\rm sector}\|_F/\sqrt n$.
+
+For rank at most $\alpha n$ the absolute summand in~\eqref{eq:cross} is at most $\tau\|a(K)\|u(K)$. Indeed it is the Hilbert--Schmidt pairing of the diagonal matrix with entries $Ba(K)$ and the sector compression of $K/\sqrt n$. Project that diagonal matrix onto the column space of the compression. Its squared Frobenius norm after projection is bounded by the sum of the largest $\lfloor\alpha n\rfloor$ squared diagonal moduli (projection diagonal entries lie in $[0,1]$ with sum at most the rank). Apply Lemma~\ref{lem:frame}. Low ranks therefore contribute at most $\tau q$ by Cauchy--Schwarz.
+
+For the other ranks the per-seed count is at most $2K_0^R$, $K_0=\lceil4/\alpha\rceil$, by~\eqref{eq:count} and $n\ge d/2$. Each $\|a(K)\|^2\le1/m$ since $K$ is a contraction. Cauchy--Schwarz now gives
+\[
+ q(1-\varepsilon-\tau)\le\sqrt{2K_0^R q/m},\qquad
+ q\le\frac{8K_0^R}{m(1-\varepsilon)^2}\quad(q>0).
+\]
+Since $m=\Theta_\varepsilon(d)$ the lower bound on depth follows, with the exact deterministic tree giving the upper bound. The constant in front of $\log d$ in the robust lower bound is not claimed sharp.
+\end{proof}
+
+\paragraph{What is being witnessed?}
+Checking only the two diagonal sectors would allow a measurement that distinguishes them and destroys their coherence. The off-diagonal test checks the missing corners of that two-sector table on an entangled input. The rank count limits how many histories can retain these corners. This is a constraint on a whole instrument, not on the classical number of recorded outcomes alone.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{KK} M. Kotowski and M. Kotowski, Randomized simulation of quantum channels using small ancilla, \arx{2606.08784}v1.
+\bibitem{TT} \href{https://www.trureturing.org/research/kotowski-kotowski-2026-one-qubit-simulation-refutation/}{trureturing project, One ancilla qubit and bounded rounds cannot simulate every channel with constant success}, public research dossier, not a refereed source.
+\bibitem{He} Z. He, A robust obstruction to approximate adaptive simulation with one ancillary qubit, \href{https://api.datacite.org/dois/10.5281/zenodo.24701965}{indexed metadata and abstract}, 2026. The Zenodo record was removed; cited for the reported claim only.
+\bibitem{Choi} M.-D. Choi, Completely positive linear maps on complex matrices, Linear Algebra Appl. 10 (1975), 285--290.
+\bibitem{Q} Companion note, The sharp universal success probability for one-shot measurement simulation, \texttt{quarter.tex}.
+\end{thebibliography}
+\end{document}

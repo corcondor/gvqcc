@@ -1,0 +1,100 @@
+NCV.CubeXI.cube_pos.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → ι → ι → ℝ) [DecidableEq ι]
+  (hs : ∀ (x a c : ι), T x a c = T x c a) (hne : T ≠ 0) : 0 < (NCV.CubeXI.M T ^ 4).trace
+NCV.CubeXI.cube_lower_bound.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → ι → ι → ℝ) [DecidableEq ι] [Nonempty ι]
+  (hs : ∀ (x a c : ι), T x a c = T x c a) :
+  ((∑ x, ∑ a, ∑ c, T x a c ^ 2) / ↑(Fintype.card ι)) ^ 4 ≤ (NCV.CubeXI.M T ^ 4).trace
+NCV.CubeXI.prism_lower_bound.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → ι → ι → ℝ) [DecidableEq ι] [Nonempty ι]
+  (hs : ∀ (x a c : ι), T x a c = T x c a) (k : ℕ) :
+  ((∑ x, ∑ a, ∑ c, T x a c ^ 2) / ↑(Fintype.card ι)) ^ (2 * k) ≤ (NCV.CubeXI.M T ^ (2 * k)).trace
+NCV.PrismXI.cube_zero.{u_1} (K : Type u_1) [Semiring K] : NCV.PrismXI.R (NCV.PrismXI.T K) ^ 3 = 0
+NCV.PrismXI.H_eq_two.{u_1} (K : Type u_1) [Semiring K] : NCV.PrismXI.H (NCV.PrismXI.T K) = 2
+NCV.PrismXI.separation.{u_1} (K : Type u_1) [Semiring K] [CharZero K] :
+  (∀ (k : ℕ), 3 ≤ k → (NCV.PrismXI.R (NCV.PrismXI.T K) ^ k).trace = 0) ∧ NCV.PrismXI.H (NCV.PrismXI.T K) ≠ 0
+NCV.FlagXI.trace_zero_iff_strict_triangular.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V] {J : Submodule K (Module.End K V)} [CharZero K] (hm : J * J ≤ J) :
+  (∀ f ∈ J, (LinearMap.trace K V) f = 0) ↔
+    ∃ b, ∀ f ∈ J, ∀ (i j : Fin (Module.finrank K V)), j ≤ i → (LinearMap.toMatrix b b) f i j = 0
+NCV.FlagXI.exists_mixed_filtration.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {J : Submodule K (Module.End K V)} [CharZero K] (hm : J * J ≤ J)
+  (ht : ∀ f ∈ J, (LinearMap.trace K V) f = 0) {A : Submodule K (Module.End K V)} (ha : A * J ≤ J) :
+  ∃ F,
+    F 0 = ⊤ ∧
+      F (Module.finrank K V) = ⊥ ∧
+        Antitone F ∧
+          (∀ (k : ℕ), A • F k ≤ F k) ∧ (∀ (k : ℕ), J • F k = F (k + 1)) ∧ ∀ (k : ℕ), F k ≠ ⊥ → F (k + 1) < F k
+NCV.FlagXI.smul_le_of_simple_factor.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V] [Module K V]
+  {J A : Submodule K (Module.End K V)} (hja : J ≤ A) (ha : A * J ≤ J) (hn : ∀ f ∈ J, IsNilpotent f)
+  {L H : Submodule K V} (hlh : L ≤ H) (hl : A • L ≤ L) (hh : A • H ≤ H)
+  (hs : ∀ (W : Submodule K V), L ≤ W → W ≤ H → A • W ≤ W → W = L ∨ W = H) : J • H ≤ L
+NCV.CoverXI.contraction_eq_card_cover.{u_1, u_2} {B : Type u_1} {H : Type u_2} (G : NCV.CoverXI.Cubic B)
+  (T : NCV.CoverXI.Cubic H) [Fintype B] [Fintype H] {s : Finset (NCV.CoverXI.Dart B)}
+  (hs : NCV.CoverXI.MeetsEdges G s) : NCV.CoverXI.contraction G T s = Nat.card (NCV.CoverXI.Cover G T)
+NCV.CoverXI.map_cyclically_reduced.{u_1, u_2} {B : Type u_1} {H : Type u_2} {G : NCV.CoverXI.Cubic B}
+  {T : NCV.CoverXI.Cubic H} (c : NCV.CoverXI.Cover G T) {d : NCV.CoverXI.Dart B} {w : List (NCV.CoverXI.Dart B)}
+  (hw : List.Chain (NCV.CoverXI.ReducedStep G) d (w ++ [d])) :
+  List.Chain (NCV.CoverXI.ReducedStep T) (NCV.CoverXI.onDarts (↑c) d)
+      (List.map (NCV.CoverXI.onDarts ↑c) w ++ [NCV.CoverXI.onDarts (↑c) d]) ∧
+    (List.map (NCV.CoverXI.onDarts ↑c) (d :: w)).length = (d :: w).length
+NCV.HeawoodXI.six_le_closed_walk (w : ℕ → NCV.HeawoodXI.Vertex) {n : ℕ} (hn : 0 < n) (hclose : w n = w 0)
+  (hstep : ∀ i < n, NCV.HeawoodXI.Adj (w i) (w (i + 1))) (hred : ∀ (i : ℕ), i + 2 ≤ n → w i ≠ w (i + 2)) : 6 ≤ n
+NCV.HeawoodXI.DartLabelling.no_cover_spherical_euler.{u_1, u_2} {D : Type u_1} {V : Type u_2}
+  (G : NCV.HeawoodXI.DartLabelling D V) {φ : Equiv.Perm D} [Fintype D] [DecidableEq D] [Fintype V] (hφ : G.Follows φ)
+  (hcov : G.IsCover) : 2 + G.rev.cycleFactorsFinset.card ≠ Fintype.card V + φ.cycleFactorsFinset.card
+'NCV.CubeXI.trace_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.trace_even_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.rayleigh_pow_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.M_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.diag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.sum_sq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.M_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.prism_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.cube_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.prism_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CubeXI.cube_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PrismXI.T_symm' depends on axioms: [propext]
+'NCV.PrismXI.cube_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PrismXI.prism_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PrismXI.H_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.PrismXI.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.isNilpotent_of_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.isNilpotent_of_mem_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.isNilpotent_iff_trace_pow_eventually_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.eq_bot_of_le_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.pow_smul_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.pow_smul_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.pow_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.prod_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.trace_zero_iff_pow_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.exists_lowered_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.exists_lowering_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.trace_zero_iff_strict_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.exists_mixed_filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.FlagXI.smul_le_of_simple_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CoverXI.onDarts_injective' depends on axioms: [propext, Quot.sound]
+'NCV.CoverXI.commutes_iff_on' depends on axioms: [propext, Quot.sound]
+'NCV.CoverXI.weight_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CoverXI.contraction_eq_card_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CoverXI.all_darts_eq_card_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.CoverXI.cover_surjective' depends on axioms: [Quot.sound]
+'NCV.CoverXI.map_reducedStep' depends on axioms: [Quot.sound]
+'NCV.CoverXI.map_reduced_walk' depends on axioms: [propext, Quot.sound]
+'NCV.CoverXI.map_cyclically_reduced' depends on axioms: [propext, Quot.sound]
+'NCV.HeawoodXI.unique_common_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.Adj.side_sum' depends on axioms: [propext, Quot.sound]
+'NCV.HeawoodXI.square_reverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.closed_walk_even' depends on axioms: [propext, Quot.sound]
+'NCV.HeawoodXI.six_le_closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.card_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.target_injective' depends on axioms: [propext, Quot.sound]
+'NCV.HeawoodXI.adj_iff_target' depends on axioms: [propext, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.projected_step' depends on axioms: [propext, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.projected_turn' depends on axioms: [propext, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.six_le_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.six_le_face_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.face_length_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.six_mul_faces_le_darts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.twice_edges_eq_darts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.euler_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.no_spherical_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.cubic_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.HeawoodXI.DartLabelling.no_cover_spherical_euler' depends on axioms: [propext, Classical.choice, Quot.sound]

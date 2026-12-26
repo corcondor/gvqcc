@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Realizing symmetric cubics by spin targets for CFI parity}
+\newcommand{\shortTitle}{Realizing cubics by CFI spin targets}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\raw}{\mathcal W}
+\begin{document}
+\heading{Realizing symmetric cubics by spin targets for CFI parity}
+\begin{abstract}
+Wang's exterior-square transform takes a spin target to a symmetric cubic tensor. We give a converse allowing a larger ambient space: every symmetric cubic occurs exactly on an isometric copy of its space, with no other components. A subdivided tetrahedron implements each summand. A bit-parity argument excludes assignments that would mix the roles of its internal and external edges. For a cubic graph $H$ the construction gives one fixed spin target whose normalized parity response counts covers of $H$. This separates planar from unrestricted blindness, even for unit activities and interactions in $\{-1,0,1\}$, or for signed activities and interactions in $\{1,2\}$. With unit activities and strictly positive interactions we obtain every real cubic as a limit.
+\end{abstract}
+
+\section{The realization problem}
+A base $B$ is a connected loopless cubic multigraph; parallel edges are allowed. Put $n=|V(B)|$, $m=|E(B)|$. For a symmetric cubic $T\in\Sym^3(\CC^d)$, let $Z_B(T)$ contract copies of $T$ at the vertices along the edges by the standard \emph{bilinear} form $x^t y$. We also use spaces with a specified nondegenerate symmetric bilinear form. Over $\CC$ these admit orthonormal coordinates. Write
+\[
+ [a,b,c]=\sum_{\pi\in S_3}v_{\pi(1)}\otimes v_{\pi(2)}\otimes v_{\pi(3)},\qquad (v_1,v_2,v_3)=(a,b,c),
+\]
+without dividing by six, even for repeated vectors. Write $D$ for the cubic to be realized, reserving $T$ for the output of the spin transform.
+
+\begin{theorem}\label{th:main}
+Let $V$ have dimension $d\ge1$ over $\CC$ or $\RR$, with a nondegenerate symmetric form, and let $D=\sum_{j=1}^g[x_{j1},x_{j2},x_{j3}]$ with the displayed vectors spanning $V$. There is a symmetric spin interaction $A$ of rank $r=24g+d+1$ with $40g$ spins and unit activities such that its transformed cubic satisfies
+\[
+ T=\iota^{\otimes3}D,\qquad \iota:V\longrightarrow\bigwedge^2 U\quad\text{isometric},\qquad \dim U=r.
+\]
+Here $U$ is a Gram space for $A$. All data may be real for real input, allowing indefinite forms. For real input there is also a realization with $80g$ spins, activities $\pm1$, strictly positive entries of $A$, and rank $r+1$.
+\end{theorem}
+Such a presentation always exists: in a basis $e_i$ collect the terms with sorted indices $i\le j\le k$ into $[e_i,e_j,\sum_{k\ge j}c_{ijk}e_k]$, adjusting for repeated indices. Include zero summands if needed. This gives $g=d(d+1)/2$. The assertion is not surjectivity for a prescribed rank. It gives $Z_B(T)=Z_B(D)$ for every base simultaneously.
+
+\newpage
+\section{The open gadget and the factor of four}
+For activities $h$ and a symmetric matrix $A$ on $s$ spins put
+\[
+ P(X)=\sum_{\sigma:V(X)\to[s]}\prod_{v}h_{\sigma(v)}\prod_{uv\in E(X)}A_{\sigma(u),\sigma(v)}.
+\]
+At each vertex of $B$ order the three incidences. The open CFI gadget $G$ has four middle vertices indexed by even bit triples and six outer vertices $(i,b)$ with $1\le i\le3$ and $b\in\{0,1\}$. A middle vertex $t$ joins $(i,t_i)$ for each $i$. Each outer has one free port. A base edge joins the two corresponding pairs of ports straight or crossed according to its twist bit. Let $\Delta_B$ denote $P$ for even total twist minus $P$ for odd total twist. Flipping two coordinates in one gadget transports a twist between incident edges, so these two values are well defined.
+
+Write $A_{ab}=\ang{u_a}{u_b}$ for vectors spanning a nondegenerate space $U$. Use the determinant pairing on $\bigwedge^2 U$:
+\[
+ \ang{a\wedge b}{c\wedge d}=\ang{a}{c}\ang{b}{d}-\ang{a}{d}\ang{b}{c}.
+\]
+For each of three ordered pairs $(a_i,b_i)$ set $z_i(t)=a_i$ for $t_i=1$ and $b_i$ otherwise. Define
+\begin{align*}
+ f(x,y,z)&=\sum_p h_p A_{px}A_{py}A_{pz},\qquad
+ L_e=\prod_{t:\,\sum t_i\equiv e\ (2)} f(z_1(t),z_2(t),z_3(t)),\\
+ T&=\sum_{a_1<b_1,\ a_2<b_2,\ a_3<b_3}
+ (L_0-L_1)\prod_{i=1}^3 h_{a_i}h_{b_i}\ \bigotimes_{i=1}^3(u_{a_i}\wedge u_{b_i}).
+\end{align*}
+The determinant pairing on two pair labels is the corresponding minor of $A$. Thus this is the Gram-space version of Wang's transform \cite[Theorem 4.1]{W}:
+\begin{equation}\label{eq:response}
+ \Delta_B=2^{1+m-n} Z_B(T).
+\end{equation}
+The real identity extends polynomially to complex spin data. In complex orthonormal coordinates $T\in\Sym^3(\CC^{\binom r2})$ for $r=\operatorname{rank}A$.
+
+\begin{lemma}\label{lem:open}
+Let $C=\sum_a h_a u_a^{\otimes3}$. Place $C$ at each of the ten vertices of $G$, contracting along its twelve internal edges in $U$. At each pair of free ports apply $v_1\otimes v_0\mapsto v_1\wedge v_0$ in bit order $1,0$. The resulting tensor $\raw(C)$ is $4T$.
+\end{lemma}
+\begin{proof}
+Expanding $C$ and summing over middle spins gives the ordered-pair sum with $L_0$ in place of $L_0-L_1$. Equal spins in a pair wedge to zero. Sorting each pair, four of the eight choices of reversals have even parity and contribute $L_0$; four have odd parity, interchange $L_0$ with $L_1$, and contribute $-L_1$ by the wedge signs.
+\end{proof}
+
+\newpage
+\section{Forcing the gadget to map to a single copy}
+The graph $G$ is $K_4$ with every edge subdivided once: two distinct even triples agree in precisely one coordinate. The three pairs of outer vertices correspond to the three pairs of opposite edges of $K_4$. At a star of $K_4$ the three bits of its edges, in coordinate order, have even parity. At a triangle they have odd parity: its edges are opposite those of the complementary star, so all three bits are reversed.
+
+Take $g$ disjoint copies $G_j$ of $G$. For every internal edge $pq$ of these copies introduce two vectors $a_{pq},a_{qp}$, paired to one with each other and to zero otherwise, including with themselves. These hyperbolic planes are mutually orthogonal. Add an orthogonal space $E$ containing vectors $y_{ji,b}$ for the free ports, subject only to
+\begin{equation}\label{eq:bit}
+ \ang{y_{ji,0}}{y_{k\ell,1}}=0\qquad\text{for all }j,i,k,\ell.
+\end{equation}
+At each vertex $p$ list the three vectors on its ports: $a_{pq}$ for each neighbor $q$, and at an outer vertex the corresponding $y_{ji,b}$. Let $C$ be the sum of the brackets of these lists, one bracket per vertex of all the copies.
+
+\begin{lemma}\label{lem:force}
+For this $C$, with $w_{ji}=y_{ji,1}\wedge y_{ji,0}$, one has
+\[
+ \raw(C)=4\sum_{j=1}^g[w_{j1},w_{j2},w_{j3}].
+\]
+\end{lemma}
+\begin{proof}
+In expanding the tensor on the domain $G$, each vertex chooses a vertex of some $G_j$ and a bijection of its three ports to the chosen vertex's ports. Call the chosen vertex its image. In a nonzero term each domain edge either uses reverse internal arcs, or uses two free ports at outer images. Mark the latter edges. Their endpoint bits agree by~\eqref{eq:bit}, and they form a matching since every image has at most one free port. Unmarked edges give a locally injective map on those edges into the copies: two unmarked edges incident to one vertex use distinct internal arcs there.
+
+Consider a six-cycle of the domain corresponding to a triangle of $K_4$. Between successive marks, cyclically, an unmarked path joins two outer images. Its length is positive and even by the matching property and bipartiteness of each copy. A single mark would leave a path of length five. Hence a marked cycle has exactly two marks, opposite each other, and two paths of length two. The midpoints of these paths are the only vertices on the cycle with middle images. They are opposite on the cycle, so exactly one of them is a domain middle. An unmarked cycle maps alternatingly, with all three or none of its domain middles having middle images.
+
+Consequently no triple of the four domain middles contains exactly two with middle images. Thus the total number with middle images is $0$, $1$, or $4$. If it were zero every triangle would be unmarked. Every edge lies on such a cycle, so a domain middle would have to use three internal arcs at an outer image, an impossibility.
+
+\newpage
+Suppose only $P$ has a middle image, and denote the other middles by $Q,R,S$. Write $PQ$ for the subdivision vertex on the corresponding edge, and likewise for other pairs. The cycle of $Q,R,S$ is unmarked and maps to a six-cycle with the roles interchanged. Indeed its image is a closed walk without immediate reversal in a subdivided $K_4$, hence a cycle by girth six. Thus the images of $Q,R,S$ are the outer vertices of a triangle, with odd bit parity. Each already uses its two internal arcs there, so the edges from $Q,R,S$ to $PQ,PR,PS$, respectively, are marked. But the three edges at $P$ are unmarked and use the three arcs of a single middle image. Therefore the images of $PQ,PR,PS$ form a star, with even bit parity. The three marked edges would match these bits to those of the triangle, a contradiction.
+
+All four middles now have middle images, so no edge is marked. By connectivity the map lands in one copy. Its four middle images are distinct since any two share an outer neighbor at which their incident arcs are distinct. The map is an isomorphism, determined by this permutation of the four middles. Conversely every such isomorphism gives a unique choice of port bijections, with internal weight one.
+
+An isomorphism permutes the three opposite pairs and flips an even number of bits, since it takes stars to stars. Conversely every pair permutation and every even set of flips induces an isomorphism by acting on the even triples. For each pair permutation the four choices of flips thus give equal wedge tensors, with positive sign. This proves the formula, including for dependent port vectors by multilinear expansion of the brackets.
+\end{proof}
+
+\section{Producing one spin target}
+Take $E=V\perp\langle z\rangle$ with $\ang{z}{z}=1$. Set $y_{ji,1}=x_{ji}$ and $y_{ji,0}=z$ for every $j,i$. Then $\iota(x)=x\wedge z$ is an isometry by the determinant pairing. Lemmas~\ref{lem:open} and~\ref{lem:force} prove the desired identity as soon as the raw tensor $C$ is written as a sum of spin cubes. The space $U$ consisting of the internal planes and $E$ has dimension $24g+d+1$.
+
+\paragraph{Unit activities.}
+For each raw bracket use the identity
+\[
+ [a,b,c]=\sum_{s,t\in\{-1,1\}} st\,(a/4+s b+t c)^{\otimes3}.
+\]
+Only terms using all three vectors survive. Absorb $st$ into the corresponding vector since $(st)^3=st$. Four spins per vertex give $40g$ spins. The vectors span $a,b,c$ by summing the four signed combinations with the appropriate signs. Over all brackets they therefore span $U$. The Gram matrix has rank $\dim U$, since the map from the spin coordinate space onto $U$ is surjective and the form on $U$ is nondegenerate.
+
+\newpage
+\paragraph{Positive interaction with signed activities.}
+For a bracket with list $(a_1,a_2,a_3)$ set $u_S=\sum_{i\in S}a_i$ and $h_S=(-1)^{3-|S|}$ for $S\subseteq[3]$. For any fixed $p$,
+\begin{equation}\label{eq:shift}
+ \sum_{S\subseteq[3]}h_S(p+u_S)^{\otimes3}=[a_1,a_2,a_3].
+\end{equation}
+Indeed inclusion--exclusion kills each term missing any one list index. For real data take $p$ orthogonal to $U$, with squared length larger than every absolute inner product of the finitely many subset sums from all lists. These $80g$ vectors $p+u_S$ now have strictly positive pairwise products. They span $U\perp\langle p\rangle$ by the empty and singleton subsets. Equation~\eqref{eq:shift} gives the same $C$ supported on $U$, proving Theorem~\ref{th:main}. For integral list pairings one can take an integral squared length. With $p=0$ one can instead omit the empty subset and absorb signs into vectors, obtaining integral interactions and unit activities with $70g$ spins.
+
+\section{One fixed target counting covers}
+Let $H$ be a connected simple cubic graph. For each directed edge $uv$ use a basis vector $b_{uv}$ paired to one with $b_{vu}$ and to zero with every other basis vector. For a vertex $u$ with neighbors $v_1,v_2,v_3$ put
+\[
+ D_H=\sum_{u\in V(H)}[b_{uv_1},b_{uv_2},b_{uv_3}],
+\]
+where the neighbors in each summand are those of $u$. Then $Z_B(D_H)=\#\Cov(B,H)$, counting covering maps without quotienting by automorphisms. Indeed a summand and port permutation at a base vertex select its image and a bijection on incident edges. Opposite arcs enforce agreement along each edge, with weight one. This is exactly a locally bijective graph map, necessarily onto by connectivity. See also the companion discussion~\cite{C}.
+
+\begin{corollary}\label{cor:cover}
+For each such $H$ there is one target, independent of $B$, satisfying
+\[
+ \Delta_B=2^{1+m-n}\#\Cov(B,H).
+\]
+One may take unit activities and $A$ with entries in $\{-1,0,1\}$, or activities $\pm1$ and $A$ with entries in $\{1,2\}$.
+\end{corollary}
+\begin{proof}
+For the small alphabets modify the port space in Lemma~\ref{lem:force}. Index the copies by $u\in V(H)$, labeling their three pairs by neighbors $v$. Use two orthogonal copies of the arc space of $H$, one per bit. At port $(v,b)$ in copy $u$ use the vector $b_{uv}$ in space $b$. Then~\eqref{eq:bit} holds, and the wedges of the two copies in order $1,0$ have exactly the original arc Gram matrix. They thus give an isometric copy of $D_H$ in the output.
+
+\newpage
+The raw lists are now precisely the three outgoing arcs at each vertex of the all-straight CFI graph of $H$, paired by reversal. That graph is simple. Hence two subset sums of lists have inner product either zero or one: only a shared edge selected at both ends contributes. Use~\eqref{eq:shift} with $p=0$, omitting empty sets and absorbing signs into vectors, for the first assertion. For the second take $p$ orthogonal of squared length one and keep all subsets with their activities. This adds one to every entry of the unsigned subset Gram matrix. Lemma~\ref{lem:open} and~\eqref{eq:response} give the stated normalization in both cases.
+\end{proof}
+
+\paragraph{Planar and unrestricted tests.}
+Choose $H$ of girth at least six. For example, use the bipartite incidence graph of one- and two-dimensional subspaces of $\FF^3$. It is cubic, connected, and has no four-cycle since distinct points span a unique line. Every edge lies on a six-cycle: complete the incident point and line to a noncollinear triple of points by taking another point on the line and one off it. In particular this example is simple, bipartite and bridgeless.
+
+If $B$ covers $H$, a shortest cycle projects to a closed walk without immediate reversal, hence contains a cycle of length at most its own. Thus $B$ has girth at least six. But in a plane embedding of a cubic graph every facial walk has no immediate reversal, even in the presence of bridges, by the cyclic order at vertices of degree three. At girth at least six each face therefore has length at least six. Writing $f$ for the number of faces gives $6f\le2m$ and $2m=3n$, contradicting $n-m+f=2$. This argument also excludes parallel edges in a cover of the chosen simple $H$.
+
+Corollary~\ref{cor:cover} therefore gives zero parity response on all planar bases, whereas $B=H$ has at least the identity cover. In particular the output tensor is not in the orthogonal null cone: its contraction on $H$ is a nonzero homogeneous invariant of positive degree. The all-base equivalence between blindness and null-cone membership is proved in~\cite{P}. The separation here applies to actual spin targets, not just to freely chosen tensors.
+
+\paragraph{What changes if both kinds of weights must be positive?}
+The exact examples above allow signs in one of the two kinds of weights. The next result instead varies the target with a real parameter. Applied to $D_H$, it gives a single sequence of strictly positive targets whose normalized responses $2^{n-m-1}\Delta_B$ converge, for every fixed $B$, to $\#\Cov(B,H)$. This is a pointwise limit. We do not conclude that any one target in the sequence vanishes on every planar base.
+
+\newpage
+\section{A limit using only positive weights}
+\begin{theorem}\label{th:limit}
+For real $V,D$ as in Theorem~\ref{th:main}, take $U=\RR e_0\perp V$ with $\ang{e_0}{e_0}=1$ and $\iota(x)=x\wedge e_0$. There is a real symmetric matrix $M$ of size $s=4g+2d$ such that $A(t)=J+t^2M$, with $J$ all ones and activities all one, has rank $d+1$ and strictly positive entries for sufficiently small $t>0$. In a Gram representation on $U$ its transformed tensor satisfies
+\[
+ T(t)=t^9\iota^{\otimes3}D+O(t^{11}).
+\]
+Thus the transformed tensors for the positive interactions $t^{-3/5}A(t)$ with unit activities converge to $\iota^{\otimes3}D$.
+\end{theorem}
+\begin{proof}
+Choose coordinates on $V$ with form matrix $Q$ diagonal with entries $\pm1$. For sufficiently large $L$ choose $s$ vectors $x_a\in V$ with ordinary coordinate moments
+\[
+ \sum_a x_a=0,\qquad \sum_a x_ax_a^t=L I,\qquad
+ N:=\sum_a x_a^{\otimes3}=-(s^2L)^{-3}Q^{\otimes3}D.
+\]
+Indeed the four-vector polarization of Section~4 applied to each bracket of $-Q^{\otimes3}D$ gives $4g$ vectors summing to zero (the sign-absorbed vectors in each quartet sum to zero). Scale them by $(s^2L)^{-1}$. Their second moment is $O(L^{-2})$, so the difference from $L I$ is positive definite. Fill that difference with $d$ antipodal pairs along its orthonormal eigenvectors, each of length the square root of half the corresponding eigenvalue.
+
+Put $u_a=e_0+t x_a$, so $M_{ab}=x_a^tQx_b$. The vectors $u_a$ span $U$ for $t>0$ by the first two moments, and positivity near zero is immediate. In $C=\sum_a u_a^{\otimes3}$ call a slot active if it is in $V$ rather than $\RR e_0$. A specified set of zero, one, two or three active slots gives respectively $s$, zero, $t^2 L I$ or $t^3 N$ in the active coordinates.
+
+In Lemma~\ref{lem:open}, activity must match across every internal edge. With $p$ active internal edges and $q$ active free ports the degree in $t$ is $2p+q$. A nonzero wedge requires $q\ge3$. Each active free port needs an active internal edge at its own outer vertex, so $p\ge q$. Below degree eleven only $p=q=3$ is possible. The three active edges must then meet a single middle vertex since a middle cannot have just one. Each adjacent outer has two active slots. The other six vertices are inactive. For each of the four stars, the three edge pairings apply $Q^{\otimes3}$ to $N$, and the three outer second moments give $L^3$. The wedge sign relative to $x\wedge e_0$ is minus: an even triple has an odd number of zeros. Dividing by four, the degree-nine coefficient is therefore $-s^6 L^3\iota^{\otimes3}Q^{\otimes3}N=\iota^{\otimes3}D$. Finally scaling $A$ by $c>0$ scales its Gram vectors by $\sqrt c$ and hence $T$ by $c^{15}$ from the ten cubic vertices.
+\end{proof}
+
+\noindent\textit{Status.} Anonymous proof draft; no priority, peer review or formal verification is claimed.
+
+\begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{W} Y. Wang, \emph{Exact CFI Parity Formulas for Spin Models}, Zenodo preprint, version 1.0, Theorem 4.1. \doi{10.5281/zenodo.23230668}.
+\bibitem{P} Companion proof draft, \emph{Which spin targets are blind to every cubic parity twist?}, \texttt{v10/parity.tex}.
+\bibitem{C} Companion proof draft on cubic covers and planar tests, \texttt{v11/covers.tex}.
+\end{thebibliography}
+\end{document}

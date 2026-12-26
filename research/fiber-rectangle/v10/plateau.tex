@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Restrictions on minimal spin polynomial collisions}
+\newcommand{\shortTitle}{Restrictions on minimal spin polynomial collisions}
+\input{../v4/paper/layout}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\heading{Restrictions on minimal spin polynomial collisions}
+\begin{abstract}
+A plateau in the least order of a spin polynomial collision would have to survive vertex deletion with one additional state. We give degree and cutvertex conditions under which this is impossible. We also show that $O(k\log n)$ states suffice to identify an $n$-vertex graph in which some $k$ vertices distinguish all remaining nontwin pairs by adjacency. The polynomial does not name these vertices: sparse marginal recovery separates the contributions of the different ordered choices. For $q\ge 8\log_2 n$, each member of a collision has $\Omega(q/\log n)$ disjoint nontwin pairs whose neighborhoods differ outside the pair in $O(n\log^2 n/q)$ positions. These are necessary conditions, not a proof of strict monotonicity.
+\end{abstract}
+
+\section{The question}
+For a finite simple graph $G$ write
+\[
+ \PP_q(G)=\sum_{\sigma:V(G)\to[q]}\prod_v h_{\sigma(v)}
+ \prod_{uv\in E(G)} A_{\sigma(u),\sigma(v)},
+\]
+where $h$ and the upper triangle of the symmetric matrix $A$, including its diagonal, are indeterminates. Let $f(q)$ be the least common order of two nonisomorphic graphs with equal $\PP_q$, taking the value infinity if necessary. See Markstr\"om \cite[Problem 5.3 and Conjecture 5.4]{M} and the constructions in \cite{W,G}. Setting the last activity to zero shows $f(q+1)\ge f(q)$. A \emph{plateau witness} is a nonisomorphic pair of order $n=f(q)$ with equal $\PP_{q+1}$. Its existence is equivalent to a finite equality $f(q+1)=f(q)$.
+
+Each monomial records the sizes of the labeled color classes and every edge count within or between classes. In particular we know the sum of degrees in each class. With two states, a singleton class gives the degree histogram. With $q\ge n$, an injective coloring identifies the graph. Equality is preserved by complementation: for fixed class sizes replace each edge count by the number of possible edges minus that count.
+
+\section{Factors and marked deletions}
+For $T\subseteq V(K)$ write $F(K,T)$ for $\PP_q(K)$ with the summand further multiplied by $\prod_{v\in T}x_{\sigma(v)}$. Its degree in $x$ is $|T|$.
+
+\begin{lemma}\label{lem:factor}
+For $q\ge3$, $F(K,T)$ determines the multiset of marked polynomials of the connected components of $K$. In particular every least-order nonisomorphic pair for $\PP_q$ consists of connected graphs with connected complements.
+\end{lemma}
+\begin{proof}
+For connected $K$ of order $b\ge1$ the polynomial is irreducible over $\mathbb C$ in all variables. Indeed any factors are homogeneous in $h$ by comparing lowest and highest degrees. At $A=I$, $x_i=1$ the result is $\sum_i h_i^b$, irreducible: as a polynomial in $h_1$ it is Eisenstein at any irreducible divisor of $\sum_{i>1}h_i^b$. This nonconstant sum is squarefree since its partial derivatives have no common nonconstant factor. Thus one factor has $h$-degree zero. It divides all coefficients $[h_i^b]F=A_{ii}^{|E(K)|}x_i^{|T|}$, whose gcd is one. Multiplication over components and unique factorization give the claim; constant-color coefficients fix the scalar normalization. In a disconnected minimal pair the matched factors for $T=\varnothing$ would give isomorphic components by minimality. Apply the same argument to the complements.
+\end{proof}
+
+Let a degree $d$ be \emph{transitive} in a graph if its nonempty degree-$d$ class is one automorphism orbit. This includes every degree of multiplicity one.
+
+\begin{theorem}[Deletion tests]\label{th:delete}
+Suppose $q\ge3$, $G,H$ have order $n\le f(q)$ and equal $\PP_{q+1}$, and $d$ is transitive in both. Choose a degree-$d$ vertex $v$ of $G$. Each of the following suffices for $G\cong H$:
+\begin{enumerate}
+\item After removing one occurrence of $d$ from the original degree multiset, no two remaining degrees are consecutive.
+\item For some positive integer $t\le q$ with
+\[
+ 2^{\binom{t-1}{2}}/(t-1)!>4n,
+\]
+every component of $G-v$ leaves at least $t+1$ vertices of $G-v$ outside it.
+\end{enumerate}
+The same tests apply after complementing both graphs.
+\end{theorem}
+\begin{proof}
+Use an extra color $0$ and put $A_{0i}=x_i$ for $i\in[q]$. Then
+\[
+ [h_0]\PP_{q+1}(G)=\sum_{u\in V(G)}F(G-u,N_G(u)).
+\]
+Take the homogeneous part of degree $d$ in $x$. Transitivity and the equal degree multiplicities give
+$F(G-v,N_G(v))=F(H-w,N_H(w))$ for any degree-$d$ vertex $w$ in $H$. Without transitivity the formula gives a sum, not a multiset of factors.
+
+Setting $x_i=1$ and using $n-1<f(q)$ gives isomorphic cards. In case 1 let $D$ be the remaining degree set. The neighbors of the deleted vertex have card degrees in $D-1$, while the other degrees are in $D$. These are disjoint, so the isomorphism extends.
+
+In case 2 match marked components by Lemma~\ref{lem:factor}. For a matched pair $C,C'$ let $U,U'$ be the extensions obtained by adding the deleted vertex to each with its original neighbors there. Assume for contradiction that $G,H$ are nonisomorphic. Then they form a minimal $\PP_q$ pair, so both are connected by Lemma~\ref{lem:factor}. Thus $U,U'$ are connected. We must identify the extensions \emph{with their roots}. If $|C|\le t$, an injective coloring of $C$ records its marked set as well, so this follows at once.
+
+Otherwise choose a connected rooted graph $M$ of order $t$ absent as a rooted side of any bridge of $U$ or $U'$. A side is rooted at its endpoint of the bridge. There are at most $4n$ such sides since bridges form a forest. Joining a universal root to arbitrary graphs on $t-1$ vertices gives at least the displayed number of choices. Attach $M$ by a bridge from its root to the extension root on each side of the comparison. The enlarged graphs have equal $\PP_q$: conditional on extension-root color $i$, the contribution from $C$ is $F(C,N_G(v)\cap C)$ evaluated at $x_j=A_{ij}$, and the activity of the root and the attached contribution are identical on both sides. Their order $|C|+1+t$ is at most $n-1$, so they are isomorphic. The new bridge is intrinsic: an old bridge side containing the attachment now has more than $t$ vertices, and any unchanged side was excluded; an internal bridge of $M$ has a proper side in $M$ and the opposite side contains $U$ or $U'$ of order greater than $t$. Thus the isomorphism preserves the extension roots. Gluing these rooted isomorphisms proves the result.
+\end{proof}
+
+In particular, for $q\ge3$ a plateau cannot be witnessed by two vertex-transitive graphs. The numerical inequality on the marker count in case 2 holds for some $t=O(\sqrt{\log n})$, since $\log((t-1)!)=O(t\log t)$. The bound $t\le q$ and the component size condition still have to be met.
+
+\section{Separating ordered choices without naming them}
+A signed table on a finite product of sets assigns real weights to the points. Its marginal on a coordinate set sums out all other coordinates.
+
+\begin{lemma}\label{lem:sparse}
+If a nonzero signed table has all marginals on at most $l$ coordinates zero, including the total, its support has size at least $2^{l+1}$.
+\end{lemma}
+\begin{proof}
+For $l=0$ at least two entries are required. Otherwise split at a coordinate varying on the support. At least two slices are nonzero, and each has vanishing marginals through size $l-1$. Induct.
+\end{proof}
+
+For an ordered tuple $a$ of $k$ distinct vertices, the \emph{word} of a vertex outside $a$ is its binary vector of adjacencies to $a$ in order. Vertices $u,v$ are \emph{twins} if $N(u)\setminus\{v\}=N(v)\setminus\{u\}$. Call $a$ \emph{resolving modulo twins} if vertices with the same word are twins. Thus between any two word classes all edges are present or all are absent, and each class induces a clique or an independent set: exchanging any two vertices within a class preserves adjacency. Write $(n)_k=n(n-1)\cdots(n-k+1)$ and use base-two logarithms unless indicated otherwise.
+
+\begin{theorem}[Resolving tuples]\label{th:resolve}
+For $1\le k\le n$ put $L=1+\lfloor\log_2 (n)_k\rfloor$. If an $n$-vertex graph has a $k$-tuple resolving modulo twins, then $\PP_s$ identifies it among all simple graphs whenever
+\[
+ s\ge k+1+3L.
+\]
+\end{theorem}
+\begin{proof}
+Compare two graphs with equal polynomials. Use $k$ ordered singleton colors for the tuple and fix any induced labeled graph on them. The sums below range over all tuples with this graph, not one selected embedding. Write $m_b(a)$ for the population of word $b\in\{0,1\}^k$ outside $a$.
+
+First, for any set $B$ of at most $L$ words we know every sum
+\[
+ \sum_a\prod_{b\in B}\binom{m_b(a)}{j_b},\qquad 0\le j_b\le n.
+\]
+Indeed reserve a separate color of size $j_b$ for each word, requiring its edge count to each tuple color to be zero or $j_b$ according to that bit. Use one unrestricted residual color. The selected vertices are unordered subsets, and all unused edge counts are summed over. The matrix $[\binom{m}{j}]_{0\le j,m\le n}$ is triangular with diagonal one, so inversion in each coordinate recovers the population histogram on $B$. The difference of the full histograms has support at most $2(n)_k<2^{L+1}$. Lemma~\ref{lem:sparse} therefore gives equality of the full histograms.
+
+Fix a population vector $p$ of positive frequency. We want the histogram, among tuples of this population, of the vector of edge counts between occupied word classes, including within classes. Fix at most $L$ of these coordinates and prescribe their values. Let $R$ be the set of involved words, of size at most $2L$. Reserve a probe color of size $p_b$ for each $b\in R$, requiring word $b$ by its connections to the tuple. Require the prescribed counts between or within these probes. For a tuple $a$ of \emph{any} population, let $w(a)$ count the choices of these sets of vertices. This is not yet an indicator, as a probe need not exhaust its word class.
+
+With up to $L$ further subset colors as in the first step, the polynomial supplies
+\[
+ \sum_{a:w(a)>0} w(a)\prod_{b\in B}
+ \binom{m_b(a)-p_b\mathbf 1_{b\in R}}{j_b}
+\]
+for every $B$ as above. Disjointness explains the subtraction, and no restriction is placed on edges involving the further colors except to the tuple. We used at most $k+2L+L+1$ colors. Invert as before and shift the populations back by the known offsets. The full population histogram weighted by $w(a)$ agrees as well: larger weights do not increase the support bound in Lemma~\ref{lem:sparse}.
+
+On population $p$ all probes exhaust their classes. Thus $w(a)$ there is precisely the indicator of the prescribed counts. We now have all marginals through size $L$ of the edge-count histogram at $p$. A final use of the same support bound and lemma gives equality of these histograms. Take the tuple graph and population of a tuple resolving modulo twins in the first graph. Its edge counts are all zero or the maximum possible. A matching tuple in the second graph must therefore have exactly the same complete or empty blocks. Match the tuple positions and use any bijection within corresponding word classes to obtain an isomorphism.
+\end{proof}
+
+\begin{corollary}[Disjoint near pairs]\label{cor:distance}
+Let $G,H$ be nonisomorphic of order $n\ge2$ with equal $\PP_q$, and let $B=\lfloor q/(8\log_2 n)\rfloor\ge1$. Each of $G,H$ contains at least $B/4$ vertex-disjoint pairs $u,v$ satisfying
+\[
+ 0< |(N(u)\mathbin{\triangle}N(v))\setminus\{u,v\}|\le 6n\ln n/B.
+\]
+In particular, using the quadratic upper bound of the companion draft \cite{G}, at $n=f(q)$ for sufficiently large $q$ there are $\Omega(\sqrt n/\log n)$ such pairs with differences of size $O(\sqrt n\log^2 n)$.
+\end{corollary}
+\begin{proof}
+If a maximal matching of such pairs has size less than $B/4$, take all its endpoints as anchors. Each remaining nontwin pair has more than $6n\ln n/B$ vertices distinguishing it. Add $\lceil B/2\rceil$ random anchors drawn independently and uniformly from the whole graph, dropping repeats. The chance of missing the distinguishing set of any one such pair is at most $\exp(-3\ln n)$. A union bound over fewer than $n^2$ pairs shows some choice resolves modulo twins. The number $k$ of anchors is positive and at most $B$. But
+\[
+ k+1+3(1+\lfloor\log_2(n)_k\rfloor)\le4+4B\log_2 n\le q,
+\]
+contradicting Theorem~\ref{th:resolve}. For the asymptotic statement use $q=\Omega(\sqrt n)$.
+\end{proof}
+
+\section{Further identification tests}
+\begin{proposition}[Degree profiles]\label{prop:degree}
+For $n\ge2$ and $2^{s-3}>n(n-1)$, $\PP_s$ determines the multiplicities of the profiles
+\[
+ \left(\deg v,\ \big(|\{w\in N(v):\deg w\le d\}|\big)_{0\le d<n}\right)
+\]
+and the ordered edge counts between profiles. In particular the polynomial identifies a graph if its profiles are distinct.
+\end{proposition}
+\begin{proof}
+Reserve two ordered singleton colors. Fix their degrees and mutual adjacency. For any $l\le s-3$ thresholds, sort the degrees of all remaining vertices into the corresponding $l+1$ consecutive intervals. Their histogram is known after removing the singleton degrees. Give each interval a color and require its known size and degree sum. This forces the actual intervals: the top interval attains the largest possible sum at its size, with no tie across a threshold, and we can continue downward. Empty intervals cause no problem. Counts of edges from each singleton to the interval colors, corrected for the opposite singleton, now give both cumulative counts at all the selected thresholds. Thus the histogram on ordered pairs of profiles, with the degrees and adjacency fixed, is known on every set of at most $s-3$ threshold coordinates, each coordinate containing both counts. Two candidate histograms differ on at most $2n(n-1)$ entries, so Lemma~\ref{lem:sparse} gives equality. Summing out the second vertex over all degrees and both adjacency values and dividing by $n-1$ recovers the vertex multiplicities. Distinct profiles label the graph.
+\end{proof}
+
+\begin{proposition}[A single merged pair]
+If $n\ge3$ and some pair $u,v$ has $N(u)\setminus\{v\}\subseteq N(v)\setminus\{u\}$, then $\PP_{n-1}$ identifies the graph.
+\end{proposition}
+\begin{proof}
+Color just this pair together and all other vertices separately. The singleton degrees are visible, so the two remaining degrees are known from the degree histogram. The pair's internal adjacency is visible, as are its common neighbors and the vertices adjacent to exactly one member. Since the smaller degree equals the common-neighbor count plus the internal adjacency bit, every exclusive neighbor must belong to the larger-degree member. This determines the graph up to exchange of the pair.
+\end{proof}
+
+\begin{theorem}[Three omitted vertices]\label{th:three}
+Suppose $G$ has order $n\ge4$. Give an ordered $(n-3)$-tuple of distinct vertices the following data: its labeled induced graph and its list of degrees in $G$. If for some realized data the tuples in $G$ with those data form one automorphism orbit, then $\PP_{n-1}$ identifies $G$ among all simple graphs.
+\end{theorem}
+\begin{proof}
+Suppose $H$ has the same polynomial. Give the tuple $n-3$ singleton colors, with two colors left for the remaining triple. Fix the indicated data. For a tuple $a$, the three omitted vertices have records $(b,e)$, with $b$ the word of adjacencies to $a$ and $e$ the degree \emph{within the triple}. Giving one of them a singleton color and the other two the last color reads the record of the singleton. Thus the polynomial gives the sum over tuples of their three-record histograms. It also gives the number $m$ of edges within the triple for each such coloring. In $G$ this $m$ and the histogram are constant by the orbit hypothesis.
+
+Consequently there is a tuple in $H$ with the specified data. For any such tuple, $m$ is the same as in $G$, and by nonnegativity its records belong to the support $S$ of the histogram in $G$. We show that even the multiplicities must agree.
+
+First, the word multiplicities sum to three, and their vector-weighted sum is fixed: each coordinate is the corresponding tuple degree less its degree inside the tuple. There are at most three possible words in $S$. Any three distinct binary vectors are affinely independent, since on a coordinate where two differ, the only binary points of their line occur at parameters zero and one. Thus the word multiplicities are determined. Second, the multiplicities of $e$ are fixed by $m$, since on three vertices each possible edge count gives just one unlabeled graph.
+
+View $S$ as a bipartite graph between words and internal degrees. It has at most three edges, hence is a forest. The two sets of marginal multiplicities determine the edge multiplicities uniquely: read the weight of a leaf edge at the leaf and remove it, updating its other endpoint. So the full record histogram agrees. Match the tuple positions and then the records. This preserves all adjacencies, since within a triple the indicator of an edge equals $m$ minus the internal degree of the opposite vertex.
+\end{proof}
+
+For example, an asymmetric induced subgraph on $n-3$ vertices occurring on a unique subset suffices; there is no orbit assumption on the comparison graph.
+
+\paragraph{Scope.}
+We do not separate general sums of marked cards, establish $f(q)\ge q+2$ unconditionally, determine the growth rate or prove \cite[Conjecture 5.4]{M}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, \arx{1401.6335v2}, Problem 5.3 and Conjecture 5.4.
+\bibitem{W} Y. Wang, Strict State Hierarchies for Graph Homomorphism Polynomials, Zenodo preprint, version 1.0, \doi{10.5281/zenodo.23235575}.
+\bibitem{G} Companion Part VIII, Quadratic witnesses for spin polynomial collisions, review draft, \texttt{v8/gates.tex}, Theorem 1.
+\end{thebibliography}
+\end{document}

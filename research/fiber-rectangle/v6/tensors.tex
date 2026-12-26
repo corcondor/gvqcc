@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{From rectangle parity to a local collision law for signed cycle counts}
+\newcommand{\shortTitle}{Rectangle parity and local collisions}
+\input{../v4/paper/layout}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\heading{From rectangle parity to a local collision law\\for signed cycle counts}
+\begin{abstract}
+We study negative cycle counts on a complete graph under several deterministic changes to the \emph{same} random signing. A rectangle identity supplies a dense coefficient tensor, and a backward contraction estimate gives simultaneous equidistribution at growing odd moduli for logarithmically many lengths. In a ball of edge edits we obtain different thresholds for matching the center and for a collision anywhere in the ball, with Poisson limits in the modular critical windows. For uncompressed integer counts this implies local rigidity to order $(\log n)^2$ edits. The global ratio of the number of vectors to the number of switching-isomorphism types remains open.
+\end{abstract}
+
+\section{Two notions of local reconstruction}
+Let $X=(X_e)$ be independent signs on the edges of the labeled complete graph $K_n$. Unless stated otherwise, the probabilities of both signs are at least a fixed $\eta>0$, not necessarily identical. For a signing $x$, a length $j$, and an edge subset $A$, write
+\[
+ \chi_C(x)=\prod_{e\in C} x_e,\qquad b_j(x)=\sum_{|C|=j}\frac{1-\chi_C(x)}2,
+ \qquad x^A_e=x_e(-1)^{\one_{e\in A}}.
+\]
+Cycles are simple, unoriented, counted once. A mask is the signing $(-1)^{\one_A}$, also denoted by $A$ when no confusion can arise. Write $B=\log_2 n$, $L=\lfloor B-12\log_2 B\rfloor$, and take $n$ sufficiently large. Index the recorded lengths by $m=1,\ldots,L$ with $j=m+2$. Define
+\begin{equation}\label{eq:schedule}
+ 3\le q_m\le (n/B^{12})^{m/2},\qquad q_m\ \text{odd},\qquad
+ \rec(x)=(b_{m+2}(x)\bmod q_m)_{m=1}^L,\quad Q=\prod_m q_m.
+\end{equation}
+The \emph{maximal schedule} takes the largest admissible odd integer at each length. It has $\log_2 Q=(1/4+o(1))B^3$. Put $H=\binom n2$, $\cB_t=\{A:|A|\le t\}$. All statements below distinguish masks as edge sets.
+\begin{theorem}\label{th:threshold}
+For the maximal schedule, with probability tending to one, the first radius $t$ admitting a nonempty $A\in\cB_t$ with $\rec(X^A)=\rec(X)$ is $(1/8+o(1))B^2$. The first radius with two distinct masks in $\cB_t$ having the same record is $(1/16+o(1))B^2$.
+\end{theorem}
+These are statements of convergence in probability after division by $B^2$. A modular mismatch implies an integer mismatch, but the reverse implication fails. In particular this proves a lower bound, not a matching threshold, for the full integer vector. The constants are asymptotic; the conservative slack in~\eqref{eq:schedule} is not a prescription for small graphs.
+
+\newpage
+\section{What a rectangle preserves}
+A switching multiplies edge $uv$ by $d_ud_v$, $d_u\in\{\pm1\}$. For this section only, also quotient masks by global negation. In additive bits this quotient is a vector space over $\FF$. Its linear tests include the products on four distinct vertices
+\[
+ R_{u,u';v,v'}(x)=x_{uv}x_{uv'}x_{u'v}x_{u'v'}.
+\]
+Their joint kernel before quotienting consists precisely of the switches and their negatives. Indeed, if all rectangles are positive, triangles sharing an edge have equal sign and all triangles are linked by such moves. Switch a star positive: all edges off the star have the common triangle sign. This is switching equivalent to a constant. The converse is immediate. Global negation need not preserve the odd cycle counts; it is removed here to formulate a sufficient rank condition.
+
+\begin{center}
+\begin{tikzpicture}[scale=.92, every node/.style={font=\small}, dot/.style={circle,draw=ink,fill=white,minimum size=6mm,inner sep=1pt}]
+\node[dot] (x) at (0,1) {$u$}; \node[dot] (xx) at (0,-1) {$u'$};
+\node[dot] (y) at (9,1) {$v$}; \node[dot] (yy) at (9,-1) {$v'$};
+\node[dot] (a) at (2.3,0) {$i_1$}; \node[dot] (b) at (6.7,0) {$i_m$};
+\draw[teal,thick] (x)--(a) (xx)--(a) (b)--(y) (b)--(yy);
+\draw[teal,very thick] (a)--node[above]{same interior $P$}(b);
+\draw[brick,dashed] (x)--(y) (xx)--(yy) (x) to[bend left=32] (yy) (xx) to[bend right=32] (y);
+\end{tikzpicture}\\[-1pt]
+{\small The four closing edges remain; the shared route cancels modulo two.}
+\end{center}
+\begin{lemma}[Ordered anchors]\label{lem:anchor}
+Suppose $s\ge2$ masks $\tau_1,\ldots,\tau_s$ are affinely independent in this quotient. There are at most $4(s-1)$ ordered pairs of vertices (anchors) using at most $4(s-1)$ vertices, with the following property. Fix any nonempty ordered list $P$ of distinct vertices outside these vertices. The matrix with entries
+\[
+                   M_{i,xy}=\chi_{xPyx}(\tau_i)
+\]
+has an $s$-rowed square minor of absolute value $2^{s-1}D$, where $D$ is odd and $1\le D\le(s-1)^{(s-1)/2}$. For $s\le4$ one can take $D=1$.
+\end{lemma}
+\begin{proof}
+The rectangle tests span the dual of the quotient since their common kernel there is zero. Select $s-1$ tests giving independent evaluations on the $s-1$ differences from the first mask. Use the four edges of each test from its two designated rows to its two columns, keeping this order. For any fixed $P$, the product of the four closed-path signs is the original rectangle sign: the first and last attachments occur twice, the internal edges four times. Ordering matters, since the same interior is used from left to right.
+
+Multiply each column by its first entry and encode the remaining signs as bits. The sums of four bit columns give the selected independent test vectors. Each sum belongs to the difference span of the columns, so they affinely span $\FF^{s-1}$. Select $s$ affinely independent columns, change row signs to make the first selected column positive and subtract it from the others. Expansion along the first row gives $2^{s-1}$ times the absolute determinant of a binary matrix invertible modulo two. Hadamard's inequality gives the bound. For $s\le4$ apply Hadamard also to the original sign minor: $D\le s^{s/2}/2^{s-1}\le2$.
+\end{proof}
+For $s=1$ a single arbitrary anchor suffices. In particular three masks pairwise distinct in the quotient always qualify. We shall also need a different test, on the signed incidence vectors of sparse changes, which does not require affine independence of all the masks involved.
+
+\newpage
+\section{A layered Fourier estimate}\label{sec:tensor}
+Write $e(u)=\exp(2\pi i u)$. Take distinct $x,y$ and $m$ disjoint interior layers $V_1,\ldots,V_m$, each of size $h$, avoiding $x,y$. Group edges between consecutive layers of $\{x\},V_1,\ldots,V_m,\{y\}$ into independent groups $G_0,\ldots,G_m$. Freeze all other edges. Consider a phase in $\RR/\Z$ which, up to a sum of functions each missing at least one group, is
+\begin{equation}\label{eq:chain}
+ \frac1q\sum_{i_1,\dots,i_m} A_{i_1\dots i_m}
+ X_{xi_1}X_{i_1i_2}\cdots X_{i_my}.
+\end{equation}
+Here $i_l\in V_l$, $q$ is an odd integer at least three, $A_{i_1\dots i_m}\in\Z$, and at least a fraction $\delta$ of the coefficients are nonzero modulo $q$. They may depend on the frozen signs. No low-rank, symmetry or product assumption on this tensor is needed.
+
+\begin{lemma}[Backward contraction]\label{lem:tensor}
+There is $c>0$ depending only on $\eta$ such that, with $K=c\delta h/m\ge1$ and phase $f$ as above,
+\begin{equation}\label{eq:bias}
+ |\E e(f)|^{2^m}\le m h^m \exp(-K)+\exp\{-\min(K,K^m/q^2)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $l=1,\ldots,m$ difference the phase in $G_l$ using two independent copies. The elementary step is $|\E Z|^2\le\E_{\rm other}|\E_{G_l}Z|^2$ applied to a complex exponential, with previously duplicated groups included among the other variables. Iterating and taking absolute values after integrating in $G_0$ removes the terms missing any group: terms missing $G_l$ for $l\ge1$ vanish on differencing; terms missing $G_0$ contribute only a common phase. The remaining polynomial is linear in $G_0$, with coefficients formed from~\eqref{eq:chain} by replacing later edges by independent differences $\Delta=X-X'$.
+
+For a nonempty prefix $p=(i_1,\ldots,i_l)$ ending at $v$, define integer coefficients
+\[
+ T_p=A_p\Delta_{vy}\quad(l=m),\qquad
+ T_p=\sum_{w\in V_{l+1}}\Delta_{vw}T_{pw}\quad(l<m).
+\]
+Set $E_l(t)=\sin^2(2\pi 2^{l-1}t/q)$. Independence in $G_0$ gives the upper bound
+\begin{equation}\label{eq:root}
+ |\E e(f)|^{2^m}\le \E\exp\left(-c_0\sum_{v\in V_1}E_1(T_v)\right),
+\end{equation}
+since $|\E e(uX)|^2=1-4p_X(1-p_X)\sin^2(2\pi u)$, where $p_X=\Pr(X=1)$. We next show that the sum cannot usually be small.
+
+\newpage
+\noindent\emph{One step.} For fixed $t_i$, put $S=\sum_i E_{l+1}(t_i)$ and $Z=E_l(\sum_i\Delta_i t_i)$. Direct calculation gives
+\[
+ \E Z=\tfrac12\big(1-\prod_i(1-4p_i(1-p_i)E_{l+1}(t_i))\big)
+ \ge c_1\min(1,S).
+\]
+Moreover $\E Z^2\le C\min(1,S)^2$. To see this when $S<1$, reduce $2\pi 2^l t_i/q$ modulo $\pi$ to $r_i\in[-\pi/2,\pi/2]$. Then $Z=\sin^2(\sum_i r_i\Delta_i/2)$, since $\Delta_i/2$ is integral. The independent symmetric variables $\Delta_i/2$ are bounded by one, so expanding the fourth power gives an upper bound $3(\sum_i r_i^2)^2\le3(\pi^2 S/4)^2$. For $S\ge1$ use $Z\le1$. Hence with probability at least $p_0>0$,
+\[
+                    Z\ge c_2\min(1,S)
+\]
+by the second moment inequality. All constants depend at most on $\eta$. This estimate uses the full sum; unselected children need not be assumed to vanish.
+
+\noindent\emph{Prefix pruning.} Declare the nonzero leaves good. A shorter prefix is good if it has at least $\theta h$ good children, $\theta=\delta/(2m)$. The root is good: below a bad node with $k$ levels remaining the fraction of good leaves is at most $k\theta$, by induction. At a good leaf the event $\Delta_{vy}\ne0$ has probability at least $2\eta(1-\eta)$, and on it $E_m(T_p)\ge4/q^2$, since $2$ is invertible modulo $q$.
+
+\noindent\emph{Propagation.} Decrease $p_0$ to cover the leaves. Set $a=p_0\theta h/2$, $t_m=4/q^2$, and $t_l=c_2\min(1,a t_{l+1})$ for $l<m$, with $0<c_2\le1$. Except with probability $m h^m\exp(-c_3\theta h)$, every good parent at depth $l-1$ has at least $a$ good children $p$ satisfying $E_l(T_p)\ge t_l$. Prove this backwards. Conditional on all deeper layers, the children of a fixed parent use different sources in $G_l$, so their outgoing differences are disjoint. Given success deeper down, each of its good children succeeds with probability at least $p_0$ by the one-step bound. The same assertion for leaf siblings follows from distinct last edges. A Chernoff bound for each family of siblings and a union bound over parents and levels suffice. Cousins need not be independent, and the conditioning uses no current-layer variables.
+
+For $a c_2\ge1$, iteration gives $a t_1\ge\min(c_2 a,(c_2 a)^m/q^2)$. Insert this in~\eqref{eq:root}, decrease $c$ to absorb the constants, and obtain~\eqref{eq:bias}. For $m=1$ the same conclusion follows directly at the leaves.
+\end{proof}
+
+\newpage
+\section{Joint modular laws and their limits}\label{sec:joint}
+Call a record law relatively uniform with error $\epsilon$ if every atom differs from reciprocal group size by at most $\epsilon$ times that reciprocal. Set $s_*=\lfloor B/(10\log_2 B)\rfloor$.
+\begin{theorem}\label{th:joint}
+Let $s\le s_*$ masks be affinely independent modulo switches and global negation. Suppose every prime dividing the moduli in~\eqref{eq:schedule} exceeds $(s-1)^{(s-1)/2}$, with no such restriction for $s\le4$. Then $(\rec(X\tau_i))_{i=1}^s$ is relatively uniform with error $\exp(-\Omega_\eta(B^6))$, uniformly over the masks. Any subset of lengths may be retained.
+\end{theorem}
+\begin{proof}
+Take a nontrivial character, and let $m$ index its longest active length $j=m+2$. Choose the anchors from Lemma~\ref{lem:anchor}. Partition vertices outside them into $m$ layers of equal size $h\gg n/m$, discarding a remainder. For every transversal $P$, its matrix of cycle signs has full row rank modulo $q_m$ in the sense of an invertible minor. Thus some anchor gives a nonzero linear combination of cycle signs for the active frequency vector. One fixed ordered anchor works on at least a fraction $\delta\ge1/(4s)$ of all transversals. We choose it before exposing $X$.
+
+Any cycle of length at most $j$ touching all $m+1$ edge groups has at least one vertex in each of the $m+2$ layers, including the endpoints. It therefore visits exactly one in each, contains every consecutive edge and closes by $xy$. Such a traversal is counted exactly once. In computing a negative indicator modulo $q_m$ use the inverse of 2 in that ring. After freezing other edges, the coefficient of each surviving path is the preceding combination times the unit $-X_{xy}/2$. All other terms miss a group. Lemma~\ref{lem:tensor} applies.
+
+In that lemma $K\gg_\eta n/B^3$, $2^m\le n/B^{12}$, and $K^m/q_m^2\ge(c_4 B^9)^m$ for some fixed $c_4>0$. Thus, even after taking the $2^m$th root, the bias is $\le\exp(-\Omega_\eta(B^9))$; the prefactor has logarithm $O(B^2)$ before rooting. There are at most $Q^s=\exp(O(B^4))$ characters. Fourier inversion proves the stated, deliberately weaker error bound.
+\end{proof}
+For growing $s$ an admissible common schedule is obtained by taking powers of an odd prime just above $s_*^{s_*/2}$ (Bertrand's postulate), rounding each cap down to a power. The prime has binary logarithm at most $B/20+O(1)$, so this loses only $O(B^2)$ bits in total. For $s\le3$ pairwise distinct quotient classes suffice. For four rows pairwise distinctness alone does not suffice, as shown next.
+
+\newpage
+\section{Obstructions, entropy and dyadic information}
+\paragraph{A rectangle in the space of changes.}
+For distinct edges $e,f$ and the negative count at any length $j$,
+\[
+ b_j(X^{\{e,f\}})-b_j(X^{\{e\}})-b_j(X^{\{f\}})+b_j(X)
+ =-2\sum_{C\supset\{e,f\},\ |C|=j}\chi_C(X).
+\]
+This follows by expanding the four indicators. If $e,f$ are adjacent, the right side for triangles takes only the two values $\pm2$. The four masks are pairwise distinct in the quotient for $n\ge5$, but affinely dependent. At a growing odd modulus the joint law is at total variation distance at least $1-2/q_1$ from uniform. For disjoint edges the triangle difference is identically zero. Likewise the alternating sum over all eight subsets of a three-edge star vanishes at every length, since a simple cycle uses at most two of the three edges. Rank tests for isolated cycles cannot replace a density estimate for the coefficient tensor.
+
+\paragraph{An information bound.}
+For fair signs let $U=(b_{m+2}(X))_{m\le L}$. For the maximal schedule,
+\[
+ -\log_2\max_u\Pr(U=u)\ \sim\ \mathsf H_{\rm Sh}(U)\ \sim\ B^3/4,
+\]
+where $\mathsf H_{\rm Sh}$ denotes Shannon entropy in bits. Theorem~\ref{th:joint} gives the min-entropy lower bound by reduction modulo the $q_m$. Distinct cycle characters are orthogonal, hence $\operatorname{Var} b_j=(n)_j/(8j)$, where $(n)_j$ is the falling factorial. Add independent uniform noise on $[-1/2,1/2]$ to each integer coordinate to bound its entropy above by $\tfrac12\log_2(2\pi\ee(\operatorname{Var}b_j+1/12))$, using Gaussian maximal entropy. Summing gives $(1/4+o(1))B^3$. The same sandwich holds for the integer difference $U(X\tau)-U(X)$ if $\tau$ is nontrivial in the quotient: use two masks for the lower bound and $\operatorname{Var}(Y-Z)\le 2\operatorname{Var}Y+2\operatorname{Var}Z$ for the upper bound.
+
+\paragraph{Conditioning on the low bits of all lengths.}
+Fix $1\le a\le L$. For each mask in Theorem~\ref{th:joint} record all $b_j\bmod 2^a$, $3\le j\le n$, as well as the exact $b_j$ for $j\le a+1$. Denote this history by $D$. Conditional on $D$, the odd records for $a\le m\le L$ are relatively uniform with error $\exp(-\Omega_\eta(B^6))$, except on histories of total probability $\exp(-\Omega_\eta(B^6))$.
+
+To prove it, expand $\tfrac12(1-\prod_{e\in C}(1-2z_e))$ in the negative edge bits of the transformed signing. Terms of degree $k>a$ vanish modulo $2^a$. After undoing fixed flips the degree remains at most $a$. Thus an arbitrary character of the dyadic observations adds to the phase only terms missing at least one of the $m+1$ groups, and exact short counts miss a group by the vertex argument. The same nontrivial odd-frequency bound holds with any such extra character.
+
+\newpage
+The number of possible histories is at most $\exp(O(sB^3))$. Indeed a selected nonempty subset of $k\le a$ edges of a cycle is either the whole cycle, or a union of $p$ vertex-disjoint nonempty paths. In the latter case its number of extensions to a $j$-cycle is
+\[
+  \binom{n-k-p}{j-k-p}\,2^{p-1}(j-k-1)!\qquad(j\ge k+p),
+\]
+by contracting the paths to oriented blocks and dividing by reversal. For fewer vertices it is zero. Hence the low bits at \emph{all} lengths are determined by $O(a^2)$ path and cycle counts modulo $2^a$ per mask. Exact short counts require only $O(a^2\log n)$ further bits. This use of the expansion is related to the divisibility results of Popescu and Tomescu \cite{PT}.
+
+Expand the indicator of an individual history by Fourier inversion on the product of its finite coordinate groups (embed a bounded integer in a large enough cyclic group). The absolute coefficients sum to one, irrespective of the ambient group size. The expectation of this indicator times a nontrivial odd character therefore has absolute value $\le\exp(-\Omega_\eta(B^9))$. Discard histories of probability below $\exp(-B^6)$, divide by each remaining history probability, and invert in the odd coordinates. The support bound above and $\log Q^s=O(B^4)$ give the claim. This is not independence conditioned on every possible rare event.
+
+\section{Sparse comparisons and the birthday problem}\label{sec:poisson}
+Here the moduli can be \emph{any} odd integers in~\eqref{eq:schedule}. We give a sharper statement than Theorem~\ref{th:threshold}. For nonempty $J\subseteq\{1,\ldots,L\}$ write $Q_J=\prod_{m\in J}q_m$ and restrict the record to $J$. For $1\le t=O(B^2)$ let $N=\binom Ht$. Define $W_c$ as the number of nonempty changes in $\cB_t$ matching the center, and $W_b$ as the number of unordered pairs of distinct changes in $\cB_t$ having matching records, including pairs with the empty change. Put
+\[
+                 M_c=N,\qquad M_b=\binom Ht\binom{H-t}t/2.
+\]
+\begin{theorem}\label{th:poi}
+For either statistic separately write $M=M_c$ or $M_b$ and $W=W_c$ or $W_b$. If $M/Q_J\to0$ then $\Pr(W>0)\to0$. If $M/Q_J\to\infty$ then $\Pr(W>0)\to1$. If $M/Q_J\to\lambda\in(0,\infty)$, then $W$ converges in law to $\operatorname{Poisson}(\lambda)$.
+\end{theorem}
+The two critical windows refer to different regimes. If a mean tends to $\lambda>0$, the probability of at least one modular match tends to $1-\exp(-\lambda)$. The event counts $M$ are for a dominant subfamily, not the entire ball. We first establish the comparison bound needed for their moments.
+
+\newpage
+\begin{lemma}\label{lem:rank}
+Consider $k$ comparisons $(A_i,B_i)$ of changes of size $O(B^2)$ with $k$ fixed, and form the integer rows $v_i=\one_{A_i}-\one_{B_i}$ on the edge set. If $d$ is the minimum row rank over the odd prime fields, then the probability of all $k$ modular matches on $J$ is at most $(1+\epsilon_n)Q_J^{-d}$, with relative equality for $d=k$, where $\epsilon_n\le\exp(-\Omega_{k,\eta}(B^6))$.
+\end{lemma}
+\begin{proof}
+For each prime dividing a modulus, retain $d$ rows independent over its field. Project the comparisons at each length onto just these rows for that prime-power component. There are $Q_J^d$ possible outputs. A nontrivial character on the projection has a largest active length $m+2$. Combining its prime-power coefficients by the Chinese remainder theorem gives coefficients modulo $q_m$ on the original $k$ rows. Their linear combination of the $v_i$ is nonzero modulo $q_m$: at an active prime, the other components vanish and some $d$-minor of the selected rows is a unit. This works even if the frequency is divisible by the prime, since the minor is invertible over the prime-power ring.
+
+Use an edge on which this combination is nonzero as the anchor. Take all $m$ layers outside the endpoints of every changed edge in the comparisons. They still have size $h\gg n/m$. Every transversal cycle then meets the changed edges only at the anchor. The difference $b_j(X^{A_i})-b_j(X^{B_i})$ has coefficient exactly $v_i$ at that anchor multiplying the cycle product. Thus the top tensor has density one. Lemma~\ref{lem:tensor} and inversion as before give relative uniformity for the projection. All matches imply that projection is zero. With $d=k$ this is equivalent to all matches. The case $d=0$ is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:poi}]
+Take as principal events all size-$t$ changes for the center, or all disjoint unordered pairs of size-$t$ changes for the birthday statistic. Orient each pair once. The corresponding ternary vectors have equal support size ($t$ or $2t$) and no two are proportional over any odd prime field. The support of a uniform principal vector is a uniform subset of its size. The omitted comparisons are $o(M)$: smaller levels cost a relative $O(t/H)$ and two random $t$-sets overlap with probability $O(t^2/H)$. All single comparisons have probability $(1+O(\epsilon_n))/Q_J$ by Lemma~\ref{lem:rank}. This proves the subcritical assertion, and the omitted comparisons are negligible at criticality. For the supercritical assertion the variance of the principal count divided by its squared mean is $O(Q_J/M+\epsilon_n)$ by the two-row case. Apply Chebyshev.
+
+At criticality use factorial moments. For fixed $k$, among ordered $k$-tuples of distinct principal events the number with minimum rank $d<k$ is $O_k(M^d t^2/H)$. To see this, only a bounded list of primes need be considered, since any prime above $k^{k/2}$ preserves rational rank by the minor bound. Include one such prime for the rational case. For a prime witnessing rank $d$, choose the basis positions. Their supports must overlap: otherwise a vector of the same support size in their span is proportional to a single basis row, impossible here.
+The fraction of overlapping basis choices is $O_k(t^2/H)$ by a union bound. At most $3^d$ ternary rows in the span are possible: projection on $d$ pivot columns is injective on the span and the three entries remain distinct over odd fields. This proves the count. The deficient tuples contribute at most $O_k(t^2/H)\sum_{d<k}(M/Q_J)^d=o(1)$ to the factorial moment. The remaining tuples contribute $(1+o(1))M^k/Q_J^k\to\lambda^k$. The factorial moment criterion for the Poisson law completes the proof.
+\end{proof}
+
+\newpage
+\section{Thresholds, erasures and the integer problem}
+\begin{proof}[Proof of Theorem~\ref{th:threshold}]
+With $t\sim cB^2$, $c>0$, we have $\log_2 N=(2c+o(1))B^3$ by the elementary binomial bounds. The birthday family has logarithm $(4c+o(1))B^3$. For the maximal schedule, summing $m(B-12\log_2 B)/2$ gives $\log_2 Q=(1/4+o(1))B^3$. Apply Theorem~\ref{th:poi} on the two sides of each threshold, using monotonicity in $t$.
+\end{proof}
+The critical laws need not be vacuous despite integer radii. For instance fix $c$ strictly below the relevant threshold, $t=\lfloor cB^2\rfloor$, and a desired positive mean $\lambda$. Round $(M/\lambda)^{m/T}$ down to an odd integer with $T=L(L+1)/2$. Already the first target grows as a positive power of $n$, the relative rounding losses sum to $o(1)$, and the caps in~\eqref{eq:schedule} hold. The center and birthday windows use different $M$.
+
+\begin{corollary}[Agreement after erasures]\label{cor:erase}
+Fix $0<\gamma\le1$. For the maximal schedule require a match on at least $\lceil\gamma L\rceil$ lengths, with their locations chosen after seeing the observations. The constants in Theorem~\ref{th:threshold} become $\gamma^2/8$ and $\gamma^2/16$, respectively.
+\end{corollary}
+\begin{proof}
+The smallest product on this many lengths uses the shortest ones and has binary logarithm $(\gamma^2/4+o(1))B^3$. Below each threshold the first moment bound survives a union over at most $2^L$ subsets of lengths. Above it, the shortest lengths alone give the match with high probability by Theorem~\ref{th:poi}.
+\end{proof}
+This is the radius of a first match on \emph{some} retained set of that size, not necessarily on every set. For $t\sim cB^2$, $0<c<1/16$, the largest fraction of agreeing modular coordinates among two distinct changes converges in probability to $4\sqrt c$. Hence the minimum Hamming distance between their modular records, divided by $L$, tends to $1-4\sqrt c$. In the usual error-and-erasure model any $a$ symbol errors and $b$ erasures are uniquely correctable if $2a+b$ is strictly below the minimum distance: two consistent words could differ at no more than $2a+b$ positions.
+
+\newpage
+\begin{corollary}[Uncompressed counts]\label{cor:integer}
+For fair signs let $T_c,T_b$ be the two first radii defined as in Theorem~\ref{th:threshold}, but using the \emph{integer} counts of lengths $3,\ldots,L+2$. With probability tending to one,
+\[
+ (1/8-o(1))B^2\le T_c\le(1/4+o(1))B^2,\quad
+ (1/16-o(1))B^2\le T_b\le(1/8+o(1))B^2.
+\]
+Only the lower bounds pass directly to the full vector of all lengths. In particular, with high probability no nonempty edit of at most $(1/8-\epsilon)B^2$ edges preserves the full vector, for any fixed $0<\epsilon<1/8$.
+\end{corollary}
+\begin{proof}
+Reduction gives the lower bounds. For the upper bounds take a typical set $\mathcal T$ of integer records by requiring every count to be within $B^2$ standard deviations of its mean. By Chebyshev this has probability $1-o(1)$ and by the variance calculation $\log_2|\mathcal T|\le (1/4+o(1))B^3$. Each fixed edit of $X$ is again fair, so by averaging and Markov, with high probability at least half the points of the ball have typical records. If $t\sim cB^2$ with $c>1/8$ this forces a pair. For a given typical record, centers with that record and with no other match in radius $t$ have pairwise distance greater than $t$. Their balls of radius $\lfloor t/2\rfloor$ are disjoint in the full sign cube. Thus $\Pr(T_c>t)\le o(1)+|\mathcal T|/|\cB_{\lfloor t/2\rfloor}|=o(1)$ if $c>1/4$.
+\end{proof}
+
+\paragraph{Uniform types.} Under fair signs these invariant high-probability statements also hold for uniform switching-isomorphism types. Here are details to avoid equating the two measures. A permutation moving $k\ge2$ vertices moves at least $k(2n-k-2)/2$ edges. To fix a switching class, its action must agree with a switch, for which all fixed vertices must carry the same switching sign. There are at most $2^k$ choices up to a global switch. Each moved edge orbit of size $d$ costs at least $d-1$ independent sign bits for each such choice. Summing $(2n)^k2^{-k(n-2)/4}$ over $k\ge2$ gives $2^{-\Omega(n)}$ for the expected number of nonidentity stabilizers. Uniform types weight the uniform labeled switching classes by stabilizer order, followed by normalization. Thus probabilities of invariant events change by at most $2^{-\Omega(n)}$. Switching or relabeling the center bijects its entire edit ball with the corresponding ball, preserving the record comparisons.
+
+\noindent The local lower bound also excludes a distinct type with the same full vector at small \emph{minimum} edit distance over switches and relabelings: select representatives attaining the minimum. But the global fiber question of \cite[Section 5.5]{SZ} allows distances of order $n^2$. No conclusion on that limit follows from a ball of polylogarithmic radius.
+
+\newpage
+\section{Finite checks and context}
+For each order we normalized the edges incident to one labeled vertex to be positive and enumerated all $2^{\binom{n-1}2}$ remaining bit strings. For each length $j$, form the array counting simple cycles by their set of non-root edges. Its Walsh transform is the signed sum $\sum_{|C|=j}\chi_C(X)$ for every normalized signing. To flip a root edge, flip the other endpoint's whole non-root star in the normalized coordinates. This permits a direct finite check without asymptotic approximations. The sample weights in this table are for labeled switching classes, not uniform unlabeled types.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+ & &\multicolumn{2}{c}{Exact center matches}&\multicolumn{2}{c}{Mod 3 center matches}\\
+$n$ & Classes & radius 1 & radius 2 & radius 1 & radius 2\\\midrule
+4 & 8 &6&6&6&6\\
+5 &64&0&62&22&64\\
+6 &1,024&660&960&660&982\\
+7 &32,768&0&32,696&9,072&32,696\\
+8 &2,097,152&691,040&2,060,604&788,930&2,075,642\\\bottomrule
+\end{tabular}
+\end{center}
+Each of the last four columns counts centers with at least one matching nonempty edit. All available lengths are used. For odd $n$ a single edit changes the triangle count by an odd number. Another check is that the total number of ordered center hits of radius two, summed over centers, equals the total number of unordered matching pairs in their closed radius-one balls. On the full labeled sign cube each unordered pair at distance one or two lies in exactly two such balls. Divide both totals by $2^{n-1}$, retaining edit masks with multiplicity, not just the distinct classes in a quotient ball. These very small orders, with many relabelings, are not in the asymptotic regime of~\eqref{eq:schedule}. They should not be used to estimate the threshold constants.
+
+\paragraph{Relation to earlier methods.} Iterated Cauchy--Schwarz has a long history in multiparty discrepancy \cite{BNS}. For modular subgraph statistics see \cite{KK,DKR}; for local limits of joint subgraph counts see \cite{SSZ}. Here the signs are reused across deterministic changes. The rectangle witnesses, growing length and modulus schedule, and torsion-sensitive joint comparisons are the specific objects of this manuscript. Our Fourier conclusion is a local law on finite products, not a Gaussian local limit on the entire integer vector. The companion note treats an integer local limit in fixed dimension. Only selected deterministic identities and finite moment inequalities are formalized in Lean.
+
+\begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{2pt}
+\bibitem{BNS} L. Babai, N. Nisan and M. Szegedy, Multiparty protocols, pseudorandom generators for logspace, and time-space trade-offs, \emph{J. Comput. Syst. Sci.} 45 (1992), 204--232. \doi{10.1016/0022-0000(92)90047-M}.
+\bibitem{KK} P. G. Kolaitis and S. Kopparty, Random graphs and the parity quantifier. \doi{10.1145/2528402}.
+\bibitem{DKR} B. DeMarco, J. Kahn and A. Redlich, Modular statistics for subgraph counts in sparse random graphs. \doi{10.37236/4094}.
+\bibitem{SSZ} A. Sah, M. Sawhney and D. G. Zhu, Local limit theorem for joint subgraph counts. \arx{2412.09535}.
+\bibitem{PT} D.-R. Popescu and I. Tomescu, Negative cycles in complete signed graphs. \doi{10.1016/0166-218X(95)00010-O}.
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs. \doi{10.26493/1855-3974.1605.43f}.
+\end{thebibliography}
+\end{document}

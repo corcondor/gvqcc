@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二つの回転と境界レジスタ｜第XII部</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#152e40;font-family:system-ui,'Noto Sans JP',sans-serif;font-size:14px;line-height:1.55}main{max-width:870px;margin:auto;padding:20px 20px 16px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(18px,3.5vw,25px);margin:0;letter-spacing:.01em}p{margin:7px 0}small,.label{color:#4b6370;font-size:12px}.top{font:700 11px ui-monospace,monospace;letter-spacing:2px;color:#087770;margin:0 0 6px}button,select{font:inherit;cursor:pointer;border:1px solid #afc1c0;color:#1b3445;background:white;border-radius:7px;padding:6px 11px}select{font:bold 16px monospace}button:focus-visible,select:focus-visible{outline:3px solid #eda648}button[disabled]{opacity:.4;cursor:default}button[aria-pressed=true]{background:#086c67;color:white;border-color:#086c67}button:not(:disabled):hover{box-shadow:0 1px 4px #2335}.panel{background:white;border:1px solid #d6dfdf;border-radius:12px;margin-top:13px;padding:14px 15px}.control{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.measure{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:15px;border-top:1px solid #d6dfdf;padding-top:11px;margin-top:13px}.measure strong{display:block;font-size:21px;font-weight:660;color:#086c67}.measure strong.zero{color:#943d27}.time{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}b{font-weight:650}.timeline{display:flex;gap:4px;align-items:flex-end;margin:13px 0 8px}.tick{flex:1;display:flex;height:108px;min-width:0;padding:3px;background:transparent;border:0;border-radius:4px;flex-direction:column;align-items:center;justify-content:flex-end;color:#456070;font-size:12px;gap:4px}.tick.on{background:#e0efed;box-shadow:0 0 0 1px #0c827c inset}.bar{border-radius:3px;width:82%;background:#9eb5bf}.tick.past .bar{background:#357787}.tick.turn .bar{background:#c45832}.tick.off .bar{background:repeating-linear-gradient(135deg,#ebddda,#ebddda 3px,#fff 3px,#fff 6px);border:1px solid #bba8a4}.tick strong{line-height:14px;font-size:12px}.words{padding:10px;background:#f0f6f6;border-radius:7px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-height:54px}.word{background:white;display:inline-block;padding:4px 7px;border-radius:4px;font:600 17px ui-monospace,monospace;letter-spacing:1px;border:1px solid #dae5e5}.word i{font:normal 12px system-ui;color:#a04323;letter-spacing:0}#note{font-size:13px;margin:8px 0 0}#back,#next{font-weight:bold;line-height:20px}#step{font:700 14px ui-monospace,monospace}.caption{display:flex;justify-content:space-between;align-items:center;margin:9px 0}.muted{color:#4b6370}.dead{color:#953918}details{margin-top:11px;font-size:13px}summary{font-weight:650;cursor:pointer;color:#087770}code{font-family:ui-monospace,monospace} @media(max-width:490px){main{padding:12px 8px}.panel{padding:12px 9px}.timeline{gap:1px}.tick{padding:2px}.control{gap:5px}.measure{gap:5px}.measure strong{font-size:17px}.label{font-size:11px}button{padding:6px 8px}.time{gap:4px}.time button{font-size:12px}.intro{font-size:13px}}
+</style><main>
+<div class="top">XII　/　SEWING LAB</div>
+<header><h1>二つの回転と境界レジスタ</h1><button id="reset">初期化</button></header>
+<p class="intro">回転を一つずつ外してみてください。10種類の文字と同じ局所規則を使い、どの状態が最後に戻るかを計算します。</p>
+<section class="panel">
+<div class="control"><button id="a" aria-pressed="true"></button><button id="b" aria-pressed="true"></button><label style="margin-left:auto">入力 <select id="input" aria-label="入力の文字"></select></label></div>
+<div class="measure" aria-live="polite"><div><div class="label">閉じた配線の曲面</div><strong id="surface"></strong></div><div><div class="label">全入力のトレース</div><strong id="trace"></strong></div><div><div class="label">選んだ入力の帰還数</div><strong id="return"></strong></div></div>
+</section>
+<section class="panel"><div class="time"><b>開いた脚の数</b><span id="step"></span><div><button id="back" aria-label="一つ前">←</button> <button id="next" aria-label="一つ後">→</button> <button id="last">最後へ</button></div></div>
+<div class="timeline" id="timeline"></div>
+<small>棒を選択して移動。橙は4本の脚を一つ左に回す操作、斜線は回転なし。</small>
+<div class="caption"><b id="event"></b><span class="muted" id="count"></span></div>
+<div id="words" class="words" aria-live="polite"></div><p id="note"></p></section>
+<details><summary>縮約規則と、量子回路での意味</summary>
+<p>大文字と小文字は互いに対。論文の q と q̄ を p と P で表示します。頂点で許すのは <code>pxY, XXX, yyy, PuV, UUU, vvv</code> の順列16通りです。取り込む文字を相方に替え、それを先頭に持つ三文字組の残りを出します。表示の × は重複度です。各ステップで全候補を足しています。</p>
+<p>両回転があると p → 2PP → 4p、P → 2pp → 4P。帰還写像は二次元への射影の4倍です。二つの半工程をそれぞれ2で割った写像は、選んだ二状態で符号化と復号を行います。トレース8は確率ではありません。</p>
+<p>曲面は完成した配線の回転系から面数を数え、2−2g=10−15+F で判定します。種数は、その一つのグラフで値が非零になる十分条件ではありません。両方を切った場合と片方だけを切った場合の違いにも注目してください。</p></details>
+</main><script>
+const $=id=>document.getElementById(id), labels='pPxXyYuUvV', dual=x=>labels[labels.indexOf(x)^1];
+const triples=new Set();for(const t of ['pxY','XXX','yyy','PuV','UUU','vvv'])for(const i of [0,1,2])for(const j of [0,1,2])if(i!=j)triples.add(t[i]+t[j]+t[3-i-j]);
+const ops=[[0,0],[2,2],[1,1],'a',[2,1],[2,1],[1,1],[1,1],[2,0],[1,1],'b',[3,1]];
+const peak=[1,4,3,4,4,3,2,3,4,3,4,4,1];let state={a:true,b:true},at=6;
+for(const a of labels)$('input').add(new Option(a,a));
+function rotate(t){return t.slice(1).concat(t.slice(0,1))}
+function histories(a){let series=[new Map([[a,1]])];for(const op of ops){const m=new Map(),add=(w,n)=>m.set(w,(m.get(w)||0)+n);
+for(const [w,n] of series.at(-1)){if(typeof op==='string'){add(state[op]?rotate(w):w,n);continue}
+const [j,s]=op,head=[...w.slice(s,s+j)].map(dual).join('');for(const T of triples)if(T.startsWith(head))add(w.slice(0,s)+T.slice(j)+w.slice(s+j),n)}series.push(m)}return series}
+function genus(){let live=[0],id=1,order=[];for(const op of ops){if(typeof op==='string'){if(state[op])live=rotate(live);continue}
+let [j,s]=op, fresh=Array.from({length:3-j},()=>id++);order.push(live.splice(s,j,...fresh).concat(fresh.reverse()))}
+const edges=new Map(),sigma=[],alpha=[];order.flat().forEach((x,i)=>{let e=x===live[0]?0:x;if(edges.has(e)){let j=edges.get(e);alpha[i]=j;alpha[j]=i}else edges.set(e,i);sigma[i]=i%3===2?i-2:i+1});let faces=0,visited=new Set();for(let i=0;i<30;i++)if(!visited.has(i)){faces++;let j=i;while(!visited.has(j)){visited.add(j);j=sigma[alpha[j]]}}return (2-10+15-faces)/2}
+function render(){for(const k of ['a','b']){const btn=$(k);btn.textContent=`回転 ${k.toUpperCase()}　${state[k]?'入':'切'}`;btn.setAttribute('aria-pressed',String(state[k]))}
+let a=$('input').value,h=histories(a),s=h[at];let tr=[...labels].reduce((z,x)=>z+(histories(x)[12].get(x)||0),0);for(const [id,val] of [['trace',tr],['return',h[12].get(a)||0]]){$(id).textContent=val;$(id).className=val?'':'zero'}
+$('surface').textContent=genus()===0?'球面  g = 0':'トーラス  g = 1';$('step').textContent=String(at).padStart(2,'0')+' / 12';$('timeline').replaceChildren();
+peak.forEach((w,i)=>{let op=ops[i-1],turn=typeof op==='string',t=document.createElement('button');t.className='tick'+(i===at?' on':'')+(i<=at?' past':'')+(turn?(state[op]?' turn':' off'):'');t.innerHTML=`<strong>${w}</strong><span class="bar" style="height:${w*16}px"></span><span>${i}</span>`;t.onclick=()=>{at=i;render()};t.title=`手順 ${i} ： ${w} 本`;$('timeline').append(t)});
+$('back').disabled=at===0;$('next').disabled=$('last').disabled=at===12;let op=ops[at-1];$('event').textContent=at===0?'入力':typeof op==='string'?`回転 ${op.toUpperCase()}：${state[op]?'左へ一つ':'そのまま'}`:`頂点：${op[0]}本 → ${3-op[0]}本`;
+$('count').textContent=`${s.size}種類 / 計${[...s.values()].reduce((x,y)=>x+y,0)}通り`;$('words').innerHTML=s.size?[...s].map(([w,n])=>`<span class="word">${w}${n===1?'':` <i>×${n}</i>`}</span>`).join(''):'<span class="dead">許される境界状態なし</span>';
+let dead=h.findIndex(x=>!x.size);$('note').textContent=dead>=0&&at>=dead?`手順${dead}で、すべての候補が消えました。後の操作でゼロから状態は戻りません。`:at===6?'前半の出力です。回転Bはまだ実行されていないため、この段階では影響しません。':at===12?`入力 ${a} が戻りました。上段のトレースは10入力すべての帰還数の和です。`:'上段は最後まで縮約した値、下段は選択した時点の境界状態です。'}
+for(const k of ['a','b'])$(k).onclick=()=>{state[k]=!state[k];render()};$('input').onchange=render;$('back').onclick=()=>{at--;render()};$('next').onclick=()=>{at++;render()};$('last').onclick=()=>{at=12;render()};$('reset').onclick=()=>{at=6;state={a:true,b:true};$('input').value='p';render()};render();
+</script></html>

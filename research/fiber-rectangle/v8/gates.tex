@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Quadratic witnesses for spin polynomial collisions}
+\newcommand{\shortTitle}{Quadratic witnesses for spin polynomial collisions}
+\input{../v4/paper/layout}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\heading{Quadratic witnesses for spin polynomial collisions}
+\begin{abstract}
+For $r=q+1\ge6$ we construct a pair of connected simple graphs with equal full $q$-state and Tutte polynomials but different unit-activity $r$-state partition functions. Each has $r+5\binom r2-12+(\binom r2\bmod 2)$ vertices. The separating interaction can be positive, of rank two, arbitrarily close to rank one. The construction uses local parity gates instead of one center per permutation. Its order is optimal within an explicitly restricted gate architecture. We also give a two-way half-edge change of variables for the general spin polynomial, connecting the odd-degree expansion of the Ising model to a finite tensor network.
+\end{abstract}
+
+\section{The size question}
+The full spin polynomial is
+\[
+ \PP_s(G;h,A)=\sum_{\sigma:V\to[s]}\prod_{i\in V}h_{\sigma(i)}\prod_{ij\in E}A_{\sigma(i)\sigma(j)},
+\]
+with arbitrary activities $h$ and a symmetric interaction $A$, including its diagonal. Write $f(q)$ for the least order of a pair of nonisomorphic simple graphs with equal $\PP_q$. Markstr\"om \cite[Problem 5.3]{M} asks for its growth. Wang's construction \cite[(24)]{W} gives $f(q)\le r+r!(1+r(r+1)/2)$ at $r=q+1$. We address the size of one collision, not the many-graph question treated in the companion paper \cite{R}.
+
+\begin{theorem}\label{th:size}
+Put $m=\binom r2$. For every $r\ge4$ there are connected simple graphs $G_+,G_-$ of the same order
+\begin{equation}\label{eq:order}
+ n_r=\begin{cases}
+ r+6m-14,& r=4,5,\\
+ r+5m-12+(m\bmod 2),& r\ge6,
+ \end{cases}
+\end{equation}
+with equal $\PP_{r-1}$ and equal Tutte polynomial, separated at $r$ states with all activities one by an entrywise positive, positive semidefinite interaction of rank two. In particular $f(q)=O(q^2)$.
+\end{theorem}
+The bound is not a formula for $f$. The elementary lower bound $f(q)>q$ follows by examining an injectively colored monomial on at most $q$ vertices. We neither establish a matching general lower bound nor settle strict monotonicity of $f$.
+
+\newpage
+\section{A rectangle transform for a spin tensor}
+We first give a version of the variable substitution requested in \cite[Problem 4.2]{M}. It is an application of the normal factor graph change of basis \cite{H}, not a claim of a new Fourier duality principle. Take spins and half-edge labels in $\mathbb Z/s$, $\omega=\exp(2\pi i/s)$. Define
+\[
+ x_k=\sum_a h_a\omega^{ak},\qquad y_{kl}=s^{-2}\sum_{a,b} A_{ab}\omega^{-ak-bl}.
+\]
+For arbitrary $x$ and symmetric $y$ set
+\[
+ \mathcal W_s(G;x,y)=\sum_{\ell:\mathrm{Inc}(G)\to\mathbb Z/s}
+ \prod_{v\in V}x_{\sum_{e\ni v}\ell(v,e)}
+ \prod_{e=uv\in E}y_{\ell(u,e),\ell(v,e)}.
+\]
+Here $\mathrm{Inc}(G)$ is the set of incidences, and isolated vertices contribute $x_0$. There are two labels per edge, not one conserved current.
+
+\begin{proposition}[Reversible substitution]
+One has $\mathcal W_s(G;x,y)=\PP_s(G;h,A)$ under the preceding substitution. The inverse is
+\[
+ h_a=s^{-1}\sum_k x_k\omega^{-ak},\qquad A_{ab}=\sum_{k,l}y_{kl}\omega^{ak+bl}.
+\]
+\end{proposition}
+\begin{proof}
+Orthogonality in each coordinate proves inversion. Expand each $A_{ab}$ by its inverse formula. Summing each vertex spin gives exactly the displayed $x$ at the sum of its incident labels. Symmetry removes the choice of endpoints' order.
+\end{proof}
+For $s=2$, identify spins with $\pm1$ and take $A_{ab}=a_0+a_1 ab$. Only $y_{00}=a_0$ and $y_{11}=a_1$ survive. Thus the formula is a sum over edge subsets $F$ with weights
+\[
+ a_0^{|E|-|F|}a_1^{|F|}x_0^{|V|-|\partial F|}x_1^{|\partial F|},
+\]
+where $\partial F$ is the set of odd-degree vertices. This is the van der Waerden expansion with homogenizing factors retained. For general $A$, requiring opposite half-labels would impose a translation-invariant interaction and lose information.
+
+The same expansion with edge-dependent $a_1$ times a sign $X_e$ and $x_1=0$ retains even subgraphs. A four-cycle on $K_n$ supplies a rectangle sign; their sum is $3\binom n4-2b_4$, where $b_4$ counts negative unoriented simple four-cycles. At six edges two disjoint triangles can also contribute. Hence this partition function does not simply list negative simple cycles. Keeping separate edge variables isolates individual edge sets, but changes the observable.
+
+\newpage
+\section{A graph gadget for a higher rectangle}
+A port is an ordered pair of distinct vertices. At a gate of arity $k\in\{3,4\}$ all $2k$ port vertices are distinct. For parity $b\in\{0,1\}$ create one fresh center for each $x\in\{0,1\}^k$ with $\sum_j x_j=b\pmod2$. Join that center to vertex $x_j$ of port $j$ for each $j$. There are $2^{k-1}$ centers of degree $k$. This is a local parity construction of the type used in graph indistinguishability \cite{CFI}; we require identities for spin partition functions, not a logical equivalence.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \i/\s in {0/000,1/011,2/101,3/110}{
+\node[draw=ink,fill=teal!7,inner sep=3pt] (c\i) at (2.35*\i,1.85) {\s};}
+\foreach \i/\x/\s in {0/0/{a_0},1/1.1/{a_1},2/3/{b_0},3/4.1/{b_1},4/6/{c_0},5/7.1/{c_1}}{
+\node[circle,draw=teal,fill=white,inner sep=2pt] (v\i) at (\x,0) {$\s$};}
+\foreach \i/\j in {0/0,0/2,0/4,1/0,1/3,1/5,2/1,2/2,2/5,3/1,3/3,3/4}{\draw[ink!75] (c\i)--(v\j);}
+\node[teal] at (3.55,-.65) {Even three-port gate: four centers, twelve edges.};
+\end{tikzpicture}
+\end{center}
+
+For fixed port colors $a_{j0},a_{j1}$ the center contraction is
+\[
+ F(x)=\sum_i h_i\prod_{j=1}^k A_{i,a_{j x_j}},\qquad
+ T_b=\prod_{|x|\equiv b\ (2)} F(x),\qquad \Delta=T_0-T_1.
+\]
+Its contrast $\Delta$ changes sign when a port is reversed; if both of its colors agree it vanishes. At $k=2$ this is an ordinary $2\times2$ determinant. In general it is the difference of the two alternating products on a cube.
+
+\paragraph{Contraction rule.}
+Take a connected tree of $L$ gates. Each internal link, called a wire, supplies a fresh pair of vertices used as one port at both ends. Every remaining port is an ordered pair of named terminals. Add optional edges on the port vertices whose set is invariant under each wire reversal. For parity pattern $b\in\{0,1\}^L$ let $Z_b$ be the resulting spin sum. Reversing a wire toggles both incident gate parities by a relabeling of vertices, so $Z_b$ depends only on total parity: edge toggles along a path toggle the two ends, and such moves generate all even patterns. Write the two values as $Z_+,Z_-$. If $z$ colors all port vertices and $W(z)$ contains their activities and all added edge weights, expansion yields
+\begin{equation}\label{eq:network}
+ 2^{L-1}(Z_+-Z_-)=\sum_z W(z)\prod_{v\ \rm gate}\Delta_v(z).
+\end{equation}
+Indeed both sides equal $\sum_b(-1)^{|b|}Z_b$. This is the full-parity Fourier coefficient of a tensor network.
+
+\newpage
+\section{Routing all terminal pairs}
+Use $r$ terminals and test each of the $m$ pairs once as a free port ordered by increasing terminal index. For $r=4,5$ use a path of $m-2$ trivalent gates. At each end place two disjoint terminal pairs, using $12,34$ at the first and $13,24$ at the last. Assign one remaining pair to each internal gate.
+
+For $r\ge6$ take a path with two end gates of arity four, each with three disjoint terminal pairs. The intermediate gates use two disjoint terminal pairs each, except for one gate with a single pair if $m$ is odd. Let $\epsilon=m\bmod2$. There are $L=(m-2+\epsilon)/2$ gates, of which $\epsilon$ have arity three. There are $w=L-1$ wires.
+
+\begin{lemma}\label{lem:route}
+The required grouping of pairs exists for every $r\ge6$.
+\end{lemma}
+\begin{proof}
+Decompose $K_r$ into rounds of disjoint pairs of size $f=\lfloor r/2\rfloor$. For even $r$ use labels $\infty$ and $\mathbb Z/(r-1)$, pairing $\infty$ to $a$ and $a-i$ to $a+i$ for $1\le i\le (r-2)/2$ in round $a$. Every finite pair has a unique midpoint. For odd $r$ use $r+1$ and remove $\infty$.
+
+If $f$ is even, select two rounds and take one pair from each that are disjoint from one another. Such a choice is possible since any pair meets at most two pairs of the other round. Group these two together. In each of those rounds take three of the remaining pairs for an end and group the rest in twos. Group all other rounds internally in twos.
+
+If $f$ is odd, remove three pairs from each of two rounds for the ends and group the remainders in twos. Group remaining rounds in couples. From each couple take one disjoint cross-round duo as before and group both remainders internally in twos. An unpaired round supplies one singleton port and otherwise duos. Its presence is equivalent to odd $m$.
+\end{proof}
+
+\paragraph{Decoration and size.}
+Before decoration the degree of terminal $j$ is $b_j=\sum 2^{k-2}$ over gates of arity $k$ in which it occurs. Index the terminals so that $b_1\le\cdots\le b_r$ and orient the tested pairs by this order. Number the wires $1,\ldots,w$. Join terminal $j$ to both vertices of each of the first $j-1$ wires. There are enough wires: $w=m-3$ for $r=4,5$ and $w=(m-4+\epsilon)/2$ otherwise, in each case $w\ge r-1$. These edges add no vertices and are invariant under each wire swap. The final terminal degrees $B_j=b_j+2(j-1)$ are strictly increasing.
+
+\newpage
+All graphs are simple: centers are fresh, ports are disjoint within each gate, and decoration edges go only from terminals to wire vertices. Each gate is connected, since any two vertices in distinct ports are joined through a common center when $k\ge3$. The tree joins these connected subgraphs. Counting $r$ terminals, $2w$ wire vertices and $\sum 2^{k-1}$ centers gives exactly~\eqref{eq:order}.
+
+\paragraph{Two kinds of invisibility.}
+At $s<r$ some two terminals have equal colors. Their port kills one factor in~\eqref{eq:network}, proving equality of the full polynomials. At any number of colors for a Potts interaction $A=J+vI$, $h=\one$, it remains only to check injective terminal assignments. Consider an end gate. Fix the bit of its sole wire. Among the disjoint terminal pairs at this gate at most one contains the chosen wire color. In a different pair, switching its bit does not affect the equality pattern of the chosen colors; $F(x)$ depends only on that pattern by color symmetry. Thus the even and odd products agree within this slice, for either fixed wire bit. This proves Potts equality. Expanding the Potts products over subsets of edges gives Tutte equality for these connected graphs of the same order.
+
+\section{Detecting the full-parity coefficient by a rank-two interaction}
+Work at $r$ states and $h=\one$. For positive strictly increasing $d_i$, and distinct reals $u_i$, take
+\[
+                   A_{ij}=d_i d_j(1+t u_i u_j).
+\]
+For small positive $t$ this is entrywise positive and positive semidefinite of rank two. At $t=0$ it has rank one. A local rectangular minor is exactly $t d_i d_j d_a d_b (u_i-u_j)(u_a-u_b)$ on rows $i,j$ and columns $a,b$. The following calculation determines how many such directions must interact at a parity gate.
+
+\begin{lemma}[First term at one gate]\label{lem:gate}
+Let $S_k=\sum_i d_i^k$, and let $U$ take value $u_i$ with probability $d_i^k/S_k$. Let $\kappa_k$ be its $k$th cumulant, the $k$th derivative at zero of $\log\EE\exp(zU)$. Then
+\begin{align*}
+ \Delta&=t^k S_k^{2^{k-1}}\kappa_k
+ \prod_{j=1}^k\left[(d_{a_{j0}}d_{a_{j1}})^{2^{k-2}}
+ (u_{a_{j0}}-u_{a_{j1}})\right]+O(t^{k+1}).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Factor $F(x)$ into $S_k\prod_j d_{a_{jx_j}}$ times $\EE\prod_j(1+tUu_{a_{jx_j}})$. Take $\log(T_0/T_1)$, the alternating sum of $\log F$ over the cube. Terms missing any coordinate cancel. In $\log\EE\prod_j(1+Uz_j)$ the first possible monomial involving every variable is $z_1\cdots z_k$. Its coefficient is $\kappa_k$: modulo $z_j^2=0$ for each $j$, the product inside the expectation equals $\exp(U\sum_j z_j)$.
+
+\newpage
+Putting $z_j=t u_{a_{jx_j}}$ gives the product of the $k$ oriented differences after alternation. Finally $\Delta=T_1(\exp(\log(T_0/T_1))-1)$ and each port vertex appears $2^{k-2}$ times in $T_1$ at zero. This proves the formula.
+\end{proof}
+
+Both needed cumulants can be nonzero at once. Take $d_i=i$ and initially give just state 1 the value $u_1=1$, all others zero. For $k=3,4$ the Bernoulli success probability is $p_k=1/S_k<1/10$. The third cumulant is $p(1-p)(1-2p)$, the fourth $p(1-p)(1-6p(1-p))$ at their respective probabilities. Both are positive. Perturb the $u_i$ slightly to make them distinct, preserving both signs.
+
+\begin{proof}[Completion of Theorem~\ref{th:size}]
+Use the same order of the two vertices of every wire at both ends. For a wire $a$, each of its two vertices has the same total degree $D_a$. Apply Lemma~\ref{lem:gate} at every gate and set $t=0$ in the remaining edge weights. At total degree $K=\sum_v k_v$ in $t$, every lower-degree contribution has vanished and each port vertex of color $i$ contributes $d_i$ to the power of its degree. The two uses of each wire contribute the square of the same difference. Hence the coefficient in the left hand side of~\eqref{eq:network} is
+\begin{equation}\label{eq:leading}
+ \left(\prod_v S_{k_v}^{2^{k_v-1}}\kappa_{k_v}\right)
+ \left(\prod_a \sum_{i,j=1}^r (d_i d_j)^{D_a}(u_i-u_j)^2\right)
+ \left(\prod_{i<j}(u_i-u_j)\right)\det[d_i^{B_j}]_{i,j=1}^r .
+\end{equation}
+Indeed only injective terminal assignments survive. Each reorders the Vandermonde product by its sign; the remaining sum is the determinant. The wire sums are positive. The last determinant is nonzero: a linear dependence would give a nonzero polynomial with at most $r$ monomials vanishing at $r$ distinct positive numbers, contrary to Descartes' rule of signs. Thus~\eqref{eq:leading} does not vanish. The partition functions differ at all sufficiently small positive $t$ and the graphs cannot be isomorphic.
+\end{proof}
+
+\begin{remark}
+This is a separation by \emph{two interaction channels}, not by two spin states. A rank-two interaction at $r$ states need not be a two-state model. The different vertex degrees extract different powers of the state weights, and the determinant uses all $r$ states. In contrast, the rank-one limit gives only a product of degree-dependent one-vertex sums and cannot distinguish this pair.
+\end{remark}
+
+\newpage
+\section{An optimality statement with a restricted scope}
+Require the graph whose vertices are gates and whose edges are wires to be connected. Connectivity of the ordinary spin graph through shared terminals alone would not suffice. There are $R$ terminals. Each free port tests two terminals. Each wire consists of two fresh shared vertices used by two gates, independently of all other wires. Gate centers are fresh and take exactly one neighbor from each of $k\ge3$ ports. The two local patterns are distinct monomials in formal star weights $F(x)$ and swapping either endpoint pair of any port interchanges the patterns. Extra invariant decoration edges are free. Require the graph of tested terminal pairs to have chromatic number at least $r$: this is the \emph{pair-cover certificate} of invisibility at $r-1$ states, not a necessary condition for every possible spin collision.
+
+\begin{proposition}\label{prop:optimal}
+Every graph in this architecture has order at least $r+5m-12+(m\bmod2)$. For $r\ge6$ Theorem~\ref{th:size} attains this bound.
+\end{proposition}
+\begin{proof}
+The exponent difference between the two gate monomials changes sign on each bit flip. Hence at bit string $x$ it equals $c(-1)^{|x|}$ with a nonzero integer $c$. At least $2^{k-1}$ centers are necessary per pattern. There are $R\ge r$ terminals and at least $m$ free ports: a minimal induced subgraph of chromatic number at least $r$ has minimum degree at least $r-1$ and at least $r$ vertices.
+
+Write $b\ge m$ for the free-port count, $L$ for the gate count, $w$ for the number of wires and $z=w-L+1\ge0$. Since $b=\sum k_v-2w$,
+\begin{align*}
+ 2w+\sum_v2^{k_v-1}
+ &= 5b-12+12z+\sum_v\big(2^{k_v-1}+2-5(k_v-2)\big).
+\end{align*}
+The summands are nonnegative integers and vanish only at $k=4$ (check 3,4,5 and take differences). When $b$ is odd at least one arity is odd, contributing at least one. Since $5b+(b\bmod2)$ is increasing, the result follows.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+States $q$ & $r=q+1$ & Pair tests & This order & Order in \cite[(24)]{W}\\\midrule
+3 & 4 & 6 & 26 & 268\\
+4 & 5 & 10 & 51 & 1,925\\
+5 & 6 & 15 & 70 & 15,846\\
+6 & 7 & 21 & 101 & 146,167\\
+7 & 8 & 28 & 136 & 1,491,848\\\bottomrule
+\end{tabular}
+\end{center}
+The table compares constructions, not minima or identical auxiliary properties. For example $f(3)=10$ is already recorded in \cite{M}. The degree bound here grows with $r$, and the construction does not answer the uniform maximum-degree question in \cite{W}.
+
+\newpage
+\section{Reproducible diagnostics}
+The companion program constructs the two ordinary graphs, not just a formal difference of graph sums. The only change is reversing the parity at one gate. It checks simplicity, size, routing and equal degrees; the shared terminal and wire orders determine the signs in~\eqref{eq:leading}. A small instance can be drawn from the supplied edge lists.
+
+For $r=4$ one possible routing is
+\[
+      (12,34)\quad |\quad (14)\quad |\quad (23)\quad |\quad (13,24).
+\]
+The four ternary gates use 16 centers and the three wires use six vertices. With the four terminals this makes 26. Each terminal has degree six before decoration, with final degrees $6,8,10,12$. Thus the terminal determinant for $d_i=i$ reduces to an ordinary Vandermonde in $1,4,9,16$ times $\prod_i d_i^6$. The first possible power of $t$ is $12$. The finite check sums over terminal colors and contracts the chain with two open wire indices, without using the leading-term formula to evaluate the graph difference. The construction has quadratic order, not a quadratic-time contraction algorithm: the supplied contraction enumerates $s^r$ terminal tuples. The example with $d_i=u_i=i$ gives a nonzero difference at $t=1$. Its leading coefficient at zero is $52$ modulo $101$.
+
+\paragraph{Relation to the other manuscript.}
+The mechanism in \cite{R} pins two terminals of Wang's blocks to get a matrix contrast. Here we take many local alternating products and use a connected network to contract their differences into an ordinary graph pair. Both constructions exploit permutation cancellation, but replacing the permutation gadget by a gate network is not an identity for the full conditional tensor of Wang's graph. The graphs, degree sequences, and additional properties need not coincide.
+
+\paragraph{Verification boundary.}
+The accompanying Lean development checks finite parity and contraction lemmas with the assumptions displayed in its audit. It is not a formal proof of routing, the cumulant expansion, nonvanishing, or the order theorem. This is a review draft; the references identify the questions, not a certification of priority.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, \arx{1401.6335v2}, Problems 4.2 and 5.3.
+\bibitem{W} Y. Wang, Strict State Hierarchies for Graph Homomorphism Polynomials, Zenodo preprint, version 1.0, \doi{10.5281/zenodo.23235575}.
+\bibitem{H} A. Al-Bashabsheh and Y. Mao, Normal factor graphs and holographic transformations, \emph{IEEE Trans. Inform. Theory} 57 (2011). \doi{10.1109/TIT.2010.2094870}.
+\bibitem{CFI} J.-Y. Cai, M. F\"urer and N. Immerman, An optimal lower bound on the number of variables for graph identification, \emph{Combinatorica} 12 (1992), 389--410. \doi{10.1007/BF01305232}.
+\bibitem{R} Companion paper, Exponential separation of spin partition functions on rings of two-port graphs, \texttt{v8/rings.tex}.
+\end{thebibliography}
+\end{document}

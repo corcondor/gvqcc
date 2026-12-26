@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Finite cubic witnesses and tensor checks}
+\newcommand{\shortTitle}{Finite cubic witnesses and tensor checks}
+\input{../v4/paper/layout}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\one}{\mathbf1}
+\begin{document}
+\heading{Finite cubic witnesses and tensor checks}
+\begin{abstract}
+Two cubic bipartite graphs of order 24 have the same full two-state polynomial and the same Tutte polynomial, but their homomorphism counts to one fixed three-state target differ by exactly three. We give a six-entry certificate of this difference. A second series of examples tests the alternating gate of the companion paper, including specific transitions up to five versus six states. The algebra proving equality at low state count and the numerical tests for inequality at the next state count play different roles.
+\end{abstract}
+
+\section{A three-pin rotor}
+The polynomial $\PP_s$ is the sum over all $s$-color assignments of the product of vertex activities $h_i$ and symmetric edge interactions $A_{ij}$. A three-pin fragment has three distinct ordered vertices of degree two and all other degrees three. Here the pins lie in one part of a bipartite graph. Its tensor at a prescribed triple is the sum over all remaining colors. In this section include the activities of the pins themselves; the joining operation adds edges without identifying vertices.
+
+The following rows give the complete adjacency data for each piece. A string such as $034$ means that a row vertex has the three column neighbors $0,3,4$. Columns are local to a piece and zero-based. The first three rows in each list are the pins.
+\begin{center}
+\begin{tabular}{lcll}\toprule
+Piece & Columns & Pins & Other rows \\\midrule
+Rotor $R$ & 6 & $03,14,25$ & $034,145,253,012$\\
+Stator $T$ & 5 & $02,14,34$ & $012,013,234$\\\bottomrule
+\end{tabular}
+\end{center}
+Join pins by a matching, either directly or with the first two connections interchanged. Reverse the bipartition of the stator before joining. The resulting simple graphs have $13+11=24$ vertices and 36 edges. Both are 3-connected: the finite checker traverses the remaining vertices after deleting each of the $1+24+\binom{24}2=301$ sets of size at most two. Replacing the stator by a second rotor gives a 26-vertex variant.
+
+\begin{proposition}
+Both pairs have identical full $\PP_2$ and Tutte polynomial within each pair.
+\end{proposition}
+\begin{proof}
+Rotating the two column triples of $R$ simultaneously induces a cyclic permutation of its pins. With two colors every triple has a repetition, so exchanging two positions has the effect on that triple of some rotation. Thus the rotor tensor is symmetric. For Potts interactions $A=J+vI$ at unit activities, the only additional case has three distinct colors, where relabeling colors suffices. Hence the joining transposition is invisible for all Potts state counts. Expansion over subsets of equal-spin edges gives the random-cluster identity and hence Tutte equality as in the companion paper.
+\end{proof}
+
+\newpage
+\section{A gap of three}
+Use unit activities and the looped target
+\[
+ B=\begin{pmatrix}1&1&0\\1&1&1\\0&1&0\end{pmatrix},\qquad \det B=-1.
+\]
+In lexicographic order on the permutations of $012$, fixing distinct pin colors gives the following counts:
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+Pinned colors & 012 & 021 & 102 & 120 & 201 & 210\\\midrule
+$R$ & 547&544&544&547&547&544\\
+$T$ & 109&104&120&115&115&114\\\bottomrule
+\end{tabular}
+\end{center}
+These small numbers can be checked by hand or integer sums. For each assignment of colors to the remaining rows (at most $3^4$ choices), multiply one factor per column. The factor for incident row colors $a,b,c$ is $\sum_d B_{ad}B_{bd}B_{cd}$. Sum the resulting products.
+
+Write $\epsilon(x)$ for the permutation sign of a triple $x$, zero on noninjective triples, and $\tau$ for the first transposition. By cyclic symmetry and the table, $R(x)-R(\tau x)=3\epsilon(x)$. Moving the crossing onto the rotor by renaming its pins, the difference of the two closed sums is exactly
+\begin{align*}
+ Z_{\rm direct}-Z_{\rm cross}
+ &=3\sum_y T(y)\sum_x\epsilon(x)\prod_{j=1}^3 B_{x_j y_j}\\
+ &=3\det(B)\sum_y \epsilon(y)T(y)\\
+ &=-3(109+115+115-104-120-114)=-3.
+\end{align*}
+Thus the difference is a contraction of the alternating sectors of the two boundary tensors through the exterior cube of $B$. The same argument with $T=R$ gives $-27$. In particular, neither matched pair is isomorphic. The full integer sums are
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Vertices & Direct & Crossed & Difference \\\midrule
+24 &84,925,102&84,925,105&$-3$\\
+26 &387,389,922&387,389,949&$-27$\\\bottomrule
+\end{tabular}
+\end{center}
+The computation in \texttt{rotors.py} works with the two pinned pieces. A separate elimination in \texttt{verify.py} starts from the closed edge lists and does not use the rotor symmetry. The numerical contraction is also checked by Lean in \texttt{NCV/RotorIX.lean}. The use of a rotor for indistinguishability is classical; see the discussion in \cite[Section 5]{M} and \cite{AM}. We make no claim of minimality.
+
+\newpage
+\section{An iterated four-factor instance}
+Here we test the dimension drop of the companion paper \cite{C}, rather than the cyclic symmetry of Section 1. Use three triples $abu,cdv,efw$ and the involutions
+\[
+ D=(a\ b)(c\ d),\quad S=(a\ b)(e\ f),\quad
+ X=(a\ c)(b\ d)(u\ v)(e\ f).
+\]
+These generate the order-eight group of the paper. Let $F(l_1\cdots l_9)$ be the ordinary tree consisting of a center with two children, each having two children. Join the four bottom vertices to the four consecutive pairs among $l_1,\ldots,l_8$ in order, and the center to $l_9$. The symbols denote external attachment positions, not extra vertices.
+
+\paragraph{Four copies.}
+Use the word $acbduevwf$. The position permutation $D$ exchanges the first two bottom pairs, so this factor is invariant under $D$. Use four copies indexed by cosets modulo $\langle D\rangle$, with representatives $1,S,X,XS$. Apply each representative to the letters of the word. At each of the nine positions make a root with two children, the first receiving the stubs from copies $1,S$ and the other those from $X,XS$. These groups of slots are cosets of $\langle D,S\rangle$; left translation preserves the nested partitions. In particular the asymmetric-looking tree attachments do not break the three required symmetries. The gate has $9\cdot3+4\cdot7=55$ vertices.
+
+\paragraph{Eight copies.}
+Use $aucedfvwb$ with elements $1,D,S,SD,X,XD,XS,XSD$ and one more level of binary splitting. Group adjacent slots in twos and then in fours, using the same subgroup chain. This is a 119-vertex gate. The placement of the legs in this numerical trial is not the special choice used to prove polynomial nonvanishing in \cite{C}. It needs only the orbit symmetries for low-state equality.
+
+\paragraph{Arms and iteration.}
+For $j=1,\ldots,q$ attach a star with $j$ bricks on its first arm, the brick being $K_{3,3}$ with an edge removed. Other arms are single edges. Thus at unit activities the three arm matrices are $(AK)^j A,A,A$, with $K$ the pinned brick kernel. At each layer, pair the first message with each of the remaining ones, taking fresh copies. Attach a child output to a parent by three matching edges. Close the last output by a star with one brick on its first arm, using the direct order or exchanging the first two positions. All edges not explicitly decorated are ordinary single edges. The graph generation routine checks simplicity, cubicity, connectedness and bipartiteness. In particular connectedness and cubic bipartiteness imply 2-connectivity. The proof in \cite{C}, Section 2, gives equality of the full $q$-state polynomials and all Potts evaluations. These examples do not impose a large girth condition.
+
+\newpage
+\section{Checking the next state with integer arithmetic}
+For each $q$, use the leading principal $(q+1)\times(q+1)$ submatrix of
+\[
+ \begin{pmatrix}
+ 3&5&7&17&37&47\\5&11&13&23&41&53\\7&13&19&29&43&59\\
+ 17&23&29&31&71&73\\37&41&43&71&79&83\\47&53&59&73&83&89
+ \end{pmatrix}
+\]
+at unit activities. The following are integer residues modulo 1009, not relative errors. The lower-state test uses the leading $q\times q$ matrix. It is only a diagnostic; the low-state equality follows as a polynomial identity independently of the table.
+
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$q$ & Factors & Vertices & Lower (both) & Next direct & Next crossed\\\midrule
+2 & 8 &146 &663 &661 &818\\
+2 & 4 &82 &595 &72 &47\\
+3 & 4 &218 &323 &628 &750\\
+4 & 4 &490 &832 &497 &867\\
+5 & 4 &1,034 &600 &614 &350\\\bottomrule
+\end{tabular}
+\end{center}
+The unequal residues prove unequal integer evaluations. This target is used only for diagnostics and is not required to be positive definite.
+
+The program \texttt{nested.py} computes the nine-index tensor in stages. First sum out the bottom four vertices, then their parents and center. Multiply the tensor with its permuted copy and sum the intervening tree edges on each index before doubling again. After the last multiplication the indices are the nine root colors. Reshape them as three blocks of size $s^3$ and contract the two incoming vectors. At each new layer the previous three-pin message crosses one edge on each leg. Identical subexpressions can be cached for arithmetic, but the generated graphs use fresh copies. With $s\le6$ all intermediate integer dot products fit in signed 64-bit arithmetic after the indicated modular reductions. The nine-index table has $s^9$ entries; it is not a recommended method for unbounded $s$.
+
+In the 82-, 146- and 218-vertex cases the script also recomputes the next-state values by variable elimination on the ordinary graph, with no knowledge of factor symmetries. The larger two rows use only the structured contraction for the next-state counts. Machine-readable values are in \texttt{checks.json}.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{M} K. Markstr\"om, From the Ising and Potts models to the general graph homomorphism polynomial, \arx{1401.6335v2}.
+\bibitem{AM} D. Andr\'en and K. Markstr\"om, The bivariate Ising polynomial of a graph, \emph{Discrete Applied Mathematics} 157 (2009), 2515--2524. \doi{10.1016/j.dam.2009.02.021}.
+\bibitem{C} Companion paper, A strict spin hierarchy on cubic bipartite graphs, \texttt{v9/cubic.tex}.
+\end{thebibliography}
+\end{document}

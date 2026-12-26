@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{The least dimension for nonnegative cubic supports}
+\newcommand{\shortTitle}{Nonnegative cubic supports and planar witnesses}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+We consider nonnegative coefficients in a basis whose Gram matrix is an involutive permutation. The least dimension in which a symmetric cubic can vanish on every planar test but not every test is then ten. The lower bound is computer-assisted: after a balance reduction there are 30,536 cases, and each has a checkable planar construction with at most six exposed incidences at a time. In dimensions at most nine the sharp universal bound on the order of a planar witness is 146. These bounds do not assume positivity of the metric.
+\end{abstract}
+
+\section{Pairing and support}
+A test $B$ is a connected, nonempty, finite loopless cubic multigraph. Put $T\in\Sym^3(\CC^d)$ at each vertex and contract along edges with $z^t w$ to obtain $Z_B(T)$. An \emph{involutive basis} $(e_a)$ has Gram matrix $\langle e_a,e_b\rangle=\mathbf1_{b=a^*}$ for an involution on $d$ symbols. Such bases exist with any number of pairs: on standard coordinates take $(u_j\pm\mathrm i u_{j+1})/\sqrt2$. Use standard vectors on the remaining coordinates. We require that in some such basis the coefficients of $T$ be real and nonnegative. This is not a positive definiteness assumption on the real span of that basis.
+
+The support consists of unordered triples, with repetition, whose coefficients are positive. A contributing assignment gives a symbol at each end of each edge; the ends must be mates, and each vertex must carry a supported triple. All orders of a triple are allowed. Thus $Z_B(T)\ne0$ is exactly existence of an assignment.
+
+\begin{theorem}\label{th:result}
+In this class, if $d\le9$ and any test has nonzero value, a planar one with at most $146$ vertices has nonzero value. The order bound is best possible. The least dimension permitting a nonzero test but no nonzero planar test is $10$.
+\end{theorem}
+
+\paragraph{Upper bound on dimension.}
+The companion construction~\cite{Ten} uses pairs denoted by opposite cases, with support
+\[
+          pxY,\quad XXX,\quad yyy,\quad PuV,\quad UUU,\quad vvv.
+\]
+Here $p,P$ correspond to $q,\bar q$ there. Deleting their edges leaves components that are cubic bipartite graphs with every edge subdivided once. The deleted edges match the subdivision vertices between the two families. In a plane drawing an innermost component would have every subdivision vertex on the outer face. After smoothing, every edge would touch this face. But a cubic bipartite graph has no bridge (subtract the degree sums of the two parts on one shore), so its three sectors at each vertex belong to distinct faces. One face cannot touch all three edges. Conversely two copies of $K_{2,3}$ matched along their three-vertex parts admit the assignment. This improves on the earlier dimension 24 support in~\cite{Cov}.
+
+\section{Reducing to a finite enumeration}
+Pad to nine symbols by unused fixed points. Let $p$ now denote the number of two-element orbits, $0\le p\le4$. Number the symbols $0,\ldots,8$, pairing $2j$ with $2j+1$ for $0\le j<p$ and fixing the rest. Give each triple $t$ the row
+\[
+ A_{tj}=\#_t(2j)-\#_t(2j+1)\qquad(0\le j<p).
+\]
+Every assignment yields nonnegative counts of the triples, not all zero, satisfying $A^t w=0$. We need only this necessary condition, not its sufficiency. In particular we impose no parity tests on the fixed points in this reduction.
+
+\begin{lemma}\label{lem:balance}
+If $A^tw=0$ for some nonzero $w\ge0$, there is a subset of $m\le p+1$ rows on which the matrix has rank $m-1$ and a strictly positive left null vector.
+\end{lemma}
+\begin{proof}
+Choose a nonzero nonnegative left null vector of minimal support, and restrict to those rows. If there were an independent null vector, change its sign if needed so it has a negative component. Adding a positive multiple until a coordinate first hits zero preserves nonnegativity and cannot give the zero vector. This contradicts minimality. Rank-nullity gives the bound.
+\end{proof}
+For $m=1$ the triple is invariant as a multiset under taking mates. Two copies joined by three parallel edges work. For $m\ge2$ no row is zero, and $1\le p\le4$. It suffices to find a planar assignment using only the selected triples: it still contributes positively in the original tensor.
+
+\paragraph{Enumerating the signed matrices.}
+The program \texttt{support\_enum.cpp} loops over $p$ and $2\le m\le p+1$. The entries are integers, the row $\ell^1$ norms are at most three, and each nonzero column has both signs by positivity of the balance. Zero columns are allowed. Order the columns by nondecreasing $\ell^1$ norm. Among matrices in this order obtainable by row permutations, permutations of pairs and independent reversals of pairs, take one maximizing the row-major list lexicographically. It necessarily satisfies all three conditions:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item rows are lexicographically nonincreasing;
+\item the first nonzero entry of each nonzero column is positive;
+\item columns of the same norm are lexicographically nonincreasing.
+\end{enumerate}
+Otherwise a row swap, sign reversal or equal-norm column swap, respectively, increases the list. Hence imposing the conditions simultaneously loses no orbit. The recursion fixes each successive column norm $b$ and then all entries within the remaining row budgets. With $k$ columns still to fill, including this one, it requires $kb$ no greater than the remaining total budget. The row order restricts a new entry only when its row and the preceding row have identical prefixes.
+
+\paragraph{Exact balance test.}
+For each choice of $m-1$ columns, take the vector of signed maximal minors, alternating signs over the deleted row. It annihilates those columns. Skip choices with first coordinate zero. At the first other choice the columns already have rank $m-1$; the vector must have all entries of one strict sign and annihilate every column, or the matrix fails. No such choice also means failure: for a qualifying matrix any independent $m-1$ columns produce a multiple of its positive vector. Determinants use the permutation formula, of order at most four with entries bounded by three; even $4!\,3^4$ bounds each absolute determinant, so the sign products fit in signed 32-bit arithmetic.
+
+\paragraph{Recovering actual triples.}
+The signed entries specify $|A_{ij}|$ copies of the appropriate member of each pair. Each nonzero row has at most two slots left. Fill these with any fixed symbols, allowing repetition, or if there are two, with any one cancelling pair, including pairs already represented in the row. These are all possibilities. Within each row put fixed symbols in increasing order with ties, naming new symbols successively on first use. This is possible by assigning new names in order of the first row of occurrence, breaking ties arbitrarily. Finally, for each row ordering encode each symbol's column of multiplicities as a base-four integer, at most $4^5-1$. Sort the two integers of each pair, pack them in base $4^5$, and sort the resulting pair list and fixed-symbol list separately. Minimize over row orderings. For fixed $(p,m)$ equality of these codes implies a relabeling preserving mates and triples, so only the first occurrence is kept.
+
+\section{Planar constructions}
+A fragment is a connected drawing in a disk, with its exposed incidences ending in cyclic order on the boundary. Record the label and the vertex of origin of each such incidence. Start with one supported vertex and three exposed incidences. Choose a starting position and rotate the list there. There are only two operations:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Join the first two incidences and remove them. Require their labels to be mates and their vertices to be distinct.
+\item Attach a fresh vertex along the first $k$ incidences, $1\le k\le3$. Its attached labels must be the mates of those consumed. Append the other $3-k$ labels in either available order. Its triple must belong to the support.
+\end{itemize}
+In each case the consumed ports are consecutive. A small disk attached along their interval accommodates the joining arc or the fresh star, with any new ports on the new boundary. Even if all ports are consumed, one can leave a gap in the attaching interval between the last and first ports. The rest of the drawing is untouched. These moves preserve connectivity and never create a loop. An empty list therefore certifies a loopless cubic plane graph with a valid assignment. This use of planar composition is related to the disk operations of~\cite{Jones} and the boundary spaces of~\cite{Flags}; it needs no characterization of all possible disk drawings.
+
+\paragraph{Search and independent replay.}
+The breadth-first search in \texttt{support\_disk.cpp} tries maximum list lengths four, five, then six, stopping as soon as it succeeds. For pruning it stores a key made of the labels and bits for equality of consecutive owners, up to rotation and reversal. It expands only concrete fragments, not formal transitions between keys. Any collisions can only discard opportunities. More importantly, \texttt{proof\_disk.py} replays each successful path from the start using actual vertex numbers, without the keys or a search. There is no inference from a failed search.
+
+The case file contains $m,p,9$ followed by the $m$ triples. The corresponding path begins with a zero-based triple index. Each other integer encodes
+\[
+                 1000k+100i+10y+z,
+\]
+where $i$ is the zero-based starting position and $k=0$ denotes the joining arc. For $k=1$ append $y,z$; for $k=2$ append $y$; otherwise append nothing. Unused digits are zero. For example the support $001,122$ with $p=1$ has path $0,1022,2000,3000$. The exposed words are $001,0122,220$ and the empty word. The three attachments use $122,001,122$, respectively.
+
+\paragraph{Reproduction.}
+From the directory of this note run:
+{\small\begin{verbatim}
+g++ -std=c++17 -O3 support_enum.cpp -o enum
+g++ -std=c++17 -O3 support_disk.cpp -o disk
+./enum > cases.txt
+./disk < cases.txt > paths.txt
+python3 proof_disk.py cases.txt paths.txt
+\end{verbatim}}
+
+\newpage
+\section{Counts and the sharp order bound}
+The completed cases precede final deduplication. The last four columns count actual maximum boundary lengths of returned paths, not necessarily minimal lengths.
+\begin{center}\small\renewcommand{\arraystretch}{.95}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rrrr}
+\toprule
+$p$&$m$&Completed&Distinct&Length 3&Length 4&Length 5&Length 6\\
+\midrule
+1&2&38&22&5&17&0&0\\
+2&2&52&31&8&23&0&0\\
+2&3&459&188&2&186&0&0\\
+3&2&65&32&9&23&0&0\\
+3&3&577&237&6&231&0&0\\
+3&4&9,926&2,594&22&2,568&2&2\\
+4&2&52&19&8&11&0&0\\
+4&3&368&138&5&133&0&0\\
+4&4&6,265&1,815&34&1,779&2&0\\
+4&5&132,556&25,460&60&25,341&50&9\\
+\midrule
+\multicolumn{2}{l}{Total}&150,358&30,536&159&30,312&54&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every path closes, and the largest vertex count in replay is 146. This gives the planar bound by Lemma~\ref{lem:balance}. To see sharpness take $p=4$ and the support $046,277,555,337,118$. For counts $(a,b,c,d',e)$ in that order the four balances are
+\[
+           a=2e,\qquad b=2d',\qquad a=3c,\qquad a=2b+d'.
+\]
+Thus every nonempty assignment has counts a positive integral multiple of $(30,12,10,6,15)$, a primitive vector of sum $73$. A cubic graph has even order, so at least $146$ vertices are required, even without planarity. The returned graph for this support (case 29,837) is simple and 3-vertex-connected: the checker tests for repeated edges and checks connectivity after each deletion of zero, one or two vertices. Together with the ten-dimensional construction this finishes Theorem~\ref{th:result}.
+
+\paragraph{Timing and verification.} On Linux (Intel Xeon 2.80 GHz virtual CPU, GCC 13.3.0, Python 3.12.3) one run took 13.1 seconds including compilation: 2.1 seconds to enumerate, 6.9 to search and 1.9 to replay. The checker refuses optimized Python mode. It checks the paths, not the completeness of the case list; that depends on the enumeration argument and its implementation. This is a finite computer-assisted proof, not a proof-assistant formalization.
+
+\paragraph{Scope.}
+The result extends to complex coefficients if the cone of nonnegative balances on the entire support (all nonzero coefficients) is a single ray: all assignments on a given graph have identical multiplicities, so all nonzero terms coincide. With several rays, omitted terms may cancel the witness. This does not settle the unrestricted complex minimum. No priority is claimed.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{Jones} V. F. R. Jones, \emph{Planar algebras, I} (1999), \arx{math/9909027}.
+\bibitem{Cov} Companion draft, \emph{When topology hides a cubic tensor}, \texttt{v11/covers.tex}.
+\bibitem{Flags} Companion draft, \emph{Flags on tensor powers for planar cubic contractions}, \texttt{v11/flags.tex}.
+\bibitem{Ten} Companion draft, \emph{A ten-dimensional cubic invisible on the sphere}, \texttt{v12/ten.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Collisions of negative cycle vectors: counts, a large deficit and local rigidity}
+\newcommand{\shortTitle}{Collisions of negative cycle vectors}
+\input{../v4/paper/layout}
+\begin{document}
+\heading{Collisions of negative cycle vectors:\\counts, a large deficit and local rigidity}
+\begin{abstract}
+Let $I_n$ count switching-isomorphism types of signed complete graphs and $N_n$ their distinct vectors of negative cycle counts. We compute $N_n$ through order eleven. We show $\log_2(I_n-N_n)\sim n^2/2$, although the relative deficit might still tend to zero. For a uniform type, with high probability no single edge reversal preserves even the three counts at lengths 3, 4 and 5. Conversely, observing all lengths up to $\lfloor\sqrt2\,n/\sqrt{\log_2 n}\rfloor$ gives a vanishing ratio of distinct observations to types. These results do not determine the limit for the full vector.
+\end{abstract}
+
+\section{Which asymptotic question?}
+A signing assigns $\pm1$ to each edge of $K_n$. We identify signings under vertex permutations and switches $\sigma_{uv}\mapsto d_ud_v\sigma_{uv}$ with $d_u=\pm1$. A $j$-cycle is an unoriented simple cycle of length $j$, counted once. Write $b_j$ for the number of such cycles with product $-1$ and $b=(b_3,\ldots,b_n)$. The quantities $I_n$ and $N_n$ in the abstract count types and images, respectively. Schaefer and Zaslavsky \cite[Section 5.5]{SZ} ask whether $N_n/I_n\to1$, and if not, whether it tends to zero. There is no a priori dichotomy.
+
+Choose a \emph{type} uniformly, and let $F_n$ be the number of types in its fiber under $b$. Each fiber of size $f$ contributes $f\cdot(1/f)=1$ to the sum of reciprocal sizes, so
+\[
+ \frac{N_n}{I_n}=\mathbb E\frac1{F_n},\qquad
+ \tfrac12\Pr(F_n>1)\le1-N_n/I_n\le\Pr(F_n>1).
+\]
+Thus the limit is one exactly when almost all types have singleton fibers. It is zero exactly when $F_n$ tends to infinity in probability: use $\Pr(F_n\le K)\le K\mathbb E[1/F_n]$ and $\mathbb E[1/F_n]\le \Pr(F_n\le K)+1/K$.
+
+\begin{center}
+\begin{tabular}{r r r r r r}\toprule
+$n$&$I_n$&$N_n$&$I_n-N_n$&$N_n/I_n$&largest fiber\\\midrule
+3--7 &\multicolumn{2}{c}{both: 2, 3, 7, 16, 54}&0&1&1\\
+8&243&233&10&0.958848&3\\
+9&2,038&2,016&22&0.989205&2\\
+10&33,120&32,593&527&0.984088&6\\
+11&1,182,004&1,179,418&2,586&0.997812&3\\\bottomrule
+\end{tabular}
+\end{center}
+The ratio is not monotone on these orders. The table is a census, not a fit or an asymptotic argument. Section~\ref{sec:census} describes the computations.
+
+\newpage
+\section{Uniform types and independent signs}
+\begin{lemma}\label{l:burn}
+With $D_n=\binom{n-1}{2}$ we have $I_n=(1+O(2^{-c n}))2^{D_n}/n!$ for some $c>0$. The probabilities of any invariant event under uniform types and independent fair edge signs differ by $O(2^{-c n})$.
+\end{lemma}
+\begin{proof}
+Switch a fixed vertex's incident edges positive to obtain $2^{D_n}$ labeled switching classes, uniform under independent signs. Consider the action on these classes of a permutation moving $k\ge2$ vertices. If a vertex is fixed, normalize there. On the remaining $n-1$ vertices, at most $\binom{n-1-k}2+k/2$ unordered pairs are fixed. The number of lost binary choices for an invariant signing is at least half the number of moved pairs, hence at least $k(2n-k-4)/4$. Summing $n^k2^{-k(2n-k-4)/4}$ over $2\le k<n$ is exponentially small.
+
+With no fixed vertex, work on raw signs. For each fixed switch the equations on an edge orbit leave at most one free bit, even when inconsistent. At most $n/2$ pairs are fixed; allowing all switches gives an upper probability bound $2^{n-1-n(n-2)/4}$ per permutation. Multiplying by $n!$ is still exponentially small. The identity term in Burnside's formula therefore dominates. Restricting Burnside's sum to any invariant event changes its numerator, divided by the identity term for the whole space, by at most the same error beyond the identity contribution. This gives the probability assertion as well.
+\end{proof}
+
+\section{A planted collision in almost every background}
+\begin{theorem}\label{t:deficit}
+For $m=n-12$,
+\[
+ I_n-N_n\ \ge\ (1-o(1))\frac{2^{\binom m2}}{m!},\qquad
+ 1-N_n/I_n\ \ge\ (1-o(1))(n)_{12}\,2^{-11n+77},
+\]
+where $(n)_{12}=n!/(n-12)!$. In particular $\log_2(I_n-N_n)\sim n^2/2$.
+\end{theorem}
+\begin{proof}
+Take the companion paper's trees $A,B$ on twelve vertices \cite[Section 4.2]{V}. Take an arbitrary ordinary graph $H$ on a disjoint $m$-set. Use $A\sqcup H$ or $B\sqcup H$ for the negative graph, all cross signs positive. The number of cycles entirely in the negative graph is unchanged at every length. The generating polynomial for subsets that are vertex-disjoint unions of paths, indexed by edges and nonempty paths and including the empty set, multiplies on disjoint unions. The tree polynomials coincide. Thus the subset formula \cite[Lemma 3]{V} gives equal full vectors, even when $H$ is not a forest.
+
+For a pair $u,v$ count the two signs among triangles containing $uv$. Mark a pair if either count is at most ten. All pairs inside the twelve-set are marked, since all $m$ external third vertices give the same triangle sign. For uniform $H$, each pair with at least one endpoint outside the twelve-set has at least $m-2$ independent fair triangle signs using outside third vertices, conditional on the pair sign. Indeed these use disjoint random background edges after that conditioning. The probability of any such marked pair is $O(n^2m^{10}2^{-m})$. This applies simultaneously to both tree choices by a union bound.
+
+\newpage
+
+In these good backgrounds the marked pairs identify the twelve-set under switching and relabeling. Once it is identified, a switch carrying one construction to another must be constant because all cross signs are positive. The trees are nonisomorphic and distinct ordinary isomorphism types of good backgrounds therefore give disjoint pairs of types. There are at least $(1-o(1))2^{\binom m2}/m!$ such pairs. Even if several pairs lie in one fiber of size $f$, at most $\lfloor f/2\rfloor\le f-1$ can do so. Summation proves the first inequality. Apply Lemma~\ref{l:burn} for the second and use $I_n-N_n\le I_n$ for the logarithmic equivalence.
+\end{proof}
+
+\section{Short observations cannot recover typical types}
+Write $N_{n,\le t}$ for the number of distinct prefixes ending at length $t$. The next theorem concerns a growing prefix, not the full vector.
+\begin{theorem}\label{t:prefix}
+If $t=\lfloor \sqrt{2}\, n/\sqrt{\log_2 n}\rfloor$, then $N_{n,\le t}/I_n\to0$. The same holds for any shorter prefix.
+\end{theorem}
+\begin{proof}
+Write $m_j=(n)_j/(2j)$ for the number of $j$-cycles. Each cycle sign has expectation zero and different cycle signs are orthogonal: the product includes an unmatched edge sign. Therefore $\mathbb E b_j=m_j/2$ and $\operatorname{Var}(b_j)=m_j/4$. By Chebyshev and a union bound, all the first $t$ coordinates are within $n\sqrt{m_j}$ of their means except with probability $O(1/n)$, also under uniform types by Lemma~\ref{l:burn}. Exceptional types contribute $o(I_n)$ possible prefixes.
+
+The log base two of the number of remaining prefixes is at most
+\begin{align*}
+ \sum_{j=3}^t\log_2(1+2n\sqrt{m_j})
+ &\le O(t\log n)+\frac{t(t+1)}4\log_2 n
+ -\frac{t(t+1)(t-1)-6}{12n\ln 2}\\
+ &\le \frac{n^2}{2}-\Omega\!\left(\frac{n^2}{(\log n)^{3/2}}\right).
+\end{align*}
+Here $\log_2(n)_j\le j\log_2 n-j(j-1)/(2n\ln2)$ by $\ln(1-u)\le-u$. The negative cubic correction matters at the stated endpoint. Since $\log_2 I_n=n^2/2-O(n\log n)$, these typical prefixes also contribute $o(I_n)$. Shortening a prefix can only reduce the number of images.
+\end{proof}
+
+This rules out one possible proof strategy for generic reconstruction: retaining only a small set of initial counts. It says nothing about how much discrimination the long cycles restore. In particular replacing $t$ with $n$ in this argument does not work.
+
+\newpage
+\section{A typical signing is locally rigid}
+\begin{theorem}\label{t:local}
+Under a uniform type, the probability that reversing a single edge can preserve the three coordinates $b_3,b_4,b_5$ is at most $n^{-1/2+o(1)}$. The edge may be chosen after seeing the signing. For odd $n$ preserving $b_3$ alone is impossible.
+\end{theorem}
+\begin{proof}
+First choose independent fair signs. Fix the edge $uv$, and switch all edges from $u$ to the other $m=n-2$ vertices positive. Use the same switch on the flipped signing. Conditional on these original star signs the remaining signs are still independent and fair. Write $z_i=\sigma_{iv}$ and let $G$ be the symmetric sign matrix on the remaining vertices with zero diagonal. Only cycles through $uv$ change sign. Removing this edge leaves a path, uniquely traversed from $u$ to $v$. Equality of the three counts therefore requires
+\begin{equation}\label{eq:paths}
+ \mathbf1^Tz=0,\qquad \mathbf1^TGz=0,\qquad
+ \mathbf1^TG^2z-(m-1)\mathbf1^Tz=0.
+\end{equation}
+The subtraction removes paths whose first and last internal vertices coincide. For odd $m$ the first equation is impossible. Otherwise it has probability $O(n^{-1/2})$ by the central binomial coefficient bound. Given such $z$, group its two signs in blocks of size $s=m/2$ and write
+\[
+ G=\begin{pmatrix}P&R\\ R^T&Q\end{pmatrix}.
+\]
+The second equation equates the upper-triangular sums in $P,Q$ (strictly above the diagonal). Their difference is a sum of $s(s-1)$ independent signs, giving conditional probability $O(n^{-1})$. This test has not used $R$.
+
+Now condition on $P,Q$. The last expression in~\eqref{eq:paths} reduces to
+\[
+ \|P\mathbf1\|^2-\|Q\mathbf1\|^2+\|R^T\mathbf1\|^2-\|R\mathbf1\|^2.
+\]
+Expose all but four columns of $R$. Group these four into two pairs. Expose the sum of the two entries within each row of each pair. This determines every row sum, and the sum of the two column totals in each pair. Except with exponentially small probability, each pair has at least $s/4$ rows with opposite signs. In such rows the two orders are still independent fair choices. The differences $D_1,D_2$ of the column totals in the two pairs are thus conditionally independent, each with maximal point probability $O(s^{-1/2})$.
+
+The required equality now fixes $D_1^2+D_2^2$ at one integer $L=O(s^2)$ or is impossible. For $L>0$ the number of representations is at most $4\tau(L)=s^{o(1)}$ by the two-squares formula and the elementary divisor bound; for zero there is one. The conditional probability is $O(s^{-1+o(1)})$. Including the previous tests gives at most $n^{-5/2+o(1)}$ for this edge. Take a union bound over edges and use Lemma~\ref{l:burn}; existence of a preserving flip is invariant under switching and relabeling.
+\end{proof}
+
+\newpage
+\section{A separate obstruction: global sign reversal}
+Another candidate partner is $-\sigma$. This can preserve the vector only if the sum of the signs of all triangles vanishes. Its probability is $O(n^{-1/2})$. To see this, fix a matching of $\lfloor n/2\rfloor$ edges, and reveal the signs off the matching. No triangle contains two matching edges, so the triangle sum is affine in their still independent signs. Each coefficient, before exposure, is a sum of $n-2$ independent fair signs (the two other edges through each third vertex). The expected number of zero coefficients is $O(\sqrt n)$, so the probability that more than half are zero is $O(n^{-1/2})$. Given at least a linear number of nonzero coefficients, change signs to make them positive. Subsets giving any fixed weighted sum form an antichain. The central binomial bound from Sperner's theorem gives conditional atom probability $O(n^{-1/2})$. Lemma~\ref{l:burn} again transfers the result to uniform types.
+
+\section{Census and limits of the conclusions}\label{sec:census}
+The program \texttt{fibers.cpp} generates representatives recursively. At each order, mark the vertices lying on the fewest negative triangles. A canonical code is the minimum over marked roots of the canonical ordinary negative graph after switching all incident edges positive and deleting the root. Isomorphic signings have the same code, and the rooted graph reconstructs the original class. Conversely, deleting a marked vertex and then extending the representative on the remaining vertices, fixing one new edge positive, produces the class. Thus one needs only $2^{n-2}$ extensions per parent and can require the new vertex to be marked. Codes contain the full adjacency bits, not just a hash.
+
+Signed cycle sums are computed by subset path dynamic programming with the least vertex fixed as start. The counts of types agree with \cite{OEIS} and with a separate Burnside computation in \texttt{check\_fibers.py}. The latter works on the sign bits left after switching the star at vertex 0 positive. For each permutation cycle type, permute the bits and renormalize at 0. The nullity of this linear map minus the identity counts free fixed bits. The same script checks representatives of largest fibers by an independent path count and compares their triangle-sign systems up to relabeling.
+
+At order 11 the fibers consist of 1,176,854 singletons, 2,542 pairs and 22 triples. Theorem~\ref{t:deficit} gives many collisions in absolute terms, but the lower bound on their relative frequency tends to zero. Theorem~\ref{t:local} and global reversal exclude only particular kinds of partners. The probability of a partner at intermediate or large switching distance remains uncontrolled. We do not claim an answer to the full limit question.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{SZ} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} \textbf{16} (2019), 625--639. \doi{10.26493/1855-3974.1605.43f}.
+\bibitem{V} Companion manuscript, \emph{Negative cycle vectors: dimension, collisions and a four-point hull}, supplied with this note, \texttt{v4/paper/vectors.tex}.
+\bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A002854}{A002854}. See also C. L. Mallows and N. J. A. Sloane, Two-graphs, switching classes and Euler graphs are equal in number, \emph{SIAM J. Appl. Math.} \textbf{28} (1975), 876--880. \doi{10.1137/0128070}.
+\end{thebibliography}
+\end{document}

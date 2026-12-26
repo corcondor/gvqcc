@@ -1,0 +1,92 @@
+NCV.TraceX.exists_trace_pow_ne_zero_multiple.{u_1, u_3} {K : Type u_1} [Field K] [CharZero K] {ι : Type u_3} [Fintype ι]
+  [DecidableEq ι] (M : Matrix ι ι K) (hM : M.trace ≠ 0) (k₀ m : ℕ) (hm : 0 < m) : ∃ k ≥ k₀, m ∣ k ∧ (M ^ k).trace ≠ 0
+NCV.TraceX.exists_even_trace_pow_ne_zero.{u_1, u_3} {K : Type u_1} [Field K] [CharZero K] {ι : Type u_3} [Fintype ι]
+  [DecidableEq ι] (M : Matrix ι ι K) (hM : M.trace ≠ 0) (k₀ : ℕ) : ∃ k ≥ k₀, Even k ∧ (M ^ k).trace ≠ 0
+NCV.SupportX.contraction_eq_zero.{u_1, u_2, u_3} {α : Type u_1} {V : Type u_2} {E : Type u_3} [Fintype V] [Fintype E]
+  (p : NCV.SupportX.Pairing V E) {T : α → α → α → ℂ} {B : α → α → ℂ} [Nonempty V] {w : α → ℤ} [Fintype α]
+  (hT : NCV.SupportX.PositiveSupport w T) (hB : NCV.SupportX.OppositeSupport w B) : NCV.SupportX.contraction p T B = 0
+NCV.SupportX.positiveSupport_three_iff {T : Fin 3 → Fin 3 → Fin 3 → ℂ} (hs : NCV.SupportX.SymmetricCubic T) :
+  NCV.SupportX.PositiveSupport NCV.SupportX.weight3 T ↔
+    T 0 1 2 = 0 ∧ T 0 2 2 = 0 ∧ T 1 1 1 = 0 ∧ T 1 1 2 = 0 ∧ T 1 2 2 = 0 ∧ T 2 2 2 = 0
+NCV.SupportX.contraction_three_eq_zero.{u_2, u_3} {V : Type u_2} {E : Type u_3} [Fintype V] [Fintype E]
+  (p : NCV.SupportX.Pairing V E) [Nonempty V] {T : Fin 3 → Fin 3 → Fin 3 → ℂ} (hs : NCV.SupportX.SymmetricCubic T)
+  (h : T 0 1 2 = 0 ∧ T 0 2 2 = 0 ∧ T 1 1 1 = 0 ∧ T 1 1 2 = 0 ∧ T 1 2 2 = 0 ∧ T 2 2 2 = 0) :
+  NCV.SupportX.contraction p T NCV.SupportX.antiDiag3 = 0
+NCV.TaitX.card_flow_eq_card_tait.{u_1, u_2} {E : Type u_1} {I : Type u_2} (t : I → Fin 3 → E) [Finite E] :
+  Nat.card (NCV.TaitX.Flow t) = Nat.card (NCV.TaitX.Tait t)
+NCV.TaitX.six_le_card_flow.{u_1, u_2} {E : Type u_1} {I : Type u_2} (t : I → Fin 3 → E) [Finite E] (i : I)
+  (h : Nonempty (NCV.TaitX.Flow t)) : 6 ≤ Nat.card (NCV.TaitX.Flow t)
+NCV.TaitX.card_proper_eq_four_mul_tait_of_cycles.{u_1, u_2, u_3} {E : Type u_1} {I : Type u_2} {V : Type u_3}
+  (t : I → Fin 3 → E) (s d : E → V) [Finite E] (r : V) (hc : NCV.TaitX.Connected s d r) (ht : NCV.TaitX.Triangles t s d)
+  (hg : NCV.TaitX.CyclesGenerated t s d) : Nat.card (NCV.TaitX.Proper s d) = 4 * Nat.card (NCV.TaitX.Tait t)
+NCV.TaitX.card_proper_eq_four_mul_tait_of_paths.{u_1, u_2, u_3} {E : Type u_1} {I : Type u_2} {V : Type u_3}
+  (t : I → Fin 3 → E) (s d : E → V) [Finite E] (r : V) (hc : NCV.TaitX.Connected s d r) (ht : NCV.TaitX.Triangles t s d)
+  (p : V → List E) (hp : ∀ (e : E), NCV.TaitX.Bounds t ([e] ++ p (d e) ++ (p (s e)).reverse)) :
+  Nat.card (NCV.TaitX.Proper s d) = 4 * Nat.card (NCV.TaitX.Tait t)
+NCV.ForestX.poly_irreducible (t : NCV.ForestX.Tree) : Irreducible (NCV.ForestX.poly t)
+NCV.ForestX.rooted_eq_iff_iso {s t : NCV.ForestX.Tree} :
+  NCV.ForestX.rooted s = NCV.ForestX.rooted t ↔ NCV.ForestX.Iso s t
+NCV.ForestX.forest_eq_iff.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (a : ι → NCV.ForestX.Tree)
+  (b : κ → NCV.ForestX.Tree) :
+  ∏ i, NCV.ForestX.poly (a i) = ∏ j, NCV.ForestX.poly (b j) ↔ ∃ e, ∀ (i : ι), NCV.ForestX.Iso (a i) (b (e i))
+'NCV.TraceX.exists_trace_pow_ne_zero_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TraceX.exists_even_trace_pow_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TraceX.exists_trace_pow_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SupportX.total_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SupportX.contraction_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SupportX.term_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SupportX.contraction_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SupportX.oppositeSupport_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SupportX.positiveSupport_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.SupportX.contraction_three_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_NZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.sum_zero_iff_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.sum_zero_iff_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_flow_eq_card_tait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_tait_eq_six_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.six_le_card_tait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.six_le_card_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_proper_eq_four_mul_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.sub_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.sub_of_joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.exactToFlow_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_proper_le_four_mul_tait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.properEquivTait_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_proper_eq_four_mul_tait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.walks_to_root' does not depend on any axioms
+'NCV.TaitX.total_append' depends on axioms: [propext, Quot.sound]
+'NCV.TaitX.total_reverse' depends on axioms: [propext, Quot.sound]
+'NCV.TaitX.total_single' depends on axioms: [propext, Quot.sound]
+'NCV.TaitX.total_of_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.neg_self_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.exact_of_path_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.exact_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.total_faces' depends on axioms: [propext, Quot.sound]
+'NCV.TaitX.total_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.flow_isExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_proper_eq_four_mul_tait_of_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TaitX.card_proper_eq_four_mul_tait_of_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.plant_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.plant_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.plant_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.irreducible_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.plant_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.plant_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.plant_prod_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_eq_add_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.rooted_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_natDegree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.match_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.match_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.Iso.poly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.iso_of_poly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.poly_eq_iff_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.rooted_eq_iff_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.ForestX.forest_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

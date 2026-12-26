@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Simple planar tests for symmetric cubic tensors in dimension at most three}
+\newcommand{\shortTitle}{Simple planar tests for cubic tensors}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+\heading{Simple planar tests for symmetric cubic tensors\\in dimension at most three}
+\begin{abstract}
+For a complex symmetric cubic tensor of dimension at most three, we give a list of at most thirty connected simple bridgeless planar cubic graphs whose contractions vanish simultaneously exactly on the orthogonal null cone. Each graph has at most 38 vertices. Prisms recover two quadratic invariants without loops or parallel edges. Two small open graphs then either produce a rank-one matrix or impose strong restrictions on the cubic traced around a triangle. The implication from the planar tests to vanishing on all graphs uses only linear algebra.
+\end{abstract}
+
+\section{Statement and scope}
+Use the standard \emph{bilinear} form $\ip{x}{y}=x^t y$ on $V=\CC^d$, also on tensor powers by taking products. For $T\in\Sym^3 V$, let $Z_B(T)$ be the scalar obtained by placing $T$ at each vertex of a cubic graph $B$ and pairing along edges. A loop uses two slots. The orthogonal null cone is the common zero set of the homogeneous $O_d(\CC)$-invariants of positive degree on $\Sym^3 V$.
+
+\begin{theorem}\label{th:main}
+For $1\le d\le3$ the following are equivalent:
+\begin{enumerate}
+\item $Z_B(T)=0$ on the list in Section~\ref{sec:list} (at most thirty graphs, at most 38 vertices each).
+\item $Z_B(T)=0$ on every connected simple bridgeless planar cubic graph.
+\item $Z_B(T)=0$ on every nonempty cubic graph, allowing loops and parallel edges.
+\item $T$ belongs to the orthogonal null cone.
+\end{enumerate}
+\end{theorem}
+
+The all-graph criterion in the proof of \cite[Theorem 1]{P} identifies 3 and 4. Clearly 3 implies 2, and 2 implies 1 by the construction below. We prove $1\Rightarrow3$ directly. It suffices to treat $d=3$: embedding $V$ isometrically as a coordinate subspace and extending $T$ by zero preserves every contraction. In three dimensions our proof produces a basis $p,z,b$ with Gram matrix
+\[
+ \begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}
+\]
+in which all occupied triples have strictly positive weight, assigning $1,0,-1$ to $p,z,b$ respectively. We call this a positive-weight basis for $T$. In such a basis a nonzero term of a closed contraction would have positive total weight by vertices and zero total weight by edges, which proves 3.
+
+\newpage
+\section{The test graphs}\label{sec:list}
+A two-ended graph has two free half-edges called ports. Its value is a matrix indexed by the ports, with the bilinear form used to identify one index with an input. Concatenation joins one port from each piece by an edge and represents matrix multiplication. Closing a chain joins its last port to its first and takes the trace. Inserting a piece on an edge replaces the edge by the piece with its ports attached to the original endpoints.
+
+Use the following pieces; each is unchanged up to isomorphism by exchanging its ports.
+\begin{itemize}
+\item $D$ is $K_4$ with one edge cut out, leaving its two ports.
+\item $E$ consists of two disjoint triangles with two corresponding pairs of vertices joined by edges, the remaining vertex of each triangle carrying a port.
+\end{itemize}
+Here and below $G^j$ is a chain of $j$ copies of $G$. The entire list is as follows.
+\begin{enumerate}
+\item The prisms $C_k\mathbin{\square}K_2$ for $3\le k\le11$.
+\item The closures of $D,D^2,D^3,E^2,E^3$. The closure of $E$ is already the triangular prism.
+\item For each $H\in\{D,D^2,E,E^2\}$ take four graphs:
+\begin{enumerate}
+\item a pair of vertices joined by three edges, with $H$ inserted on two of the edges;
+\item the same, with $H$ inserted on all three;
+\item a four-cycle $1234$ with an additional copy of $H$ joining $1$ to $2$ and another joining $3$ to $4$;
+\item $K_4$ with $H$ inserted on two adjacent edges.
+\end{enumerate}
+\end{enumerate}
+Each piece is its simple bridgeless plane closure minus an edge, so it fits in a disk with both ports on the boundary. Its internal edges lie either on internal cycles or on paths between the ports. Thus inserting it on a non-bridge preserves planarity and bridgelessness: every old cycle using the edge can run through such a path. The chain closures also follow by successive insertions on the closing edge. In the two multigraph templates (the triple edge and the four-cycle with two doubled sides), at most one direct edge per pair remains, and all inserted pieces have distinct vertices. This proves simplicity as well as connectedness, planarity and absence of bridges throughout. There are $9+5+4\cdot4=30$ entries before removing possible isomorphic repetitions. The largest $H$ has 12 vertices, so the maximum order is $2+3\cdot12=38$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,draw=ink,line width=.7pt,
+  vertex/.style={circle,fill=ink,inner sep=1.9pt},
+  box/.style={draw=teal,fill=white,text=teal,inner sep=2pt,font=\small},
+  tag/.style={font=\small,text=ink}]
+\begin{scope}[shift={(3.3,0)}]
+ \draw (-1.7,0)--(-1,0)--(0,.55)--(1,0)--(1.7,0)
+       (-1,0)--(0,-.55)--(1,0) (0,.55)--(0,-.55);
+ \foreach \x/\y in {-1/0,1/0,0/.55,0/-.55} \node[vertex] at (\x,\y) {};
+ \node[tag] at (0,-.97) {$D$};
+\end{scope}
+\begin{scope}[shift={(9.3,0)}]
+ \draw (-1.95,0)--(-1.35,0)--(-.55,.55)--(.55,.55)--(1.35,0)--(1.95,0)
+       (-1.35,0)--(-.55,-.55)--(.55,-.55)--(1.35,0)
+       (-.55,-.55)--(-.55,.55) (.55,-.55)--(.55,.55);
+ \foreach \x/\y in {-1.35/0,1.35/0,-.55/.55,-.55/-.55,.55/.55,.55/-.55}
+   \node[vertex] at (\x,\y) {};
+ \node[tag] at (0,-.97) {$E$};
+\end{scope}
+\foreach \i/\letter in {0/a,1/b}{
+ \begin{scope}[shift={({1.2+3.4*\i},-2.55)}]
+  \draw (-.95,0)--(.95,0);
+  \foreach \y in {-1,1} \draw (-.95,0).. controls (-.68,\y) and (.68,\y)..
+       node[midway,box] {$H$} (.95,0);
+  \ifnum\i=1 \node[box] at (0,0) {$H$};\fi
+  \foreach \x in {-.95,.95} \node[vertex] at (\x,0) {};
+  \node[tag] at (0,-1.37) {3(\letter)};
+ \end{scope}}
+\begin{scope}[shift={(8,-2.55)}]
+ \draw (-.87,-.39) rectangle (.87,.39);
+ \foreach \y in {-1,1}{
+   \draw (-.87,{.39*\y}).. controls (-.6,\y) and (.6,\y)..
+     node[midway,box] {$H$} (.87,{.39*\y});
+   \foreach \x in {-.87,.87} \node[vertex] at (\x,{.39*\y}) {};}
+ \node[tag] at (0,-1.37) {3(c)};
+\end{scope}
+\begin{scope}[shift={(11.4,-2.55)}]
+ \draw (-1,-.66)--node[box,midway] {$H$} (0,.95)--node[box,midway] {$H$}
+       (1,-.66)--cycle (-1,-.66)--(0,-.1)--(1,-.66) (0,-.1)--(0,.95);
+ \foreach \x/\y in {-1/-.66,1/-.66,0/.95,0/-.1} \node[vertex] at (\x,\y) {};
+ \node[tag] at (0,-1.37) {3(d)};
+\end{scope}
+\end{tikzpicture}\\[2pt]
+{\small The two pieces and the four insertion patterns. Dots stand for $T$; each box stands for the same chain $H$ within a test.}
+\end{center}
+
+\newpage
+\section{What the prisms recover}
+From now on suppose the listed contractions vanish and $d=3$. Identify $\Sym^2 V$ with symmetric endomorphisms using the form. Write $T_x$ for the contraction of $T$ against $x$ in one slot, so $T_x y=T_y x$; write $\T:x\mapsto T_x$. With $e_i$ the standard orthonormal basis, define
+\[
+ u=\sum_i T_{e_i} e_i,\qquad L(X)=\sum_i T_{e_i} X T_{e_i}\quad (X\in\operatorname{End}(V)).
+\]
+Thus $\ip{u}{x}=\tr T_x$. The form on matrices is $\tr(X^tY)$; $L$ is self-adjoint for it and commutes with transposition $J$. Under $\operatorname{End}(V)\cong V\otimes V$ we have $L=\sum_i T_{e_i}\otimes T_{e_i}$. This is the matrix of one rung of a ladder, with an open edge at each end of each rail. Closing $k$ rungs on the two rails gives the prism, of value $\tr L^k$.
+
+\begin{lemma}\label{lem:prism}
+$L$ is nilpotent and $\ip{u}{u}=\ip{T}{T}=0$.
+\end{lemma}
+\begin{proof}
+If $\lambda_1,\dots,\lambda_s$ are the distinct nonzero eigenvalues of $L$, with multiplicities $m_j$, then $s\le9$. The first $s$ prism tests give $\sum_j m_j\lambda_j^3\lambda_j^i=0$ for $0\le i<s$. The Vandermonde matrix is invertible, so $s=0$. Both $L$ and $LJ$ are nilpotent, the latter by commutation. Their traces are respectively $\sum_i(\tr T_{e_i})^2$ and $\sum_i\tr(T_{e_i}^2)$, using $\tr((A\otimes B)J)=\tr(AB)$. These are the asserted pairings.
+\end{proof}
+
+\begin{lemma}\label{lem:finish}
+Suppose $p\ne0$ is isotropic, $T_p p=0$ and $\tr(T_p^3)=0$. Then $T$ has a positive-weight basis.
+\end{lemma}
+\begin{proof}
+Complete $p$ to $p,z,b$ as on page one: pair it with a vector of pairing one, subtract half that vector's squared length times $p$ to obtain $b$, and normalize an orthogonal complement vector. The condition $T_p p=0$ kills all coefficients with two or more $b$'s. Thus $T_p$ is supported on $\operatorname{span}(p,z)$ as a two-tensor, and as an operator is upper triangular in this basis with diagonal $(0,g,0)$, where $g$ is the coefficient of $b\otimes z\otimes z$ in $T$. Hence $g^3=0$, killing the last negative weight. Write $c$ for the coefficient on each permutation of $p,z,b$ and $h$ for that on $z,z,z$. Only weight zero contributes to the two identities of Lemma~\ref{lem:prism}, giving $(2c+h)^2=6c^2+h^2=0$. Thus $c=h=0$.
+\end{proof}
+
+\newpage
+\section{A nonzero two-ended piece}
+Use the same letters for the pieces and their matrices. Both $D$ and $E$ are symmetric, and the closure tests imply $\tr G^j=0$ for $G=D,E$ and $j=1,2,3$. Hence each is nilpotent by Newton's identities.
+
+\begin{lemma}\label{lem:piece}
+If $D\ne0$ or $E\ne0$, then $T$ has a positive-weight basis.
+\end{lemma}
+\begin{proof}
+Take a nonzero $G$ among them. Its last nonzero power $H$ is $G$ or $G^2$ and satisfies $H^2=0$. Its image is totally isotropic by symmetry, so has dimension at most one: a totally isotropic space is contained in its orthogonal complement. Hence $H=pp^t$ for a nonzero isotropic $p$, absorbing a scalar by a square root.
+
+Insertion of $H$ now puts $p$ independently at both endpoints. For $v=T_p p$ the first two graphs in part 3 of the list therefore give
+\[
+ \ip{v}{v}=0,\qquad \ip{p}{v}^2=0.
+\]
+Consequently $v=ap$, since $p$ and $v$ span a totally isotropic subspace. In a basis $p,z,b$ as before, $T_p$ is upper triangular with diagonal $(a,g,a)$: it preserves the line of $p$ and its orthogonal plane, and the last diagonal entry follows by self-adjointness. Part 3(c) puts $p$ once at each vertex of a four-cycle. In part 3(d) the vertex common to the two selected edges contributes $v=ap$ along its third edge, leaving a triangle with $p$ once at every vertex, times $a$. Thus
+\[
+ 0=\tr(T_p^4)=2a^4+g^4,\qquad
+ 0=a\tr(T_p^3)=a(2a^3+g^3).
+\]
+If $a\ne0$, then $(g/a)^3=(g/a)^4=-2$, an impossibility. Hence $a=g=0$ and Lemma~\ref{lem:finish} applies.
+\end{proof}
+
+\section{When both pieces vanish}
+It remains to treat $D=E=0$. Let $U$ be the symmetric tensor obtained by leaving one leg open at each vertex of a triangle:
+\[
+ U(x,y,w)=\tr(T_x T_y T_w),\qquad \U:x\mapsto U_x.
+\]
+Cyclicity and transposition give symmetry. In fact $U_x=L(T_x)$: the $(j,k)$ entry is $\sum_{i,a,b} T_{jia}(T_x)_{ab}T_{bik}$, the triangle contraction. With star denoting the bilinear adjoint, gluing along two legs gives
+\begin{equation}\label{eq:pieces}
+ D=\T^*\U=0,\qquad E=\U^*\U=0.
+\end{equation}
+
+\newpage
+\subsection{The triangle has nonzero value as a tensor}
+For any symmetric cubic $S$ write $W_S=\operatorname{span}\{S_x y:x,y\in V\}$ for its support. By symmetry $W_S^\perp=\ker(x\mapsto S_x)$, so $\dim W_S$ equals the rank of that map. Also $S\in\Sym^3 W_S$: contraction in any two slots lands in $W_S$, so in a basis extending one of $W_S$ there is no coefficient outside it. These facts do not require the restriction of the form to $W_S$ to be nondegenerate.
+
+\begin{lemma}\label{lem:triangle}
+If $D=E=0$ and $U\ne0$, then $T$ has a positive-weight basis.
+\end{lemma}
+\begin{proof}
+The space $R=\im\U$ is totally isotropic in the six-dimensional nondegenerate space $\Sym^2 V$ by~\eqref{eq:pieces}. If $\dim R=3$, then $R=R^\perp$ and $\im\T\subseteq R$ by the same equations. But $L(\im\T)=R$ would give $L(R)\supseteq R$, contradicting nilpotence. Hence $1\le\dim W_U=\dim R\le2$.
+
+If $W_U$ is a line, then $U$ is a nonzero scalar times $p^{\otimes3}$ for a generator $p$. Isotropy of $R$ implies $\ip{p}{p}^2=0$. If $W_U$ is a plane, it cannot be nondegenerate: otherwise $R\subseteq\Sym^2 W_U$ would be a totally isotropic plane in a nondegenerate three-dimensional space. Thus $W_U=p^\perp=\operatorname{span}(p,z)$ for a nonzero radical vector $p$ and a unit $z$. On $\Sym^2 W_U$ the squared length of a tensor is the square of its $z\otimes z$ coefficient. Every member of $R$ has this coefficient zero, so by dimension $R=\operatorname{span}(p\otimes p,p\otimes z+z\otimes p)$.
+
+In both cases $p\otimes p\in R$ and $W_U\subseteq p^\perp$. Consequently $D=0$ gives $T_p p=\T^*(p\otimes p)=0$, and $\tr(T_p^3)=U(p,p,p)=0$. Apply Lemma~\ref{lem:finish}.
+\end{proof}
+
+\subsection{The triangle vanishes: proper support}
+Suppose $U=0$. First let $W_T$ be proper. Zero support is trivial; a nondegenerate line is impossible by $\ip{T}{T}=0$. If the support is degenerate, it lies in $p^\perp$ for a nonzero isotropic radical vector $p$. Then $T_p=0$ and Lemma~\ref{lem:finish} applies.
+
+\newpage
+For a nondegenerate support plane choose a hyperbolic pair $p,b$ spanning it. Denote the coefficients of $T$ on $ppp,ppb,pbb,bbb$ by $\alpha,\beta,\gamma,\delta$ respectively, with the same coefficient on every permutation. Then $u=2\beta p+2\gamma b$ gives $8\beta\gamma=0$. Exchange $p,b$ if necessary to make $\gamma=0$. On the plane $T_b$ is then $\alpha pp^t+\beta(pb^t+bp^t)$, whence $0=U(b,b,b)=2\beta^3$. Now $0=\ip{T}{T}=2\alpha\delta$. A single pure cube on an isotropic vector has a positive-weight basis.
+
+\subsection{The triangle vanishes: a traceless pencil}
+Finally suppose $U=0$ and $W_T=V$, so $\T$ is injective. Choose any two-dimensional subspace of traceless matrices in $\im\T$, possible since the trace is one linear functional. Its pencil contains a nonzero $A$ with $\tr A^2=0$: a homogeneous quadratic in two variables has a projective zero over $\CC$, including when identically zero. Also $\tr A^3=0$ by $U=0$. Therefore $A$ is nilpotent.
+
+If $A^2\ne0$, it is a symmetric square-zero matrix, hence $A^2=pp^t$ for an isotropic $p\ne0$. Now $\tr(A^2T_x)=0$ for all $x$ by $U=0$, giving $T_p p=0$. Lemma~\ref{lem:finish} applies since $U(p,p,p)=0$.
+
+Otherwise $A=rr^t$ for an isotropic $r\ne0$. The identity
+\[
+ 0=\tr(A T_x^2)=\ip{T_r x}{T_r x}\qquad(x\in V)
+\]
+implies $T_r^2=0$ by polarization. By injectivity $T_r\ne0$, so $T_r=ss^t$ with $s\ne0$ isotropic. Repeating the argument with $T_r$ in place of $A$ gives $T_s=qq^t$ with $q\ne0$ isotropic. Since $T_s r=T_r s=0$, we have $q\perp r$, so $q$ is proportional to $r$. If $s$ is proportional to $r$, then $T_r r=0$ and Lemma~\ref{lem:finish} applies. Otherwise $r,s$ pair nontrivially. Normalize them to a hyperbolic pair $p,b$, and complete by $z$. Then $T_p$ is a multiple of $bb^t$ and $T_b$ a multiple of $pp^t$, so symmetry leaves only
+\[
+ T=\alpha p^{\otimes3}+\delta b^{\otimes3}+h z^{\otimes3}.
+\]
+But $u=hz$ implies $h=0$ by Lemma~\ref{lem:prism}, contradicting full support. This concludes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Reading the certificate on a cubic.}
+For $d=3$ this recovers the linear-factor test of \cite{P} directly from the planar list. Write $F(x)=\ip{T}{x^{\otimes3}}$. The positive-weight triples give precisely the monomials $p^3,p^2z,p^2b,pz^2$, using vector names for the associated linear forms. Thus the listed contractions vanish if and only if
+\[
+ F(x)=(p^t x)Q(x),\qquad p\ne0,\quad p^t p=0,\quad Q(p)=0
+\]
+for a quadratic form $Q$, possibly zero. Indeed, on completing $p$ to the indicated basis, $Q(p)$ is exactly the coefficient of $b^2$ in $Q$.
+
+\newpage
+\section{Cubic parity response}
+For clarity, consider a spin target with complex activities $h_i$ and complex symmetric matrix $A$ of rank $r$. The relevant dimension is $d=\binom r2$, not the number of spin states. We recall the normalization of the transform in \cite{W,P}. Index each pair $p_j=(a_j,b_j)$ increasingly and put $z_j(S)=a_j$ for $j\in S$ and $b_j$ otherwise. Define
+\begin{align*}
+ f(x,y,z)&=\sum_i h_i A_{ix}A_{iy}A_{iz},\\
+ L_e&=\prod_{S\subseteq[3],\ |S|\equiv e\ (2)} f(z_1(S),z_2(S),z_3(S)),\\
+ H(p_1,p_2,p_3)&=\left(\prod_{j=1}^3 h_{a_j}h_{b_j}\right)(L_0-L_1).
+\end{align*}
+Choose a complex bilinear factorization $\bigwedge^2 A=RR^t$ with $d$ independent columns (by congruence diagonalization), and let $T=(R^t)^{\otimes3}H$. For the even-minus-odd CFI spin sum on a connected loopless cubic base $B$, Wang's exterior-square transform \cite[Theorem 4.1]{W}, absorbing $R$ into the incident tensors, gives
+\[
+ \Delta_B=2^{1+|E(B)|-|V(B)|} Z_B(T).
+\]
+The identity extends from real to complex parameters by polynomial continuation before factorization. The prefactor is nonzero.
+
+\begin{corollary}
+For $r\le3$, zero parity response on the list of Section~\ref{sec:list} is equivalent to zero response on every connected loopless cubic multigraph. In particular every target of rank three that responds on some cubic base responds on a connected simple bridgeless planar one of order at most 38.
+\end{corollary}
+\begin{proof}
+If $r<2$ the exterior square is zero. Otherwise $d=1$ or $3$, and Theorem~\ref{th:main} applies.
+\end{proof}
+
+\paragraph{Limits.} The tests are not asserted minimal. The argument does not establish the same criterion in higher tensor dimension, nor does it require any individual graph to detect all non-null tensors. This anonymous proof draft has not been peer reviewed and makes no claim of priority or formal verification.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{2pt}
+\bibitem{P} Anonymous companion draft, \emph{Which spin targets are blind to every cubic parity twist?}, \texttt{v10/parity.tex}, Theorem 1 and its proof.
+\bibitem{W} Y. Wang, \emph{Exact CFI Parity Formulas for Spin Models}, Zenodo preprint, version 1.0, Theorem 4.1. \doi{10.5281/zenodo.23230668}.
+\end{thebibliography}
+\end{document}

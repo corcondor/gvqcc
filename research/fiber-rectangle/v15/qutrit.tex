@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{The Hesse SIC is not the hardest qutrit measurement for exact postselection}
+\newcommand{\shortTitle}{A qutrit counterexample}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+One qubit, a randomized isometry and one projective readout can reproduce the Hesse qutrit SIC exactly with heralded probability $(4-\sqrt3)/3$. Is this the worst measurement on a qutrit? No: we give a nine-ray measurement with probability at most $3/4$, with a Lean proof in the full six-row model, and a second example with probability in $(0.74706819,0.74706820)$. The first counterexample requires only fourteen small integer dual tests. In fact every qutrit SIC admits the Hesse guarantee, so none is worst. We distinguish this operational loss from purity loss and from simulation under depolarizing noise.
+\end{abstract}
+
+\section{One auxiliary qubit and a classical flag}
+A known finite POVM $M$ on $\CC^3$ consists of positive semidefinite effects $M_i$ summing to $I$. Draw a branch by classical randomness. Apply an isometry into $\CC^6$ and read in an orthonormal basis: equivalently choose six rows $u_j^*$ with $\sum_j u_ju_j^*=I$, allowing zero rows. This uses a pure ancillary qubit and a unitary completion. Classically relabel the outputs as target labels or failure. Success $q$ means that the \emph{averaged} effects are exactly $qM_i$ and $(1-q)I$ for failure. Write $q(M)$ for the best $q$ and $Q_2(3)=\inf_M q(M)$. The raw row budget is six; there is no four-outcome cap after relabeling. Stochastic relabeling is absorbed into the seed by sampling a whole table in advance. Finite mixtures suffice by compactness and Carath\'eodory for the finite-dimensional space of effects.
+
+Put $\omega=e^{2\pi i/3}$, let $X$ shift coordinates cyclically to the right, and let $Z=\operatorname{diag}(1,\omega,\omega^2)$. For a nonzero column $x$ write $M(x)$ for the nine normalized projectors onto $X^r Z^s x$, divided by three. Indeed phase averaging kills the off-diagonals and shifting equalizes the diagonal. For $x=(0,a,b)^t$ use the columns
+\[
+ x_{3r+s}=X^r(0,a,b\omega^s)^t,\quad D=|a|^2+|b|^2,\quad P_i=x_i x_i^*/D.
+\]
+The difference from the Weyl formula is a phase. The Hesse value was proposed as a possible infimum in the discussion following \cite{F}. This question is internal to this series. The literature asks related questions about universal constants \cite{KO} and nonprojectivity \cite{C}; the depolarizing visibility of \cite{C} is not our objective.
+
+\begin{theorem}\label{th:main}
+For $M_A=M((0,7,-6-2\omega)^t)$ and $M_B=M((0,2011,1504)^t)$,
+\[
+ q(M_A)\le506/675<3/4,\qquad 0.74706819<q(M_B)<0.74706820.
+\]
+Every qutrit SIC admits success at least $(4-\sqrt3)/3>3/4$. In particular $Q_2(3)$ is strictly below the individual optimum of every qutrit SIC.
+\end{theorem}
+The companion \cite{L} gives $Q_2(3)\ge100000/170611$. We do not determine the global infimum.
+
+\section{Why checking five labels is enough}
+Consider the displayed family with $ab\ne0$. For a given label, test its average success effect on the orthogonal complement of its ray. Every term is nonnegative, so every nonzero row assigned to that label on a positive-probability branch must be along its ray. Equivalently the two-by-two Gram determinant with the target vector is zero. Therefore the branch success has the form
+\[
+ A=\sum_i w_iP_i,\quad w_i\ge0,\quad F=I-A\succeq0,
+ \quad |\operatorname{supp}w|+\rank F\le6.
+\]
+The last inequality counts at least one row per active label, and at least $\rank F$ rows for failure. This does not assume a rank-one failure. For these covariant targets $q(M)$ is the maximum feasible $\tr A/3$: it is bounded by the best branch, and averaging any feasible branch over the nine translations gives this probability at every input. Conversely row feasibility follows by factoring $F$ into its spectral rows.
+
+If $F=0$, the three cyclic off-diagonal equations force equal weights within each shift group, since $1,\omega,\omega^2$ have only the constant real dependence. The diagonal equations then force all three group weights to agree: the two-term circulant has determinant up to sign $|a|^6+|b|^6$. Thus all nine labels would be active. This is impossible, and every feasible support is contained in a five-set.
+
+For each such five-set $J$, supply $Y_J\succeq0$ with positive trace. For any supported success,
+\begin{equation}\label{eq:dual}
+ \frac{\tr A}{3}\le \frac{D\tr Y_J}{3\min_{i\in J}x_i^*Y_Jx_i},
+\end{equation}
+provided the denominator is positive. Indeed $\tr(Y_J A)\le\tr Y_J$. This relaxation drops the residual rank constraint after the label-count argument, which is safe for an upper bound only. Translations on the affine label plane act by simultaneous unitary conjugations. The $\binom95=126$ five-sets form 14 orbits, since a nonidentity translation would force an invariant set to have size divisible by three.
+
+\section{Small certificates with no numerical tolerance}
+Here is the entire certificate for $M_A$, $D=77$. A row of nine integers specifies the three diagonal entries, followed by the three upper entries $Y_{01},Y_{02},Y_{12}$, each encoded as a pair $(u,v)$ meaning $u+v\omega$. Fill the lower triangle by conjugation.
+\begin{center}\small
+\begin{tabular}{c|rrr|rr|rr|rr}
+\toprule
+$J$ & $Y_{00}$ & $Y_{11}$ & $Y_{22}$ & \multicolumn{2}{c|}{$Y_{01}$}&\multicolumn{2}{c|}{$Y_{02}$}&\multicolumn{2}{c}{$Y_{12}$}\\\midrule
+01234&1&8&13&0&0&-2&-3&0&0\\
+01236&6&20&14&-5&3&-8&-3&0&0\\
+01237&6&20&14&8&5&-8&-3&0&0\\
+01238&6&20&14&-3&-8&-8&-3&0&0\\
+01267&3&15&1&2&6&0&0&0&0\\
+01346&7&8&12&-5&3&-7&-10&4&11\\
+01347&20&24&31&13&14&-10&-15&6&17\\
+01348&29&34&45&-15&-22&-14&-21&8&24\\
+01356&29&34&45&-7&15&-7&14&8&24\\
+01357&13&16&23&16&10&-6&13&7&21\\
+01358&25&29&38&2&-16&-6&12&7&21\\
+01368&34&45&29&-24&-16&-22&-15&7&21\\
+01456&29&33&43&-20&-2&21&7&8&24\\
+01458&11&14&21&-5&-14&17&6&6&19\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minima of the three leading principal minors, by size, are $1,3,1$. The least of the seventy differences $9x_i^*Y_Jx_i-308\tr Y_J$ is 14. The largest right side of~\eqref{eq:dual} is $506/675$. These are integer and rational checks using $\bar\omega=-1-\omega$. For example the first row has trace 22. The file \texttt{verify.py} also checks translation coverage, full rank of the projector Gram matrix and the frame normalization. No SDP solver is needed for verification.
+
+For $M_B$ use the same representatives and integer format in \texttt{strong.json}. The minima of the leading minors are $3,11,29$. The largest right side of~\eqref{eq:dual} is
+\[
+           315306868918411/422059015965567 < 0.74706820.
+\]
+To see the other direction without optimizing, rescale the generating column to $(0,r,1)^t$ with $r=2011/1504$, put $u=r^2$, $D'=1+u$, and use weights $(a,b,b,c,d)$ on $01236$, where
+\begin{align*}
+ c&=61036/100000, & d&=D'\frac{(u-1)D'-(u^2+u-1)c}{(u^2-u-1)D'+(1-u^3)c},\\
+ z&=D'-c-ud, & h&=D'-uc-uc^2/z,\\
+ a&=(h-2rcd/z)/3, & b&=(h+rcd/z)/3.
+\end{align*}
+By substitution all weights and $z$ are positive and $D'F=vv^*/z$, $v=(z,-rd,-rc)^t$. Thus the sixth row suffices. The exact rational value $(h+c+d)/3$ exceeds $0.74706819$. The lower and upper endpoints here refer to one specified target.
+
+\section{Separating the whole SIC family}
+We use the classification of complex equiangular tight $(9,3)$-frames \cite[Corollary 4.7]{S} in the qutrit parametrization of \cite[Eq. (7)]{C}. Up to unitary or antiunitary change and relabeling, qutrit SICs have generating column $(0,1,\tau)^t$ with $|\tau|=1$. These transformations preserve success: conjugate the entire readout if needed. We give a uniform lower bound, without asserting all their individual optima are equal.
+
+Omit the four labels $J=\{0,1,3,4\}$. The sum $B=\sum_{i\in J}P_i$ has diagonal $1,1,2$ and only two nonzero upper off-diagonals, $02$ and $12$, of modulus $1/2$. A diagonal change makes both real positive. Its largest eigenvalue is $\lambda=(3+\sqrt3)/2$, with unit eigenvector $y$ having magnitudes $a,a,2(\lambda-1)a$, where $a^2=1/(2+4(\lambda-1)^2)$. Within each of the two pairs, the two rays have equal squared overlap with $y$ since their phases in the changed basis are conjugate. The pair sums have equal expectation by symmetry. Thus every omitted overlap is $\lambda/4$. The third ray in either group has opposite phase to the sum of the first two, hence smaller overlap. Each ray in the remaining group has squared overlap at most $2a^2<\lambda/4$ by Cauchy--Schwarz.
+
+Set $F=fyy^*$ with $f=1/(\lambda-1)=\sqrt3-1$. For a SIC, the unique expansion of $A=I-F$ in the projectors has coefficients
+\[
+    w_i=(4\tr(P_i A)-\tr A)/3=(1+f-4f\tr(P_i yy^*))/3,
+\]
+by the common off-diagonal overlap $1/4$ and linear independence. These coefficients vanish on $J$ and are nonnegative elsewhere. The resulting five-plus-one readout attains $(3-f)/3$, proving the SIC claim. The Hesse upper certificate in \cite{F} gives equality for $\tau=-1$. Thus SICs are worst for the unbiased purity objective of \cite{W}, but not for the exact success objective here.
+
+\paragraph{Formal boundary.}
+The Lean theorem \texttt{NCV.QutritXV.below\_hesse\_value} proves the strict numerical separation $Q_2(3)<(4-\sqrt3)/3$ in the full model of Part XIV. It uses a second, Gram-factored certificate proving $q(M_A)\le 3/4$. Its lookup table is not a hypothesis: the kernel tests every five-set, and algebraic evaluation transfers each test to complex matrices. Neither the sharper rational numbers in this paper nor the external SIC classification are imported as axioms. The proof of the all-SIC corollary is mathematical.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{F} Part XIV, Finite readout budgets: Hesse equality and a four-dimensional obstruction, \texttt{v14/finite.tex}.
+\bibitem{KO} M. Kotowski and M. Oszmaniec, Pretty-good simulation of all quantum measurements by projective measurements, \arx{2501.09339}.
+\bibitem{C} G. Cobucci et al., Maximally non-projective measurements are not always symmetric informationally complete, \arx{2508.03652}v2.
+\bibitem{S} F. Sz\H oll\H osi, All complex equiangular tight frames in dimension 3, \arx{1402.6429}.
+\bibitem{L} Companion note, A cubic bound for qutrit postselection, \texttt{lower.tex}.
+\bibitem{W} Companion note on simultaneous unbiased thinning, \texttt{walk.tex}.
+\end{thebibliography}
+\end{document}

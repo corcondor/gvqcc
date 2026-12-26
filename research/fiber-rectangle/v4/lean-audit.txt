@@ -1,0 +1,59 @@
+'NCV.Dimension.graph_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Dimension.graph_affine_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Dimension.character_walkEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Dimension.mem_cycle_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Expansion.negative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Expansion.switch_increases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Transfer.subset_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Transfer.profile_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Certificates.witnesses' depends on axioms: [propext, Quot.sound]
+'NCV.Certificates.cutArithmetic' depends on axioms: [propext, Quot.sound]
+'NCV.TreeSeparation.not_switching_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Witnesses.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Reduction.on_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Reduction.collision_of_blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+NCV.Dimension.graph_finrank.{u_2} {V : Type u_2} (G : SimpleGraph V) [DecidableEq V] [Fintype ↑G.edgeSet] :
+  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range (NCV.Dimension.negativeVector (NCV.Dimension.cycles G)))) =
+    (NCV.Dimension.lengths (NCV.Dimension.cycles G)).card
+NCV.Witnesses.all_orders (n : ℕ) (hn : 8 ≤ n) :
+  ∃ g h,
+    NCV.Certificates.simple n g ∧
+      NCV.Certificates.simple n h ∧
+        NCV.Certificates.vector n g = NCV.Certificates.vector n h ∧ NCV.Witnesses.Separate n g h
+def NCV.Reduction.BlockCount : ℕ → Prop :=
+fun n =>
+  ∀ (g : NCV.Certificates.Graph),
+    g = (NCV.Witnesses.pair n).1 ∨ g = (NCV.Witnesses.pair n).2 →
+      ∀ (j : NCV.Reduction.Index n),
+        ∑ F ∈ (NCV.Reduction.negSet n g).powerset.erase ∅,
+            NCV.Transfer.contribution (NCV.Dimension.cycles (NCV.Reduction.K n)) (↑j) F =
+          ↑((NCV.Certificates.vector n g)[↑j - 3]?.getD 0)
+NCV.Reduction.collision_of_blockCount (n : ℕ) (hn : 8 ≤ n) (bridge : NCV.Reduction.BlockCount n) :
+  NCV.Reduction.Collision n
+def NCV.Reduction.Collision : ℕ → Prop :=
+fun n =>
+  ∃ g h,
+    NCV.Certificates.simple n g ∧
+      NCV.Certificates.simple n h ∧
+        NCV.Reduction.graphVector n g = NCV.Reduction.graphVector n h ∧ NCV.Witnesses.Separate n g h
+def NCV.Reduction.graphVector : (n : ℕ) → NCV.Certificates.Graph → NCV.Reduction.Index n → ℝ :=
+fun n g =>
+  NCV.Dimension.negativeVector (NCV.Dimension.cycles (NCV.Reduction.K n))
+    (NCV.Transfer.signing (NCV.Reduction.negSet n g))
+def NCV.Witnesses.Separate : ℕ → NCV.Certificates.Graph → NCV.Certificates.Graph → Prop :=
+fun n g h => ¬∃ π d, NCV.TreeSeparation.Switches (NCV.TreeSeparation.edge g) (NCV.TreeSeparation.edge h) π d
+def NCV.TreeSeparation.Switches : {n : ℕ} →
+  NCV.TreeSeparation.Signing n → NCV.TreeSeparation.Signing n → Equiv.Perm (Fin n) → (Fin n → Bool) → Prop :=
+fun {n} S T π d => ∀ (x y : Fin n), x ≠ y → T (π x) (π y) = (S x y ^^ (d x ^^ d y))
+'NCV.Tour.contract_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.tours_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.sum_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.eval_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.graph_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.pair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.Tour.collisionViaBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+NCV.Tour.collision (n : ℕ) (hn : 8 ≤ n) : NCV.Reduction.Collision n
+NCV.Tour.blockCount (n : ℕ) (hn : 8 ≤ n) : NCV.Reduction.BlockCount n
+NCV.Tour.collisionViaBlocks (n : ℕ) (hn : 8 ≤ n) : NCV.Reduction.Collision n

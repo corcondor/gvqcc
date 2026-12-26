@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A cubic bound for qutrit postselection}
+\newcommand{\shortTitle}{A cubic bound for qutrit postselection}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{A cubic bound for qutrit postselection}
+\begin{abstract}
+We prove a success guarantee above $0.5861$ for exact simulation of any finite qutrit measurement with one ancillary qubit. We use at most four successful rays per branch. Rather than bounding the Frobenius error alone, we compress a mixture of pure states with control of a cubic spectral potential. The proof tests an affine minorant against the points obtained by deleting one coordinate. No symmetry or equal-weight assumption is made.
+\end{abstract}
+
+\section{Statement and reduction}
+A finite POVM on $\CC^3$ is a list of positive semidefinite matrices summing to identity. In a branch one uses an isometry into $\CC^6$, an orthonormal readout and stochastic relabeling into the target labels or failure. Choose the branch by classical randomness. Success $q$ means that the mean effect at each label is exactly $q$ times its target effect. Write $Q_2(3)$ for the infimum, over finite targets, of the best such $q$.
+\begin{theorem}\label{th:bound}
+In this model $Q_2(3)\ge 100000/170611>0.5861$.
+\end{theorem}
+Refine into rank-one terms, remembering the original labels. For unit ray projectors $P_i$ the nonnegative solutions of $\sum a_i P_i=I$ form a compact polytope, since $\sum a_i=3$. At a vertex the active projectors are real-linearly independent: otherwise a small perturbation of either sign along a dependence is possible. It suffices to construct the laws in~\eqref{eq:goal} at vertices, each with at most nine active projectors: mix these laws before applying the tilt below, preserving both the barycenter and the bound on $Z$. Put $p_i=a_i/3$.
+
+We show that there is a finite law on probability vectors $w$, each with at most four positive entries, with
+\begin{equation}\label{eq:goal}
+ \EE w=p,\qquad X=\sum_i w_i P_i,\qquad
+ Z=\EE\lambda_{\max}(X)\le 1/3+23537/100000.
+\end{equation}
+Indeed, tilt this law by the factor $\lambda_{\max}(X)/Z$ and use successful effects $w_iP_i/\lambda_{\max}(X)$. The remaining positive semidefinite effect has rank at most two, so its spectral decomposition and the successful rows together require at most six rows. Their outer products sum to identity, giving the desired isometry after padding with zeros. The mean successful effects are $p_i P_i/Z$, giving $q=1/(3Z)$ and Theorem~\ref{th:bound}. This tilt is the one used in the companion finite-budget analysis~\cite{F}.
+
+\section{A cubic potential and its spectral meaning}
+For a density matrix $X$ write
+\[
+ y=X-I/3,\qquad V=\tr y^2,\qquad T=\tr y^3,\qquad
+ F(X)=V+\alpha T,\qquad \alpha=64/25.
+\]
+Set $r=23537/100000$ and $f(x)=3x^2/2+3\alpha x^3/4$. We will prove $\EE F(X)\le f(r)$. This suffices because for $x=\lambda_{\max}(y)$ one has
+\begin{equation}\label{eq:tangent}
+ F(X)\ge f(r)+f'(r)(x-r).
+\end{equation}
+Indeed, the three eigenvalues of $y$ sum to zero, so $T=3x^3-3xV/2$. Also
+\[
+ 3x^2/2\le V\le 2x^2-2x/3+2/9.
+\]
+The lower extreme corresponds to equal other eigenvalues; the upper bound follows since both are at least $-1/3$ and sum to $-x$. Thus $F$ is bounded below by the smaller of $f(x)$ and $(2+\alpha)(x^2-x/3)+2/9$, by affinity in $V$. The first dominates its tangent by convexity on $x\ge0$. For the second, completing the square gives the minimum excess over the tangent as
+\[
+ 2/9-f(r)+rf'(r)-\frac{((2+\alpha)/3+f'(r))^2}{4(2+\alpha)}>1/5000,
+\]
+by rational substitution. This proves~\eqref{eq:tangent}.
+
+\section{The compression estimate}
+Define $F_n(X)=A_n+B_n V+C_n T$ for $4\le n\le9$, starting at $(A_4,B_4,C_4)=(0,1,\alpha)$. Given $b=4,\ldots,8$, abbreviate $(A,B,C)=(A_b,B_b,C_b)$ and set
+\begin{align*}
+ k&=(2B+C)/(2b^2),\\
+ A_{b+1}&=A+(2B/3-2C/(9b))/b^2,\\
+ B_{b+1}&=B+(-B+C+C/b+k)/b^2,\\
+ C_{b+1}&=C-(3+2/b)C/b^2.
+\end{align*}
+For later use put $L=2B+C-2k$, $M=6C(1+1/b)$. The following scalar checks are recorded with rational bounds. Substitution in the recurrence gives $B,C>0$, $2B-2C/(3b)>0$, and
+\[
+\begin{array}{c|rrrrr}
+ b&4&5&6&7&8\\\hline
+\text{strict lower bound for }(2B+C)(2B-2C/(3b))-(L-M/3)^2&2&8&9&9&8
+\end{array}
+\]
+Moreover
+\[
+ A_9=\frac{43065771026207}{398297088000000}<\frac{108125}{10^6}<f(r).
+\]
+Write $e_2,e_3$ for the elementary symmetric polynomials of degrees two and three in the eigenvalues of $X$. Then $V=2/3-2e_2$, $T=2/9-e_2+3e_3$ and
+\begin{equation}\label{eq:delta}
+ \Delta=F_{b+1}-F_b=\frac{D+kV}{b^2},\qquad D=(2B+C)e_2-(9+6/b)C e_3.
+\end{equation}
+Since $e_2\ge9e_3$ (sum the reciprocals for positive eigenvalues, or use continuity), $D\ge(2B-2C/(3b))e_2\ge0$. Thus $\Delta>0$ even at pure states, where $V=2/3$.
+
+\begin{lemma}\label{lem:compression}
+For $4\le n\le9$, any $n$ unit ray projectors $P_i$ on $\CC^3$ and probability vector $p$ admit a finite law on probability vectors $w$ with at most four positive coordinates, such that
+\[
+  \EE w=p,\qquad \EE F\left(\sum_iw_iP_i\right)\le F_n\left(\sum_i p_iP_i\right).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to show that any affine function $\ell$ on the probability simplex satisfying $\ell(w)\le F(\sum_i w_iP_i)$ on the four-sparse vectors satisfies $\ell(p)\le F_n(\sum_i p_iP_i)$ everywhere. Indeed, the convex hull of the graph restricted to the sparse vectors is compact. Add the closed upward vertical ray. A point outside this closed convex set with base $p$ can be strictly separated by an affine lower bound, since every base point occurs in the hull's projection.
+
+Proceed by induction, the case $n=4$ being immediate. For $n=b+1$, abbreviate $X=\sum p_iP_i$. On the boundary, induction gives $\ell(p)\le F_b(X)$. If $\ell(p)-F_{b+1}(X)$ has positive maximum, it occurs at an interior $p$. At that point the two first derivatives agree in all simplex directions. Write
+\[
+ u_i=P_i-X,\quad s_i=(1-p_i)/p_i,\qquad X_i=X-u_i/s_i.
+\]
+Here $X_i$ is obtained by deleting coordinate $i$ and renormalizing. Below $E$ denotes averaging over $i$ with probabilities $p_i$, so $Eu_i=0$ and $Es_i=b$. Define
+\[
+ H_i=B\tr u_i^2+3C\tr(yu_i^2),\qquad U_i=\tr u_i^3,\qquad l_i=\partial_{u_i}\Delta(X).
+\]
+The matrix $u_i$ is traceless and nonpositive on the orthogonal complement of the ray, hence has at most one positive eigenvalue. Thus $U_i=3\det u_i\ge0$. Comparing the affine function at the deleted point to $F_b(X_i)$, and expanding the cubic exactly, gives
+\begin{equation}\label{eq:root}
+ \Delta s_i^2<l_i s_i+H_i-C U_i/s_i.
+\end{equation}
+Indeed the affine value there is strictly above $F_{b+1}(X)-\partial_{u_i}F_{b+1}(X)/s_i$, while the boundary bound is $F_b(X)-\partial_{u_i}F_b(X)/s_i+H_i/s_i^2-CU_i/s_i^3$.
+
+Use $1/s_i\ge1/b-(s_i-b)/b^2$ in~\eqref{eq:root}, take expectations, and write $J_i=l_i+C U_i/b^2$. As $El_i=0$, completing the square yields
+\begin{equation}\label{eq:variance}
+ b^2\Delta < E H_i-(C/b)E U_i+\frac{\operatorname{Var}(J_i)}{4\Delta}.
+\end{equation}
+Here the last term bounds $E[(J_i-EJ_i)(s_i-b)-\Delta(s_i-b)^2]$.
+
+To evaluate these expressions let $r_i=\tr(yP_i)$ and $z_i=\tr(y^2P_i)$. Then $E r_i=V$, $E z_i=T+V/3$. With $v_i=P_i-I/3$ one has $v_i^2=v_i/3+2I/9$. Expansion of $u_i=v_i-y$ gives
+\begin{align*}
+ E H_i&= B(2/3-V)+C(V-3T),\\
+ U_i&=2/9-r_i+3z_i-V-T,\qquad E U_i=2/9-V+2T.
+\end{align*}
+Consequently $E H_i-(C/b)E U_i=D$. Differentiating~\eqref{eq:delta} using the coefficient recurrence gives, up to an additive constant independent of $i$,
+\[
+ b^2 J_i=(C-2B+2k+2C/b)r_i-Mz_i=\tr(WP_i),
+ \quad W=(C-2B+2k+2C/b)y-My^2.
+\]
+Let $x_j$ be the eigenvalues of $X$ and $w_j'$ the corresponding eigenvalues of $W$. For distinct $j,h,t$,
+\[
+ w'_j-w'_h=(x_j-x_h)(-L+Mx_t).
+\]
+Since $(\tr WP_i)^2\le\tr(W^2P_i)$ and $(x_j-x_h)^2\le2V$, we get
+\begin{align*}
+ b^4\operatorname{Var}(J_i)
+ &\le \tr(W^2 X)-(\tr WX)^2=\sum_{j<h}x_jx_h(w'_j-w'_h)^2\\
+ &\le 2V\left[L^2e_2+(M^2-6LM)e_3\right]\le 2V(2B+C)D.
+\end{align*}
+For the last comparison, both expressions inside the comparison after removing $2V$ are linear in $(e_2,e_3)$. At $e_3=0$ use $L^2\le(2B+C)^2$; at $e_3=e_2/9$ use the scalar table above. These endpoints suffice by $0\le 9e_3\le e_2$.
+
+It follows that $\operatorname{Var}(J_i)\le4kV\Delta$ by~\eqref{eq:delta} and the definition of $k$. Equation~\eqref{eq:variance} now implies $b^2\Delta<D+kV$, a contradiction. This proves the lemma.
+\end{proof}
+
+For the tight target $\sum p_iP_i=I/3$, pad with zero coordinates to $n=9$. Lemma~\ref{lem:compression} bounds the mean potential by $A_9<f(r)$, so~\eqref{eq:tangent} proves~\eqref{eq:goal}. This yields the stated guarantee, not an assertion that the four-successful-ray restriction is optimal.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{F} Companion manuscript, Finite readout budgets: Hesse equality and a four-dimensional obstruction, \texttt{v14/finite.tex}.
+\end{thebibliography}
+\end{document}

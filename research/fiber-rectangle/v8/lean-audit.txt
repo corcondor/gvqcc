@@ -1,0 +1,91 @@
+NCV.KernelVIII.kernel_identity.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (L : (Fin (n + 2) → Fin (n + 2)) → R)
+  (i j : Fin (n + 2)) :
+  NCV.KernelVIII.X L i j + NCV.KernelVIII.X L j i - 2 * NCV.KernelVIII.Y L i j =
+    if i = j then 0 else ↑n.factorial * (NCV.KernelVIII.parity L 1 id - NCV.KernelVIII.parity L (-1) id) ^ 2
+NCV.KernelVIII.X_eq_Y_potts.{u_1} {R : Type u_1} [CommRing R] {n s : ℕ} (v : R) :
+  NCV.KernelVIII.X (NCV.KernelVIII.center 1 (NCV.KernelVIII.pathWeight 1 (NCV.KernelVIII.potts v))) =
+    NCV.KernelVIII.Y (NCV.KernelVIII.center 1 (NCV.KernelVIII.pathWeight 1 (NCV.KernelVIII.potts v)))
+NCV.KernelVIII.common_eigenvector.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} [IsDomain R] [CharZero R]
+  (L : (Fin (n + 2) → Fin (n + 2)) → R) (hD : NCV.KernelVIII.parity L 1 id ≠ NCV.KernelVIII.parity L (-1) id)
+  (x : Fin (n + 2) → R) (hx : ∑ j, x j ≠ 0) (a b c : R)
+  (ha : ∀ (i : Fin (n + 2)), ∑ j, NCV.KernelVIII.X L i j * x j = a * x i)
+  (hb : ∀ (i : Fin (n + 2)), ∑ j, NCV.KernelVIII.X L j i * x j = b * x i)
+  (hc : ∀ (i : Fin (n + 2)), ∑ j, NCV.KernelVIII.Y L i j * x j = c * x i) :
+  (∀ (i j : Fin (n + 2)), x i = x j) ∧ ∀ (i : Fin (n + 2)), ∑ j, NCV.KernelVIII.Y L i j = c
+NCV.GateVIII.gate_swap.{u_3, u_4} {P : Type u_3} {α : Type u_4} [DecidableEq P] [Fintype P] (K : (P → α) → ℝ)
+  (z : P → Bool → α) (p : P) (s : Bool) :
+  NCV.GateVIII.gate K (fun q t => z q (t ^^ NCV.GateVIII.single p q)) s = NCV.GateVIII.gate K z !s
+NCV.GateVIII.network_gap.{u_1, u_3, u_4, u_5} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {P : Type u_3} {α : Type u_4}
+  [DecidableEq P] [Fintype P] {V : Type u_5} [Fintype V] [DecidableEq V] [Fintype α] {G : SimpleGraph ι}
+  (hc : G.Preconnected) (k : ι) {w : (V → α) → ℝ} {z : ι → P → Bool → V} (hw : NCV.GateVIII.WireSwaps G z w)
+  (K : ι → (P → α) → ℝ) :
+  (NCV.GateVIII.partition w (NCV.GateVIII.gateWeights z K) fun x => false) -
+      NCV.GateVIII.partition w (NCV.GateVIII.gateWeights z K) (NCV.GateVIII.single k) =
+    (∑ c, w c * ∏ i, (NCV.GateVIII.gateWeights z K c i false - NCV.GateVIII.gateWeights z K c i true)) /
+      2 ^ (Fintype.card ι - 1)
+NCV.GateVIII.low_state_collision.{u_1, u_3, u_4, u_5} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {P : Type u_3}
+  {α : Type u_4} [DecidableEq P] [Fintype P] {V : Type u_5} [Fintype V] [DecidableEq V] [Fintype α] {G : SimpleGraph ι}
+  (hc : G.Preconnected) (k : ι) {w : (V → α) → ℝ} {z : ι → P → Bool → V} (hw : NCV.GateVIII.WireSwaps G z w)
+  (K : ι → (P → α) → ℝ) (T : Finset V) (cover : ∀ u ∈ T, ∀ v ∈ T, u ≠ v → ∃ i p t, z i p t = u ∧ (z i p !t) = v)
+  (hcard : Fintype.card α < T.card) :
+  (NCV.GateVIII.partition w (NCV.GateVIII.gateWeights z K) fun x => false) =
+    NCV.GateVIII.partition w (NCV.GateVIII.gateWeights z K) (NCV.GateVIII.single k)
+NCV.TransferVIII.word_injective.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (A : Bool → Matrix ι ι ℝ)
+  (C : Set (ι → ℝ)) (hc : C.Nonempty) (hmap : ∀ (b : Bool), Set.MapsTo (A b).mulVec C C)
+  (hinj : ∀ (b : Bool), Set.InjOn (A b).mulVec C)
+  (hsep : ∀ (b c : Bool), b ≠ c → Disjoint ((A b).mulVec '' C) ((A c).mulVec '' C)) (m : ℕ) :
+  Function.Injective (NCV.TransferVIII.word A m)
+NCV.TransferVIII.trace_separates.{u_1} {ι : Type u_1} [Fintype ι] {M N : Matrix ι ι ℝ} {T : Set (Matrix ι ι ℝ)}
+  (h : (M - N).transpose ∈ Submodule.span ℝ T) (hne : M ≠ N) : ∃ P ∈ T, (M * P).trace ≠ (N * P).trace
+NCV.TransferVIII.exponential_trace.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (S : Set (Matrix ι ι ℝ))
+  (ht : ∀ M ∈ S, M.transpose ∈ S) (hmul : ∀ M ∈ S, ∀ N ∈ S, M * N ∈ S) (A : Bool → Matrix ι ι ℝ)
+  (hA : ∀ (b : Bool), A b ∈ S) (C : Set (ι → ℝ)) (hc : C.Nonempty) (hmap : ∀ (b : Bool), Set.MapsTo (A b).mulVec C C)
+  (hinj : ∀ (b : Bool), Set.InjOn (A b).mulVec C)
+  (hsep : ∀ (b c : Bool), b ≠ c → Disjoint ((A b).mulVec '' C) ((A c).mulVec '' C)) :
+  0 < Module.finrank ℝ ↥(Submodule.span ℝ S) ∧
+    ∃ P ∈ S,
+      {m |
+          2 ^ (m + 1) ≤
+            (NCV.TransferVIII.traceValues A P (m + 1)).card ^ Module.finrank ℝ ↥(Submodule.span ℝ S)}.Infinite
+'NCV.KernelVIII.perm_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.pinned_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.parity_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.parity_eq_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.parity_eq_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.parity_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.pinned_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.Y_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.X_eq_Y_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.parity_eq_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.potts_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.parity_eq_potts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.X_eq_Y_potts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.parity_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.pathWeight_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.diagonal_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.common_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.KernelVIII.kernels_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.parity_of_edge_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.signed_sum_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.signed_sum_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.partition_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.partition_gap_of_swaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.gate_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.gate_eq_of_equal_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.network_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.GateVIII.low_state_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TransferVIII.trace_mul_transpose_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TransferVIII.trace_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TransferVIII.finite_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TransferVIII.large_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TransferVIII.word_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TransferVIII.word_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NCV.TransferVIII.exponential_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+NCV.RingsVIII.two_blocks : NCV.RingsVIII.block false = NCV.RingsVIII.X ∧ NCV.RingsVIII.block true = NCV.RingsVIII.Y
+NCV.RingsVIII.trace_table : List.map NCV.RingsVIII.residue NCV.RingsVIII.words = NCV.RingsVIII.residues
+NCV.RingsVIII.traces_distinct :
+  NCV.RingsVIII.words.length = 108 ∧ (List.map NCV.RingsVIII.residue NCV.RingsVIII.words).Nodup
+'NCV.RingsVIII.two_blocks' does not depend on any axioms
+'NCV.RingsVIII.trace_table' does not depend on any axioms
+'NCV.RingsVIII.traces_distinct' does not depend on any axioms

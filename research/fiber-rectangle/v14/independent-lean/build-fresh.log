@@ -1,0 +1,73 @@
+ℹ [2245/2253] Built NCV.EdgeNetBridge
+info: ././././NCV/EdgeNetBridge.lean:146:0: 'NCV.EdgeNetBridge.same_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/EdgeNetBridge.lean:147:0: 'NCV.EdgeNetBridge.internal_grid_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/EdgeNetBridge.lean:148:0: 'NCV.EdgeNetBridge.score_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/EdgeNetBridge.lean:149:0: 'NCV.EdgeNetBridge.uniform_from_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2246/2253] Built NCV.ConverseXIV
+⚠ [2247/2253] Built NCV.HesseCertificate
+warning: ././././NCV/HesseCertificate.lean:68:54: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+info: ././././NCV/HesseCertificate.lean:78:0: 'NCV.HesseCertificate.ray_norm' does not depend on any axioms
+info: ././././NCV/HesseCertificate.lean:79:0: 'NCV.HesseCertificate.pair_overlap' does not depend on any axioms
+info: ././././NCV/HesseCertificate.lean:80:0: 'NCV.HesseCertificate.triple_spectrum' does not depend on any axioms
+info: ././././NCV/HesseCertificate.lean:81:0: 'NCV.HesseCertificate.triples_count' does not depend on any axioms
+info: ././././NCV/HesseCertificate.lean:82:0: 'NCV.HesseCertificate.plus_count' does not depend on any axioms
+info: ././././NCV/HesseCertificate.lean:83:0: 'NCV.HesseCertificate.minus_count' does not depend on any axioms
+info: ././././NCV/HesseCertificate.lean:84:0: 'NCV.HesseCertificate.trace_cube_certificate' does not depend on any axioms
+info: ././././NCV/HesseCertificate.lean:85:0: 'NCV.HesseCertificate.row_budget_core' depends on axioms: [propext, Quot.sound]
+✔ [2248/2253] Built NCV.RankXIII
+⚠ [2249/2253] Built NCV.QuarterFinite
+warning: ././././NCV/QuarterFinite.lean:85:0: automatically included section variable(s) unused in theorem 'NCV.QuarterFinite.normalized_average':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././NCV/QuarterFinite.lean:98:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././NCV/QuarterFinite.lean:104:0: automatically included section variable(s) unused in theorem 'NCV.QuarterFinite.support_containment':
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././NCV/QuarterFinite.lean:207:4: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././NCV/QuarterFinite.lean:254:47: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+info: ././././NCV/QuarterFinite.lean:303:0: 'NCV.QuarterFinite.prob_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:304:0: 'NCV.QuarterFinite.mean_scale_ge_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:305:0: 'NCV.QuarterFinite.normalized_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:306:0: 'NCV.QuarterFinite.support_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:307:0: 'NCV.QuarterFinite.finite_reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:308:0: 'NCV.QuarterFinite.rank_lt_of_kernel_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:309:0: 'NCV.QuarterFinite.scaled_residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:310:0: 'NCV.QuarterFinite.hermitian_residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:311:0: 'NCV.QuarterFinite.row_budget' depends on axioms: [propext, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:313:0: 'NCV.QuarterFinite.hermitian_residual_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:314:0: 'NCV.QuarterFinite.nonzero_psd_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:316:0: 'NCV.QuarterFinite.rank_one_update_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/QuarterFinite.lean:317:0: 'NCV.QuarterFinite.trace_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2250/2253] Built NCV.ReadoutConverseBridge
+warning: ././././NCV/ReadoutConverseBridge.lean:67:0: automatically included section variable(s) unused in theorem 'NCV.ReadoutConverseBridge.raw_budget':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././NCV/ReadoutConverseBridge.lean:117:0: automatically included section variable(s) unused in theorem 'NCV.ReadoutConverseBridge.weighted_raw_parallel':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: ././././NCV/ReadoutConverseBridge.lean:290:0: 'NCV.ReadoutConverseBridge.filtered_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:291:0: 'NCV.ReadoutConverseBridge.raw_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:292:0: 'NCV.ReadoutConverseBridge.raw_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:293:0: 'NCV.ReadoutConverseBridge.weighted_raw_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:294:0: 'NCV.ReadoutConverseBridge.weighted_label_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:296:0: 'NCV.ReadoutConverseBridge.outer_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:297:0: 'NCV.ReadoutConverseBridge.outer_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:298:0: 'NCV.ReadoutConverseBridge.weighted_raw_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:299:0: 'NCV.ReadoutConverseBridge.raw_trace_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NCV/ReadoutConverseBridge.lean:301:0: 'NCV.ReadoutConverseBridge.filtered_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2251/2253] Built NCV.RawRelaxationBridge
+info: ././././NCV/RawRelaxationBridge.lean:85:0: 'NCV.RawRelaxationBridge.exact_protocol_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2252/2253] Built NCV
+Build completed successfully.

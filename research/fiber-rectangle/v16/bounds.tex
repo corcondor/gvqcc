@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{Nonuniform price certificates for seven and eight outcomes}
+\newcommand{\shortTitle}{Finite price certificates}
+% Standalone review version; compile with pdfLaTeX three times.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{14344A}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{brick}{HTML}{A03D23}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={\plainTitle}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shortTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries\LARGE #1\par}\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\color{teal}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\NCV}{\operatorname{NCV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+% Avoid embedding build time or a machine-dependent file identifier.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+We give two explicit, nonsymmetric, extreme rank-one measurements on a qutrit. With one ancillary qubit and exact postselection their best success probabilities are below $0.77085$ and $0.76073$, respectively. These numbers are upper bounds on what can be guaranteed at seven and eight outcomes; neither example refutes a universal guarantee of $3/4$. All comparisons are integer inequalities. The certificate uses different nonnegative prices at different labels, not merely an upper bound on the trace of a branch.
+\end{abstract}
+
+\section{What must be checked}
+Write $Q^{(N)}$ for the worst optimal success among independent rank-one $N$-outcome qutrit POVMs, with arbitrary classical randomness, one projective readout in six dimensions, and classical relabeling, including failure. Exactness means that the average effect of \emph{every} successful label equals the corresponding target effect times the same $q$. Only the quantum input is used once. We prove
+\begin{theorem}
+In this model $Q^{(7)}<0.77085$ and $Q^{(8)}<0.76073$.
+\end{theorem}
+The examples do not impose a symmetry ansatz. In particular it is not sufficient to compare the best transitive examples with the proposed threshold. The companion papers \cite{D,S} describe lower bounds and special cases with equality between an upper bound and a feasible construction. No equality assertion is made here.
+
+For a list of nonzero complex columns $v_i$, form $B_i=v_i v_i^*$ and $S=\sum B_i$. We require $S$ positive definite and the $B_i$ linearly independent over the reals. The target is
+\[
+                 M_i=S^{-1/2}B_i S^{-1/2}.
+\]
+All tests below precede whitening: there is no rounding error in a matrix square root. Independence implies extremality, since positivity forces every constituent of a convex decomposition to have its effects on the corresponding rays and completeness fixes their coefficients. The same ray restriction holds for the successful part of each branch. Indeed a positive sum vanishes on the kernel of any of its rank-one target effects only when all its summands do so. We include stochastic label decisions in the random seed. The exact normalized branch conditions in these coordinates are
+\begin{equation}\label{eq:support}
+ w_i\ge0,\quad R=S-\sum_i w_i B_i\succeq0,\quad
+ |\operatorname{supp}w|+\rank R\le6.
+\end{equation}
+The last inequality is necessary by counting raw success and failure rows, and sufficient by factoring the positive residual after whitening. Zero rows are allowed. If $R=0$, independence forces every $w_i=1$, impossible for $N>6$. Thus every support lies inside a five-set. A five-label branch needs rank-one failure; four or fewer labels do not suffice in general to meet the proposed $3/4$ bound \cite{S}.
+
+\section{A finite dual test}
+For completeness, the physical optimization equals
+\[
+     \min_{b_i\ge0,\ \sum b_i=1}\;\max_{w\text{ satisfying }\eqref{eq:support}} b^t w.
+\]
+Indeed the admissible set is compact: each weight is bounded by $\tr S/\tr B_i$ and the row constraint can be written as a finite union of closed support and rank constraints. By convex minimax applied to its convex hull and the price simplex, the value equals the largest attainable minimum label coefficient. If the mean weights exceed this minimum, independently thin each excess to failure by stochastic relabeling. This does not require a new row: sample the deterministic relabeling table as part of the seed. Thus one recovers exact equality of all coefficients, not just a trace constraint.
+
+Choose a single price vector $b$ and, for every five-set $J$, a positive matrix $Y_J$ satisfying
+\[
+                       v_i^*Y_Jv_i\ge b_i\qquad (i\in J).
+\]
+Every admissible branch supported in $J$ then satisfies $b^tw\le\tr(Y_J S)$, by testing $R$ on $Y_J$. Consequently the best success is at most $\max_J\tr(Y_JS)$. This step uses a relaxation only in the direction of an upper bound; we do not assert that optimizing the positive constraint alone always produces rank-one failure. Nonuniform prices allow different labels to have different importance while making the same test apply to an arbitrary mixture.
+
+\section{Two finite instances}
+Table entries below are unscaled integers. Divide every vector coordinate by $10^6$ and every price by $10^6$. The six integer components in each vector row are the real and imaginary parts of its three entries, in order. The table, together with the positive matrices in \texttt{upper.json}, is a reproducible certificate.
+\begin{center}\small
+\begin{tabular}{r|rr|rr|rr|r}\toprule
+$i$ & \multicolumn{2}{c|}{first} & \multicolumn{2}{c|}{second} &\multicolumn{2}{c|}{third} & price\\\midrule
+\multicolumn{8}{c}{$N=7$}\\
+0 & -330500 & -227699 & -63463 & 219619 & 477728 & 56703 & 148683\\
+1 & 95630 & 201143 & -409140 & -422412 & -67586 & -233352 & 153624\\
+2 & 55825 & -75261 & 112845 & 397811 & -326244 & -427596 & 146038\\
+3 & 182074 & -224310 & 269156 & 81168 & 387426 & -358735 & 149076\\
+4 & 352100 & 310677 & 169564 & 367613 & -222016 & 61340 & 147176\\
+5 & 560912 & 229074 & -143165 & -124234 & 220884 & -56577 & 148450\\
+6 & -318669 & -89052 & -317047 & 227050 & -72565 & 176540 & 106953\\
+\midrule
+\multicolumn{8}{c}{$N=8$}\\
+0 & 255729 & -23330 & -347180 & 91643 & 44497 & 365843 & 113745\\
+1 & -37408 & -144379 & 7721 & -194542 & 145397 & 522534 & 120833\\
+2 & -367372 & -154649 & -299683 & -205037 & -318590 & 283247 & 148132\\
+3 & 534159 & 99102 & 98641 & -143950 & -162178 & 49339 & 120834\\
+4 & -157508 & -364019 & -111121 & 192836 & -187078 & -335386 & 120834\\
+5 & -130644 & -435583 & 335190 & 283256 & -96831 & 252376 & 148132\\
+6 & 112446 & -55718 & -27232 & -556887 & 27338 & 57745 & 113745\\
+7 & 249466 & 125246 & 143138 & 312069 & -52578 & 363502 & 113745\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dual matrices are specified in row-major order as nine consecutive Gaussian integers per five-set divided by $10^{10}$. Write $V_i=10^6v_i$, $p_i=10^6b_i$, $H_J=10^{10}Y_J$. In each of the $21+56$ cases, verify the Hermitian symmetry and positivity of all three leading principal minors of $H_J$, and check that
+\[
+         V_i^*H_JV_i>10^{16}p_i\quad (i\in J).
+\]
+The checker also verifies $S\succ0$, the nonsingularity of the real projector Gram matrix with entries $|V_i^*V_j|^2$ by exact elimination, and $\sum_i p_i=10^6$. The respective maxima of $10^{-22}\sum_{i=0}^{N-1}V_i^*H_JV_i$ are exactly
+\[
+      0.7708481439367118657201,\qquad 0.7607201338497152359535.
+\]
+This proves the theorem. Run \texttt{python3 upper.py} with assertions enabled. The finite certificate was found using numerical optimization of a log-determinant barrier on the positive relaxation, followed by symmetrization and rounding. Neither that search nor a numerical SDP solver is used to verify any inequality. These upper examples are not lower guarantees; the question of eliminating all seven- and eight-label targets remains open here.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{D} Companion, Finite deletion for qutrit readouts, \texttt{deletion.tex}.
+\bibitem{S} Companion study of the seven-ray and quaternion orbits, \texttt{seven.tex}.
+\end{thebibliography}
+\end{document}

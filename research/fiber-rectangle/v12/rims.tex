@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{The first visible genus of a rim tensor}
+\newcommand{\shortTitle}{Rim tensors: genus and boundary weights}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\gmin}{g_{\min}}
+\begin{document}
+\heading{The first visible genus of a rim tensor}
+\begin{abstract}
+For a family of symmetric cubics in dimension $4n$, the least orientable genus of a graph with nonzero contraction is $\lceil n/2\rceil-1$ for $n\ge4$. The lower bound counts changes of direction along faces. A rotation system attains it on $4n$ vertices. In particular the dimension-24 example of Part XI vanishes on the torus, not just the sphere; dimension 20 already gives the same separation. For $n\ge5$ the face count also gives computable integer weights on words of open strands, with linear spread and a unit increase at every vertex. A nonzero torus contraction, even in the presence of cancellation, forces at least quadratic spread for such weights on interval sweeps.
+\end{abstract}
+
+\section{Rims, hubs and the genus question}
+For $T\in\Sym^3(\CC^d)$, put one copy at every vertex of a finite, connected, nonempty, loopless cubic multigraph $B$ and contract along its edges with $x^t y$. Denote the resulting scalar by $Z_B(T)$. Thus in standard coordinates one sums the product of vertex entries over edge labels in $\{1,\ldots,d\}$. Write $\gmin(T)$ for the least orientable genus of a graph with $Z_B(T)\ne0$, or infinity if none exists. The surface is not part of the contraction: its role is to restrict the graphs tested.
+
+Use hyperbolic pairs $(a_i,\bar a_i)$ and $(b_i,\bar b_i)$ for $i\in\mathbb Z/n$. Only partners pair, with value one. Each pair can be taken as $(e\pm\mathrm i f)/\sqrt2$ on its own standard coordinate plane, so this basis is also Hermitian orthonormal. Write $[x,y,z]$ for the sum over all six permutations of the three distinct factors. Consider
+\begin{equation}\label{eq:D}
+ D_n=\sum_{i\in\mathbb Z/n}\left([\bar a_{i-1},a_i,b_i]+\bar b_i^{\otimes3}\right).
+\end{equation}
+This varies the period of the six-index construction in Part XI~\cite{covers}. Let $W_n$ have three disjoint $n$-cycles with vertices $A_i,B_i,C_i$ in index order, and vertices $h_i$ joined to $A_i,B_i,C_i$. We call those three edges at $h_i$ spokes.
+
+\begin{theorem}\label{thm:genus}
+For $n\ge4$ one has
+\[
+ \gmin(D_n)=\operatorname{genus}(W_n)=\left\lceil\frac n2\right\rceil-1,
+ \qquad Z_{W_n}(D_n)=2n.
+\]
+Every graph with nonzero contraction has $4nt$ vertices for a positive integer $t$, and its genus $g$ satisfies $2(g-1)\ge(n-4)t$.
+\end{theorem}
+In particular $D_4$ separates the sphere from the torus in dimension 16. For every $g\ge2$, taking $n=2g+1$ gives a separation between genus at most $g-1$ and genus at most $g$ in dimension $8g+4$. The witnesses are simple and 3-connected; taking $n=2g+2$ instead gives bipartite witnesses as well. These are bounds for this construction, not minimum dimensions among all tensors. For a different genus-one example in dimension ten see~\cite{ten}.
+
+\paragraph{Why start at four?}
+For $D_3$ there is a planar witness. Take a hexagonal prism, with its two bipartition classes called black and white. Give each black vertex in column $i$ the hub index $i\bmod 3$. The three neighbors of each white vertex then have distinct indices: they lie in columns $i-1,i,i+1$. Replace the white vertex in a small disk by a triangle, indexing its corners by their respective black neighbors and directing it in increasing cyclic order. This contributes to $D_3$ without leaving the sphere.
+
+\section{A lower bound for every contributing graph}
+A term in the expansion of~\eqref{eq:D} labels each incidence by a basis vector. It contributes one exactly when the two ends of each edge are partners, and zero otherwise. Thus there is no cancellation. A contributing assignment has two types of vertices:
+\begin{itemize}
+\item A rim vertex of index $i$ has one incoming rim edge from index $i-1$, one outgoing rim edge to $i+1$, and one spoke to a hub of index $i$.
+\item A hub of index $i$ has three spokes to rim vertices of index $i$.
+\end{itemize}
+In particular a loop is impossible, even if allowed in a diagram. The rim edges are directed cycles, each of length divisible by $n$. The numbers of rim vertices of each index are therefore equal, and each is three times the number of hubs of that index. There must be a rim vertex. With $H$ hubs and $R$ rim vertices one has $H=nt$ and $R=3H$ for $t\ge1$.
+
+Take a cellular orientable embedding. It suffices to consider these: cap the boundary circles of a regular neighborhood of any connected embedded graph to get such an embedding without increasing genus~\cite{MT}. A corner means a sector between consecutive edge ends in the rotation at a vertex. At a hub, look along the two spokes of a corner. On its side of each spoke the face continues at the rim toward either the successor $(+)$ or the predecessor $(-)$. Read both signs \emph{outward} from the hub, irrespective of the direction of the face walk.
+
+\begin{lemma}\label{lem:charge}
+Assign the following charges to corners, with zero charge on a rim corner involving a spoke:
+\[
+\begin{array}{c|ccc}
+ \text{corner}&\text{between rim edges}&\text{hub, same signs}&\text{hub, opposite signs}\\ \hline
+ \text{charge}&1/n&1/2&1/n
+\end{array}
+\]
+Every face receives at least one unit. Each hub contributes at most $1+1/n$ in total.
+\end{lemma}
+\begin{proof}
+The two sides of each spoke have opposite signs. The six signs around a hub thus include three of each. They cannot be paired into three same-sign corners. This gives the hub bound since $1/n\le1/2$.
+
+A face using only rim edges goes around a rim, so has at least $n$ corners. Otherwise, between successive visits to hubs the face walks along a nonempty run of rim edges, preceded and followed by a spoke. Write its cyclic list of signed run lengths as $\epsilon_j a_j$, where $a_j\ge1$ and $\epsilon_j=\pm1$ records whether the walk follows or opposes the rim direction. Since a passage through a hub preserves the index,
+\[
+                         \sum_j\epsilon_j a_j=0\pmod n.
+\]
+At a hub the two outward signs are $-\epsilon_{j-1}$ and $\epsilon_j$. Hence each change of direction in the cyclic list costs $1/2$, and if there is one change there are at least two. With no changes the positive sum $\sum_j a_j$ is a multiple of $n$. Run $j$ contains $a_j-1$ rim--rim corners, and one hub corner per run now costs $1/n$. The charge is $\sum_j a_j/n\ge1$. These counts use occurrences, so they do not require simple facial cycles.
+\end{proof}
+
+There are $4H$ vertices and $6H$ edges. For the face count $F$, Euler's formula and Lemma~\ref{lem:charge} give
+\begin{equation}\label{eq:bound}
+ 2-2g+2H=F\le \frac{3H}{n}+H\left(1+\frac1n\right),
+ \qquad 2(g-1)\ge(n-4)t.
+\end{equation}
+This proves the required lower bound by integrality. For $n>4$ it also bounds the order of \emph{every} contributing graph of a prescribed genus.
+
+\section{Rotations attaining the bound}
+The indicated indexing of $W_n$ gives a contributing assignment. At $A_i,B_i$ use the cyclic order (predecessor, successor, hub); at $C_i$ reverse this order. At $h_i$ take $(A_i,B_i,C_i)$ for even $i$ and its reverse for odd $i$, using representatives $0,\ldots,n-1$. These rotations define an orientable surface by thickening the vertices to disks and the edges to untwisted bands, then capping the boundary circles. The face successor of a dart $(u,v)$ is $(v,w)$ with $w$ just after $u$ at $v$.
+
+There are three rim faces. Whenever the parity alternates from $i$ to $i+1$ modulo $n$, there is also a hexagon
+\[
+ X_i,\ h_i,\ C_i,\ C_{i+1},\ h_{i+1},\ X_{i+1},
+ \qquad X=B\ \text{for even }i,\quad X=A\ \text{for odd }i.
+\]
+This follows by the face successor rule. These $2\lfloor n/2\rfloor$ walks are distinct; each uses its own directed edge $C_i C_{i+1}$. There are still unused darts, hence at least one more face. Consequently
+\[
+ F\ge4+2\lfloor n/2\rfloor,\qquad g=1+n-F/2\le\lceil n/2\rceil-1.
+\]
+The lower bound forces equality and exactly one remaining face. Its length is $12n-3n-12\lfloor n/2\rfloor$. In the table $\ell^{[k]}$ means $k$ faces of length $\ell$.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$n$ & dimension & vertices & edges & face lengths & genus & $Z_{W_n}(D_n)$\\
+\midrule
+4&16&16&24& $4^{[3]},6^{[4]},12$ &1&8\\
+5&20&20&30& $5^{[3]},6^{[4]},21$ &2&10\\
+6&24&24&36& $6^{[9]},18$ &2&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus both genus-two rows are invisible on every toroidal graph, and the displayed witnesses are of minimum order for their respective tensors. In particular, testing cyclic rotations of strands in a sweep will still miss them, as detailed below.
+
+\paragraph{Connectivity and parity.}
+After deletion of at most two vertices some rim is intact, and every surviving hub is attached to it. Any other surviving rim vertex either has its hub or lies on a rim with at most one deleted vertex, along which it reaches a surviving hub. This proves 3-connectivity. For even $n$, color the rims by index parity and each hub by the opposite parity.
+
+\paragraph{Exact response.}
+To see that no other choice of hubs contributes on $W_n$, call the hubs of an arbitrary contributing assignment \emph{selected}. Every closed vertex neighborhood contains exactly one selected vertex. Let $s_i$ be the indicator that $h_i$ is selected, and $x_i$ the number selected among $A_i,B_i,C_i$. The neighborhood equations for $h_i$ and the sum of those for $A_i,B_i,C_i$ give
+\[
+ s_i+x_i=1,\qquad 3s_i+x_{i-1}+x_i+x_{i+1}=3.
+\]
+Hence $2s_i=s_{i-1}+s_{i+1}$, so the $s_i$ are constant. If all vanish, each column has one selected row. On any fixed row every three consecutive positions contain exactly one selected vertex. The pattern has period three, forcing $3\mid n$. Say $X_i$ and $Y_{i+1}$ are selected, where $X\ne Y$, and let $Z$ be the remaining row. The path
+\[
+             h_i,\ Z_i,\ Z_{i+1},\ h_{i+1},\ X_{i+1}
+\]
+consists entirely of unselected vertices, so is a four-step rim run in the assignment. Its endpoints are both neighbors of the selected $X_i$, hence have equal assigned index. This forces $n\mid4$, a contradiction.
+
+Thus precisely the $h_i$ are selected. The three rims have the same assigned index in each column, and this sequence must be $c+i$ or $c-i$ modulo $n$ by following one directed rim. Each choice fixes every incidence label and contributes once. This proves the claimed $2n$ and completes Theorem~\ref{thm:genus}.
+
+\section{A disk calculation for the two genus-two examples}
+One can exhibit the missing contraction as a specific pairing on the boundary of a disk. Keep all $3n$ spokes and the path $A_0,\ldots,A_{n-1}$. This is a spanning tree. Cut every other edge into two legs, retaining the rotations. Denote the cut edge $A_{n-1}A_0$ by $a$, and $B_i B_{i+1},C_i C_{i+1}$ by $b_i,c_i$, respectively; these names refer to edges, not tensor labels. The tree thickens to a disk with $4n+2$ marked points. Their cyclic word is
+\begin{equation}\label{eq:disk}
+ a\,a\,L_{n-1}\cdots L_0,\qquad
+ L_i=\begin{cases}
+ b_{i-1}\,b_i\,c_i\,c_{i-1},& i\text{ even},\\
+ c_i\,c_{i-1}\,b_{i-1}\,b_i,& i\text{ odd}.
+ \end{cases}
+\end{equation}
+Indeed, starting at the cut at $A_0$, follow the $A$-path to the other cut. The return walk visits the hubs in decreasing index order, branching first to the $B$-row at even $i$ and to the $C$-row at odd $i$. The rotations of the two rows give the indicated opposite orders within their pairs.
+
+Let $\pi$ pair the two occurrences of each letter and let $\sigma$ be the cyclic successor. Attaching an untwisted band at each pair recovers the thickened graph. Its boundary cycles are those of $\sigma\pi$: traverse a band, then move to the next point. Write $f$ for their number. Capping them gives Euler characteristic $1-(2n+1)+f$. Here are the checks on the two disk tensors:
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & boundary points & cycles of $\sigma\pi$ by length & $f$ & genus & paired value\\
+\midrule
+5&22& $1^{[3]},2^{[2]},5^{[3]}$ &8&2&10\\
+6&26& $1^{[3]},2^{[4]},3,6^{[2]}$ &10&2&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+These lengths count only band traversals, unlike the face lengths before contracting the tree. Every pairing giving genus zero or one evaluates to zero on the same open tensor: it would close the tree to a graph excluded by~\eqref{eq:bound}, or create a loop. Thus it is the choice of sewing, not a different local tensor, that changes the answer.
+
+\section{Linear weights for cylindrical sweeps}
+On $X_p=(\CC^{4n})^{\otimes p}$ use the word basis in the hyperbolic letters, with the empty word at level zero. As in~\cite{flags}, the neutral steps insert a cup or apply a cap on consecutive strands; on basis words they insert or delete two partner letters. The marked steps are the four ways of reading a cubic vertex as a map with $j$ inputs and $3-j$ outputs, $0\le j\le3$, raising or lowering indices by the pairing. These steps may have identity strands on either side. A \emph{cylindrical} sweep also allows neutral cyclic rotation of the \emph{entire} current level, not of a subword. Omitting rotations gives an \emph{interval} sweep.
+
+A path of nonzero entries in the word bases describes a labeled diagram. Closing a cylindrical sweep in time gives a graph on a torus; conversely a transverse cut and a generic sweep of a torus diagram give such a presentation, using rotations when the starting point of the cyclic list changes. Thus a system of weights preserved by neutral steps and strictly increased by marked steps makes every closed cylindrical sweep with a vertex have zero trace. We give explicit weights with a uniform unit gap.
+
+\begin{proposition}\label{prop:weights}
+For $n\ge5$ let $C=\lceil 3n/(n-4)\rceil$. A nonzero word path from level $p$ to level $q$ has at most $C(p+q)$ marked steps, regardless of its intermediate widths. There are simultaneously computable integer weights $h(w)$ with
+\[
+  -2C|w|\le h(w)\le C|w|,
+\]
+preserved by all neutral steps, including rotations, and increasing by at least one at every nonzero marked entry.
+\end{proposition}
+\begin{proof}
+Consider a connected component of the diagram with $v=R+H$ cubic vertices and $b$ boundary legs, ending at $b$ univalent vertices. Ignore components without cubic vertices. Cap both ends of the cylinder to obtain a sphere. For this component alone the sphere face count is $2+(v-b)/2$, by counting the univalent vertices as well. At most two faces contain cap centers. Every boundary leg borders a face containing such a center, since the leg ends freely at the boundary and the cap is otherwise empty. All other faces obey the proof of Lemma~\ref{lem:charge}. At a hub with a spoke ending freely, assign opposite signs arbitrarily on the two sides of that spoke; its adjacent corners are not needed for these faces. Thus
+\[
+ \frac{v-b}{2}\le \frac{R}{n}+H\left(1+\frac1n\right).
+\]
+Internal spokes match one rim incidence with one hub incidence, so $\delta=R-3H$ satisfies $|\delta|\le b$. Substitution gives $(n-4)v\le 2nb-n\delta\le3nb$. Sum over components to get the path bound.
+
+For any word $w$, take the maximum over paths of nonzero entries, allowing the empty path:
+\begin{equation}\label{eq:weight}
+ h(w)=\max_{P:u\to w}\bigl(\#\text{marked steps of }P-2C|u|\bigr).
+\end{equation}
+The empty path supplies the lower bound, and the path estimate bounds each candidate above by $C(|w|-|u|)$. These are integers, hence the maximum exists. Appending a step proves the required inequality, with equality for neutral steps by reversibility.
+
+For computation one need only consider $|u|\le3|w|$ and at most $4C|w|$ vertices. Delete vertex-free circles. Enumerate finite labeled graphs of these sizes with two additional distinguished vertices for the boundary circles, whose rotations record the boundary words (put $u$ on the input vertex and mates of $w$ on the output vertex, in opposite cyclic orders). Test sphere embeddability with the prescribed rotations by counting face cycles in each component. This suffices: removing disks at the two distinguished vertices gives a cylinder, even when the graph is disconnected, and a generic sweep recovers a path. Isolated distinguished vertices handle empty words. Rotations absorb the choices of starting points; winding does not alter the incidence labels. Thus no bound on the number of neutral steps is needed.
+\end{proof}
+
+Taking spans of words of weight at least a threshold gives the flags. If bounded rational weights as in~\cite{flags} are desired, apply the increasing map $s\mapsto 1/2+s/(2+2|s|)$, losing the unit-gap normalization. In contrast, weights additive in single letters with opposite weights for partners cannot strictly raise every cubic vertex: summing those inequalities on $W_n$ gives a contradiction.
+
+\paragraph{The first two genus-two cases.}
+For $D_5$ and $D_6$ we obtain $C=15$ and $C=9$, respectively. For example, every product from $X_p$ to itself containing more than $30p$ or $18p$ marked steps, respectively, is the zero operator, even with arbitrary rotations of the successive levels. Regardless of length, any such endomorphism containing a marked step has zero trace. For $D_4$ the torus drawing of $W_4$ gives a cylindrical sweep with $16$ marked steps and trace $8$, so even strict inequalities without a uniform gap cannot hold with rotations.
+
+\section{A torus forces quadratic spread}
+The unit gap in Proposition~\ref{prop:weights} matters. For any family of weighted bases on tensor powers let the spread at level $b$ be the largest weight there minus the smallest. We now allow arbitrary complex tensors $S\in\Sym^3(\CC^d)$ and arbitrary bases at each level. In particular we do not require positivity of a basis expansion.
+
+\begin{proposition}\label{prop:spread}
+Suppose a torus diagram with $v>0$ cubic vertices has nonzero contraction at $S$. If interval sweep weights preserve neutral entries and raise marked entries by at least one, then for some integer $c>0$ the spread at every level $b$ is at least $v\lfloor b/c\rfloor^2$.
+\end{proposition}
+\begin{proof}
+Represent the torus by a fundamental square with sides transverse to the graph and corners disjoint from it. In the periodic lift, the patch of $m$ by $m$ squares has $vm^2$ vertices and $cm$ boundary legs, where $c$ is the total number of intersections with the four sides of one square. Opposite sides have equal counts, so $c$ is even. If $c=0$ the nonzero diagram already fits in a disk, impossible under the weight rules by sweeping from level zero to itself.
+
+The open tensor of every such patch is nonzero. Indeed, cutting the torus along one seam gives a transfer matrix $M$ with $\Tr(M)\ne0$. Gluing $k$ copies cyclically gives $\Tr(M^k)$, nonzero for arbitrarily large $k$: otherwise the distinct nonzero eigenvalues and their multiplicities would contradict Vandermonde invertibility on a tail of consecutive powers. Choose $k>m$ with nonzero trace. Repeat on this longer torus in the other direction to obtain a $k$ by $l$ torus with $l>m$ and nonzero contraction. The patch is a disk in this torus. If its tensor were zero, sewing to the complement would give zero as well.
+
+Now take $m=\lfloor b/c\rfloor$, assuming $m\ge1$. Read the patch as an interval sweep by placing its $cm$ points in order along the top of a rectangle. Add $b-cm$ identity strands on the right. From any nonzero input basis vector at level $b-cm$ the output is nonzero, since the map tensors the input with the patch. Some output weight at level $b$ must therefore exceed the input weight by at least $vm^2$. Starting at the same input vector and inserting $cm/2$ disjoint cups instead gives a nonzero output of unchanged weight on that same level. This proves the bound.
+\end{proof}
+
+For $D_4$, interval flags with strict inequalities exist by planar vanishing and~\cite{flags}, but Proposition~\ref{prop:spread} rules out linear spread with a unit gap. We do not assert that strict inequalities on infinitely many levels can always be rescaled to a uniform gap. For $D_n$ with $n\ge5$, the linear order in Proposition~\ref{prop:weights} cannot be improved to sublinear: at level $6m$, juxtapose $2m$ copies of the nonzero cubic vertex and compare with $3m$ cups. These conclusions concern weights on whole boundary spaces, not a change of the bilinear form.
+
+\paragraph{Checks and scope.}
+Running \texttt{python3 rims.py} traverses the indicated face rotations, checks the disk word~\eqref{eq:disk} against the tree walk and independently counts all incidence assignments on $W_n$ for $4\le n\le12$, including the two genus-two cases. These are finite checks, not a proof of the lower bound for all graphs. This review draft makes no claim of priority.
+
+\begin{thebibliography}{9}\small
+\bibitem{MT} B. Mohar and C. Thomassen, \emph{Graphs on Surfaces}, Johns Hopkins University Press, 2001.
+\bibitem{covers} Companion Part XI, \emph{When topology hides a cubic tensor}, \texttt{v11/covers.tex}.
+\bibitem{flags} Companion Part XI, \emph{Flags on tensor powers for planar cubic contractions}, \texttt{v11/flags.tex}.
+\bibitem{ten} Companion Part XII, \emph{A ten-dimensional cubic invisible on the sphere}, \texttt{v12/ten.tex}.
+\end{thebibliography}
+\end{document}

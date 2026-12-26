@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\newcommand{\plainTitle}{A ten-dimensional cubic invisible on the sphere}
+\newcommand{\shortTitle}{A ten-dimensional cubic and its boundary flags}
+\input{../v4/paper/layout}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\bx}{\bar x}
+\newcommand{\byy}{\bar y}
+\newcommand{\bu}{\bar u}
+\newcommand{\bv}{\bar v}
+\newcommand{\bq}{\bar q}
+\begin{document}
+\heading{\plainTitle}
+\begin{abstract}
+A single symmetric cubic in dimension ten vanishes on every planar cubic graph but takes value eight on a ten-vertex graph of genus one. The obstruction is that a planar drawing would have to expose every edge of a bridgeless cubic graph to one face. We give explicit boundary flags using a free product of two cyclic groups of order three, and prove a memory bound for additive readers of these flags. Joining copies of the construction makes any prescribed positive genus $g$ the least genus of a witness in dimension $20g-10$, with a simple bipartite 3-connected witness.
+\end{abstract}
+
+\section{Five pairs and six vertex types}
+Put $T\in\Sym^3(\CC^d)$ at each vertex of a finite, nonempty, connected loopless cubic multigraph $B$. Pair the two slots of each edge by $z^t w$, without complex conjugation; write $Z_B(T)$ for the resulting scalar. Parallel edges are distinct. We ask how much is lost if we only test planar $B$. The examples in \cite{C} separate planar from unrestricted vanishing in dimension 24 and give higher-genus thresholds in dimension $78g-36$. Here we reduce both bounds.
+
+Use five hyperbolic pairs $a,\bar a$ for $a\in\{q,x,y,u,v\}$. Each letter pairs to one with its mate and to zero with every other letter, including itself. For instance use $(e_j\pm\mathrm i e_{j+1})/\sqrt2$ on disjoint coordinate pairs. Write $a^3=a^{\otimes3}$, and $[a,b,c]$ for the sum of the \emph{distinct} permutations of $a\otimes b\otimes c$. Take
+\begin{equation}\label{eq:T}
+ T=[q,x,\byy]+\bx^3+y^3+[\bq,u,\bv]+\bu^3+v^3.
+\end{equation}
+Thus $Z_B(T)$ counts assignments of letters to incidences: take any listed triple in any order at a vertex and match mates across each edge. In particular there is no cancellation. This positivity uses the displayed split pairing, not a real positive definite model.
+
+\begin{theorem}\label{th:ten}
+For \eqref{eq:T}, every planar $B$ has $Z_B(T)=0$. The least order of a graph with $Z_B(T)\ne0$ is ten. At that order the graph is unique up to isomorphism, has genus one, and has value eight.
+\end{theorem}
+
+\paragraph{The structure of a contributing assignment.}
+Delete all $q,\bq$ edges. In the first three types of \eqref{eq:T} the remaining components are cubic bipartite multigraphs with each edge subdivided once: the two kinds of hubs are $\bx^3$ and $y^3$, and each $[q,x,\byy]$ joins one of each. The other three types give the same description with hubs $\bu^3,v^3$. The deleted edges match all subdivision vertices of the first family to those of the second. Both families must occur.
+
+\paragraph{The planar obstruction.}
+In a plane drawing of these disjoint components, choose one with no other component in any of its bounded faces. Such a choice exists by descending into bounded faces: the unbounded face and the previous component are outside the new one. Each matching edge from the chosen component runs to another component, so every subdivision vertex is incident with the unbounded face. Smoothing these vertices leaves a cubic bipartite plane graph with every edge incident with that face.
+
+This is impossible. A cubic bipartite multigraph has no bridge: on either shore of a bridge, subtracting the degree sums of the two parts would give both a multiple of three and $\pm1$. Every edge thus lies on a cycle and has distinct faces on its two sides. At a cubic vertex the three incident sectors must then belong to three distinct faces, and no one face touches all three edges there.
+
+\section{The smallest witness for this tensor}
+The numbers of the four kinds of hubs are equal, say $k$: the number of matching edges is three times each of these numbers. Thus $|V(B)|=10k$. When $k=1$ the graph $W$ consists of two copies of $K_{2,3}$ with their three-vertex parts matched. Name the two pairs of hubs $X,Y$ and $U,V$, the subdivision vertices $A_j$ and $B_j$, and the matching edges $A_jB_j$ for $1\le j\le3$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.76cm,smallnode/.style={draw=ink,circle,fill=white,inner sep=2.9pt,font=\small}]
+\foreach \n/\i/\j in {X/0/1,Y/0/-1,U/6/1,V/6/-1}{\coordinate (\n) at (\i,\j);}
+\foreach \j in {1,2,3}{
+  \coordinate (A\j) at (2,{3-1.5*\j});\coordinate (B\j) at (4,{3-1.5*\j});
+  \draw[ink] (X)--(A\j)--(Y) (U)--(B\j)--(V);
+  \draw[teal,very thick] (A\j)--(B\j);
+  \node[smallnode] at (A\j) {$A_\j$};\node[smallnode] at (B\j) {$B_\j$};
+}
+\foreach \n in {X,Y,U,V}{\node[smallnode,fill=ink,text=white] at (\n) {$\n$};}
+\end{tikzpicture}\\[-1pt]
+{\small $W$: the three highlighted edges carry $q,\bq$. Crossings are not vertices.}
+\end{center}
+The only vertex pairs with three common neighbors are $X,Y$ and $U,V$, by the displayed adjacency rule. Thus one can exchange the two families and independently exchange the two hub types within each. Each choice determines every incidence letter. This proves $Z_W(T)=2^3=8$. Contracting the matching gives $K_{4,3}$, another way to see nonplanarity here.
+
+\paragraph{A torus drawing by rotations.}
+Give $X,Y$ the list $(A_1,A_2,A_3)$ and $U,V$ the list $(B_1,B_2,B_3)$. At $A_j,B_j$ use $(X,Y,B_j)$ and $(U,V,A_j)$ respectively. Reverse the lists at $Y,V,A_3,B_3$. Following an incoming edge by the successor of its reverse in the list gives the following five cyclic face walks:
+\begin{align*}
+ &A_1 X A_2 Y A_1 B_1 U B_2 V B_1,\\
+ &A_2 X A_3 B_3 V B_2,\qquad B_2 U B_3 A_3 Y A_2,\\
+ &A_3 X A_1 Y,\qquad B_3 U B_1 V.
+\end{align*}
+These walks use every directed edge once. Thickening according to the rotations and capping the boundary circles gives a closed orientable surface of Euler characteristic $10-15+5=0$ (see \cite{M} for rotation systems). This proves Theorem~\ref{th:ten}.
+
+\paragraph{No smaller model of these same values.}
+Suppose a complex symmetric cubic $S$ gives $Z_B(S)=Z_B(T)$ on all test graphs, not merely the same zeros. Let $M(S)$ sum the two-ended tensors obtained by cutting one edge of $W$ in each of the 30 directed ways, viewed as operators via the pairing. Then $M(T)=24I$. Indeed assign charges to $(q,x,y,u,v)$ in $\mathbb F_3^3$ by $(e_1,e_2,e_1+e_2,e_3,e_3-e_1)$ and negatives to mates. They are distinct on the ten letters and sum to zero at every vertex, so the free letters are mates. Closing the cut thus recovers an assignment on $W$. Each of the eight assignments uses every letter three times, giving the stated diagonal. The traces of $M(S)^k$ for $k\ge1$ sum graph values on cyclic joins of the cuts, connected and loopless since $W$ has no bridge and each cut has distinct endpoints. They equal $10\cdot24^k$, forcing multiplicity ten at eigenvalue 24 by Vandermonde independence of nonzero eigenvalue powers. Thus $S$ needs dimension at least ten.
+
+\section{Explicit weights on words of open strands}
+Following \cite{F}, assign weights to words in our basis (orthonormal in the standard Hermitian metric). Cups and caps must preserve weight and cubic vertices must raise it. The weights may depend on strand order although the cubic is symmetric.
+
+Let $G=\langle a,b\mid a^3=b^3=1\rangle=C_3*C_3$. Label a directed step starting at $s\in G$ by a letter $l$; it ends at $s\alpha(l)$, where
+\[
+ \alpha(q)=1,\qquad \alpha(x)=\alpha(y)=a,\qquad
+ \alpha(u)=\alpha(v)=b,\qquad \alpha(\bar l)=\alpha(l)^{-1}.
+\]
+The three charges at a vertex multiply to one in \emph{every} order. Let $|s|$ count the alternating nonidentity syllables in reduced form. Set $c_n=4(2^n-1)$ and $h(1)=0$. For $s\ne1$ put $h(s)=\pm c_{|s|}$ with sign $+$ if the last syllable is in the $a$ factor and $-$ otherwise. Define $m_a(s)=\min\{h(s),h(sa)\}$ and $m_b(s)=\min\{-h(s),-h(sb)\}$. Use these integer step weights:
+\begin{align*}
+ w(s,q)&=2h(s),& w(s,x)&=1-m_a(s),&w(s,y)&=m_a(s)-1,\\
+ &&w(s,u)&=1-m_b(s),&w(s,v)&=m_b(s)-1.
+\end{align*}
+Reversing a step negates its weight: $w(s\alpha(l),\bar l)=-w(s,l)$.
+
+\begin{lemma}\label{lem:charge}
+Every three-step walk spelling an occupied triple in any order has strictly positive total weight, from every starting point.
+\end{lemma}
+\begin{proof}
+On $s\langle a\rangle$ take the shortest representative $r$ (remove a final $a$ syllable if present). At $r,ra,ra^2$ the heights are $-c_n,c_{n+1},c_{n+1}$ with $n=|r|$. The three edge minima sum to $c_{n+1}-2c_n=4$. Hence $y^3$ and $\bx^3$ each have weight at least $4-3=1$. For $[q,x,\byy]$ the $x$ step goes from some $s$ to $sa$, the $\byy$ step returns, and the $q$ step stays at an endpoint $t$. In either order, up to rotation, the sum is $2h(t)+2-2m_a(s)\ge2$. Exchange $a,b$ and replace $h$ by $-h$ for the other three types.
+\end{proof}
+
+For a word $L$ in the ten letters let $D(L)$ be the sum of step weights on its walk starting at $1$. A local move replaces a consecutive input word $I$ by an output word $O$. Let $I^*$ reverse $I$ and take mates. For a nonzero cubic entry $I^*O$ spells an occupied triple, because the bilinear pairing takes mates on input slots. For a cup or cap it spells a step and its reverse. In either case $I$ and $O$ have equal group product, so the suffix walk is unchanged. The change in $D$ equals the weight of $I^*O$ starting at the old endpoint of $I$ in the walk. Thus $D$ increases strictly at a cubic and is unchanged at a bend, with arbitrary words to either side. Sweeping a planar diagram from the empty word back to the empty word rules out any surviving term with a vertex. This argument even allows loops.
+
+For flags as in \cite{F} take the spans of words with weight at least a given threshold, using the strictly increasing rational rescaling $D\mapsto\frac12+D/(2+2|D|)$. Here $D(xq)-D(qx)=8$. Single-letter weights opposite on mates cannot give positive sums on all six triples: summing on $W$ gives zero. For sewing planar pieces see \cite{S}.
+
+\section{How much memory do the weights need?}
+An \emph{additive reader} starts at a fixed state and deterministically updates its state on each letter, adding a real increment depending on the state and letter. It must satisfy the local weight rules above in every word context, before any strictly increasing rescaling. This is a restriction on how one computes diagonal flags in our basis, not on all flags or all algorithms for planar contractions.
+
+\begin{proposition}\label{prop:memory}
+No finite-state additive reader suffices. Suppose further that each mate acts by the inverse transition and each occupied triple in every order returns to the starting state, from any reachable state. Then at least $2^n$ states are reachable in at most $n$ letters. For integer increments the largest absolute increment available after at most $n+1$ letters is at least $5(2^n-1)$. Both growth rates are sharp up to constant factors.
+\end{proposition}
+\begin{proof}
+For the first claim use as states the residual functions $R_L(J)=D(LJ)-D(L)$ of the reader's score $D$. A finite reader has only finitely many such functions. Appending $l$ gives increment $R_L(l)$ and new function $J\mapsto R_L(lJ)-R_L(l)$. Cups in arbitrary contexts imply $R_{Ll\bar l}=R_L$, so letters permute these states. Average the increments for each letter uniformly over the states. By permutation invariance the average score change upon appending any word is the sum of its letter averages. Mates therefore have opposite averages, while every occupied triple has positive sum, contradicting $W$.
+
+Under the further hypotheses, write letters also for their right actions on states. The triples force $x^3=y^3=u^3=v^3=1$, $qx=xq=y$ and $q^{-1}u=uq^{-1}=v$. Thus $q$ is central of order dividing three. Pass to its orbits, averaging each letter increment over each orbit. Letters send orbits bijectively to orbits, so the averaged score change on any word equals the average of the original changes. In particular reverse steps still negate increments, and every occupied triple has positive score, at least one in the integer case. Now $q$ is stationary and $x,y$ act alike, as do $u,v$.
+
+Write $H(s)$ for the averaged $q$ increment at orbit $s$, and $X(s),Y(s)$ for the $x,y$ increments. The scores of $qx\byy$ and $xq\byy$ imply $\min\{H(s),H(sx)\}>Y(s)-X(s)$. Sum over $s,sx,sx^2$, with repetitions allowed. The right side sums to the scores of $y^3$ and $\bx^3$ combined. Thus the three minima sum to a positive number, at least five in the integer case (three strict margins and two positive scores). The same applies to $-H$ and $u$.
+
+If $H(s)\le0$, the two other heights on the $x$ cycle must both exceed $2|H(s)|$: the two minima at $s$ are at most $H(s)$. In the integer case both are at least $2|H(s)|+5$. If $H(s)\ge0$, the $u$ cycle gives two negative heights by the reversed rule. Start at the initial orbit, choosing $x$ at a tie, and take both children each time, using the letter and its mate. They are distinct since the permutation has order dividing three and the sign rule excludes a fixed point. At each depth the same permutation is used for every parent. Children of distinct parents cannot coincide: each cycle contains a unique parent, the other two signs being opposite to its prescribed weak sign. This gives $2^n$ distinct orbits after $n$ steps, each with $|H|\ge5(2^n-1)$ for integer increments. Some state in each orbit has an absolute increment at least this large, and is reached with at most one extra $q$ or $\bq$ step. The reader of Section~3 has $1+4(2^n-1)$ states within $n$ steps and increments $O(2^n)$ there by reduced form.
+\end{proof}
+
+\section{Prescribing the least genus}
+\begin{theorem}\label{th:g}
+For $g\ge1$ there is a symmetric cubic in dimension $20g-10$ that vanishes on every graph of orientable genus less than $g$ and is nonzero on a simple bipartite 3-vertex-connected graph of genus $g$ and order $18g-8$. The same separation holds in every larger dimension by orthogonal zero extension.
+\end{theorem}
+\begin{proof}
+Start with the sum of $g$ copies of \eqref{eq:T} in disjoint alphabets, indexed by $1,\ldots,g$. For each consecutive pair $i,i+1$ add five fresh hyperbolic pairs with unbarred letters $r,s,r',s',t$, suppressing the seam index. Make the replacements
+\begin{align*}
+ \bx_i^3 &\longmapsto [\bx_i,r,r]+[\bar r,s,t]+[\bar s,\bx_i,t],\\
+ \bu_{i+1}^3 &\longmapsto [\bu_{i+1},r',r']+[\bar r',s',\bar t]+[\bar s',\bu_{i+1},\bar t].
+\end{align*}
+No hub type is modified twice. The dimension is $10g+10(g-1)$. At each modified hub one spoke is unchanged and two are subdivided twice, with a $t$ or $\bar t$ incidence at each new vertex.
+
+In any contributing assignment, remove those matchings and smooth the new degree-two vertices. The $r,s$ pairs force precisely the paths just described, and likewise for $r',s'$. What remains is a disjoint union of contributing graphs for the original tensor in their respective copies. Every represented copy has both kinds of hubs on each side of its internal $q,\bq$ matching. Thus all its adjacent seams have to be used and all $g$ copies are represented. Before smoothing, we therefore have at least $g$ vertex-disjoint subdivisions of nonplanar graphs. In any orientable embedding their disjoint connected regular neighborhoods each have genus at least one, since capping would otherwise give a sphere drawing. The sum of these genera is at most the ambient genus: cut along their boundaries and add Euler characteristics, with any cycles in the connected graph of pieces only increasing the ambient genus. This proves the lower bound.
+
+\paragraph{Attaining the bound.}
+Use one $W$ per copy, embedded by the rotations above. For the seam from $i$ to $i+1$, subdivide twice each of $XA_1,XA_3$ in the first copy and $UB_1,UB_3$ in the second. They lie on the indicated square faces, distinct for the two seams of an internal copy. Remove a small disk inside each of the two relevant faces and connect the resulting circles by a cylinder. The four new vertices on each face can be joined to their counterparts across the cylinder without crossings: match the two subdivided paths in corresponding order, matching the vertices nearer the hubs to one another. Reflect the next drawing if necessary to make the cyclic orders opposite. The construction joins $g$ tori by connected sums and uses $10g+8(g-1)$ vertices. All required incidences match. The graph is simple. It is bipartite since $W$ has bipartition $\{X,Y,B_1,B_2,B_3\}$ and its complement, the paths have odd length, and a whole next copy can be color-reversed to put the two relevant hubs in opposite parts.
+
+\paragraph{Connectivity.}
+The graph $W$ is 3-edge-connected. A smaller shore of a cut has $1\le n\le5$ vertices and spans at most $\lfloor n^2/4\rfloor$ edges by simplicity and bipartiteness, so the cut has size at least $3n-2\lfloor n^2/4\rfloor\ge3$. In the joined graph a cut of size at most two cannot split the old vertices within one copy: the old edges were replaced by edge-disjoint paths. Nor can consecutive copies be separated. There are four edge-disjoint routes between their old vertex sets, one per seam link, using the nearest old endpoint at each end. Hence one nonempty shore would consist only of new vertices. Each original path meeting that shore costs at least two cut edges. If only one such path meets it, a seam link adds at least one more, again impossible.
+
+Finally a simple cubic 3-edge-connected graph is 3-vertex-connected. A cut vertex would give a bridge. After deletion of two vertices each component would require at least three edges back, so a separating pair would be nonadjacent with exactly two components and three links to each. The two deleted vertices must send their respective majorities to different components. Grouping each with its majority component gives a cut of size at most two.
+\end{proof}
+
+\paragraph{Scope.}
+The order ten in Theorem~\ref{th:ten} is for the specified tensor. Neither that calculation nor the explicit flag establishes minimal \emph{dimension} among all complex symmetric cubics. Companions \cite{T,D} exclude dimensions at most four. This draft makes no priority claim.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{M} B. Mohar and C. Thomassen, \emph{Graphs on Surfaces}, Johns Hopkins University Press, 2001.
+\bibitem{C} Companion draft, \emph{When topology hides a cubic tensor}, \texttt{v11/covers.tex}.
+\bibitem{F} Companion draft, \emph{Flags on tensor powers for planar cubic contractions}, \texttt{v11/flags.tex}.
+\bibitem{T} Companion draft, \emph{Ten polyhedral tests for the null cone of a ternary cubic}, \texttt{v11/ternary.tex}.
+\bibitem{D} Companion draft, \emph{Planar tests detect the null cone in dimension four}, \texttt{v12/four.tex}.
+\bibitem{S} Companion draft, \emph{Sewing and memory}, \texttt{v12/sewing.tex}.
+\end{thebibliography}
+\end{document}
