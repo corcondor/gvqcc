@@ -1,0 +1,33 @@
+name: DQI 316k predicated overwrite local certificates
+on:
+  pull_request:
+    paths:
+      - 'research/dqi316k_predicated_overwrite_20261207/**'
+      - '.github/workflows/dqi316k-predicated-overwrite.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-and-compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile source
+        run: |
+          set -euo pipefail
+          cd research/dqi316k_predicated_overwrite_20261207/
+          g++ -O3 -std=c++20 compact.cpp -o /tmp/compact
+          g++ -O3 -std=c++20 predlive.cpp -o /tmp/predlive
+      - name: Lean 4.35.0 strict local laws
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi316k_predicated_overwrite_20261207/Local.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: predicated-overwrite-lean
+          path: lean.log
