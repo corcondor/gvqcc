@@ -1,0 +1,51 @@
+{
+  "scope": "finite algebraic toy checks only; no KMB, no paid measurement, no official verifier",
+  "geometry": {
+    "unit_equilateral_three_site_shared_bit": 1.5,
+    "two_unit_edges_capacity": 2,
+    "ratio": 0.75,
+    "units": "bit-distance; not paid"
+  },
+  "boolean_joint": {
+    "input_mask_pairs": 64,
+    "mismatches": 0,
+    "quotient_rank": 2,
+    "baseline_forward_AND": 3,
+    "candidate_forward_AND": 2,
+    "minimum_forward_AND_in_XOR_AND_model": 2,
+    "cleanup_and_phase_gates_not_counted": true
+  },
+  "gf16_projection": {
+    "modulus": "x^4+x+1",
+    "order": 15,
+    "outputs": [
+      0,
+      5,
+      10,
+      1,
+      6,
+      11
+    ],
+    "basis_scalar_tests": 240,
+    "mismatches": 0,
+    "direct": {
+      "nonidentity_scalar": 60,
+      "add": 84
+    },
+    "pruned": {
+      "nonidentity_scalar": 22,
+      "add": 36
+    },
+    "counts_exclude_reversible_cleanup": true
+  },
+  "integer_low4": {
+    "inputs": 256,
+    "full_schoolbook_partial_products": 16,
+    "low4_partial_products": 10,
+    "modular_mismatches": 0,
+    "full_integer_mismatches": 176,
+    "max_integer_error": 176,
+    "min_v2_nonzero_error": 4,
+    "counts_exclude_addition_and_cleanup": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "research_template",
+  "required_fields": [
+    "experiment_id",
+    "source_sha",
+    "task",
+    "parent_kmb_sha256",
+    "candidate_kmb_sha256",
+    "generator_sha",
+    "verifier_version",
+    "contract_hash",
+    "legal_domain",
+    "previous_attempt_ids",
+    "search_space",
+    "resource_limits",
+    "proxy_metrics",
+    "proof_status",
+    "measurement_status",
+    "raw_receipt_urls",
+    "failure_reason",
+    "next_experiment"
+  ],
+  "example": {
+    "experiment_id": "toy-geometry-v1",
+    "source_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "task": "synthetic",
+    "parent_kmb_sha256": null,
+    "candidate_kmb_sha256": null,
+    "generator_sha": null,
+    "verifier_version": null,
+    "contract_hash": null,
+    "legal_domain": "see reference_metrics.mjs",
+    "previous_attempt_ids": [],
+    "search_space": "joint Boolean, projected GF16 transform, low4 partial products",
+    "resource_limits": null,
+    "proxy_metrics": {
+      "scope": "finite algebraic toy checks only; no KMB, no paid measurement, no official verifier",
+      "geometry": {
+        "unit_equilateral_three_site_shared_bit": 1.5,
+        "two_unit_edges_capacity": 2,
+        "ratio": 0.75,
+        "units": "bit-distance; not paid"
+      },
+      "boolean_joint": {
+        "input_mask_pairs": 64,
+        "mismatches": 0,
+        "quotient_rank": 2,
+        "baseline_forward_AND": 3,
+        "candidate_forward_AND": 2,
+        "minimum_forward_AND_in_XOR_AND_model": 2,
+        "cleanup_and_phase_gates_not_counted": true
+      },
+      "gf16_projection": {
+        "modulus": "x^4+x+1",
+        "order": 15,
+        "outputs": [
+          0,
+          5,
+          10,
+          1,
+          6,
+          11
+        ],
+        "basis_scalar_tests": 240,
+        "mismatches": 0,
+        "direct": {
+          "nonidentity_scalar": 60,
+          "add": 84
+        },
+        "pruned": {
+          "nonidentity_scalar": 22,
+          "add": 36
+        },
+        "counts_exclude_reversible_cleanup": true
+      },
+      "integer_low4": {
+        "inputs": 256,
+        "full_schoolbook_partial_products": 16,
+        "low4_partial_products": 10,
+        "modular_mismatches": 0,
+        "full_integer_mismatches": 176,
+        "max_integer_error": 176,
+        "min_v2_nonzero_error": 4,
+        "counts_exclude_addition_and_cleanup": true
+      }
+    },
+    "proof_status": "elementary identities + finite checks, not Lean",
+    "measurement_status": "toy only",
+    "official_paid": null,
+    "official_cost": null,
+    "official_score": null,
+    "raw_receipt_urls": [
+      "toy_receipt.json"
+    ],
+    "failure_reason": "not a KMB or task integration",
+    "next_experiment": "extract exact latest parent and observer contracts"
+  }
+}
