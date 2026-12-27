@@ -1,0 +1,87 @@
+[
+  {
+    "threshold": 39,
+    "build": {
+      "sha256": "c7deaba025739a0850598a120ae5d27092ea221e694c70ca578015f6e379d84c",
+      "ops": 13304,
+      "qubits": 36,
+      "paid": 3691,
+      "histogram": {
+        "REGISTER": 1,
+        "APPEND_TO_REGISTER": 22,
+        "X": 340,
+        "CCX": 2711,
+        "HMR": 1839,
+        "CZ": 1839,
+        "CSWAP": 980,
+        "CX": 4682,
+        "Z_POW": 913
+      }
+    },
+    "official": {
+      "status": "FAIL",
+      "error": "x=1010686: phase error -5.954e-11 turns exceeds tolerance 5.929e-11."
+    }
+  },
+  {
+    "threshold": 40,
+    "build": {
+      "sha256": "40ff8dd7b1d12dd5211896df504679eeebfdd340c52f8f17d49c1da6c7145ba2",
+      "ops": 13404,
+      "qubits": 36,
+      "paid": 3707,
+      "histogram": {
+        "REGISTER": 1,
+        "APPEND_TO_REGISTER": 22,
+        "X": 340,
+        "CCX": 2727,
+        "HMR": 1855,
+        "CZ": 1855,
+        "CSWAP": 980,
+        "CX": 4718,
+        "Z_POW": 929
+      }
+    },
+    "official": {
+      "status": "PASS",
+      "score": 396368.283089649,
+      "toffoli_equivalent": 11010.230085823583,
+      "toffoli_count": 3707.0,
+      "max_toffoli_count": 3707,
+      "t_count": 1.0,
+      "rotation_count": 926.0,
+      "rotation_eps": 7.783606687339947e-15,
+      "num_qubits": 36,
+      "reaction_depth": 506,
+      "num_ops": 13404,
+      "verified_shots": 3133452,
+      "worst_error_over_tolerance": 0.9437172524436744,
+      "worst_x": 2138094,
+      "circuit_sha256": "40ff8dd7b1d12dd5211896df504679eeebfdd340c52f8f17d49c1da6c7145ba2"
+    }
+  },
+  {
+    "threshold": 41,
+    "build": {
+      "sha256": "4e5fcd0a8e051a42b0f17ff94ed0ef559801c5438b0d774c13e9a14e5aa1d6ed",
+      "ops": 13504,
+      "qubits": 36,
+      "paid": 3724,
+      "histogram": {
+        "REGISTER": 1,
+        "APPEND_TO_REGISTER": 22,
+        "X": 340,
+        "CCX": 2744,
+        "HMR": 1872,
+        "CZ": 1872,
+        "CSWAP": 980,
+        "CX": 4750,
+        "Z_POW": 946
+      }
+    },
+    "official": {
+      "status": "FAIL",
+      "error": "x=2203774: phase error 4.097e-11 turns exceeds tolerance 4.015e-11."
+    }
+  }
+]
