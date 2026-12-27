@@ -1,0 +1,50 @@
+{
+  "parent_sha256": "76ca730e9c422a7ec4dc68a2336fdc74cce0b699bcca39177916902fd4627522",
+  "rejected_sha256": "781a0ced6f7d97e8ff99be4978a1a3a61b62e09a95880c3fdceb2203b0c29760",
+  "rejected_native_error": "Malformed circuit data: bit data isn't supposed to be tagged.",
+  "repaired_sha256": "5c72489e412dbd961ef7d52ccddd6d24fcdbf71fc0c4505ea4614ef7f4960f33",
+  "q": 900,
+  "bits": 694082,
+  "ops": 159907831,
+  "static_paid": 317985,
+  "negative_guards_lowered": 42,
+  "additional_classical_ops": 84,
+  "local_joint_shots": 3072,
+  "local_joint_errors": 0,
+  "paired": {
+    "shots": 256,
+    "seed": 202612061,
+    "parent_paid": 80844327,
+    "child_paid": 80844098,
+    "paid_saved": 229,
+    "parent_hmr": 20433981,
+    "child_hmr": 20434096,
+    "errors": {
+      "value": 0,
+      "phase": 0,
+      "raw_q": 0,
+      "raw_phase": 0,
+      "mask": 0
+    }
+  },
+  "native": {
+    "version": "1.0.0",
+    "wheel_sha256": "54f9272f792de4c37104212e331febc865dba66ac929eeb23bf2c48839354c5e",
+    "runtime_artifact": 15252932248,
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "shots": 1024,
+    "batch": 256,
+    "seed": 2026120693,
+    "paid": 323415919,
+    "CCX": 316546028,
+    "CCZ": 6759299,
+    "CSWAP": 110592,
+    "HMR": 81743664,
+    "value": 0,
+    "raw_phase": 0,
+    "mask": 0
+  },
+  "official_102400": "NOT RUN",
+  "lean": "CI requested; see commit-specific run",
+  "submission": false
+}
