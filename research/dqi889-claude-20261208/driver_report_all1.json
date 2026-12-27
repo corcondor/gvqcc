@@ -1,0 +1,37 @@
+{
+ "build_stdout": "NARROW_CONVERTER {'extra_window': 11, 'extra_transpose': False, 'forward_frames': [17, 14, 11], 'transpose_frames': [17, 14]}\nFINAL_CELLS shared division installed\nBUILT {\"mode\": \"full\", \"closing_census\": {\"fused_crt_synthesis.py:emit_closing:unguarded\": 33}, \"np\": 1, \"num_qubits\": 889, \"static_toffoli_like\": 333580, \"seconds\": 237.6}",
+ "unretained_sha256": "fc7d78f7781fc15c8fec7c951242990862b4c4e9698b3147d843ca1a331a7bf2",
+ "build_seconds": 240.0,
+ "fanout": {
+  "moved_back": 25,
+  "moved_forward": 2,
+  "toffolis_removed": 27
+ },
+ "andmerge": {
+  "census": {
+   "all_blocked_same": 433,
+   "all_blocked": 2587
+  },
+  "toffolis_removed": 0
+ },
+ "rankmerge": {
+  "census": {},
+  "toffolis_removed": 0
+ },
+ "unretained_qubits": 889,
+ "unretained_static_toffoli_like": 333580,
+ "retention": {
+  "duplicate_pairs": 3049,
+  "pairs_considered": 3049,
+  "hosted": 29,
+  "hops": 0,
+  "on_extra": 0,
+  "extra_qubits": 0,
+  "toffolis_saved": 29,
+  "new_bits": 29
+ },
+ "qubits": 889,
+ "static_toffoli_like": 333524,
+ "output_sha256": "7ba45a85addf7fb350316bc75718db7bc621a51c9dff06aa3cd46307de90098b",
+ "seconds": 635.2
+}
