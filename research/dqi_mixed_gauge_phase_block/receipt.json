@@ -1,0 +1,159 @@
+{
+  "scope": "Degree17 two-RHS Bezoutian phase oracle, NOT DQI raw-S",
+  "Q": 897,
+  "runtime_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80",
+  "regular_unique_inputs": 128,
+  "alternating_constructed_inputs": 128,
+  "alternating_rejected_lifts": 0,
+  "results": {
+    "ref42": {
+      "paid": 64362,
+      "CCX": 63648,
+      "CCZ": 714,
+      "HMR": 14586,
+      "ops": 1438416,
+      "sha256": "87f0bc2aaa4db624120acc7c69074bfd1eac3241223407b4e2ee8fd16face8d5",
+      "regular": [
+        {
+          "seed": 37,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 8238336
+        },
+        {
+          "seed": 217,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 8238336
+        }
+      ],
+      "alternating": [
+        {
+          "seed": 19,
+          "shots": 128,
+          "phase_errors": 71,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 8238336
+        },
+        {
+          "seed": 101,
+          "shots": 128,
+          "phase_errors": 71,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 8238336
+        }
+      ]
+    },
+    "mixed42": {
+      "paid": 61860,
+      "CCX": 61860,
+      "CCZ": 0,
+      "HMR": 11694,
+      "ops": 1363891,
+      "sha256": "171d9bf8632fbd0fad32e8b85c96d594b5de77198c77b0174200ee301dcaa0f2",
+      "regular": [
+        {
+          "seed": 37,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7918080
+        },
+        {
+          "seed": 217,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7918080
+        }
+      ],
+      "alternating": [
+        {
+          "seed": 19,
+          "shots": 128,
+          "phase_errors": 71,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7918080
+        },
+        {
+          "seed": 101,
+          "shots": 128,
+          "phase_errors": 71,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7918080
+        }
+      ]
+    },
+    "block42": {
+      "paid": 61368,
+      "CCX": 61368,
+      "CCZ": 0,
+      "HMR": 11142,
+      "ops": 1378358,
+      "sha256": "12a27c56d915661d7804899d654e3819d4be6ca5398282ddf348199093d1ee3c",
+      "regular": [
+        {
+          "seed": 37,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7855104
+        },
+        {
+          "seed": 217,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7855104
+        }
+      ],
+      "alternating": [
+        {
+          "seed": 19,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7855104
+        },
+        {
+          "seed": 101,
+          "shots": 128,
+          "phase_errors": 0,
+          "restore_errors": 0,
+          "scratch_errors": 0,
+          "classical_errors": 0,
+          "total_paid": 7855104
+        }
+      ]
+    }
+  },
+  "raw_s_splice": false,
+  "official_evaluation": false,
+  "lean": "pending actual CI",
+  "submitted": false,
+  "merged": false
+}

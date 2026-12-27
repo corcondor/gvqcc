@@ -1,0 +1,24 @@
+name: Mixed dual gauge local Lean audit
+on:
+  push:
+    branches:
+      - 'research/dqi-mixed-gauge-phase-block-20261207'
+  pull_request:
+    paths:
+      - 'research/dqi_mixed_gauge_phase_block/**'
+      - '.github/workflows/dqi-mixed-gauge-phase-block.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict local identity audit
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi_mixed_gauge_phase_block/Local.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' lean.log)" -eq 7
