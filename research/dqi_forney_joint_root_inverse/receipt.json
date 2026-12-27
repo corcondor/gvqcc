@@ -1,0 +1,79 @@
+{
+  "scope": "independent local simulator; no raw-S integration/native/official",
+  "source": "4a3c8edc53e3ec384492417e69f8644c159d1987",
+  "baseline": {
+    "Q": 71,
+    "CCX": 50,
+    "CCZ": 30,
+    "HMR": 68,
+    "ops": 6394,
+    "paid": 80,
+    "sha256": "0319adf4c2da18437466c649749fbf5fd5caf3a1af16345fa2528182cf32ad37",
+    "checks": 114686
+  },
+  "candidate": {
+    "Q": 69,
+    "CCX": 48,
+    "CCZ": 30,
+    "HMR": 63,
+    "ops": 6465,
+    "paid": 78,
+    "sha256": "5aaf233de299e88fa279847fee8e533f9b8dffe7a9bc93ea7899a4afa0309705",
+    "checks": 114686
+  },
+  "stage": {
+    "baseline": {
+      "Q": 887,
+      "paid": 327600,
+      "HMR": 278460,
+      "ops": 51278016
+    },
+    "candidate": {
+      "Q": 885,
+      "paid": 319410,
+      "HMR": 257985,
+      "ops": 51568761
+    },
+    "local_cases_each": 128
+  },
+  "masks": {
+    "inputs": [
+      "1",
+      "a",
+      "b",
+      "c",
+      "r",
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "products": [
+      [
+        4,
+        2
+      ],
+      [
+        46,
+        16
+      ],
+      [
+        66,
+        22
+      ],
+      [
+        68,
+        18
+      ]
+    ],
+    "outputs": [
+      162,
+      450,
+      226
+    ]
+  },
+  "native": "not run",
+  "official": "not run",
+  "score_delta": null,
+  "adopted": false
+}
