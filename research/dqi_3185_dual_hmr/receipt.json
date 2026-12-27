@@ -1,0 +1,76 @@
+{
+  "research_only": true,
+  "no_merge": true,
+  "no_submission": true,
+  "parent_sha256": "1a854030307cec0b0df744ad4be285ca61dac6a7fb8ad0bdea4a8466d4f760c5",
+  "child_sha256": "76a92afc4ca967f95baf0c921ea056b2b4392eff2ebccd3eae0a8360e7e6e6fe",
+  "Q": 900,
+  "ops": 159117087,
+  "static_paid": 318481,
+  "CCX": 311654,
+  "CCZ": 6719,
+  "CSWAP": 108,
+  "HMR": 80756,
+  "ordinary": {
+    "shots": 512,
+    "parent_paid": 161748627,
+    "previous_fusion_paid": 161742157,
+    "child_paid": 161741937,
+    "parent_HMR": 40890615,
+    "child_HMR": 40887115,
+    "value_errors": [
+      0,
+      0
+    ],
+    "phase_errors": [
+      0,
+      0
+    ],
+    "raw_disagreements": 0
+  },
+  "stress": {
+    "shots": 64,
+    "parent_paid": 20212370,
+    "child_paid": 20211675,
+    "value_errors": [
+      64,
+      64
+    ],
+    "phase_errors": [
+      32,
+      32
+    ],
+    "raw_disagreements": 0
+  },
+  "phase": [
+    {
+      "rank": 22,
+      "scratch": 8,
+      "conditional_paid": 25.5,
+      "HMR": 26
+    },
+    {
+      "rank": 21,
+      "scratch": 9,
+      "conditional_paid": 23.5,
+      "HMR": 22
+    }
+  ],
+  "adjoint": {
+    "charts": 6,
+    "seed_cases": 384,
+    "binary_row_checks": 18432,
+    "disagreements": 0
+  },
+  "restricted_late72": {
+    "blocks": 140,
+    "checked": 137,
+    "skipped": 3,
+    "admitted": 0
+  },
+  "full_zip_sha256": "7f35a85ef8a1de81e338da7043889d60bd6f63ded485bdf8f8451ef825f98fe0",
+  "native": "not run",
+  "official": "not run",
+  "lean": "local CI requested only",
+  "exact_zero_predicate": false
+}
