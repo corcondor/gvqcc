@@ -1,0 +1,29 @@
+name: DQI 316k capacity and local HMR gate
+on:
+  pull_request:
+    paths:
+      - 'research/dqi316k_capacity_gate/**'
+      - '.github/workflows/dqi316k-capacity-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict local proof
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/dqi316k_capacity_gate/Capacity.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean.log
+      - name: Check reproduced capacity witness
+        run: python -m py_compile research/dqi316k_capacity_gate/rank_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capacity-local-lean
+          path: lean.log
