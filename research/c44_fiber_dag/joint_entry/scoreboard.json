@@ -1,0 +1,272 @@
+{
+  "scope": "C44 Chemistry precision-parent joint entry campaign",
+  "physics_threshold_mha": 20,
+  "require_both": true,
+  "eligible_new_candidates": 0,
+  "new_competition_score": null,
+  "promoted": false,
+  "external_submission": false,
+  "precision_parent": {
+    "e1_mha": 19.999999900000052,
+    "e2_mha": 20.54783427669401,
+    "lambda_eff": 49.299659127538796
+  },
+  "new_candidates": [
+    {
+      "archive": "C44_joint_two_low_bits.zip",
+      "description": "二体群6・行934、6個の片側補正を同一積へ統合",
+      "changed_addresses": [
+        934
+      ],
+      "changed_words": 6,
+      "modified_banks": [
+        12
+      ],
+      "archive_sha256": "652b8dfc561f22921c8ce776a412e376113f429ebbcdb529c19e65a9c7a16720",
+      "e1_mha": 19.999999899999786,
+      "e2_mha": 20.560566574622808,
+      "lambda_eff": 49.28646828959462,
+      "gap_ha": 4.249846556700504,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_default.json",
+        "native_fresh.json"
+      ],
+      "salts": [
+        "",
+        "c44-low-two-r934-20261205"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "5355df96ffea08a2da883dc44e178e1299d8b8eb6d11554b800b63b085b3cadd",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "archive": "C44_joint_cache_head.zip",
+      "description": "一体部・行25、キャッシュ変更と係数回転",
+      "changed_addresses": [
+        25
+      ],
+      "changed_words": 5,
+      "modified_banks": [
+        14
+      ],
+      "archive_sha256": "414266ad15ede054d662fd7999a5d5a9de642de3428f810e180cd68d042a4113",
+      "e1_mha": 19.999999899999302,
+      "e2_mha": 20.548207904976536,
+      "lambda_eff": 49.15807419207629,
+      "gap_ha": 4.2516944699127635,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_default.json",
+        "native_fresh.json"
+      ],
+      "salts": [
+        "",
+        "c44-joint-entry-gauge-20261205"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "8865451c2ea7ca2cd78adc51230942255617bc042159e1b077ed937397c4bd12",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "archive": "C44_joint_cache_pair.zip",
+      "description": "二体群0・行139、2キャッシュ同時変更",
+      "changed_addresses": [
+        139
+      ],
+      "changed_words": 5,
+      "modified_banks": [
+        14
+      ],
+      "archive_sha256": "a40b58bdc72646907fa06729bc89f6ce0a8e845629db715decfa14e3ef9a65f3",
+      "e1_mha": 19.659669161534552,
+      "e2_mha": 20.623536413016133,
+      "lambda_eff": 67.15145865391067,
+      "gap_ha": 4.248640705660364,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_audit_default.json",
+        "native_audit_c44-conditioned-2.json"
+      ],
+      "salts": [
+        "",
+        "c44-conditioned-2"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "527da7ffaea0a3536f45e3f6068dcf72c0abcd727094a47a71a0b65233691986",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "archive": "C44_joint_cache_singleton.zip",
+      "description": "二体群4・行665、単一支持キャッシュ変更",
+      "changed_addresses": [
+        665
+      ],
+      "changed_words": 5,
+      "modified_banks": [
+        14
+      ],
+      "archive_sha256": "30da9c35e136968789d9491eadde0733cdb72d346ddf31878b23c6ed629495ac",
+      "e1_mha": 19.999999899999008,
+      "e2_mha": 20.69216206967792,
+      "lambda_eff": 99.88413555341597,
+      "gap_ha": 9.281859521237493,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_default.json",
+        "native_fresh.json"
+      ],
+      "salts": [
+        "",
+        "c44-mixed-cofactor-132-rank43-20261205"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "bd60f62c9ab3f6da91d4ffbb28a1bab3fd68443cacee8ae689138fb4a922e4bc",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "archive": "C44_joint_cache_body.zip",
+      "description": "二体群2・行425、一体制約内で全係数更新",
+      "changed_addresses": [
+        425
+      ],
+      "changed_words": 5,
+      "modified_banks": [
+        14
+      ],
+      "archive_sha256": "ae63825b524acc01f3a64cc71e80196175c98a74fbb6268e354b140abe4da5a8",
+      "e1_mha": 19.999999900000006,
+      "e2_mha": 20.75635330637756,
+      "lambda_eff": 67.65846944273574,
+      "gap_ha": 4.308085060980375,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_audit_default.json",
+        "native_audit_c44-strong384-20261205.json"
+      ],
+      "salts": [
+        "",
+        "c44-strong384-20261205"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "897a1be06c93d4c04c07bb1203c1f738672c252cd6045969d0ed5b90b89f2208",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "archive": "C44_joint_cache_free.zip",
+      "description": "二体群2・行425、一体制約を外した係数対照",
+      "changed_addresses": [
+        425
+      ],
+      "changed_words": 5,
+      "modified_banks": [
+        14
+      ],
+      "archive_sha256": "702b89be93567130d252561f1ba29ea174cf1142be83c875db161c69bf9f7813",
+      "e1_mha": 23.022706859798813,
+      "e2_mha": 20.61407901686781,
+      "lambda_eff": 49.30779007031434,
+      "gap_ha": 4.252164842495404,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_audit_default.json",
+        "native_audit_c44-body-2.json"
+      ],
+      "salts": [
+        "",
+        "c44-body-2"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "92c5137dd1fcf95d7fea479621e8c83968a3ea235580ca6eb6ecd2f347f4526d",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "archive": "C44_joint_mixed.zip",
+      "description": "二体群5・行726、2キャッシュ変更の固定係数対照",
+      "changed_addresses": [
+        726
+      ],
+      "changed_words": 10,
+      "modified_banks": [
+        13
+      ],
+      "archive_sha256": "97bf9d06912ad67614d9edefb3b14390b98a527ae0afd35acf3be09eb93c3e83",
+      "e1_mha": 28.965543388876966,
+      "e2_mha": 21.05063791934135,
+      "lambda_eff": 49.29032447793288,
+      "gap_ha": 4.250049010603107,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_audit_default.json",
+        "native_audit_c44-mixed-2.json"
+      ],
+      "salts": [
+        "",
+        "c44-mixed-2"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "a13c064ed0309eee97e747fad455bf6a13e25145a1cad10844570ed83a8360ce",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "archive": "C44_joint_three_sites.zip",
+      "description": "二体群6・行939、3箇所の群外相殺",
+      "changed_addresses": [
+        939
+      ],
+      "changed_words": 4,
+      "modified_banks": [
+        14
+      ],
+      "archive_sha256": "b6ce9b9c27ddaff53f00dc82305967a6acfe46188aa3585945eb76d70a193e94",
+      "e1_mha": 32.971784532282676,
+      "e2_mha": 21.489503983751828,
+      "lambda_eff": 64.09736905933312,
+      "gap_ha": 4.272986475771177,
+      "paid_per_pass": 3225,
+      "angle_qubits": 128,
+      "total_qubits": 405,
+      "reports": [
+        "native_audit_default.json",
+        "native_audit_c44-triple-joint-20261205.json"
+      ],
+      "salts": [
+        "",
+        "c44-triple-joint-20261205"
+      ],
+      "shots_per_salt": 78016,
+      "word_differences": 0,
+      "npz_sha256": "6b407b79c7143a20211221da2c534c2d89b550d51b6b0899b96740144ec60225",
+      "eligible": false,
+      "score": null
+    }
+  ]
+}
