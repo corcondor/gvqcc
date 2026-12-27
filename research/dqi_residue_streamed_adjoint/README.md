@@ -1,0 +1,19 @@
+# Streamed mask adjoint / ten-scratch residue (research only)
+
+Exact unchanged full-DQI reference #641, SHA256 5c72489e412dbd961ef7d52ccddd6d24fcdbf71fc0c4505ea4614ef7f4960f33. Chemistry 3187 and InvSqrt 36Q are untouched. Original builder Syed Asad Ali (Apache-2.0); preserve the upstream LICENSE and NOTICE.
+
+We independently reopened the owner's `GVQCC_641_fusion_audit.zip`, including the supplied 78-paid / 58Q / 33-HMR component, rather than extrapolating from its description. Prior #255 rank15, #310 direct mask adjoint, #435 weighted CRT, #526 inverse tower, #641 conditional clean loans, #642 anchored reverse residual were compared. Neither rank15 multiplication nor relative trace alone is claimed new.
+
+## Measured same-interface native results
+- 78/58Q/33HMR recompiled control; 69/46Q/21HMR streamed rank15+classical public-mask pullback; 72/43Q/18HMR in-place GF8 inverse; 106 per nonzero mask/35Q/24HMR in-place GF64 log-adjoint. Zero mask skips the 35Q macro. Narrow tape has 436 static paid because each of 12 possible classical pivots is serialized; exactly one pivot executes per nonzero mask. 9 local variants, each 8192 native KickMix 1.0.0 shots, 73728 total, all denominator values under both root flags, zero observed value/phase/mask/scratch failures. Independent symbolic-HMR audit of the four main variants: 786432 coefficient/input checks, zero failures. Local exact mathematical field checks are in receipt.json.
+- Rank15 GF64 multiplier uses cubic interpolation over GF4 at 0,1,g,g+1,infinity. Pull a public scalar multiplier back through each control covector instead of storing its 12-qubit output. The 46Q variant holds only 6+6+3+3+3 scratch bits. The classical coefficient-cache version reduces streamed instruction count 9848 -> 5564, with 393 total classical bits.
+- The 35Q variant holds 6-bit norm V, its 3-bit GF8 norm and 1 scratch. Reversible negative log on the 3-bit norm: two transpositions + affine frame. Multiplication by g^(2^k) on each 3-bit half takes three controlled GL(3,2) shears, no temporary quantum register. A root-gated reciprocal trace coefficient is shared between two mixed terms, then HMR-repaid. Classical one-hot pivot computes the numerator parity in place. 15+6+2*(2+18)+45 = 106 expected paid for any nonzero mask. This is a different width/paid tradeoff, not a claim that 106 improves 69.
+
+## Physical integration gate
+Conservative active-branch clean-wire scan of all 4026 existing 13-literal phase cells of the exact #641 full tape finds 10 clean unnamed wires at every cell entry. This is not a minimum-width proof. These cells cost 11 paid and the evaluated N,D/root ABI is NOT established. Substituting the 106-paid macro for them directly would increase cost; upstream rational/locator generation must be replaced jointly and the complete value/phase contract verified. The full parent remains unchanged. No new whole-DQI paid saving, 896Q reduction, error repair, official score, main merge or Kaggle submission.
+
+## Negative tests
+Exact enumeration in the symmetric GF4 dual-number tensor finds no <=8-term solution (148 rank9 sets); GF8 greedy symmetric deletion 3000 trials best18 (not a global lower bound). Hence we use ordinary rank15 GF64 factors plus in-place trace rather than claiming a new dual-number tensor rank reduction.
+
+## Reproduction
+Complete local source, nine serialized KMBs, native/independent logs, exact physical capacity scan and source provenance are supplied in the companion GVQCC archive. This PR stores arithmetic certificate and measured receipt only (no full circuit, raw private data, or local binaries). Lean certifies the concrete rank15 basis pairs, log table, transvection schedule, all 64 inverses, and Boolean pullback/phase/width identities; not the full KMB compiler or DQI semantics. Inspect the actual CI status before claiming Lean PASS.

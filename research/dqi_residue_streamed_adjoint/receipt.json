@@ -1,0 +1,97 @@
+{
+  "parent": "5c72489e412dbd961ef7d52ccddd6d24fcdbf71fc0c4505ea4614ef7f4960f33",
+  "parent_ops": 159907831,
+  "scope": "local evaluated root flag / 12-bit N / 12-bit D / 12 classical public mask; no full splice or new official score",
+  "native_version": "1.0.0",
+  "native_variants": 9,
+  "native_shots_each": 8192,
+  "native_total_shots": 73728,
+  "native_errors": 0,
+  "field": {
+    "rank15_all_input_pairs": 4096,
+    "trace_basis_pairs": 49152,
+    "cyclic_scale_pairs": 64,
+    "inverse6_inputs": 64,
+    "pivot_cases": 122880,
+    "errors": 0
+  },
+  "exact_hmr": {
+    "baseline": 270336,
+    "stream46": 172032,
+    "inplace43": 147456,
+    "narrow35": 196608,
+    "errors": 0
+  },
+  "variants": [
+    {
+      "name": "recompiled trace ANF baseline",
+      "paid": 78,
+      "q": 58,
+      "scratch": 33,
+      "hmr": 33,
+      "ops": 4851,
+      "bits": 45,
+      "sha256": "35c5398206c4929fbaf2d3ed70a8ea64511f42ef63ed6958a52a03ad7fd66e52"
+    },
+    {
+      "name": "uncached streamed rank15",
+      "paid": 69,
+      "q": 46,
+      "scratch": 21,
+      "hmr": 21,
+      "ops": 9848,
+      "bits": 33,
+      "sha256": "dc54a52156b84ccf0a5f4b89c03d79bdaf47bb3b7760549825b30d057399b802"
+    },
+    {
+      "name": "cached streamed rank15",
+      "paid": 69,
+      "q": 46,
+      "scratch": 21,
+      "hmr": 21,
+      "ops": 5564,
+      "bits": 393,
+      "sha256": "2c7c0249f63618d572428ff2fa5c301cda9466aa68b5fd35a4f61903942a82e3"
+    },
+    {
+      "name": "cached in-place GF8 inverse",
+      "paid": 72,
+      "q": 43,
+      "scratch": 18,
+      "hmr": 18,
+      "ops": 5571,
+      "bits": 390,
+      "sha256": "8da66773948448f433251034ebfad1dea6bededd15a848f9a999d70dad52ac60"
+    },
+    {
+      "name": "ten-scratch in-place GF64 log adjoint",
+      "paid_nonzero_mask": 106,
+      "paid_zero_mask": 0,
+      "native_mean_paid": 105.547119140625,
+      "static_paid": 436,
+      "q": 35,
+      "scratch": 10,
+      "hmr_nonzero_mask": 24,
+      "ops": 15180,
+      "bits": 787,
+      "sha256": "ae36dc4a38f2b620a16a1607803af98e3fb99ce64e8c8d82d44b45cc584da075"
+    }
+  ],
+  "physical_capacity": {
+    "cells": 4026,
+    "conservatively_certified_clean_each": 10,
+    "fit18": 0,
+    "fit21": 0,
+    "fit33": 0,
+    "existing_paid_per_cell": 11,
+    "numerator_denominator_abi_proven": false
+  },
+  "negative": {
+    "GF4_dual_symmetric_minimum": 9,
+    "GF4_rank9_witnesses": 148,
+    "GF8_dual_symmetric_best": 18,
+    "GF8_randomized_trials": 3000
+  },
+  "official": false,
+  "submitted": false
+}
