@@ -1,0 +1,25 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -DwarningAsError=true -c CheckAngleKMB.c CheckAngleKMB.lean
++ leanc -O3 -o check_angle_kmb CheckAngleKMB.c
++ sha256sum CheckAngleKMB.lean CheckAngleKMB.c check_angle_kmb
+e0c8be7d9fb310efe4001c2e4a74122014de1fb23f80aa6d6417600e32d5060c  CheckAngleKMB.lean
+a2fde3d5681ecb2a80e47279e0d017da553409158bb931ba9476fec04a093c86  CheckAngleKMB.c
+93cad510cbf46593b1f8ba5191fe1f773d5f7e49bbdae304834fb5e8199fcec7  check_angle_kmb
++ ./check_angle_kmb /tmp/redo_real/family3202 /tmp/redo_real/npz_words.bin
+bank 0 PASS, 70663 operations, 243 paid, 148 HMR
+bank 1 PASS, 72131 operations, 235 paid, 140 HMR
+bank 2 PASS, 37525 operations, 205 paid, 82 HMR
+bank 3 PASS, 36634 operations, 200 paid, 82 HMR
+bank 4 PASS, 37090 operations, 205 paid, 82 HMR
+bank 5 PASS, 72304 operations, 234 paid, 139 HMR
+bank 6 PASS, 37907 operations, 205 paid, 82 HMR
+bank 7 PASS, 72238 operations, 235 paid, 140 HMR
+bank 8 PASS, 37653 operations, 205 paid, 82 HMR
+bank 9 PASS, 36627 operations, 199 paid, 82 HMR
+bank 10 PASS, 36354 operations, 199 paid, 82 HMR
+bank 11 PASS, 54118 operations, 234 paid, 139 HMR
+bank 12 PASS, 37939 operations, 205 paid, 82 HMR
+bank 13 PASS, 36166 operations, 199 paid, 82 HMR
+bank 14 PASS, 36142 operations, 199 paid, 82 HMR
+PASS 36570 transitions, 3720388 HMR/address coefficients, 3202 paid/pass, 711491 ops/pass
