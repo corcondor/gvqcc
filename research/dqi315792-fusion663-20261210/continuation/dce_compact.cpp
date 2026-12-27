@@ -1,0 +1,23 @@
+#include "kmb.hpp"
+#include <bits/stdc++.h>
+using namespace std;
+struct Interval{U first=~U(0),last=0;bool pinned=false;};
+struct Rev{KMB& k;array<U,10> off{};Rev(KMB&k):k(k){for(int j=2;j<=9;j++)off[j]=k.sizes[j]/4;}Op prev(U i){Op o{k.cols[1][i]};switch(o.arity()){case 1:o.a=k.v[7][--off[7]];break;case 2:o.a=k.v[5][--off[5]];o.b=k.v[6][--off[6]];break;case 3:o.a=k.v[2][--off[2]];o.b=k.v[3][--off[3]];o.t=k.v[4][--off[4]];break;}if(o.raw&64)o.m=k.v[8][--off[8]];if(o.raw&128)o.c=k.v[9][--off[9]];return o;}};
+struct Scope{U start;I guard;};
+struct Buf {FILE*f;vector<I> b;Buf(const string&p):f(fopen(p.c_str(),"wb")){assert(f);b.reserve(1<<20);}void put(I x){b.push_back(x);if(b.size()==(1<<20))flush();}void flush(){if(!b.empty()){assert(fwrite(b.data(),4,b.size(),f)==b.size());b.clear();}}void finish(){flush();assert(!fclose(f));}};
+void copy(FILE*out,const void*p,U n){assert(fwrite(p,1,n,out)==n);}void fcopy(FILE*out,const string&path,U n){FILE*f=fopen(path.c_str(),"rb");assert(f);vector<char>b(1<<22);U got=0;while(size_t m=fread(b.data(),1,b.size(),f)){copy(out,b.data(),m);got+=m;}assert(got==n);fclose(f);}
+int main(int argc,char**argv){assert(argc==3);KMB k(argv[1]);string outname=argv[2];vector<uint8_t> live(k.B,0),pin(k.B,0);vector<Scope> scopes;vector<pair<U,I>> ends;vector<bool> drop(k.N);for(U p=104;p<k.size;){U tag=rd(k.p+p),n=rd(k.p+p+8);p+=16;if(!tag){I l,z;memcpy(&l,k.p+p,4);memcpy(&z,k.p+p+4,4);for(I j=0;j<z;j++){I a;memcpy(&a,k.p+p+8+l+4*j,4);if(!(a>>31)){pin.at(a)=1;live[a]=1;}}}p+=n;}
+for(U i=0;i<k.N;i++){auto o=k.next(i);if(o.code()==1){if(o.cond())scopes.push_back({i,o.c&0x7fffffff});else{assert(!scopes.empty());ends.push_back({i,scopes.back().guard});scopes.pop_back();}}}k.check();assert(scopes.empty());cerr<<"scope pairs "<<ends.size()<<endl;
+// Conservative liveness: branch exit snapshot is overapproximated by all killed live slots in that branch.
+// Active guard slots are protected even if the evaluator implements non-latched guards.
+Rev r(k);vector<vector<I>> killed;vector<int> guard(k.B,0);U removed=0;array<U,256> hist{};for(U j=k.N;j;){U i=--j;auto o=r.prev(i);int z=o.code();if(z==1){if(!o.cond()){assert(!ends.empty()&&ends.back().first==i);guard[ends.back().second]++;ends.pop_back();killed.emplace_back();}else{I c=o.c&0x7fffffff;assert(!killed.empty()&&guard[c]>0);for(I b:killed.back())live[b]=1;killed.pop_back();guard[c]--;live[c]=1;}continue;}
+if(z==64||z==65||z==66){I b=o.m;assert(b<k.B);if(!live[b]&&!guard[b]){drop[i]=true;removed++;hist[o.raw]++;continue;}if(z!=66&&!o.cond()&&!guard[b]&&live[b]){live[b]=0;if(!killed.empty())killed.back().push_back(b);}}
+else if(z==80&&!o.cond()&&!guard[o.m]&&live[o.m]){live[o.m]=0;if(!killed.empty())killed.back().push_back(o.m);}
+if(o.cond())live[o.c&0x7fffffff]=1;
+}
+assert(killed.empty()&&ends.empty());for(int j=2;j<=9;j++)assert(r.off[j]==0);cerr<<"removed "<<removed<<endl;
+// Static injective remap of all referenced bits after dead-store elimination. Public IDs unchanged.
+vector<uint8_t> used=pin;fill(begin(k.off),end(k.off),0);for(U i=0;i<k.N;i++){auto o=k.next(i);if(drop[i])continue;if(o.raw&64)used[o.m]=1;if(o.cond())used[o.c&0x7fffffff]=1;}k.check();vector<I> mp(k.B,UINT32_MAX);I width=0;for(I b=0;b<k.B;b++)if(used[b])mp[b]=width++;for(I b=0;b<k.B;b++)if(pin[b])assert(mp[b]==b);
+// Non-classical columns byte identical. Stream remapped classical columns and opcode tape.
+string p1=outname+".op",p8=outname+".m",p9=outname+".c";FILE*op=fopen(p1.c_str(),"wb");assert(op);Buf bm(p8),bc(p9);vector<uint8_t> ob;ob.reserve(1<<20);U nm=0,nc=0,no=0,np=0;fill(begin(k.off),end(k.off),0);for(U i=0;i<k.N;i++){auto o=k.next(i);if(drop[i])continue;ob.push_back(o.raw);if(ob.size()==(1<<20)){copy(op,ob.data(),ob.size());ob.clear();}no++;np+=o.paid();if(o.raw&64){assert(mp[o.m]!=UINT32_MAX);bm.put(mp[o.m]);nm++;}if(o.cond()){assert(mp[o.c&0x7fffffff]!=UINT32_MAX);bc.put(mp[o.c&0x7fffffff]|(o.c&0x80000000));nc++;}}k.check();if(!ob.empty())copy(op,ob.data(),ob.size());fclose(op);bm.finish();bc.finish();assert(no==k.N-removed&&np==318457);
+FILE*out=fopen(outname.c_str(),"wb");assert(out);unsigned char h[104];memcpy(h,k.p,104);memcpy(h+24,&width,4);memcpy(h+32,&no,8);memcpy(h+64,&nm,8);memcpy(h+72,&nc,8);copy(out,h,104);for(U p=104;p<k.size;){U t=rd(k.p+p),n=rd(k.p+p+8);p+=16;U sz=t==1?no:t==8?nm*4:t==9?nc*4:n;copy(out,&t,8);copy(out,&sz,8);if(t==1)fcopy(out,p1,sz);else if(t==8)fcopy(out,p8,sz);else if(t==9)fcopy(out,p9,sz);else copy(out,k.p+p,n);p+=n;}assert(!fclose(out));remove(p1.c_str());remove(p8.c_str());remove(p9.c_str());cout<<"old_width "<<k.B<<" new_width "<<width<<" old_ops "<<k.N<<" new_ops "<<no<<" removed "<<removed<<" paid "<<np<<endl;for(int j=0;j<256;j++)if(hist[j])cout<<"removed_opcode "<<j<<" "<<hist[j]<<endl;}
