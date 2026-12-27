@@ -1,0 +1,104 @@
+{
+  "research_only": true,
+  "parent_sha256": "7973c765e7018dd628cf75987077e19c72388c9031625c1e38ee946eef85e650",
+  "parent_ops": 159535741,
+  "parent_Q": 900,
+  "full_candidate": null,
+  "panels": {
+    "scales": [
+      64,
+      32,
+      32
+    ],
+    "shifts": [
+      2,
+      1,
+      1
+    ],
+    "amplitudes": [
+      32,
+      32,
+      0
+    ],
+    "replace": [
+      0,
+      0,
+      0
+    ],
+    "remove": [
+      0,
+      0,
+      0
+    ],
+    "pole_orbit": [
+      2,
+      1,
+      1
+    ],
+    "pole_only": [
+      0,
+      0,
+      0
+    ],
+    "random_weight": [
+      0,
+      0,
+      0
+    ]
+  },
+  "panel_columns": [
+    "value_errors",
+    "nonzero_counterfactual_seam",
+    "anchored_fixed_factor_repairable"
+  ],
+  "seam": 141992909,
+  "reset_begin": 141992858,
+  "seam_wires": [
+    59,
+    261,
+    378,
+    507,
+    622,
+    774,
+    814,
+    824,
+    865,
+    871,
+    877,
+    892
+  ],
+  "direct_matches": 0,
+  "xor_matches": 0,
+  "and_matches": 0,
+  "oracle_single_seam_repairs": 0,
+  "anchor_lifts": [
+    {
+      "degree": 2,
+      "Q": 864,
+      "paid": 0,
+      "direct_CX": 9904,
+      "rolling_CX": 13836,
+      "basis_checks": 864,
+      "random_phase_checks": 256,
+      "anchor_bits": 24,
+      "real_witness_restored_with_reference_anchors": true,
+      "sha256": "0f5287cbf3637792f8b462d3359df6a3552eecc310db07de2c76cf7ddf342705"
+    },
+    {
+      "degree": 4,
+      "Q": 888,
+      "paid": 0,
+      "direct_CX": 9572,
+      "rolling_CX": 14412,
+      "basis_checks": 888,
+      "random_phase_checks": 256,
+      "anchor_bits": 48,
+      "stress_anchored_repaired": 34,
+      "sha256": "a7fd158a238f402652196944f9ea29f7e7322d4be111bf472fdefaf219ae69dc"
+    }
+  ],
+  "lean": "not run",
+  "kickmix": "not installed",
+  "official": "not run",
+  "no_submission": true
+}
