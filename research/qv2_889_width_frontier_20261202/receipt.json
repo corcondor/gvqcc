@@ -1,0 +1,76 @@
+{
+  "status": "RESEARCH_ONLY_NO_NEW_SCORE_GAIN",
+  "baseline_sha256": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
+  "width": 889,
+  "ops": 58413215,
+  "static": {
+    "paid": 333684,
+    "ccx": 324840,
+    "ccz": 8004,
+    "cswap": 840,
+    "hmr": 65337
+  },
+  "upstream": {
+    "paid": 333238.01297851565,
+    "shots": 102400,
+    "value_errors": 3,
+    "phase_errors": 0
+  },
+  "build": {
+    "seconds": 229.1,
+    "provenance": "alternate KickMix wheel; original component checks not recertified",
+    "norm_closing_sites": 33,
+    "live": 877,
+    "required_scratch": 18,
+    "allowed_scratch": 12,
+    "admitted": 0,
+    "output_same_sha": true,
+    "retention_duplicate_pairs": 3940,
+    "retention_hosted": 52,
+    "retention_hops": 0
+  },
+  "full_tape_scans": {
+    "commuting_affine_tensor": {
+      "groups": 0,
+      "ccx_saved": 0
+    },
+    "late_fanout": {
+      "saved_ccx": 0,
+      "same": 0,
+      "fanout": 0,
+      "tests": 830
+    },
+    "guarded_target": {
+      "ccx": 324840,
+      "batches": 0,
+      "static_saved": 0
+    }
+  },
+  "native_recheck": {
+    "candidate": "existing PR536 debt-only; not new improvement",
+    "candidate_sha256": "2bf7ae2908012d92bb0be51689dad7e824a4b54d37f9be9d47669c4432e5ddb8",
+    "engine": "KickMix 1.0.0 alternate",
+    "engine_sha256": "3f505732bb3a6427079ef8e2ba9f51bc22a986d3bf02a364f6c033eefd3c37d2",
+    "shots_each": 1024,
+    "mean_paid_base": 333238.90625,
+    "mean_paid_debt": 333238.390625,
+    "delta": 0.515625,
+    "ordinary": {
+      "value_errors_both": 0,
+      "phase_errors_both": 0,
+      "raw_output_mismatches": 0
+    },
+    "mixed": {
+      "value_errors_both": 98,
+      "phase_errors_both": 0,
+      "raw_output_mismatches": 0
+    }
+  },
+  "source_hashes": {
+    "temporal_tensor_cpp": "b6605d819c56d21eaeef30c59774fb568d737637242fbb4b910ec60f64b3bc36",
+    "late_fast_cpp": "4deb418b0ceab71b6330a657807d5c95fb88301ef77bd7c375c37e25507461cd",
+    "guarded_target_cpp": "1f7e8ec73303580b052484d3614d02ef9ece4c15b66b08e81745ddbd065e877b",
+    "ordinary_json": "aee5b6dc6ef9b64fc4496ae68c44b173c97feb23d84c9c7d99de8bf610ad74da",
+    "mixed_json": "41c5f0c4729050c335415a791ffedccc13213b625d5566dc3ff6b5b82bb9480b"
+  }
+}
