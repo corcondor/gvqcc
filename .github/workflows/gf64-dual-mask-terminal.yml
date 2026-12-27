@@ -1,0 +1,34 @@
+name: GF64 dual mask terminal proof and certificate
+on:
+  pull_request:
+    paths:
+      - 'research/gf64_dual_mask_terminal/**'
+      - '.github/workflows/gf64-dual-mask-terminal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean 4.35.0 strict certificate
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean research/gf64_dual_mask_terminal/DualMaskTerminal.lean | tee axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' axioms.log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independent finite-field certificate
+        run: python research/gf64_dual_mask_terminal/certificate.py | tee certificate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dual-mask-local-certificate
+          path: |
+            axioms.log
+            certificate.json
