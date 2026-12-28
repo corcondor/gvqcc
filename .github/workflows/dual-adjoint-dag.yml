@@ -1,0 +1,23 @@
+name: Dual adjoint DAG local Lean 4.35
+on:
+  pull_request:
+    paths:
+      - 'research/dual_adjoint_dag/**'
+      - '.github/workflows/dual-adjoint-dag.yml'
+  workflow_dispatch:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify local identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/dual_adjoint_dag/AdjointDAG.lean | tee lean.log
+          if grep -E 'sorryAx|declaration uses.sorry|error:|warning:' lean.log; then exit 1; fi
