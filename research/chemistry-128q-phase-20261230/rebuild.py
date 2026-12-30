@@ -15,7 +15,8 @@ import tempfile
 import zipfile
 import kickmix as km
 import numpy as np
-from batch import optimize
+from guards import optimize as share
+from affine import squeeze
 import exact
 from check import check
 
@@ -74,7 +75,7 @@ def run(parent,donors,work,refit,official):
         for i,dirpath in enumerate([parent]+donors):
             score(dirpath/name,'input'+str(i))
         _,origin,best,row=min(options)
-        transformed=optimize(km.Circuit.from_file(str(best)))
+        transformed=squeeze(share(km.Circuit.from_file(str(best))))
         tmp=work/'trial.kmb'
         transformed.to_file(str(tmp),format='kmb')
         score(tmp,origin+'+phase')
