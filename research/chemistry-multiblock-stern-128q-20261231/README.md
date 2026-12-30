@@ -27,9 +27,10 @@ Averaging staggered $2$-block partitions `[(0,2),(2,4),(4,6),(6,8),(8,9)]` and `
 | `test_multiblock_theorem.py` `NEW-MultiBlk-44` (3-ord, 260 it) | 6 | `-1.00e-13` | — | `19.76567` | `19.54621` | — | `19.10067` | — |
 | `test_multiblock_theorem.py` `NEW-MultiBlk-42` (3-ord, 260 it) | 6 | `-1.00e-13` | `20.26318` | `19.94499` | `19.62191` | — | — | — |
 | **`cert_7ord_2blk_C44.json` (7-ord staggered 2-blk, 360 it)** | **14** | **`-1.00e-13`** | **`20.01090`** | **`19.79519`** | **`19.57728`** | **`19.35706`** | **`19.13439`** | **`18.90918`** |
+| **`cert_7ord_2blk_C42.json` (7-ord staggered 2-blk, 360 it)** | **14** | **`-1.00e-13`** | **`20.30418`** | **`19.98941`** | **`19.66972`** | **`19.34484`** | **`19.01448`** | **`18.67835`** |
 
 - **`C=44` certified lower bound improved from `19.08196 mHa` to `19.13439 mHa` (`+0.05243 mHa`, primal `19.14735 mHa`, duality gap `0.013 mHa`)**.
-- The companion 7-ordering `C=42`-targeted staggered 2-block certificate (`7ord_2blk_C42`, `it=90` primal `19.71345 mHa`) is still running and will be recorded separately once certified.
+- **`C=42` certified lower bound improved from `19.62297 mHa` to `19.66972 mHa` (`+0.04675 mHa`, primal `19.68753 mHa`, duality gap `0.018 mHa`; simultaneously certifies `C=40: 20.30418 mHa` and `C=41: 19.98941 mHa`)**.
 
 ---
 
@@ -75,4 +76,4 @@ Averaging staggered $2$-block partitions `[(0,2),(2,4),(4,6),(6,8),(8,9)]` and `
 
 ## 4. Files and Integrity
 
-See `SHA256SUMS` in this directory for exact SHA-256 digests of all 16 recorded files.
+See `SHA256SUMS` in this directory for exact SHA-256 digests of all 18 recorded files.
