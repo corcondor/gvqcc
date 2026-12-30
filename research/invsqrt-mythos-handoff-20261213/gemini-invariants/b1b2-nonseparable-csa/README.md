@@ -1,0 +1,9 @@
+# B1+B2 inverse: nonseparable CSA prefix, 2026-12-14
+
+Original circuit builder Syed Asad Ali, Apache-2.0; preserve inherited NOTICE/LICENSE. Research only. The independent capture is from be74d28cb413fa6fd5592fe9a413b1e9dd8a0ba54d965904b0b3c23709d42e8d, not latest 05ce1650. Latest upstream verified baseline is 1419.3750 paid; no new KMB or paid improvement in this experiment.
+
+Retaining e=q24 matters: the old exact reverse prefix care set has 175/256 words but projects onto all 128/128 seven-variable words when e is removed. The four output degrees (y1,T bits0..2) are (2,4,5,5) on 175 states, (2,4,6,8) on the full eight-dimensional cube; after eliminating e, the degrees are (2,4,6,6) on the seven-dimensional cube. Thus removing e may lose valuable care relations.
+
+New integer identity F=29+a+g+(b XOR d)+2c+4d(1+b+c)+4e, r=r0+2r1. Pick three of [a,g,1-r0,b XOR d] for CSA, M=majority, A=parity, w=remaining bit; v=(1 XOR A)(1 XOR w). Then y1=1 XOR M XOR c XOR r1 XOR v, T=floor((F+3-r)/4)=8+d(1+b+c)+e+floor((M+c-r1-v)/2). These identities checked on all 256*4 cases. Two products generate M,v, y1 is affine in the resulting chart.
+
+Z3 QF_BV full truth-vector model, arbitrary sequential affine factors. Direct 6-product search on 128 and 175 states: UNKNOWN, 30s each. On reduced e-free chart (48 states, w=b XOR d), remaining 4-product search UNSAT on two seeds. With e retained and w=a,g,1-r0,b XOR d, chart sizes 94,94,89,83, remaining four-product search outcomes UNSAT, UNKNOWN, UNKNOWN, UNSAT respectively (15s time limits). This is NOT a general six-product impossibility result. No proof trace; replayable SMT2, logs, scripts, capture are in chat archive b1b2_nonseparable_csa_search.zip. Width and HMR phases not yet included. Prefer retaining e and exploring prefix transforms with different nonlinear directions, and give general theorem propagation priority over repeating the same closed topologies. No submission/merge.
