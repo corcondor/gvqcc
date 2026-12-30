@@ -18,6 +18,8 @@ if [[ "$mode" = verify || "$mode" = all ]]; then
     bash "$base/verify/review.sh" "$out/A9G3" "$out/A9G3" "$out/parent"
     cmp "$out/A9G3_summary.json" records/A9G3_summary.json
     python fit/test_spectral.py
+    python rank/costs.py > "$out/costs.json"
+    cmp "$out/costs.json" rank/costs.json
     mkdir "$out/bounds"
     (cd "$out/bounds"
         ln -s "$out/parent" parent
