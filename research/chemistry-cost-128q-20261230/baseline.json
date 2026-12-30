@@ -1,0 +1,73 @@
+{
+  "scope": "All four included submissions, prescribed forward and reverse transitions",
+  "order": [
+    "score",
+    "paid"
+  ],
+  "lowest_cost": "A9R2",
+  "lowest_cost_at_most_3012_paid": "W15R",
+  "lowest_cost_with_arbitrary_xor": null,
+  "W15_vs_A9": {
+    "changed_banks": [
+      14
+    ],
+    "changed_words": 116,
+    "changed_addresses": 54
+  },
+  "ranking": [
+    {
+      "name": "A9R2",
+      "file": "Chemistry_3013_A9R2_128Q.zip",
+      "zip_sha256": "17bd9cfc508300730f97ab4f3ca476942b3be18b3b5afee8365b6aca802c75b7",
+      "submission_sha256": "f888d454c0ed0ee718bd705196d020275018e3d3404c6fe1c9daf8e602e27e04",
+      "score": 236264358.05830285,
+      "paid": 3013,
+      "angle_width": 128,
+      "specified_transitions": "PASS",
+      "arbitrary_35_bit_xor": "FAIL",
+      "parent": "A9",
+      "max_absolute_change": {
+        "W": 0.0013921185722206419,
+        "H2_I": 0.0019318680419427858
+      }
+    },
+    {
+      "name": "A9",
+      "file": "Chemistry_3013_A9_128Q.zip",
+      "zip_sha256": "3bb39003265493d514075947cd08e55bfe167cbafd69e16db03074047432be23",
+      "submission_sha256": "fed5f9aabbec419609a9b220ea58979de0bd5ab76ea1002d6260c3d7ef4e4f77",
+      "score": 236264360.4313671,
+      "paid": 3013,
+      "angle_width": 128,
+      "specified_transitions": "PASS",
+      "arbitrary_35_bit_xor": "FAIL"
+    },
+    {
+      "name": "W15R",
+      "file": "Chemistry_3012_W15R_128Q.zip",
+      "zip_sha256": "5e461aeb1a4c86a09d95fbbd69ae6be2deac710848506514c0c3d1aafb19016d",
+      "submission_sha256": "be530a54b29925d6e3d9da7210632c92736627ea9cb0f29e0f42ba1c114a9516",
+      "score": 236996297.07166237,
+      "paid": 3012,
+      "angle_width": 128,
+      "specified_transitions": "PASS",
+      "arbitrary_35_bit_xor": "FAIL",
+      "parent": "W15",
+      "max_absolute_change": {
+        "W": 7.034820913125184e-05,
+        "H2_I": 5.252404651545639e-05
+      }
+    },
+    {
+      "name": "W15",
+      "file": "Chemistry_3012_W15_128Q.zip",
+      "zip_sha256": "76e8071d15626f744c91064c534b3a4c79869a6f6618d7dded683c71ce3b2377",
+      "submission_sha256": "9d3478dcae8688cf76adc38d7d232a24d19be01f9957c742e28361a3d5e96ef5",
+      "score": 236996310.15004137,
+      "paid": 3012,
+      "angle_width": 128,
+      "specified_transitions": "PASS",
+      "arbitrary_35_bit_xor": "FAIL"
+    }
+  ]
+}
