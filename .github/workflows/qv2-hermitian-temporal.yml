@@ -1,0 +1,35 @@
+name: QV2 Hermitian temporal bank certificate
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_hermitian_temporal/**'
+      - '.github/workflows/qv2-hermitian-temporal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Strict local and interval certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_hermitian_temporal/Core.lean | tee lean-core.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean-core.log
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+      - name: Finite GF(4096) chart certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true research/qv2_hermitian_temporal/Chart.lean | tee lean-chart.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool|error:' lean-chart.log
