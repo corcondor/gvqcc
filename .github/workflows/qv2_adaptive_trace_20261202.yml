@@ -1,0 +1,23 @@
+name: QV2 adaptive temporal trace local Lean
+on:
+  pull_request:
+    paths:
+      - 'research/qv2_adaptive_trace_20261202/**'
+      - '.github/workflows/qv2_adaptive_trace_20261202.yml'
+  workflow_dispatch:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check local algebra
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/qv2_adaptive_trace_20261202/Core.lean | tee lean.log
+          if grep -E 'sorryAx|declaration uses.sorry|error:' lean.log; then exit 1; fi

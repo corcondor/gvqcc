@@ -1,0 +1,61 @@
+{
+  "status": "RESEARCH_ONLY_NOT_OFFICIAL",
+  "parent556": "56098debbd019238f933c75b7c475a962fbcc77cd39428510a2f0f2e2ae896ef",
+  "parent564": "1695ebfff38d27ad5962b0009e8225c4991379296a0ada24616e7e06f78e3c22",
+  "candidate": "685dd2b373fe270a58b0f12763ff47cdf5f0ce17e25c04b23de6ad832e13af2e",
+  "q": 889,
+  "ops": 58552925,
+  "ccx": 324791,
+  "ccz": 8003,
+  "cswap": 840,
+  "static_paid": 333634,
+  "static_hmr": 65290,
+  "physical": {
+    "cells": 4026,
+    "hosts": 14,
+    "exact_quadratic_relations": 14,
+    "allowed_frequencies": 3774,
+    "trace_rank": 321,
+    "shortened_rank": 252,
+    "frequency_tests": 52836,
+    "union": 3502,
+    "nonzero_entries": 23904,
+    "guard_savings": "14 - inactive selected cells (relative to #564)",
+    "pivots": [
+      3067,
+      3070,
+      3071,
+      3327,
+      3455,
+      3519,
+      3549,
+      3551,
+      3563,
+      3565,
+      3566,
+      3567,
+      3571,
+      3573
+    ]
+  },
+  "native": {
+    "version": "1.0.0",
+    "alternate_runtime": true,
+    "shots": 2048,
+    "base_mean": 333226.11083984375,
+    "candidate_mean": 333191.44384765625,
+    "mismatch": 0,
+    "inherited_stress_value_errors": 229
+  },
+  "coupled": {
+    "shots": 2048,
+    "base_paid": 682450243,
+    "candidate_paid": 682379262,
+    "value_diff": 0,
+    "phase_diff": 0,
+    "mask_diff": 0
+  },
+  "formal_scope": "local Lean identities only; physical quadratic coefficients verified by C++ on actual tape",
+  "official_score": null,
+  "archive": "GVQCC_QV2_889_Temporal_Trace_Integrated_RESEARCH.zip"
+}
