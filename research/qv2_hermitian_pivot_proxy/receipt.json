@@ -1,0 +1,99 @@
+{
+  "status": "RESEARCH_ONLY_NOT_ADOPTED",
+  "parent_pr": 571,
+  "parent_sha256": "5041e86f1471a8d79a6e2af67e64afcf89836cfd4f4cfd69da309cfd9c33bf2a",
+  "rebuild_parent564": "1695ebfff38d27ad5962b0009e8225c4991379296a0ada24616e7e06f78e3c22",
+  "child_sha256": "51f6f98d17c09eda66188bb9239e11bae5de9a55f2b9b1391e6a2f45a35abaed",
+  "qubits": 889,
+  "ops": 58898047,
+  "static": {
+    "ccx": 324564,
+    "ccz": 8003,
+    "cswap": 840,
+    "paid": 333407,
+    "hmr": 65049
+  },
+  "physical": {
+    "cells": 4026,
+    "relations": 241,
+    "pivot_without_starter": 241,
+    "clean_untouched_hosts": 14,
+    "quadratic_matrix_row_updates": 13043101
+  },
+  "coupled": {
+    "shots": 2048,
+    "parent_paid": 681943551,
+    "child_paid": 681941831,
+    "delta": 1720,
+    "mean_saving": 0.83984375,
+    "value_diff": 0,
+    "phase_diff": 0,
+    "mask_diff": 0
+  },
+  "native": {
+    "shots": 4096,
+    "ordinary_shots": 2048,
+    "ordinary_errors_both": 0,
+    "inherited_value_errors_both": 426,
+    "raw_phase_diff": 205,
+    "outside_common_value_errors": 0,
+    "mean_paid_parent": 332981.2966308594,
+    "mean_paid_child": 332979.8049316406,
+    "mean_CCX_parent": 324184.7946777344,
+    "mean_CCX_child": 324183.3151855469,
+    "mean_HMR_parent": 64821.975830078125,
+    "mean_HMR_child": 64820.434814453125
+  },
+  "additional_screen": {
+    "monomial_Fourier": [
+      {
+        "r": 1,
+        "rank": 631,
+        "span": 127,
+        "selected": 241
+      },
+      {
+        "r": 2,
+        "rank": 1015,
+        "span": 255,
+        "selected": 144
+      },
+      {
+        "r": 3,
+        "rank": 1697,
+        "span": 511,
+        "selected": 67
+      },
+      {
+        "r": 4,
+        "rank": 2648,
+        "span": 1023,
+        "selected": 30
+      },
+      {
+        "r": 5,
+        "rank": 3774,
+        "span": 2047,
+        "selected": 14
+      }
+    ],
+    "anchor_mix_counts": [
+      240,
+      239,
+      238,
+      237,
+      236,
+      235
+    ],
+    "anchor_mix_final_anchor_retirements_not_in_counts": true,
+    "extra_predictable_cells": 0,
+    "shifted_low_rank_examples": 7
+  },
+  "source": {
+    "pivot_proxy_cpp": "b8a683a700a655cdb7acb3ca4d52e0228eb1725de30c8b62f3245e3213227519",
+    "hermitian_plan_txt": "d4b2faf4ec35459a6b985354edcb8cec592a20eac41aa35487781580cc3080ac",
+    "native_json": "53f0ab687318d3a5e3c5e88f9a1607012ace97ab82b15ffa6296ac02c0906e8f",
+    "coupled_log": "41359c4669c65fd56496cd422077ed38a7a25e90699568fe4db88c8d45d1194f"
+  },
+  "official_score": null
+}
