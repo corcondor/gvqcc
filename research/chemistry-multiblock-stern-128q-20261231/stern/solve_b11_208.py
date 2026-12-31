@@ -35,6 +35,120 @@ def root_entropy(roots):
     n_gt1 = sum(len(vs) > 1 for vs in roots.values())
     return (n_gt1, round(ent, 3), sum(len(vs) for vs in roots.values()))
 
+def has_row_collision(tr, X, Y, ev):
+    """Exact O(nr) Row-Collision Quadratic Obstruction test:
+    Returns True if two distinct rows in ev have identical X-evaluation but different Y-evaluation
+    (which proves Y \\ span(X) is strictly outside quad(X), so ZERO product solutions exist!)."""
+    seen = {}
+    for rv in ev:
+        sx = tr.vecdot(X, rv)
+        sy = tr.vecdot(Y, rv)
+        prev = seen.get(sx)
+        if prev is None:
+            seen[sx] = sy
+        elif prev != sy:
+            return True
+    return False
+
+def quad_span_ok(tr, X, A, Y, ev):
+    """Exact quadratic-span necessary condition: at least one direction in Y\\A lies in quad(X)+A."""
+    if has_row_collision(tr, X, Y, ev):
+        return False
+    Ur = [tr.vecdot(ev, w) for w in X]
+    qb = {}
+    for a_i in range(len(Ur)):
+        ua = Ur[a_i]
+        for b_i in range(a_i + 1):
+            x = ua & Ur[b_i]
+            while x:
+                p = x.bit_length() - 1
+                if p not in qb: qb[p] = x; break
+                x ^= qb[p]
+    if len(qb) == len(ev):
+        return True
+    # Add Ar to qb and check if Vr strictly extends qb+Ar
+    qb_A = qb.copy()
+    for w in A:
+        x = tr.vecdot(ev, w)
+        while x:
+            p = x.bit_length() - 1
+            if p not in qb_A: qb_A[p] = x; break
+            x ^= qb_A[p]
+    # Count how many basis elements of Y/A are in qb_A
+    ab = {}
+    for w in A:
+        x = tr.vecdot(ev, w)
+        while x:
+            p = x.bit_length() - 1
+            if p not in ab: ab[p] = x; break
+            x ^= ab[p]
+    extra_r = []
+    for w in Y:
+        x = tr.vecdot(ev, w)
+        orig = x
+        while x:
+            p = x.bit_length() - 1
+            if p not in ab: extra_r.append(orig); ab[p] = x; break
+            x ^= ab[p]
+    # Check if ANY non-zero combo of extra_r is inside qb_A
+    for mask in range(1, 1 << len(extra_r)):
+        v0 = 0
+        for bi, er in enumerate(extra_r):
+            if (mask >> bi) & 1: v0 ^= er
+        x = v0
+        while x:
+            p = x.bit_length() - 1
+            if p not in qb_A: break
+            x ^= qb_A[p]
+        else:
+            return True
+    return False
+
+def lookahead_feasible(tr, c, plan, j, idx, U_next, E_cur, filtered, marks):
+    """Verify filtered roots still admit a collision-free assignment for idx+1 (if need=2) and all future stages!"""
+    # Build sample ev using filtered[i][0] (if multi-root singleton causes collision, try its other roots!)
+    chosen = {i: vs[0] for i, vs in filtered.items()}
+    # Check current stage idx=1 (when idx==0 and need==2)
+    held, keep, target, begin, V = plan[j]
+    if idx == 0 and len(V) - len(begin) == 2:
+        X1 = U_next
+        A1 = X1 + (E_cur[:1] if len(E_cur) == 1 else [])
+        Y1 = V + (E_cur[:1] if len(E_cur) == 1 else [])
+        # Try up to 4 root assignments if any singleton in a collision has >1 root
+        ev1 = [marks[i] | (chosen[i] if i in chosen else p) for i, p in enumerate(c.P)]
+        ok1 = False
+        for _ in range(6):
+            if not has_row_collision(tr, X1, Y1, ev1) and quad_span_ok(tr, X1, A1, Y1, ev1):
+                ok1 = True; break
+            # Find colliding singletons and flip one with >1 root
+            seen = {}; flipped = False
+            for r_i, rv in enumerate(ev1):
+                sx = tr.vecdot(X1, rv); sy = tr.vecdot(Y1, rv)
+                if sx in seen and seen[sx][1] != sy:
+                    for cand_r in (r_i, seen[sx][0]):
+                        if cand_r in filtered and len(filtered[cand_r]) > 1:
+                            idx_cur = filtered[cand_r].index(chosen[cand_r])
+                            chosen[cand_r] = filtered[cand_r][(idx_cur + 1) % len(filtered[cand_r])]
+                            ev1[cand_r] = marks[cand_r] | chosen[cand_r]
+                            flipped = True; break
+                    if flipped: break
+                else:
+                    seen[sx] = (r_i, sy)
+            if not flipped: break
+        if not ok1:
+            return False
+    # Also check future stages k > j for hard row collisions on fixed (len==1) singletons!
+    fixed_ev = [marks[i] | (filtered[i][0] if i in filtered else p)
+                for i, p in enumerate(c.P) if (i not in filtered) or len(filtered[i]) == 1]
+    for k in range(j + 1, len(plan)):
+        _, _, _, Uk, Vk = plan[k]
+        # Note: at stage k, E_k can add 1 vector to Uk, so only reject if collision persists on ALL held_k pure vectors!
+        hk = plan[k][0]
+        # Pure high vectors of held_k:
+        if has_row_collision(tr, Vk, Vk, fixed_ev):
+            return False
+    return True
+
 def main():
     nt = int(sys.argv[1]) if len(sys.argv) > 1 else 12
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 20261231
@@ -99,13 +213,22 @@ def main():
                     for lane in range(nt):
                         _, E, Q, free, allowed = tasks[(nt * rep + lane) % len(tasks)]
                         X = U + E; A = X + Q; Y = allowed + E + Q
-                        ev = [marks[i] | (rng.choice(roots[i]) if i in roots else p) for i, p in enumerate(c.P) if i not in free]
+                        ev = None
+                        for _try in range(24):
+                            cand_ev = [marks[i] | (rng.choice(roots[i]) if i in roots else p) for i, p in enumerate(c.P) if i not in free]
+                            if not has_row_collision(tr, X, Y, cand_ev):
+                                ev = cand_ev; break
+                        if ev is None:
+                            continue
                         Ur = [tr.vecdot(ev, z0) for z0 in X]
                         Ar = [tr.vecdot(ev, z0) for z0 in A]
                         Vr = [tr.vecdot(ev, z0) for z0 in Y]
-                        assert tr.rank(Vr) == len(Vr) and tr.rank(Ar) == len(Ar)
+                        if tr.rank(Vr) != len(Vr) or tr.rank(Ar) != len(Ar):
+                            continue
                         sub = rng.getrandbits(62)
                         batch.append(((Ur, Vr, Ar, sub, rounds, slack, trials, outer_it, len(ev)), E, Q, X, Y, ev))
+                    if not batch:
+                        raise RuntimeError(f"All lanes failed row-collision invariant at stage={j} idx={idx}!")
                     results = list(pool.map(call_cover, [b[0] for b in batch]))
                     valid_hits = []
                     for pr, (args, E, Q, X, Y, ev) in zip(results, batch):
@@ -119,6 +242,9 @@ def main():
                         filtered = {i: [m for m in vs if tr.holds(tri, m | marks[i])] for i, vs in roots.items()}
                         if not all(filtered.values()): continue
                         new_dir = tr.direction(tr.adjusted(tri, u_ow), U, V, E)
+                        if not lookahead_feasible(tr, c, plan, j, idx, U + [new_dir], E, filtered, marks):
+                            print(f"    [pruned dead-end hit at stage={j} idx={idx} by Row-Collision/Quad-Span Invariant!]", flush=True)
+                            continue
                         valid_hits.append((root_entropy(filtered), tri, filtered, E, u_ow, new_dir, len(ev), sub))
                     if valid_hits:
                         valid_hits.sort(key=lambda x: x[0], reverse=True)

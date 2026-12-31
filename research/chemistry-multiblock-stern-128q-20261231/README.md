@@ -56,6 +56,17 @@ Averaging staggered $2$-block partitions `[(0,2),(2,4),(4,6),(6,8),(8,9)]` and `
    - Moving even 4 boundary rows via `CX(a_8, a_0)` degrades `A9G3` `C=44` two-body error from `20.579 mHa` to `39.133 mHa` (`8..60` rows: `419..2424 mHa`).
    - Pruning `A9G3` to `(R=9, B=105, sel=10)` gives `e2 = 356.91 mHa` even at unconstrained `C=105`.
 
+6. **Split-Pair Inductive Inseparability Theorem (`invariants/prove_split_pair_obstruction.py`)**
+   - **Theorem**: If two distinct rows $r_1 \ne r_2$ evaluate identically on all prefix pure-high coordinates $U_0$, then by induction every pure-high Boolean product $p_t = a_t \odot b_t$ with $a_t, b_t \in \operatorname{span}(U_0, p_1, \dots, p_{t-1})$ evaluates identically on $r_1$ and $r_2$. Hence $r_1, r_2$ must share an identical full-$H$ assignment in $\mathrm{roots}[r_1] \cap \mathrm{roots}[r_2]$; if $\mathrm{roots}[r_1] \cap \mathrm{roots}[r_2] = \emptyset$, **zero** pure-high stream solutions exist for any stage ordering, delay, or overwrite.
+   - **Exact Audit Results**:
+     - `b1059_11b/u92` (Bank 11, `nr=259`): **1 proven impossible pair** `(228, 229)` (`1069` vs `1085`, `|c1|=6, |c2|=9, common_full_H=0`). Explains both `str1068_11b.log` (525 misses at `stage 3`) and `solve_b11_208.py` (98 misses at `stage 3 idx=1`, where `dim(quad(X)) = 256/257` and `y_2 ∉ quad(X)`).
+     - `b1059_11a/u92` (Bank 11, `nr=263`): **5 proven impossible pairs** (`common_full_H=0`).
+     - `b1059_7a/u92` (Bank 7, `nr=264`): **5 proven impossible pairs** (`common_full_H=0`).
+     - `b1059_5a/u92` (Bank 5, `nr=265`): **4 proven impossible pairs** (`common_full_H=0`).
+     - `b1059_1a/u92` (Bank 1, `nr=265`): **4 proven impossible pairs** (`common_full_H=0`).
+     - Root cause: `corner1055.py`'s `split()` duplicates `orig[j]` across both halves of every split pair in `U[0..91]`.
+     - **Positive contrast — Bank 0 (`cz739full_743.json`, `nr=249, |U0|=87`)**: **`0` `U_0`-collision groups (`[]`)** — completely free of this obstruction.
+
 ---
 
 ## 3. Enhanced Stern-MITM Solvers and Partial Sub-3,013 Checkpoints (`stern/`)
@@ -70,10 +81,10 @@ Averaging staggered $2$-block partitions `[(0,2),(2,4),(4,6),(6,8),(8,9)]` and `
 2. **Bank 11 at `208 paid` (`-1` vs `A9G3`'s `209`) — `stern/solve_b11_208.py`, `stern/coverwide_mitm2.c`, `stern/b11_208_progress.json`**
    - Target root: `c3000/arithmetic/b1059_11b/u92` (`n_f8=122, nr=259, lenU=92/92, dim(U)=91, dim(Y)=94`, `1,219` addresses verified, `emit1066.py` plan already passing).
    - Built `coverwide_mitm2.c` (5-word AVX2, `nr <= 320`, `LT_BITS=10` pure weight-2 outer Stern-MITM shifting outer target weight mean by `-3.0` bits): `1.40s` vs `6.07s` for `coverwide.exe` (`4.3×` faster) while reaching `wt:d = 48:43` (`+2` higher `d` than `coverwide.exe`'s `50:41`) on `plan[3]` at `nr=259` (`stern/diag_b1059_11b.py`).
-   - **Progress**: Combined with forward-order 12-thread max-entropy root selection, broke past `str1068_11b.log`'s `4/33` wall in `63.8s` (**`5/33`**, `remaining = 38` roots vs `35` at `4/33`); search continues in background toward `33/33`.
+   - **Progress & Exact Diagnosis**: Combined with forward-order 12-thread max-entropy root selection, broke past `str1068_11b.log`'s `4/33` wall in `63.8s` (`5/33`, `remaining = 38` roots vs `35` at `4/33`), and then exposed the exact **Split-Pair Inductive Inseparability Obstruction** (Section 2.6 above) proving that all five `b1059_*/u92` roots have **zero** pure-high stream solutions due to `corner1055.py` duplicating `U_0` coordinates across split pairs.
 
 ---
 
 ## 4. Files and Integrity
 
-See `SHA256SUMS` in this directory for exact SHA-256 digests of all 18 recorded files.
+See `SHA256SUMS` in this directory for exact SHA-256 digests of all 21 recorded files.
