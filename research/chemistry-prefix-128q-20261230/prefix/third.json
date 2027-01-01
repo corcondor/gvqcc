@@ -1,0 +1,65 @@
+{
+  "bank": 11,
+  "indices": [
+    3,
+    19,
+    40,
+    51,
+    57,
+    66,
+    72,
+    76
+  ],
+  "planes": 35,
+  "high_dimension": 65,
+  "second_check": [
+    {
+      "candidate": [
+        51,
+        57
+      ],
+      "prior": [],
+      "low_pairs": 3216,
+      "offset_cases": 12768,
+      "survived": false
+    },
+    {
+      "candidate": [
+        51,
+        57
+      ],
+      "prior": [
+        57,
+        72
+      ],
+      "low_pairs": 384,
+      "offset_cases": 1504,
+      "survived": false
+    },
+    {
+      "candidate": [
+        51,
+        72
+      ],
+      "prior": [],
+      "low_pairs": 3216,
+      "offset_cases": 12768,
+      "survived": false
+    },
+    {
+      "candidate": [
+        51,
+        72
+      ],
+      "prior": [
+        57,
+        72
+      ],
+      "low_pairs": 384,
+      "offset_cases": 1504,
+      "survived": false
+    }
+  ],
+  "third_masks": 124,
+  "third_survivors": []
+}

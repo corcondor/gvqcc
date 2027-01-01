@@ -1,0 +1,74 @@
+{
+  "parent/submission.npz": {
+    "sha256": "2c2875a85a34faa86163d8ae5ecb4a6ead6704f7e3f9412c416cc71f1e58194b",
+    "columns": 45,
+    "metrics": {
+      "error_1": 0.019999999998501022,
+      "error_2": 0.019999999998500207,
+      "Lambda": 282.4599386458521,
+      "E_SOS": -22144.188248000028,
+      "E_gap": 3.914898000028188,
+      "lambda_eff": 46.86445637617957,
+      "gap_in_domain": true
+    },
+    "max_contraction_change": 0.0,
+    "offset_norm_squared_change": 0.0,
+    "physical_checks": true,
+    "resources": {
+      "angles_qubits": 128,
+      "toffoli": 12448,
+      "qubits": 405
+    },
+    "score": 236264344.95312673,
+    "diagnostic_cost_only": 236264344.95312673,
+    "rejection": null
+  },
+  "near235.npz": {
+    "sha256": "64f4e3a73266f28f6dbf8a261c11afcbbf74b3f7d998fb93311e9176ee60f985",
+    "columns": 44,
+    "metrics": {
+      "error_1": 0.019999999998500616,
+      "error_2": 0.021073305904078677,
+      "Lambda": 283.11289865064475,
+      "E_SOS": -22144.188248000028,
+      "E_gap": 3.914898000028188,
+      "lambda_eff": 46.91897073752322,
+      "gap_in_domain": true
+    },
+    "max_contraction_change": 4.440892098500626e-16,
+    "offset_norm_squared_change": 0.0,
+    "physical_checks": false,
+    "resources": {
+      "angles_qubits": 128,
+      "toffoli": 12367,
+      "qubits": 405
+    },
+    "score": null,
+    "diagnostic_cost_only": 234999998.9999346,
+    "rejection": "error_2 = 21.0733 mHa > 20 mHa"
+  },
+  "near236.npz": {
+    "sha256": "65a3789aa68d4c084dd2e09d5bf7267d706794f05a3696b448e15d2ebc4cf220",
+    "columns": 44,
+    "metrics": {
+      "error_1": 0.0199999999985014,
+      "error_2": 0.020871916229390056,
+      "Lambda": 285.51080208844604,
+      "E_SOS": -22144.188248000028,
+      "E_gap": 3.914898000028188,
+      "lambda_eff": 47.11862593300422,
+      "gap_in_domain": true
+    },
+    "max_contraction_change": 6.661338147750939e-16,
+    "offset_norm_squared_change": -4.547473508864641e-13,
+    "physical_checks": false,
+    "resources": {
+      "angles_qubits": 128,
+      "toffoli": 12367,
+      "qubits": 405
+    },
+    "score": null,
+    "diagnostic_cost_only": 235999998.99995258,
+    "rejection": "error_2 = 20.8719 mHa > 20 mHa"
+  }
+}
